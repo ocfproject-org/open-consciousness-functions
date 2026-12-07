@@ -1,0 +1,312 @@
+# Provisional Spanish text. Not yet registered: the exact Spanish Relax cue and its reviewed shared-cue binding are required.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.settling.begin:
+    status: draft
+    version: 1.0.0
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: 'Ponte en una posición cómoda y tómate un momento para acomodarte.
+
+      Si un pequeño ajuste te ayuda, hazlo ahora.
+
+      Deja que tu respiración sea cómoda y pausada.
+
+      Puedes cerrar los ojos o dejar que la mirada descanse suavemente.
+
+
+      En esta parte del ejercicio no hay nada que resolver.
+
+      Solo tienes que escuchar.
+
+      Date un poco de tiempo para acomodarte sin perder la claridad de tu atención.'
+  hplus.shared.settling.support:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Siente el apoyo firme que tienes debajo.
+
+      Nota dónde descansa ya tu cuerpo y deja que ese apoyo sostenga tu peso.
+
+      Al soltar el aire, acomódate un poco más.
+
+      No hay prisa por relajarte.
+
+      Deja que la relajación se desarrolle, respiración a respiración, mientras te
+      concedes este tiempo de descanso.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.face:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: 'Lleva la atención a tu rostro.
+
+      Deja que se alise tu frente al relajarse tu expresión.
+
+      Afloja los músculos alrededor de los ojos y deja que tus ojos descansen.
+
+      Relaja las mejillas y suelta las pequeñas tensiones alrededor de la boca.
+
+      A medida que se relaja tu rostro, deja que esa calma se extienda.
+
+      Un poco menos de esfuerzo. Un poco más de comodidad.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.jaw-neck:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Deja que se afloje la mandíbula.
+
+      Deja que la lengua descanse con naturalidad y afloja cualquier tensión bajo
+      la mandíbula.
+
+      Permite que esta relajación continúe por los lados y la parte posterior del
+      cuello.
+
+      Tu cabeza descansa cómodamente sobre su apoyo.
+
+      Relaja el cuello tanto como el rostro.
+
+      Deja que estos músculos se aflojen al exhalar y disfruta de la sensación de
+      acomodarte un poco más.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.shoulders:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Relaja los hombros.
+
+      Al exhalar, deja que se acomoden con naturalidad.
+
+      Deja que la calma se extienda por la parte superior de la espalda y entre los
+      omóplatos.
+
+      Suelta la tensión que llevabas allí.
+
+      Deja que descansar te resulte un poco más fácil.
+
+      Tus hombros están cómodos y la parte superior de tu espalda está relajada.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.hands:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Sigue esta relajación por ambos brazos.
+
+      Desde la parte superior de los brazos hasta los codos, y luego por los antebrazos
+      y las muñecas, deja que se aflojen los músculos.
+
+      Deja que tus manos descansen cómodamente.
+
+      Tus dedos se aflojan y desaparece cualquier pequeño esfuerzo por agarrar algo.
+
+      Nada que alcanzar. Nada que sostener.
+
+      Solo la sensación cómoda de tus brazos y manos en reposo.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.chest-breathing:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Nota el movimiento suave de tu pecho al respirar.
+
+      Deja que cada respiración entre y salga a su propio ritmo cómodo.
+
+      No hace falta respirar más profundo ni más despacio.
+
+      Solo deja que tu cuerpo se relaje con este ritmo familiar.
+
+      Inspira, exhala.
+
+      Con calma y facilidad.
+
+      Con cada exhalación, descansa un poco más cómodamente.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.abdomen-lower-back:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Deja que se relaje el abdomen.
+
+      Permite que se mueva con naturalidad al respirar, sin meterlo ni apretarlo.
+
+      Relaja también los músculos alrededor de la cintura y la parte baja de la espalda.
+
+      Deja que tu espalda descanse cómodamente mientras se relaja el abdomen.
+
+      Con cada respiración suave, hay menos tensión que sostener y más comodidad para
+      descansar.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.hips-thighs:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Lleva la atención a las caderas y los muslos.
+
+      Deja que sus músculos suelten todo esfuerzo innecesario.
+
+      Permite que ambas piernas descansen cómodamente, cada una en su posición natural.
+
+      Siente cómo su peso descansa sobre el apoyo que tienes debajo.
+
+      Puedes dejarlas allí, relajadas y cómodas, mientras tu atención sigue bajando
+      por el cuerpo.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.lower-legs-feet:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Deja que la relajación continúe por las rodillas, las pantorrillas y alrededor
+      de los tobillos.
+
+      Afloja los pies y relaja los dedos.
+
+      Deja que descansen los músculos pequeños de cada pie.
+
+      Desde las caderas hasta la punta de los dedos, la parte inferior de tu cuerpo
+      descansa cómodamente.
+
+      Quédate un momento con esa sensación.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.whole-body-awareness:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Ahora descansa con todo el cuerpo relajado.
+
+      Deja que la relajación se asiente más profundamente, de la cabeza a los pies.
+
+      Tu rostro está relajado. Tus hombros están cómodos.
+
+      Tus brazos, tu espalda y tus piernas descansan sobre un apoyo cómodo.
+
+      Sigues respirando con naturalidad.
+
+      Tu mente está tranquila, clara y atenta.
+
+
+      Si pasa un pensamiento, déjalo pasar.
+
+      Vuelve suavemente al sonido de mi voz y a la comodidad del cuerpo en reposo.
+
+      Deja que la relajación se profundice sin necesidad de provocar nada.
+
+      Permanece aquí, con el cuerpo relajado y la atención clara, mientras seguimos
+      con la siguiente parte del ejercicio.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.brief:
+    status: draft
+    version: 2.0.0
+    text: Si has aprendido la función {{ function.title.OCF-FND-004 }}, inspira cómodamente,
+      contén el aire con suavidad y piensa o di en tu mente «{{ cue.id.OCF-CMD-FND-004-PRIMARY
+      }}». Luego exhala y deja que tu cuerpo se relaje. Si aún no la has aprendido,
+      respira con comodidad y date un momento para acomodarte.
+    cue_template:
+      shared_resource: hplus.shared.settling.brief
+      allowed:
+      - cue.id.OCF-CMD-FND-004-PRIMARY
+      - function.title.OCF-FND-004
+      external_commands:
+        OCF-CMD-FND-004-PRIMARY: OCF-FND-004
+      external_titles:
+      - OCF-FND-004
+  hplus.shared.focus10.approach:
+    status: draft
+    version: 1.0.0
+    text: Ahora pasa a Focus Diez. Mientras cuento del uno al diez, permanece cómodamente
+      relajado y mantén clara tu atención.
