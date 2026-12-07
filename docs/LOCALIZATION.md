@@ -6,6 +6,9 @@ compose --locale`, `ocf transcript export --locale`, `ocf voice render
 [`proposals/draft/ocfp-0001-semantic-narration-keys-and-locale-packs.md`](../proposals/draft/ocfp-0001-semantic-narration-keys-and-locale-packs.md);
 `locales/README.md` is the authoring reference.
 
+For work-in-progress text and recording your own session, see the
+[translation preview workflow](LOCALE_PREVIEW_WORKFLOW.md).
+
 Listener-facing content follows the [OCF Narration Standard — English](NARRATION_STANDARD.md).
 The [migration inventory](NARRATION_MIGRATION.md) identifies existing material
 awaiting the separately approved narration-writing phase.

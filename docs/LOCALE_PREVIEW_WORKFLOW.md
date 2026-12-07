@@ -1,0 +1,77 @@
+# Function translation previews and personal recording
+
+## For contributors
+
+Use [the per-locale function authority](PER_LOCALE_FUNCTION_AUTHORITY.md)
+and the [locale authoring guide](../locales/README.md). Start a feature branch
+and PR instead of editing a generated index, app table or website export.
+
+1. Identify the source function and command IDs, locale and source commit.
+   Copy the function structure into the destination locale, register the
+   file in that locale's manifest, and retain all command roles, procedure
+   operations, related IDs, narration keys, order, repeats and symbolic
+   references. Translate the complete words, not the IDs.
+2. Translate the display and spoken cue separately and explicitly. Put
+   each phrase in that function's destination-locale YAML. Translate title,
+   description, command guidance, steps, labels, and the script together.
+   Use existing [symbolic cues](SYMBOLIC_CUES.md); do not build the phrase
+   from a translated title or the English prefix. Keep the mode distinction:
+   Nutricia's Weight management chain selects
+   `OCF-CMD-BOD-010-FOOD-LESS`, not the Food More primary command.
+3. Preserve canonical provenance metadata. Leave absent translations
+   missing, mark provisional values `draft`, and use the actual locale
+   completeness: `partial` when missing, `needs-review` for the translated
+   draft. Do not mark it reviewed or approve narration just to pass a build.
+   Don't publish borrowed or unverified audio, timing or voice rights.
+4. Run `ocf validate --all`, `ocf locale validate --locale <tag>`,
+   `ocf locale coverage --locale <tag>`, and the focused structural and
+   export tests. Check unchanged English output and strict no-spoken-
+   fallback behavior. In the PR link the source and describe remaining gaps.
+   The standard app/site compatibility and rollback checks still apply.
+5. Preview copy may be committed and merged on reviewable branches before
+   a native speaker reviews it. In a client that supports translation
+   previews, label the translation as provisional and give a feedback link.
+   A normal English build, strict spoken rendering and the public
+   reviewed-only exporter do not acquire preview data automatically.
+   Keep a later wording correction in the same locale file, review it
+   with the surrounding narration, and regenerate derived views.
+
+Nutricia is the first two-mode preview for Spanish and Brazilian Portuguese.
+Neither draft is an approved scripted performance or a released recording.
+
+## For users
+
+Preview translations may have awkward wording. Report an issue with the
+function name, mode, language, app version, the text you saw, and a
+suggested edit if you have one. Do not attach your voice takes or other
+private data. Use the [app issue tracker](https://github.com/ocfproject-org/ocf-app/issues)
+for app behavior and the [core issue tracker](https://github.com/ocfproject-org/open-consciousness-functions/issues)
+for translation and template wording.
+
+An English recording still teaches its English phrase. Changing the
+guide language doesn't remake that recording or change a cue you have
+already learned.
+
+### Record a session in your own voice
+
+In a native app build that offers the localized template:
+
+1. Open **Browse Official**, choose the function and check its language
+   and mode. Use **Build an editable copy** when offered. Pick the
+   translated template, not the English recording or an unmarked fallback.
+2. In Personal Functions, review the displayed script and record the
+   prompted sections one at a time. Audition the takes before accepting
+   them. Keep the setup, body and ending in the template's order.
+3. Choose or retain the session bed; audition the combined voice and bed
+   at a comfortable level using stereo headphones. Save the personal
+   session and export a backup before deleting or changing devices.
+   Recording or exporting your session is not an official release.
+4. If the app doesn't offer the localized template, do not interpret the
+   English template as translated. In a build that supports personal
+   narration, you can use the source draft as a reference while recording
+   or importing your own takes and assembling them in the session builder.
+   Check the wording and cue yourself. The current preview resources do
+   not add an automatic translated-template button to a shipped app.
+
+No cloud voice account or official translated recording is required to
+make a personal session. Only share audio you have permission to share.

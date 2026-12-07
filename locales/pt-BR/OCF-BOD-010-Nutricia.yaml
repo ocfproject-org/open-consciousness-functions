@@ -1,0 +1,986 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-BOD-010
+title:
+  text: Nutricia
+  status: draft
+  version: 1.0.0
+description:
+  text: Ajuste como você aproveita a energia e os nutrientes dos alimentos, desde aproveitar mais até
+    reduzir o armazenamento desnecessário.
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-bod-010.lifecycle.scopes.capability.description:
+    text: A capacidade de escolher e trocar qualquer um dos dois modos continua disponível.
+  functions.ocf-bod-010.lifecycle.scopes.baseline.description:
+    text: Nenhum modo está ativo por padrão. Após uma escolha deliberada, o último modo escolhido permanece
+      ativo até que você decida trocá-lo.
+  functions.ocf-bod-010.lifecycle.scopes.application.description:
+    text: O modo escolhido se mantém durante as refeições, atividades, descanso e sono. Ele não é reaplicado
+      automaticamente antes de cada refeição.
+activation:
+  command_id: OCF-CMD-BOD-010-PRIMARY
+  display_cue:
+    text: PLUS MAIS APROVEITAMENTO
+    status: draft
+  spoken_cue:
+    text: Plus Mais Aproveitamento
+    status: draft
+  label:
+    text: Comando principal de ativação
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este é o comando principal da função.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use somente quando decidir ativar esta função.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-bod-010.function-body
+      before_steps: []
+    relationships:
+      pairs_with:
+      - OCF-CMD-BOD-010-FOOD-LESS
+  procedure_steps: &id001
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inspire profundamente.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Prenda a respiração suavemente.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Enquanto prende a respiração, repita mentalmente o comando do modo escolhido.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Depois, solte o ar devagar pela boca.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-BOD-010-FOOD-LESS
+  display_cue:
+    text: PLUS MENOS RETENÇÃO
+    status: draft
+  spoken_cue:
+    text: Plus Menos Retenção
+    status: draft
+  label:
+    text: Modo alternativo de aproveitamento dos alimentos
+    status: draft
+    version: 1.0.1
+  explanation:
+    text: Seleciona a resposta alternativa de retenção. Não reduz nem altera a intensidade do modo de
+      maior aproveitamento.
+    status: draft
+    version: 1.0.1
+  usage:
+    text: Use o comando completo Plus Menos Retenção para escolher nutrição suficiente com menos retenção
+      e armazenamento desnecessários.
+    status: draft
+    version: 1.0.1
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-BOD-010-FOOD-LESS
+    documentation:
+      visible: true
+      order: 11
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-bod-010.function-body
+      before_steps: []
+    relationships:
+      pairs_with:
+      - OCF-CMD-BOD-010-PRIMARY
+  procedure_steps: *id001
+tags:
+- text: nutrição
+  status: draft
+  semantic_id: nourishment
+- text: intenção
+  status: draft
+  semantic_id: intention
+- text: consciência corporal
+  status: draft
+  semantic_id: body-awareness
+common_uses:
+- text: Refletir sobre a intenção de aproveitar os nutrientes dos alimentos.
+  status: draft
+- text: Explorar a diferença entre nutrição suficiente e retenção desnecessária como imagem mental, não
+    como maneira de controlar o metabolismo ou substituir uma alimentação adequada.
+  status: draft
+- semantic_id: food-more-mode
+  text: No modo de maior aproveitamento, reflita sobre nutrição adequada e sobre receber o que precisa
+    das refeições habituais.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-ODYS2'
+- semantic_id: food-less-mode
+  text: No modo de menor retenção, reflita sobre satisfação e sobre evitar retenção desnecessária sem
+    restringir a nutrição de que precisa.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-ODYS2'
+- semantic_id: appetite-choice-pairing
+  text: Explore Nutricia junto com Eat/No Eat com uma intenção de controle de peso, como Barbara Bullard
+    descreveu em Odyssey Part II em 1993.
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-ODYS2'
+- semantic_id: approved-ocf-sequence
+  text: Na sequência do OCF para controle de peso, use Nutricia antes de Appetite Choice, Habit Freedom
+    quando necessário e Detox como prática final separada e opcional.
+  status: draft
+  notes: 'Use-case review; ocf-approved-sequence; refs: A-ODYS2,A-WISH90'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Structural migration; narration and cues unchanged.
+entries:
+  hplus.function.ocf-bod-010.opener:
+    status: draft
+    version: 1.3.0
+    text: Este exercício do OCF vai ensinar você a direcionar como seu corpo aproveita a energia e os
+      nutrientes dos alimentos que você come, estabelecendo um padrão duradouro que permanece ativo até
+      você decidir mudá-lo.
+  hplus.function.ocf-bod-010.function-body:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-BOD-010
+      allowed:
+      - cue.primary
+      - cue.id.OCF-CMD-BOD-010-FOOD-LESS
+    text: 'A partir de agora, permita que os processos naturais de digestão, nutrição e aproveitamento
+      de energia do seu corpo funcionem juntos com fluidez e eficiência.
+
+
+      Seu corpo recebe os nutrientes de que precisa, utiliza adequadamente a energia disponível e mantém
+      seus processos naturais de equilíbrio e renovação.
+
+
+      Você tem dois comandos para direcionar esse padrão.
+
+
+      O primeiro é “{{ cue.primary }}”.
+
+
+      Esse modo incentiva seu corpo a extrair e aproveitar melhor a energia disponível e os nutrientes
+      úteis dos alimentos que você come.
+
+
+      O segundo é “{{ cue.id.OCF-CMD-BOD-010-FOOD-LESS }}”.
+
+
+      Esse modo incentiva seu corpo a obter nutrientes suficientes para funcionar de forma saudável, reduzindo
+      a retenção e o armazenamento desnecessários de energia.
+
+
+      Nos dois modos, as necessidades nutricionais essenciais do seu corpo continuam sendo atendidas.
+
+
+      O modo que você escolher passa a ser seu padrão ativo.
+
+
+      O modo escolhido continua automaticamente no dia a dia, durante as refeições, as atividades, o descanso
+      e o sono, sem precisar ser ativado repetidas vezes.
+
+
+      Ele permanece ativo até você escolher deliberadamente o outro modo.
+
+
+      Ao trocar de modo, a nova escolha substitui a anterior.
+
+
+      Para escolher ou mudar de modo, decida qual resposta prefere.
+
+
+      Inspire profundamente e prenda a respiração suavemente.
+
+
+      Enquanto prende a respiração, repita mentalmente “{{ cue.primary }}” ou “{{ cue.id.OCF-CMD-BOD-010-FOOD-LESS
+      }}”, conforme sua escolha.
+
+
+      Depois, solte o ar devagar pela boca.
+
+
+      O modo escolhido fica estabelecido e permanece ativo até você mudá-lo.
+
+
+      Não é necessário repetir o comando antes de cada refeição.
+
+
+      Sempre que quiser reforçar sua escolha atual, você pode usar o comando novamente.
+
+
+      Quanto mais familiaridade tiver com esses comandos, mais fácil e natural será escolher e reforçar
+      o modo que prefere.
+
+
+      Os processos naturais de nutrição, aproveitamento de energia e manutenção do seu corpo continuam
+      automaticamente de acordo com o padrão que você escolheu.'
+  hplus.function.ocf-bod-010.closer:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-BOD-010
+      allowed:
+      - cue.primary
+      - cue.id.OCF-CMD-BOD-010-FOOD-LESS
+    text: 'Lembre-se: Nutricia permite escolher entre aproveitar melhor os nutrientes e a energia com
+      “{{ cue.primary }}”, ou obter nutrientes suficientes com menos retenção e armazenamento desnecessários
+      com “{{ cue.id.OCF-CMD-BOD-010-FOOD-LESS }}”. O último modo escolhido permanece ativo até você mudá-lo
+      deliberadamente.
+
+
+      Para escolher, mudar ou reforçar seu modo, inspire profundamente e prenda a respiração suavemente.
+
+
+      Repita mentalmente “{{ cue.primary }}” ou “{{ cue.id.OCF-CMD-BOD-010-FOOD-LESS }}”.
+
+
+      Depois, solte o ar devagar pela boca.
+
+
+      Aqui termina seu exercício do OCF.'
+slug: nutricia
+classification:
+  primary_domain: body
+  secondary_domains:
+  - lifestyle
+category_labels:
+  body:
+    text: corpo
+    status: draft
+  lifestyle:
+    text: estilo de vida
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: persistent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-bod-010.lifecycle.scopes.capability.description
+    baseline:
+      persistence: persistent
+      activation: conditional
+      description_key: functions.ocf-bod-010.lifecycle.scopes.baseline.description
+    application:
+      persistence: persistent
+      activation: manual
+      description_key: functions.ocf-bod-010.lifecycle.scopes.application.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: health
+  medical_relevance: true
+  notes:
+  - Prática de bem-estar autodirigida. Não substitui avaliação ou tratamento por um profissional de saúde.
+    Nenhum efeito é garantido.
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-010.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-010.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-010.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-BOD-010
+    status: pending
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RESOLVE PURPOSE OR MODES BEFORE NAMING
+    recommended_title: Food Energy Use
+    recommended_primary_cue: PLUS-USE FOOD ENERGY
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: MORE selects useful food-energy extraction/conversion/distribution/use; LESS selects
+      sufficient nourishment with reduced unnecessary retention/storage. Close eyes, inhale/hold/select
+      complete cue/exhale/open eyes. Neither mode is permanently active; automatic baseline differs. Not
+      appetite control.
+    pair_reason: Useful energy utilization and reduced unnecessary retention are asymmetric operations.
+      Avoid Nourish Less, which can imply inadequate nourishment; decide both modes together.
+    title_cue_relationship_or_exception: Useful energy utilization and reduced unnecessary retention are
+      asymmetric operations. Avoid Nourish Less, which can imply inadequate nourishment; decide both modes
+      together.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer approval
+    documentary_intent: Claimed control of food energy absorption/use rather than merely food desire.
+    alternatives:
+    - title: Food Energy
+      cue: PLUS-FOOD MORE
+      secondary: PLUS-FOOD LESS
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-BOD-010-PRIMARY
+    - OCF-CMD-BOD-010-FOOD-LESS
+    command_status: normalized
+    commands:
+    - PLUS-FOOD MORE
+    - PLUS-FOOD LESS
+    name: NUTRICIA
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Nutricia
+  compatibility:
+    legacy_commands:
+    - PLUS-FOOD MORE
+    - PLUS-FOOD LESS
+    rationale: Historical Food More/Food Less wording is retained for alternative food-energy responses,
+      not an incremental appetite or intensity scale.
+    state: alias-listed
+  status:
+    evidence: community-hypothesis
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: needs-review
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-bod-010.title
+    short_description_key: functions.ocf-bod-010.short-description
+    purpose_key: functions.ocf-bod-010.purpose
+  commands:
+  - id: OCF-CMD-BOD-010-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-bod-010-primary.label
+      usage_key: commands.ocf-cmd-bod-010-primary.usage
+      purpose_key: functions.ocf-bod-010.purpose
+      explanation_key: commands.ocf-cmd-bod-010-primary.explanation
+  - id: OCF-CMD-BOD-010-FOOD-LESS
+    localization:
+      label_key: commands.ocf-cmd-bod-010-food-less.label
+      usage_key: commands.ocf-cmd-bod-010-food-less.usage
+      purpose_key: functions.ocf-bod-010.purpose
+      explanation_key: commands.ocf-cmd-bod-010-food-less.explanation
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004-KEPT
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: 'Keep Nutricia and BOTH current cues unchanged: PLUS-FOOD MORE / Plus Food More and PLUS-FOOD
+      LESS / Plus Food Less. Preserve all existing wording, metadata, distinct operations and active command
+      identities. Do not implement Food Energy Use, Plus Use Food Energy or Plus Retain Less Excess, and
+      do not retire either current cue.'
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: retained
+    changed_narration_keys: []
+    review_note: MORE selects useful food-energy extraction/conversion/distribution/use; LESS selects
+      sufficient nourishment with reduced unnecessary retention/storage. Close eyes, inhale/hold/select
+      complete cue/exhale/open eyes. Neither mode is permanently active; automatic baseline differs. Not
+      appetite control.
+  - id: OCF-FUNCTIONAL-METADATA-PURPOSE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-BOD-010:purpose
+    decision_source: Please do
+    status: accepted
+    review_note: 'Nutricia: 1'
+    approval_response: approve
+  - id: OCF-FUNCTIONAL-METADATA-COMMAND-ROLE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-BOD-010:command-role
+    decision_source: Please do
+    status: accepted
+    review_note: 'Nutricia: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_overrides:
+      pacing:
+        narration_pacing:
+          profiles:
+            nutricia-closer-native-sentences:
+              rate_scale: 1.0
+              default_unit: sentence
+              group_prose: true
+              pauses:
+                sentence: 0.4
+                paragraph: 0.8
+                phrase: 0.4
+                landing: 0.4
+          entries:
+            hplus.function.ocf-bod-010.closer: nutricia-closer-native-sentences
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:opener
+      kind: structural-inference
+      line_candidates:
+      - 2
+      - 3
+      - 64
+      - 199
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: main
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:main
+      kind: structural-inference
+      line_candidates:
+      - 32
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: closer
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:closer
+      kind: structural-inference
+      line_candidates:
+      - 60
+      - 199
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: preparation
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 8
+      - 12
+      - 14
+      - 26
+      - 61
+      - 64
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: command_association
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:command_association
+      kind: structural-inference
+      line_candidates:
+      - 36
+      - 48
+      - 59
+      - 197
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: future_use
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:future_use
+      kind: structural-inference
+      line_candidates:
+      - 43
+      - 55
+      - 59
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: return
+      confidence: low
+      id: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6:return
+      kind: structural-inference
+      line_candidates:
+      - 66
+      - 182
+      - 183
+      - 186
+      - 189
+      - 194
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: purpose
+      confidence: medium
+      id: review:OCF-BOD-010:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: opener
+      confidence: medium
+      id: review:OCF-BOD-010:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 27
+      - 32
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: main
+      confidence: medium
+      id: review:OCF-BOD-010:main
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 56
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: association
+      confidence: medium
+      id: review:OCF-BOD-010:association
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 44
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-BOD-010:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 56
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: future_use
+      confidence: medium
+      id: review:OCF-BOD-010:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 60
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-BOD-010:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 199
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: closer
+      confidence: medium
+      id: review:OCF-BOD-010:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 57
+      - 64
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-BOD-010:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 65
+      - 181
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: handoff
+      confidence: medium
+      id: review:OCF-BOD-010:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 182
+      - 199
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-BOD-010:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 56
+      scope: document
+      source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+      path: +Transcripts From available tapes/Nutricia/Nutricia.lrc
+      related_sha256:
+      - 17226b5e7ec35c4a7f771f090b6a2f8c2ec9d771706324ec9ec163b86c2c53db
+      - c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+      sha256: 20d515d74eddaa25f957c96fb9839c990c261709879ff1b58b7ff4232b1c82ae
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Nutricia/Nutricia.ocr.pdf
+      related_sha256: []
+      sha256: 285d226e3a57f6988003d70a30fa145c92ee628d6f4f99b2609efb960035f45e
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+      path: +Transcripts From available tapes/Nutricia/Nutricia.srt
+      related_sha256:
+      - 20d515d74eddaa25f957c96fb9839c990c261709879ff1b58b7ff4232b1c82ae
+      - c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+      sha256: 17226b5e7ec35c4a7f771f090b6a2f8c2ec9d771706324ec9ec163b86c2c53db
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+      path: +Transcripts From available tapes/Nutricia/Nutricia.txt
+      related_sha256:
+      - 17226b5e7ec35c4a7f771f090b6a2f8c2ec9d771706324ec9ec163b86c2c53db
+      - 20d515d74eddaa25f957c96fb9839c990c261709879ff1b58b7ff4232b1c82ae
+      sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Nutricia/folder.jpg
+      related_sha256: []
+      sha256: 6caa9ac63c8118466ef96f9ae7f0f5d143da7df2b467a79517a2afcda9835cd6
+  specifications:
+    analysis_review:
+      claim_categories:
+      - voluntary-caloric-absorption-control
+      - excess-energy-elimination
+      - perfect-nutritional-balance
+      family: adjustable-food-energy-claims
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 44
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: supported
+          summary: MORE cue claims maximal energy extraction; LESS cue claims only maintenance needs with
+            excess passing out. Opposing modes are not inferred from the title.
+        closer:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 64
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 57
+          status: supported
+          summary: Reinforce remembered future use and close the learning context to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 181
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 65
+          status: supported
+          summary: Sleep-to-twenty shell present; physiological/automatic integration is not established
+            by that instruction.
+        conversion:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 56
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: inferred
+          summary: Do not reproduce unsupported physiological/medical mechanisms as fact or assume a psychological
+            reinterpretation is equivalent. Useful experiential operations and material purpose changes
+            require explicit content review; medical management and breath-hold issues remain outside
+            software efficacy claims.
+        future_use:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 60
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: supported
+          summary: Select food-energy mode with the same procedure; source does not supply a mode-reset
+            phrase or measured nutritional effect.
+        handoff:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 199
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 182
+          status: supported
+          summary: Counted waking/eyes-open return with target command reminder where intelligible.
+        identity:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 44
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 56
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: supported
+          summary: choose-more-or-less-food-energy-use; close-eyes-inhale-and-hold; represent-food-processing-region;
+            issue-selected-food-mode-cue; exhale-and-open-eyes
+        opener:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 32
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 27
+          status: supported
+          summary: Introduce a body-oriented intended response and receptive learning context, not evidence
+            that the physiology changed.
+        preparation:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 26
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 3
+          status: supported
+          summary: Supported uninterrupted posture, settling movements/breathing, repository representation
+            for temporary setting-aside and counted ten-state preparation.
+        provenance:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 199
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are not
+            independent corroboration. Source accuracy/authentication remains unresolved. Source-designated
+            derivative is unauthenticated. Count/repetition/ambient artifacts do not establish exact timing
+            or original underlay; unspecified cancellation remains unknown.
+        purpose:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 2
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 1
+          status: supported
+          summary: Claimed control of food energy absorption/use rather than merely food desire.
+        rehearsal:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 56
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: not-present
+          summary: No distinct listener test of physiological outcome is established; teaching repetition
+            and ASR ambient tokens are not outcome verification.
+        safety_claims:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 56
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 33
+          status: supported
+          summary: voluntary-caloric-absorption-control; excess-energy-elimination; perfect-nutritional-balance.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 32
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 27
+          status: supported
+          summary: Reference learning shell prepares ten, opens eleven, closes to ten and uses sleep-to-twenty
+            plus waking return where preserved; runtime OCF requirements remain separate and unknown.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+            end_line: 199
+            file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+            source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Source-designated
+            derivative is unauthenticated. Count/repetition/ambient artifacts do not establish exact timing
+            or original underlay; unspecified cancellation remains unknown.
+      source_extent:
+        content_group_sha256: a4722ea4cc6e024374663ac2997577ef99a71eba81c290d0190813340e4d419b
+        end_line: 199
+        file: +Transcripts From available tapes/Nutricia/Nutricia.txt
+        source_sha256: c57a1573700b190e1b76d34f083d6fb70de0d81aad43f540e09458a45abb7bb6
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-BOD-010:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-BOD-010:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-BOD-010:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-BOD-010:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-BOD-010:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-BOD-010:main
+        operations:
+        - choose-more-or-less-food-energy-use
+        - close-eyes-inhale-and-hold
+        - represent-food-processing-region
+        - issue-selected-food-mode-cue
+        - exhale-and-open-eyes
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-BOD-010:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-BOD-010:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-BOD-010:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-BOD-010:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-BOD-010:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Source-designated derivative is unauthenticated. Count/repetition/ambient artifacts do not establish
+      exact timing or original underlay; unspecified cancellation remains unknown.
+    - Do not reproduce unsupported physiological/medical mechanisms as fact or assume a psychological
+      reinterpretation is equivalent. Useful experiential operations and material purpose changes require
+      explicit content review; medical management and breath-hold issues remain outside software efficacy
+      claims.
+    states:
+      preferred: []
+      required: []
+      status: unknown
