@@ -83,7 +83,6 @@ does not send any text to a service, create a locale manifest, run speech
 synthesis, publish audio, or claim that the wording is accurate. No
 transcript timing is carried over to a newly recorded local-language mix.
 
-
 ### Reviewing shared-state wording
 
 With a complete draft of the exact shared-state revision, export text
