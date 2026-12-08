@@ -113,7 +113,7 @@ def test_standard_shared_and_function_resources_resolve_without_local_sources(ow
         for part in ("begin", "face", "shoulders", "hands", "torso", "legs")
     ]
     assert relaxation["timeline"][-1]["narration_required"] is False
-    if owner in {"OCF-BOD-010", "OCF-FND-004"}:
+    if owner in {"OCF-BOD-010", "OCF-FND-003", "OCF-FND-004"}:
         with pytest.raises(CueTemplateError, match="requires locale terminology review"):
             resolve_document(doc, "es")
     else:
