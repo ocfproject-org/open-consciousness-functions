@@ -37,7 +37,9 @@ def test_spanish_focus_authority_rejects_a_disagreeing_legacy_alias(kind, monkey
     catalog = LocaleCatalog()
     owner = load_function_by_id(_IDENTITY)
     assert owner is not None
-    command = next(command for command in owner.command_records if command.id == "OCF-CMD-FND-002-PRIMARY")
+    command = next(
+        command for command in owner.command_records if command.id == "OCF-CMD-FND-002-PRIMARY"
+    )
     key = f"commands.{command.id.lower()}.{kind}-cue"
     entries = catalog.require("es").entries
     monkeypatch.setitem(entries, key, replace(entries[key], text="Wrong synthetic alias"))
