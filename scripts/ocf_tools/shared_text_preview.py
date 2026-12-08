@@ -31,7 +31,7 @@ def _document(path, *, root):
     return raw, data
 
 
-def preview_shared(locale, filename, *, root=REPO_ROOT):
+def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
     """Verify a complete shared resource against the canonical structure.
 
     Drafts may be absent from the localized spoken manifest. This reader
@@ -47,11 +47,19 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
     matches = [
         row
         for row in manifest["resources"]
-        if row["file"] == filename and row["domain"] == "narration" and not row.get("revision")
+        if row["file"] == filename
+        and row["domain"] == "narration"
+        and row.get("revision") == revision
     ]
     if len(matches) != 1:
-        raise OCFError("select a non-revisioned canonical shared narration resource")
-    _, original = _document(canonical / filename, root=locales)
+        if revision is None:
+            raise OCFError(
+                "select a non-revisioned canonical shared narration resource or specify its revision"
+            )
+        raise OCFError(
+            "select the exact primary revision of the canonical shared narration resource"
+        )
+    original_raw, original = _document(canonical / filename, root=locales)
     raw, draft = _document(locales / locale / filename, root=locales)
     if (
         draft.get("locale") != locale
@@ -83,13 +91,22 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
         ):
             raise OCFError(f"{key}: unchanged source wording is not a translated draft")
         entries.append({"key": key, "text": text, "variables": variables})
+    source = {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()}
+    if revision is not None:
+        source |= {
+            "revision": revision,
+            "comparison_sha256": hashlib.sha256(original_raw).hexdigest(),
+            "translation_source_verified": False,
+        }
     return {
-        "schema": "ocf-shared-text-preview/v1",
+        "schema": (
+            "ocf-shared-text-preview/v1" if revision is None else "ocf-shared-text-preview/v2"
+        ),
         "status": "provisional",
         "production_authorized": False,
         "official_audio_available": False,
         "locale": locale,
-        "source": {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()},
+        "source": source,
         "entries": entries,
     }
 
@@ -98,9 +115,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("locale")
     parser.add_argument("filename")
+    parser.add_argument("--revision", help="exact primary narration revision (never an alias)")
     args = parser.parse_args(argv)
     try:
-        result = preview_shared(args.locale, args.filename)
+        result = preview_shared(args.locale, args.filename, revision=args.revision)
     except (OCFError, OSError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))

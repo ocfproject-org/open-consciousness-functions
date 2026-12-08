@@ -118,17 +118,46 @@ and site must opt in separately; this command does not ship either.
 
 Shared narration drafts live in their canonical locale YAML files, even
 when deliberately kept out of the spoken locale manifest. Inspect one
-complete, non-revisioned source resource at a time:
+complete source resource at a time:
 
 ```bash
 PYTHONPATH=scripts python -m ocf_tools.shared_text_preview es hplus-waking-return.yaml
 ```
 
 The separate `ocf-shared-text-preview/v1` format identifies the exact source
-file and byte hash. Each text entry has its original key and any declared
+file and byte hash. For a named revision, pass its exact primary ID; the
+v2 output adds that revision and the hash of the English comparison file
+read during export. The comparison hash is not proof that the draft was
+translated from those exact bytes; `translation_source_verified` is false.
+Use the pinned repository commit and draft file when reporting wording.
+Do not label a draft as translated against current English until a
+generated authoring record establishes that relationship. For example:
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.shared_text_preview es relaxation-long-002.yaml --revision OCF-SHARED-SESSION-003
+```
+
+A missing locale, omitted revision, or alias will not substitute a
+different resource. Each text entry has its original key and any declared
 unresolved variables. Treat placeholders as guidance, not words to speak.
 Missing entries, English substitutions, mismatched structure, and shared
 symbolic cues that need external resolution are not exported. The preview
 does not register a draft, resolve a playable session, or supply timing,
 a backing track, or official audio. Apps and websites must opt in
 explicitly and label this as provisional reference text.
+
+### Compose a complete default narration preview
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.complete_text_preview es OCF-BOD-010
+```
+
+This uses the canonical Locked-007 session's default event order, including
+shared preparation, long relaxation, Focus 11 open and close, all four
+function-body passes, the sleep entry, waking return, and the function
+closer. Every spoken event must have text from the exact locale and the
+selected resource revision. The preview rejects a missing translation
+rather than substituting English. The first verified reference is Spanish
+Nutricia. It does not enable the template's optional stages, offer audio,
+or set the app's default. This is the script only, not a renderer timeline
+or a released recording.
