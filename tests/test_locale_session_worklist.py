@@ -3,9 +3,12 @@
 from copy import deepcopy
 
 import pytest
-from ocf_tools.locale_session_worklist import narration_draft, verify, worklist
+import yaml
+from ocf_tools.function_catalog import structural_contract
+from ocf_tools.locale_session_worklist import function_draft, narration_draft, verify, worklist
 from ocf_tools.paths import REPO_ROOT
 from ocf_tools.utils import OCFError
+from ocf_tools.validators import _load_schema, validate_against_schema
 
 
 @pytest.fixture(scope="module")
@@ -104,3 +107,103 @@ def test_second_batch_cannot_choose_another_prefix_or_keep_english(spanish):
         verify(spanish, returned)
     cue["translation"] = "Activa la relajación"
     assert verify(spanish, returned)["filled"] == 1
+
+
+@pytest.mark.unit
+def test_complete_function_materializer_preserves_source_data_and_requires_every_field(spanish):
+    returned = deepcopy(spanish)
+    assert returned["schema_version"] == 3
+    batch = next(b for b in returned["batches"] if b["function_id"] == "OCF-FND-004")
+    filename = batch["file"]
+    assert len(batch["units"]) == 33
+    fields = {u["path"][0] for u in batch["units"]}
+    assert {
+        "metadata_entries",
+        "category_labels",
+        "tags",
+        "common_uses",
+        "relationships",
+        "changelog",
+    } <= fields
+    assert any(
+        unit["path"][:2] == ["safety", "notes"]
+        for resource in spanish["batches"]
+        for unit in resource["units"]
+    )
+    assert len({tuple(u["path"]) for u in batch["units"]}) == len(batch["units"])
+    for unit in batch["units"]:
+        unit["translation"] = "Activa ensayo" if unit["active_cue"] else "Prueba: " + unit["source"]
+    missing = next(u for u in batch["units"] if u["path"][0] == "common_uses")
+    translated = missing["translation"]
+    missing["translation"] = None
+    with pytest.raises(OCFError, match="complete translated function"):
+        function_draft(REPO_ROOT, spanish, returned, filename)
+    missing["translation"] = translated
+    localized = function_draft(REPO_ROOT, spanish, returned, filename)
+    english = yaml.safe_load((REPO_ROOT / "locales/en-US" / filename).read_text(encoding="utf-8"))
+    assert not validate_against_schema(localized, _load_schema("localized-function.schema.json"))
+    assert structural_contract(localized) == structural_contract(english)
+    assert localized["locale"] == "es"
+    assert localized["audio"]["script_status"] == "draft"
+    assert localized["localization"]["status"] == "needs-review"
+    assert localized["editorial"]["command_review"] == "needs-review"
+    assert not any("observed_phrase" in row for row in localized["record_metadata"]["commands"])
+    assert all(row["status"] == "draft" for row in localized["entries"].values())
+    assert localized["common_uses"][0]["text"].startswith("Prueba:")
+    assert localized["common_uses"][0]["status"] == "draft"
+    assert localized["relationships"]["complementary_functions"][0]["function_id"] == "OCF-EMO-001"
+    assert worklist(REPO_ROOT, "es") == spanish
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("locale", ["es", "pt-BR"])
+def test_every_function_materializes_from_schema_valid_authority(locale):
+    expected = worklist(REPO_ROOT, locale)
+    edited = deepcopy(expected)
+    batches = [b for b in edited["batches"] if b["domain"] == "function"]
+    prefix = edited["cue_convention"]["prefix"]
+    schema = _load_schema("localized-function.schema.json")
+    for batch in batches:
+        for index, unit in enumerate(batch["units"]):
+            marker = prefix if unit["active_cue"] else "Preview:"
+            unit["translation"] = f"{marker} {index} {unit['source']}"
+    for batch in batches:
+        draft = function_draft(REPO_ROOT, expected, edited, batch["file"])
+        errors = validate_against_schema(draft, schema)
+        assert not errors, (batch["file"], errors)
+        for unit in batch["units"]:
+            cursor = draft
+            for key in unit["path"]:
+                cursor = cursor[key]
+            assert cursor == unit["translation"], (batch["file"], unit["path"])
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("locale", "condition"),
+    [
+        ("es", "Elige deliberadamente un patrón no deseado y sigue el procedimiento del comando."),
+        ("pt-BR", "Escolha deliberadamente um padrão indesejado e siga o procedimento do comando."),
+    ],
+)
+def test_dissolve_requires_localized_trigger_prose(locale, condition):
+    expected = worklist(REPO_ROOT, locale)
+    edited = deepcopy(expected)
+    batch = next(row for row in edited["batches"] if row["function_id"] == "OCF-EXP-003")
+    source = "Deliberate selection of an unwanted pattern followed by the command procedure."
+    trigger = next(u for u in batch["units"] if u["path"] == ["lifecycle", "trigger_conditions", 0])
+    assert trigger["source"] == source
+    prefix = edited["cue_convention"]["prefix"]
+    for unit in batch["units"]:
+        if unit is not trigger:
+            unit["translation"] = (
+                (prefix if unit["active_cue"] else "Preview:") + " " + unit["source"]
+            )
+    with pytest.raises(OCFError, match="complete translated function"):
+        function_draft(REPO_ROOT, expected, edited, batch["file"])
+    trigger["translation"] = condition
+    draft = function_draft(REPO_ROOT, expected, edited, batch["file"])
+    original = yaml.safe_load((REPO_ROOT / "locales/en-US" / batch["file"]).read_bytes())
+    assert original["lifecycle"]["trigger_conditions"] == [source]
+    assert draft["lifecycle"]["trigger_conditions"] == [condition]
+    assert structural_contract(original) == structural_contract(draft)
