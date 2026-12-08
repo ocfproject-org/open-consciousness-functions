@@ -1,0 +1,57 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.waking.begin:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - phrase
+      - phrase
+      - instruction
+      - instruction
+    text: |-
+      Ahora voy a contar del veinte al uno.
+      Con cada número despertarás un poco más,
+      con más energía y mayor conciencia de tu cuerpo y de lo que te rodea.
+
+      Cuando llegue al uno, estarás en plena vigilia,
+      con el cuerpo y la mente descansados y renovados.
+      Podrás percibir con plena claridad todo lo que te indiquen tus sentidos.
+
+      Veinte. Diecinueve. Dieciocho. Diecisiete. Dieciséis.
+      Quince. Catorce. Trece. Doce. Once.
+      Diez. Nueve. Ocho. Siete. Seis.
+      Cinco. Cuatro. Tres. Dos.
+
+      Uno. Despierta. Despierta.
+      Abre los ojos.
+      Ya estás en plena vigilia, con la mente clara y alerta,
+      con una energía renovada
+      para continuar tu día.

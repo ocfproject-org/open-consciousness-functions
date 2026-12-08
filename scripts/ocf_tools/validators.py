@@ -890,6 +890,24 @@ def validate_command_ownership(
     return result
 
 
+def _has_narration_placeholder(text: str, locale: str | None) -> bool:
+    """Distinguish an authoring marker from spoken Spanish or Portuguese prose."""
+    if re.search(r"\b(?:TBD|TRANSLATE-ME|pending-source-review)\b", text, re.I):
+        return True
+    try:
+        language = locale_language(locale)
+    except LocalizationError:
+        # Schema validation reports malformed tags; keep checking the text.
+        language = "en"
+    if language not in {"es", "pt"}:
+        return bool(re.search(r"\bTODO\b", text, re.I))
+    # In these languages, a plain todo is ordinary prose, even at sentence start.
+    return bool(
+        re.fullmatch(r"\s*TODO\s*", text, re.I)
+        or re.search(r"\[\s*TODO\b[^\]\n]*\]|\bTODO[ \t]*:", text, re.I)
+    )
+
+
 def validate_narration_hygiene(
     data: dict[str, Any], path: Path = Path("session"), catalog: LocaleCatalog | None = None
 ) -> ValidationResult:
@@ -937,7 +955,8 @@ def validate_narration_hygiene(
                     f"event {event_id}: unresolved template variables",
                     str(path),
                 )
-            if re.search(r"\b(?:TODO|TBD|TRANSLATE-ME|pending-source-review)\b", text, re.I):
+            source_locale = event.get("locale") or origins.get(event_id) or data.get("locale")
+            if _has_narration_placeholder(text, source_locale):
                 result.add(
                     "error",
                     "narration-placeholder",
@@ -1179,9 +1198,7 @@ def validate_locale_packs(catalog: LocaleCatalog | None = None) -> ValidationRes
             where = f"{target}/{entry.file or '?'}#{key}"
             if not entry.text.strip():
                 result.add("error", "locale-empty", f"{key}: empty narration/resource", where)
-            if entry.domain == "narration" and re.search(
-                r"\b(?:TODO|TBD|TRANSLATE-ME|pending-source-review)\b", entry.text, re.I
-            ):
+            if entry.domain == NARRATION_DOMAIN and _has_narration_placeholder(entry.text, locale):
                 result.add("error", "locale-placeholder", f"{key}: untranslated placeholder", where)
             try:
                 for problem in entry.check_contract():

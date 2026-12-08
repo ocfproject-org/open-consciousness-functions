@@ -130,6 +130,42 @@ def value(owner, symbol, locale, catalog, *, draft_review=False):
             )
         return entry.text, {"key": key, "locale": resolution.origin_locale, "function_id": owner.id}
     command = select_command(owner, symbol)
+    if draft_review and locale != "en-US" and ".variant." not in symbol:
+        from .localized_authority import metadata as localized_metadata
+
+        local = localized_metadata(owner, locale, catalog=catalog)
+        if local is not None and local.get("audio", {}).get("script_status") == "draft":
+            row = next(
+                (
+                    item
+                    for item in [local["activation"], *local.get("secondary_commands", [])]
+                    if item["command_id"] == command.id
+                ),
+                None,
+            )
+            candidate = row.get("spoken_cue", {}) if row else {}
+            if candidate.get("status") == "draft":
+                key = "commands." + command.id.lower() + ".spoken-cue"
+                entry, resolution = catalog.raw_resource(
+                    key, locale, domain="narration", fallback=False
+                )
+                if (
+                    entry.status != "draft"
+                    or entry.text != candidate.get("text")
+                    or not entry.text.strip()
+                    or entry.cue_template is not None
+                    or entry.variables
+                    or "{" in entry.text
+                    or "}" in entry.text
+                ):
+                    raise CueTemplateError(f"{command.id}: invalid localized draft cue")
+                return entry.text, {
+                    "command_id": command.id,
+                    "key": key,
+                    "locale": resolution.origin_locale,
+                    "status": "draft",
+                    "production_authorized": False,
+                }
     if (
         draft_review
         and command.data.get("spoken_review") == "reviewed"

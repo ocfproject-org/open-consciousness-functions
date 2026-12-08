@@ -1,0 +1,38 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: |-
+      A partir de ahora recordarás esta función de aprendizaje y podrás ponerla en práctica en cualquier momento.
+      Lo harás con todo tu ser cuando, en estado de vigilia, des la señal de acción correcta,
+      la que acabas de aprender. Cuanto más uses esta señal y esta función,
+      más natural y fácil te resultará.
+  hplus.shared.focus11.close:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+      - instruction
+      - instruction
+    text: |-
+      Ahora vas a cerrar tu canal de acceso mientras te guío.
+      Diez. Diez. Regresas al estado diez de relajación total a medida que desaparece
+      la señal de acceso. Diez. La señal de acceso se desvanece cada vez más. Diez.
+      La señal se ha apagado y el canal de acceso está cerrado.
+      Permanecerá cerrado hasta tu próximo ejercicio de aprendizaje de una función.

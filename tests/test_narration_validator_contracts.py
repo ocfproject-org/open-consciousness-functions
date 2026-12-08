@@ -106,6 +106,7 @@ def catalog(monkeypatch):
         ({"text": None}, "narration-empty"),
         ({"text": "Unresolved {person}"}, "narration-variable"),
         ({"text": "TODO words"}, "narration-placeholder"),
+        ({"text": "TODO words", "locale": "bad tag"}, "narration-placeholder"),
         ({"text": "[pause 3]"}, "narration-pause"),
         ({"timing": [1]}, "narration-timing"),
         ({"timing": []}, "narration-timing"),
@@ -348,3 +349,42 @@ def test_command_token_boundaries_do_not_match_inside_longer_identifiers(packs):
     result = v.validate_locale_packs(catalog)
     invalid = [issue for issue in result.errors if issue.code == "locale-command-invalid"]
     assert len(invalid) == 1 and "PLUS-FOCUSING" in invalid[0].message
+
+
+@pytest.mark.parametrize(
+    "locale,prose",
+    [("es", "Relaja todo tu cuerpo."), ("pt-BR", "Todo o corpo pode relaxar.")],
+)
+@pytest.mark.parametrize(
+    "marker",
+    [
+        None,
+        "TODO",
+        "  todo  ",
+        "TODO: translate",
+        "[todo]",
+        "TBD",
+        "TRANSLATE-ME",
+        "pending-source-review",
+    ],
+)
+def test_narration_marker_rules_match_inline_and_locale_resources(packs, locale, prose, marker):
+    catalog, _ = packs
+    words = marker if marker is not None else prose
+    translation = pack(locale, {"fixture.key": entry(words, locale=locale)})
+    catalog.packs = {"en-US": catalog.canonical, locale: translation}
+    event = {"id": "prompt", "at": 0, "text": words}
+    doc = {"locale": locale, "timeline": [event]}
+    assert ("locale-placeholder" in codes(v.validate_locale_packs(catalog))) == (marker is not None)
+    assert ("narration-placeholder" in codes(v.validate_narration_hygiene(doc))) == (
+        marker is not None
+    )
+    # In an explicit fallback audition, diagnose the original language, not the target.
+    doc = {
+        "locale": "en-US",
+        "timeline": [event],
+        "narration": {"resolved": [{"id": "prompt", "locale": locale}]},
+    }
+    assert ("narration-placeholder" in codes(v.validate_narration_hygiene(doc))) == (
+        marker is not None
+    )
