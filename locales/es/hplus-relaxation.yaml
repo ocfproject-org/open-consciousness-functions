@@ -1,0 +1,271 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Ahora comenzarás la relajación total en diez pasos.
+
+      Con cada número, tu cuerpo y tu mente se relajarán más profundamente.
+
+      Al pasar del uno al diez, la relajación se extenderá de manera natural
+
+      por todo tu cuerpo.
+
+      Al llegar a diez, sentirás una relajación completa,
+
+      en cada parte de tu cuerpo y de todas las maneras.'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Uno.
+
+      Empieza por el rostro y la cabeza.
+
+      Afloja la mandíbula. Deja que sus músculos pierdan toda tensión.
+
+      Relájate.
+
+      Deja que tus párpados se suavicen y descansen con naturalidad.
+
+      Relaja los labios y los músculos que rodean la boca.
+
+      Relájate y suelta.
+
+      Deja que los músculos de la frente se alisen y se calmen.
+
+      Relaja las mejillas, primero una y luego la otra.
+
+      Siente cómo la relajación se extiende por el cuero cabelludo,
+
+      desde la parte superior hasta la parte posterior de la cabeza.
+
+      Deja que los músculos alrededor de los ojos suelten todo esfuerzo innecesario.
+
+      Ahora siente cómo esta relajación se adentra,
+
+      fluyendo suavemente desde la cabeza hasta el cerebro.
+
+      Tu cerebro siente y reconoce esta relajación.
+
+      Deja que se profundice, con facilidad y calma.'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Ahora deja que la relajación salga de tu cerebro
+
+      y descienda por todo tu cuerpo.
+
+      Dos.
+
+      Tu cerebro envía la señal para que se relajen el cuello y los hombros.
+
+      Deja que se aflojen los músculos del cuello.
+
+      Siente cómo los hombros se asientan y sueltan su peso.
+
+      Relájate. Suelta. Duerme.'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Tres.
+
+      Tu cerebro indica a tus brazos que se relajen.
+
+      Siente cómo se aflojan los músculos de ambos brazos,
+
+      desde los hombros hasta los codos y las muñecas.
+
+      Tus manos se relajan. Cada dedo se relaja.
+
+      Cada mano y cada dedo descansan por completo.
+
+      Relájate. Suelta. Duerme.'
+  hplus.shared.relaxation.torso:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Cuatro.
+
+      Tu cerebro indica a la parte alta de la espalda que se relaje.
+
+      Siente cómo se aflojan los músculos entre los hombros,
+
+      liberando la tensión de la parte alta de la espalda.
+
+      Relájate. Suelta. Duerme.
+
+
+      Cinco.
+
+      Relaja la parte media y baja de la espalda.
+
+      Cada músculo y cada nervio de la espalda puede descansar más profundamente.
+
+      Toda tu espalda descansa con comodidad.
+
+      Relájate. Suelta. Duerme.
+
+
+      Seis.
+
+      Tu cerebro envía esta relajación por el pecho,
+
+      alrededor del corazón y los pulmones, hasta el diafragma.
+
+      Tu respiración sigue siendo suave, fácil y natural.
+
+      La parte superior de tu cuerpo se aquieta y se relaja profundamente.
+
+      Relájate. Suelta. Duerme.
+
+
+      Siete.
+
+      Relaja el abdomen y toda la parte baja del torso.
+
+      Siente cómo la calma se extiende por el estómago,
+
+      el hígado, los riñones, los intestinos y los órganos de la parte baja del cuerpo.
+
+      Cada parte encuentra un equilibrio cómodo.
+
+      Relájate. Suelta. Duerme.'
+  hplus.shared.relaxation.legs:
+    status: draft
+    version: 1.1.0
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - instruction
+      - instruction
+      - instruction
+    text: 'Ocho.
+
+      Tu cerebro indica a tus caderas que se relajen.
+
+      Cada cadera y los músculos que la rodean se aflojan y sueltan la tensión.
+
+      Relájate. Suelta. Duerme.
+
+
+      Nueve.
+
+      Relaja ambas piernas, desde las caderas hasta los muslos,
+
+      las rodillas, las pantorrillas y los tobillos.
+
+      Cada músculo de las piernas se calma y descansa.
+
+      Relájate. Suelta. Duerme.
+
+
+      Diez.
+
+      Deja que tus pies se relajen por completo.
+
+      Siente cómo se aflojan los músculos de cada pie
+
+      y deja que cada dedo del pie suelte el último esfuerzo innecesario.
+
+      Relájate. Suelta. Duerme.
+
+
+      Ahora todo tu cuerpo está profundamente relajado,
+
+      desde la coronilla hasta la punta de los pies.
+
+      Cada parte está tranquila, cómoda y en reposo.
+
+      Descansa en esta relajación total.'

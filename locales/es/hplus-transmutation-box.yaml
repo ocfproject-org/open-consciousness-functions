@@ -1,0 +1,41 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 1.1.0
+    text: 'Dirige ahora tu atención a la caja de transmutación.
+
+      Imagínala claramente frente a ti, firme y segura.
+
+      Levanta su pesada tapa y ábrela por completo.'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 1.1.0
+    text: 'Pon dentro de la caja las preocupaciones, inquietudes,
+
+      ansiedades o distracciones que tengas en este momento.
+
+      Todo lo que reclame tu atención puede descansar aquí.
+
+      No necesitas llevarlo contigo durante esta experiencia.
+
+      Deja que cada preocupación tome forma y ponla en la caja.
+
+      Tómate tu tiempo. Deja todo a un lado por ahora.'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 1.1.0
+    text: 'Cierra ahora la pesada tapa de tu caja de transmutación.
+
+      Ciérrala bien, sabiendo que todo lo que pusiste dentro
+
+      puede quedarse allí mientras continúas.
+
+      Aparta tu atención de la caja.
+
+      Respira lenta y profundamente.
+
+      Deja que tu mente se aquiete, se abra y se prepare.'
