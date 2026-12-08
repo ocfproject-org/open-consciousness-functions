@@ -1,0 +1,17 @@
+schema_version: '1.0'
+locale: pt-BR
+language_name: Português (Brasil)
+direction: ltr
+status: machine
+semantic_version: 1.0.0
+translation:
+  source_locale: en-US
+  source_semantic_version: 3.0.0
+  translation_version: 1.0.0
+  translator: OCF contributor draft
+  reviewed_on: null
+  notes: Unreviewed text and script preview; no translated audio.
+resources:
+- file: OCF-BOD-010-Nutricia.yaml
+  domain: function
+  description: Unreviewed Nutricia preview text and script; no translated audio.

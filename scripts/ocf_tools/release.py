@@ -88,13 +88,17 @@ def _function_title(
     if key:
         try:
             entry, resolution = catalog.resource(key, locale, domain="ui", fallback=True)
+            requested_locale = resolution.locale
+            if resolution.origin_locale != "en-US" and entry.status == "draft":
+                # Preview wording must not become release metadata.
+                entry, resolution = catalog.resource(key, "en-US", domain="ui", fallback=False)
             title = entry.render(
                 {}, plural_rules=catalog.plural_rules_for(resolution.origin_locale)
             )
             return title, {
-                "requested_locale": resolution.locale,
+                "requested_locale": requested_locale,
                 "resolved_locale": resolution.origin_locale,
-                "fallback": resolution.fallback,
+                "fallback": resolution.fallback or requested_locale != resolution.locale,
                 "resource_key": key,
             }
         except OCFError as exc:

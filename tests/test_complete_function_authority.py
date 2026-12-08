@@ -112,7 +112,12 @@ def test_all_functions_load_without_any_physical_global_registry(tmp_path):
         for definition in service.definitions[first.id]
     )
     assert all(record.path.is_relative_to(tmp_path / "locales/en-US") for record in records)
-    assert {row["status"] for row in catalog.function_completeness("es").values()} == {"missing"}
+    for tag in ("es", "pt-BR"):
+        coverage = catalog.function_completeness(tag)
+        assert coverage["OCF-BOD-010"] == {"status": "needs-review", "missing": []}
+        assert {row["status"] for fid, row in coverage.items() if fid != "OCF-BOD-010"} == {
+            "missing"
+        }
     for record in records:
         for command in record.command_records:
             if command.data.get("availability", "active") == "active" and command.data.get(

@@ -25,6 +25,9 @@ resources:
   - file: "functions.yaml"
     domain: "narration"
     description: "Illustrative Spanish function templates (test fixture)."
+  - file: "OCF-BOD-010-Nutricia.yaml"
+    domain: "function"
+    description: "Unreviewed Nutricia preview text and script; no translated audio."
 notes: |
   TEST FIXTURE. Coverage is intentionally partial: `focus.eleven.hold`,
   `focus.eleven.release`, and `function.release.command` are absent so the
