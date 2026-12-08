@@ -24,10 +24,10 @@ metadata_entries:
 activation:
   command_id: OCF-CMD-BOD-010-PRIMARY
   display_cue:
-    text: PLUS MÁS APROVECHAMIENTO
+    text: ACTIVA EL MODO DE MAYOR APROVECHAMIENTO
     status: draft
   spoken_cue:
-    text: Plus Más Aprovechamiento
+    text: Activa el modo de mayor aprovechamiento
     status: draft
   label:
     text: Comando de activación principal
@@ -87,10 +87,10 @@ activation:
 secondary_commands:
 - command_id: OCF-CMD-BOD-010-FOOD-LESS
   display_cue:
-    text: PLUS MENOS RETENCIÓN
+    text: ACTIVA EL MODO DE MENOR RETENCIÓN
     status: draft
   spoken_cue:
-    text: Plus Menos Retención
+    text: Activa el modo de menor retención
     status: draft
   label:
     text: Modo alternativo de aprovechamiento de los alimentos
@@ -102,7 +102,7 @@ secondary_commands:
     status: draft
     version: 1.0.1
   usage:
-    text: Usa el comando completo Plus Menos Retención para elegir una nutrición suficiente con menos
+    text: Usa el comando completo de este modo para elegir una nutrición suficiente con menos
       retención y almacenamiento innecesarios.
     status: draft
     version: 1.0.1
