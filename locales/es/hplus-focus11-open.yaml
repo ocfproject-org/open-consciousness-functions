@@ -1,0 +1,26 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 1.0.0
+    text: Ahora vas a abrir tu canal de acceso mientras te guío.
+  hplus.shared.focus11.open:
+    status: draft
+    version: 1.0.0
+    text: Once
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: |-
+      Todas las partes de tu ser, desde tu mente consciente en vigilia hasta cada parte viva de ti,
+      están abiertas a comprender y poner en práctica la instrucción que vas a recibir,
+      para que ese conocimiento forme parte de todo tu ser.
+
+      Esta es la instrucción para todas las partes de tu ser.

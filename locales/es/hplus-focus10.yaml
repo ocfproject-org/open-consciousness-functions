@@ -1,0 +1,27 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.focus10.learn:
+    status: draft
+    version: 1.0.0
+    text: Ahora ve al décimo estado de relajación total mientras te guío.
+  hplus.shared.focus10.count:
+    status: draft
+    version: 1.0.0
+    variables:
+    - count
+    text: '{count}'
+  hplus.shared.focus10.enter:
+    status: draft
+    version: 1.0.0
+    text: Diez
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 1.0.0
+    text: Relájate con calma y serenidad en el décimo estado.
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 1.0.0
+    text: Relájate y siente calma y serenidad en el estado diez.
