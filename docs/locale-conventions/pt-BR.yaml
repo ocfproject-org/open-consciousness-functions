@@ -1,0 +1,11 @@
+schema_version: 1
+locale: pt-BR
+status: provisional
+prefix: Ative
+boundary: word
+pronunciation: "Brazilian Portuguese ative, stress on ti (a-TI-ve)."
+decision: >-
+  A Brazilian Portuguese prompt to activate the named mode or action. Use
+  the full phrase to distinguish ordinary activation, less, release and
+  cancel. This is a preview convention, not a review or a render gate.
+exceptions: {}

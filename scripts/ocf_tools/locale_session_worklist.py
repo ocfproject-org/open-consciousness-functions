@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -30,25 +31,82 @@ def _locale_tag(tag):
     return tag
 
 
-def worklist(root, locale, *, cue_prefix=None, terminology_note=None):
+def _convention(root, locale):
+    path = Path(root) / "docs" / "locale-conventions" / f"{locale}.yaml"
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise OCFError("unsafe locale cue convention")
+    raw = path.read_bytes()
+    data = yaml.safe_load(raw)
+    if (
+        not isinstance(data, dict)
+        or set(data)
+        != {
+            "schema_version",
+            "locale",
+            "status",
+            "prefix",
+            "boundary",
+            "pronunciation",
+            "decision",
+            "exceptions",
+        }
+        or type(data["schema_version"]) is not int
+        or data["schema_version"] != 1
+        or data["locale"] != locale
+        or data["status"] != "provisional"
+        or data["boundary"] not in {"word", "attached"}
+        or not isinstance(data["exceptions"], dict)
+    ):
+        raise OCFError(f"invalid locale cue convention: {locale}")
+    for name, limit in (("prefix", 64), ("pronunciation", 200), ("decision", 1000)):
+        value = data[name]
+        if (
+            not isinstance(value, str)
+            or not 1 <= len(value) <= limit
+            or value.strip() != value
+            or _CONTROL.search(value)
+        ):
+            raise OCFError(f"invalid locale convention {name}: {locale}")
+    for identity, reason in data["exceptions"].items():
+        if (
+            not isinstance(identity, str)
+            or not re.fullmatch(r"OCF-CMD-[A-Z0-9-]+", identity)
+            or not isinstance(reason, str)
+            or not reason.strip()
+            or len(reason) > 240
+            or _CONTROL.search(reason)
+        ):
+            raise OCFError(f"invalid locale convention exception: {locale}")
+    return data | {"source_sha256": _digest(raw)}
+
+
+def _normalized(text):
+    return unicodedata.normalize("NFC", text).casefold()
+
+
+def _check_cue(original, text, convention, where):
+    if not original["active_cue"]:
+        return
+    if original["command_id"] in convention["exceptions"]:
+        return
+    folded = _normalized(text)
+    if folded == _normalized(original["source"]):
+        raise OCFError(f"unchanged English activation cue: {where}")
+    prefix = _normalized(convention["prefix"])
+    if not folded.startswith(prefix) or len(folded) == len(prefix):
+        raise OCFError(f"translated cue does not start with the locale prefix: {where}")
+    if convention["boundary"] == "word":
+        boundary = folded[len(prefix)]
+        if boundary.isalnum() or unicodedata.category(boundary).startswith("M") or boundary == "_":
+            raise OCFError(f"locale prefix is not a separate word: {where}")
+
+
+def worklist(root, locale):
     """Read manifest-registered authored text only, including every named revision."""
     _locale_tag(locale)
-    if (cue_prefix is None) != (terminology_note is None):
-        raise OCFError("provide both the locale cue prefix and its terminology decision")
-    if cue_prefix is not None and (
-        not isinstance(cue_prefix, str)
-        or not 1 <= len(cue_prefix) <= 64
-        or cue_prefix.strip() != cue_prefix
-        or _CONTROL.search(cue_prefix)
-        or not isinstance(terminology_note, str)
-        or not terminology_note.strip()
-        or len(terminology_note) > 500
-        or _CONTROL.search(terminology_note)
-    ):
-        raise OCFError("invalid locale cue terminology decision")
-    convention = (
-        None if cue_prefix is None else {"prefix": cue_prefix, "decision": terminology_note}
-    )
+    convention = _convention(root, locale)
     manifest = Path(root) / MANIFEST
     raw_manifest = manifest.read_bytes()
     batches = []
@@ -88,7 +146,16 @@ def worklist(root, locale, *, cue_prefix=None, terminology_note=None):
                     value = command.get(key)
                     if isinstance(value, dict) and isinstance(value.get("text"), str):
                         units.append(
-                            _unit([*path, key, "text"], value, command_id=command["command_id"])
+                            _unit(
+                                [*path, key, "text"],
+                                value,
+                                command_id=command["command_id"],
+                                active_cue=(
+                                    key in {"display_cue", "spoken_cue"}
+                                    and command["control"].get("availability", "active") == "active"
+                                    and command.get("role") != "legacy-alias"
+                                ),
+                            )
                         )
                 for index, step in enumerate(command.get("procedure_steps", [])):
                     units.append(
@@ -119,7 +186,7 @@ def worklist(root, locale, *, cue_prefix=None, terminology_note=None):
     }
 
 
-def _unit(path, value, *, command_id=None):
+def _unit(path, value, *, command_id=None, active_cue=False):
     text = value.get("text")
     if not isinstance(text, str) or not text.strip():
         raise OCFError(f"missing source wording: {path}")
@@ -135,6 +202,7 @@ def _unit(path, value, *, command_id=None):
     return {
         "path": path,
         "command_id": command_id,
+        "active_cue": active_cue,
         "source": text,
         "source_status": value.get("status"),
         "contract": contract,
@@ -183,6 +251,7 @@ def verify(expected, returned):
                 raise OCFError(f"invalid translated text: {where}")
             if _CONTROL.search(text):
                 raise OCFError(f"unsafe translated text: {where}")
+            _check_cue(original, text, expected["cue_convention"], where)
             contract = original["contract"]
             if contract["type"] == "symbolic":
                 parsed = Counter(piece["symbol"] for piece in scan(text) if "symbol" in piece)
@@ -234,16 +303,9 @@ def main(argv=None):
     parser.add_argument("--input", type=Path)
     parser.add_argument("--file")
     parser.add_argument("--revision")
-    parser.add_argument("--cue-prefix")
-    parser.add_argument("--terminology-note")
     args = parser.parse_args(argv)
     try:
-        exported = worklist(
-            args.root,
-            args.locale,
-            cue_prefix=args.cue_prefix,
-            terminology_note=args.terminology_note,
-        )
+        exported = worklist(args.root, args.locale)
         if args.action != "export":
             if args.input is None or args.input.stat().st_size > 16 * 1024 * 1024:
                 raise OCFError("provide a bounded returned worklist")

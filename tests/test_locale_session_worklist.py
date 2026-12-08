@@ -10,7 +10,7 @@ from ocf_tools.utils import OCFError
 
 @pytest.fixture(scope="module")
 def spanish():
-    return worklist(REPO_ROOT, "es", cue_prefix="Activa", terminology_note="Fixture role review")
+    return worklist(REPO_ROOT, "es")
 
 
 @pytest.mark.unit
@@ -24,9 +24,7 @@ def test_inventory_covers_functions_shared_preparation_and_revisioned_scripts(sp
         for b in batches
     )
     assert any(b["file"] == "ordered-preparation-001.yaml" for b in batches)
-    brazilian = worklist(
-        REPO_ROOT, "pt-BR", cue_prefix="Ative", terminology_note="Fixture role review"
-    )
+    brazilian = worklist(REPO_ROOT, "pt-BR")
     assert brazilian["batches"] == spanish["batches"]
     assert brazilian["cue_convention"]["prefix"] == "Ative"
     assert spanish["cue_convention"]["prefix"] == "Activa"
@@ -72,17 +70,37 @@ def test_materializes_only_complete_draft_narration_without_changing_source(span
     assert draft["locale"] == "es"
     assert set(draft["entries"]) == {unit["path"][1] for unit in batch["units"]}
     assert {row["status"] for row in draft["entries"].values()} == {"draft"}
-    assert (
-        worklist(REPO_ROOT, "es", cue_prefix="Activa", terminology_note="Fixture role review")
-        == spanish
-    )
+    assert worklist(REPO_ROOT, "es") == spanish
 
 
 @pytest.mark.unit
 def test_inventory_without_locale_terminology_cannot_accept_translations():
-    inventory = worklist(REPO_ROOT, "es")
+    inventory = worklist(REPO_ROOT, "fr")
     translated = deepcopy(inventory)
     translated["batches"][0]["units"][0]["translation"] = "Texto de prueba"
     assert verify(inventory, deepcopy(inventory))["filled"] == 0
     with pytest.raises(OCFError, match="settle the locale cue prefix"):
         verify(inventory, translated)
+
+
+@pytest.mark.unit
+def test_second_batch_cannot_choose_another_prefix_or_keep_english(spanish):
+    changed = deepcopy(spanish)
+    changed["cue_convention"]["prefix"] = "Otro"
+    with pytest.raises(OCFError, match="source or locale differs"):
+        verify(spanish, changed)
+    returned = deepcopy(spanish)
+    batch = next(b for b in returned["batches"] if b["function_id"] == "OCF-FND-004")
+    cue = next(u for u in batch["units"] if u["path"] == ["activation", "spoken_cue", "text"])
+    assert cue["source"] == "Plus Relax"
+    cue["translation"] = cue["source"]
+    with pytest.raises(OCFError, match="unchanged English"):
+        verify(spanish, returned)
+    cue["translation"] = "Activamente relájate"
+    with pytest.raises(OCFError, match="not a separate word"):
+        verify(spanish, returned)
+    cue["translation"] = "Inicia la relajación"
+    with pytest.raises(OCFError, match="does not start with the locale prefix"):
+        verify(spanish, returned)
+    cue["translation"] = "Activa la relajación"
+    assert verify(spanish, returned)["filled"] == 1

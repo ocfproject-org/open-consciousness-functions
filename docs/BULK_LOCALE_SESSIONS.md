@@ -12,10 +12,14 @@ temporary authoring files, never a second content authority.
 1. Before translating anything in a locale, record its chosen prefix and
    pronunciation, verify complete example phrases across command roles,
    and check that increase, decrease, release and cancel sound distinct.
-   Record the decision in the batch input with `--cue-prefix` and
-   `--terminology-note`. The tool accepts inventory-only exports without
-   this decision, but rejects translated work until it is supplied. It
-   never appends a default English word or constructs cue phrases.
+   Record one provisional decision per locale under
+   `docs/locale-conventions/`, with pronunciation and any explicitly
+   justified command-ID exceptions. The worklist pins the exact decision
+   bytes; batches cannot choose their own prefix. Inventory-only export
+   is possible before the decision exists, but translated inputs are not
+   accepted until it does. Active cue fields must follow the convention;
+   English carryover is rejected unless explicitly excepted. The tool
+   validates complete phrases without constructing them.
    Start with neutral Spanish, then Brazilian Portuguese. Export their
    worklists from a clean pinned source. Translate each whole group:
    preparation, induction, function opener/body/closer, and return;
@@ -45,13 +49,13 @@ From the core checkout (run with its development environment):
 
 ```bash
 PYTHONPATH=scripts python -m ocf_tools.locale_session_worklist export es \
-  --root . --cue-prefix Activa --terminology-note "Spanish pilot role check" \
+  --root . \
   > /tmp/ocf-sessions-es.json
 PYTHONPATH=scripts python -m ocf_tools.locale_session_worklist check es \
-  --root . --cue-prefix Activa --terminology-note "Spanish pilot role check" \
+  --root . \
   --input /tmp/ocf-sessions-es-translated.json
 PYTHONPATH=scripts python -m ocf_tools.locale_session_worklist materialize-narration es \
-  --root . --cue-prefix Activa --terminology-note "Spanish pilot role check" \
+  --root . \
   --input /tmp/ocf-sessions-es-translated.json \
   --file relaxation-short-001.yaml > /tmp/ocf-relaxation-short-es.yaml
 ```
