@@ -69,7 +69,12 @@ PYTHONPATH=scripts python -m ocf_tools.locale_session_worklist materialize-funct
   --file OCF-FND-004-Relax.yaml > /tmp/ocf-relax-es.yaml
 ```
 
-Version 3 worklists include ordered lifecycle condition prose. Re-export after an upgrade
+Version 4 worklists mark the revisioned Focus 11 access open and close
+literal phrases as active shared state cues, using their shared-state IDs.
+Translate each with the locale prefix and keep the two meanings distinct.
+Symbolic references still point to those same shared identities; the
+legacy function-owned access-close variant is a separate record.
+Re-export after an upgrade
 or source change and transfer only translation values whose source text
 and exact authoring path still match. Review the materialized draft
 before moving it into the locale. Never write the report over canonical
