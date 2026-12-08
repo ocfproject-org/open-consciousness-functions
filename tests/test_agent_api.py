@@ -53,9 +53,9 @@ def test_function_pages_filter_canonical_categories_without_release_promotion():
 
     incomplete = api.list_functions(locale="es", limit=50)
     assert incomplete["items"]
-    assert all(
-        row["localization"]["status"] in {"missing", "partial"} for row in incomplete["items"]
-    )
+    statuses = {row["id"]: row["localization"]["status"] for row in incomplete["items"]}
+    assert statuses["OCF-BOD-010"] == "needs-review"
+    assert all(status in {"missing", "partial", "needs-review"} for status in statuses.values())
 
     released = api.list_functions(release_ready=True, limit=50)
     assert released["items"] == [] and released["total"] == 0
