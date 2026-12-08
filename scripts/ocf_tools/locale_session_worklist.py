@@ -14,6 +14,7 @@ import yaml
 
 from .cue_templates import scan
 from .locale import message_variables, normalize_tag
+from .shared_state_cues import load as load_shared_state_cues
 from .utils import OCFError
 
 MANIFEST = "locales/en-US/manifest.yaml"
@@ -109,6 +110,11 @@ def worklist(root, locale):
     convention = _convention(root, locale)
     manifest = Path(root) / MANIFEST
     raw_manifest = manifest.read_bytes()
+    registry = load_shared_state_cues(Path(root))
+    shared_cues = {row["spoken_key"]: row["id"] for row in registry["cues"].values()}
+    if len(shared_cues) != len(registry["cues"]):
+        raise OCFError("shared state cues must have distinct literal keys")
+    seen_shared = set()
     batches = []
     seen = set()
     for row in yaml.safe_load(raw_manifest)["resources"]:
@@ -130,10 +136,26 @@ def worklist(root, locale):
             raise OCFError(f"unexpected source locale: {name}")
         units = []
         for key, value in document.get("entries", {}).items():
-            if isinstance(value, dict):
-                units.append(_unit(["entries", key, "text"], value))
-            else:
-                units.append(_unit(["entries", key], {"text": value}))
+            shared_cue_id = shared_cues.get(key)
+            if shared_cue_id is not None:
+                if (
+                    domain != "narration"
+                    or revision != registry["narration_revision"]
+                    or key in seen_shared
+                    or not isinstance(value, dict)
+                ):
+                    raise OCFError(f"shared state cue has no unique revision authority: {key}")
+                seen_shared.add(key)
+            unit = (
+                _unit(["entries", key, "text"], value)
+                if isinstance(value, dict)
+                else _unit(["entries", key], {"text": value})
+            )
+            if shared_cue_id is not None:
+                if unit["contract"]["type"] != "plain":
+                    raise OCFError(f"shared state cue must be literal: {key}")
+                unit = unit | {"shared_cue_id": shared_cue_id, "active_cue": True}
+            units.append(unit)
         if domain == "function":
             for label in ("title", "description"):
                 units.append(_unit([label, "text"], document[label]))
@@ -195,8 +217,10 @@ def worklist(root, locale):
                 "units": units,
             }
         )
+    if seen_shared != shared_cues.keys():
+        raise OCFError("missing shared state cue authority in source manifest")
     return {
-        "schema_version": 3,
+        "schema_version": 4,
         "status": "translation-worklist",
         "locale": locale,
         "source_locale": "en-US",
@@ -243,6 +267,7 @@ def verify(expected, returned):
     ):
         raise OCFError("returned worklist batch count differs")
     filled = total = 0
+    translated_shared = set()
     for base, batch in zip(expected["batches"], returned["batches"], strict=True):
         if (
             not isinstance(batch, dict)
@@ -272,6 +297,11 @@ def verify(expected, returned):
             if _CONTROL.search(text):
                 raise OCFError(f"unsafe translated text: {where}")
             _check_cue(original, text, expected["cue_convention"], where)
+            if original.get("shared_cue_id") is not None:
+                phrase = " ".join(_normalized(text).split())
+                if phrase in translated_shared:
+                    raise OCFError(f"shared state cue translations must be distinct: {where}")
+                translated_shared.add(phrase)
             contract = original["contract"]
             if contract["type"] == "symbolic":
                 parsed = Counter(piece["symbol"] for piece in scan(text) if "symbol" in piece)

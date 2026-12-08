@@ -112,7 +112,7 @@ def test_second_batch_cannot_choose_another_prefix_or_keep_english(spanish):
 @pytest.mark.unit
 def test_complete_function_materializer_preserves_source_data_and_requires_every_field(spanish):
     returned = deepcopy(spanish)
-    assert returned["schema_version"] == 3
+    assert returned["schema_version"] == 4
     batch = next(b for b in returned["batches"] if b["function_id"] == "OCF-FND-004")
     filename = batch["file"]
     assert len(batch["units"]) == 33
@@ -207,3 +207,50 @@ def test_dissolve_requires_localized_trigger_prose(locale, condition):
     assert original["lifecycle"]["trigger_conditions"] == [source]
     assert draft["lifecycle"]["trigger_conditions"] == [condition]
     assert structural_contract(original) == structural_contract(draft)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("locale", "open_phrase", "close_phrase"),
+    [
+        ("es", "Activa el acceso a Once", "Activa el cierre del acceso a Once"),
+        ("pt-BR", "Ative o acesso ao Onze", "Ative o encerramento do acesso ao Onze"),
+    ],
+)
+def test_shared_state_literal_cues_require_distinct_locale_prefixes(
+    locale, open_phrase, close_phrase
+):
+    expected = worklist(REPO_ROOT, locale)
+    returned = deepcopy(expected)
+    batch = next(row for row in returned["batches"] if row["file"] == "shared-session-003.yaml")
+    assert batch["revision"] == "OCF-SHARED-SESSION-003"
+    open_cue, close_cue = [unit for unit in batch["units"] if unit.get("shared_cue_id")]
+    for cue, role, phrase in (
+        (open_cue, "OPEN", open_phrase),
+        (close_cue, "CLOSE", close_phrase),
+    ):
+        assert cue["shared_cue_id"] == f"OCF-SHARED-CUE-ACCESS-{role}"
+        assert cue["active_cue"] and cue["command_id"] is None
+        cue["translation"] = cue["source"]
+        with pytest.raises(OCFError, match="unchanged English"):
+            verify(expected, returned)
+        cue["translation"] = "Iniciar"
+        with pytest.raises(OCFError, match="does not start with the locale prefix"):
+            verify(expected, returned)
+        cue["translation"] = phrase
+    assert verify(expected, returned)["filled"] == 2
+    close_cue["translation"] = open_phrase.upper()
+    with pytest.raises(OCFError, match="must be distinct"):
+        verify(expected, returned)
+    close_cue["translation"] = close_phrase
+    close_cue["shared_cue_id"] = open_cue["shared_cue_id"]
+    with pytest.raises(OCFError, match="protected metadata"):
+        verify(expected, returned)
+    legacy = next(row for row in expected["batches"] if row["function_id"] == "OCF-FND-001")
+    variant = next(
+        row
+        for row in legacy["units"]
+        if row["command_id"] == "OCF-CMD-FND-001-ACCESS-CLOSE" and row["path"][-2] == "spoken_cue"
+    )
+    assert variant["source"] == "plus, release, eleven, access"
+    assert "shared_cue_id" not in variant
