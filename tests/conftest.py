@@ -119,3 +119,20 @@ def unit_process_boundary(request, monkeypatch):
             )
 
         monkeypatch.setattr(subprocess, "Popen", forbidden)
+
+
+@pytest.fixture
+def spanish_without_sleep_easy():
+    """Same catalog with one deliberately missing exact draft and its derived keys."""
+    from ocf_tools.locale import LocaleCatalog
+
+    catalog = LocaleCatalog()
+    pack = catalog.require("es")
+    pack.localized_functions.pop("OCF-SLP-005", None)
+    pack.localized_function_files.pop("OCF-SLP-005", None)
+    for key in list(pack.entries):
+        if key.startswith(
+            ("hplus.function.ocf-slp-005.", "functions.ocf-slp-005.", "commands.ocf-cmd-slp-005-")
+        ):
+            del pack.entries[key]
+    return catalog

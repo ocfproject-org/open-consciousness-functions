@@ -43,6 +43,9 @@ resources:
   - file: "OCF-FND-006-Release.yaml"
     domain: "function"
     description: "Unreviewed Spanish guide and function script; no translated audio."
+  - file: "OCF-SLP-005-Sleep-Easy.yaml"
+    domain: "function"
+    description: "Unreviewed Spanish Sleep Easy guide and script; no translated audio."
 notes: |
   TEST FIXTURE. Coverage is intentionally partial: `focus.eleven.hold`,
   `focus.eleven.release`, and `function.release.command` are absent so the

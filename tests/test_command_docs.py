@@ -15,8 +15,10 @@ from ocf_tools.command_docs import (
 pytestmark = pytest.mark.unit
 
 
-def test_localized_command_data_preserves_canonical_phrases_and_fallback_provenance():
-    index = build_command_index("es")
+def test_localized_command_data_preserves_canonical_phrases_and_fallback_provenance(
+    spanish_without_sleep_easy,
+):
+    index = build_command_index("es", catalog=spanish_without_sleep_easy)
 
     assert index["locale"] == "es"
     assert index["function_count"] > 0
@@ -39,6 +41,19 @@ def test_localized_command_data_preserves_canonical_phrases_and_fallback_provena
 
     index["guide_strings"][fallback_key]["text"] = "Localized fallback marker"
     assert "Localized fallback marker" in render_command_index(index)
+
+
+def test_localized_sleep_easy_cue_is_display_only_until_reviewed():
+    index = build_command_index("es")
+    sleep = next(item for item in index["functions"] if item["function_id"] == "OCF-SLP-005")
+    activation = next(item for item in sleep["commands"] if item["designation"] == "primary")
+    cue = activation["cue_presentation"]
+    assert activation["id"] == "OCF-CMD-SLP-005-PRIMARY"
+    assert activation["phrase"] == "Activa el sueño sereno"
+    assert cue["display_locale"] == "es" and cue["display_fallback"] is False
+    assert cue["spoken_cue"] is None
+    assert cue["binding_status"] == "requires-locale-review"
+    assert "Activa el sueño sereno" in render_command_index(index)
 
 
 def test_generated_command_documents_are_deterministic_without_function_sheet_snapshots():
