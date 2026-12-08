@@ -86,12 +86,25 @@ def test_same_language_region_records_resource_fallback(monkeypatch):
     assert all(item["fallback"] is True for item in plan["narration_resources"])
 
 
-def test_missing_locale_resource_and_invalid_locale_fail_before_render(monkeypatch):
+def test_missing_locale_resource_and_invalid_locale_fail_before_render(
+    monkeypatch, spanish_without_sleep_easy
+):
     _stub_voice(monkeypatch)
     with pytest.raises(OCFError, match="unavailable|missing|does not exist|not found"):
-        nf.plan_narration("OCF-SLP-005", locale="es", voice="OCF-VOICE-TEST")
+        nf.plan_narration(
+            "OCF-SLP-005",
+            locale="es",
+            voice="OCF-VOICE-TEST",
+            catalog=spanish_without_sleep_easy,
+        )
     with pytest.raises(OCFError, match="invalid locale"):
         nf.plan_narration("OCF-SLP-005", locale="bad_tag", voice="OCF-VOICE-TEST")
+
+
+def test_present_spanish_sleep_easy_draft_cannot_enter_tts(monkeypatch):
+    _stub_voice(monkeypatch)
+    with pytest.raises(OCFError, match="requires locale terminology review"):
+        nf.plan_narration("OCF-SLP-005", locale="es", voice="OCF-VOICE-TEST")
 
 
 def test_draft_function_script_blocks_tts_without_changing_approval(monkeypatch):

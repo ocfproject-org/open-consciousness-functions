@@ -52,7 +52,9 @@ def test_import_exports_are_unchanged_and_surface_defaults_remain_independent(tm
             artwork.export_brand(output, variant="app", theme="ocf-cosmic-dark")
 
 
-def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path, monkeypatch):
+def test_localized_import_cover_custom_theme_cache_and_release_override(
+    tmp_path, monkeypatch, spanish_without_sleep_easy
+):
     pytest.importorskip("PIL")
     pytest.importorskip("fontTools")
     from PIL import Image
@@ -64,6 +66,8 @@ def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path
             {"extends": "ocf-cosmic-light", "id": "custom-cosmic", "palette": {"accent": "#125577"}}
         )
     )
+    original_catalog = artwork.LocaleCatalog
+    monkeypatch.setattr(artwork, "LocaleCatalog", lambda: spanish_without_sleep_easy)
     kwargs = dict(
         locale="es", theme=str(custom), resolution=1200, version="review-1", strict_locale=False
     )
@@ -97,6 +101,7 @@ def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path
     assert override["artwork_provenance"]["source"] == "explicit-user-cover"
     with pytest.raises(OCFError, match="glyphs"):
         artwork.generate_cover("OCF-SLP-005", theme="ocf-cosmic-dark", title_override="\U0001f680")
+    monkeypatch.setattr(artwork, "LocaleCatalog", original_catalog)
     monkeypatch.setattr(
         release,
         "_function_title",
@@ -113,6 +118,31 @@ def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path
     assert translated["settings"]["title"] == "Énergie et attention"
     assert translated["settings"]["title_locale"] == "fr"
     assert translated["settings"]["title_resolution"]["fallback"] is False
+
+
+def test_spanish_preview_cover_requires_accented_glyphs_and_stays_unapproved(tmp_path, monkeypatch):
+    pytest.importorskip("PIL")
+    pytest.importorskip("fontTools")
+    monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
+    with pytest.raises(OCFError, match="strict artwork title cannot silently fall back"):
+        artwork.generate_cover("OCF-SLP-005", locale="es", resolution=800, dry_run=True)
+    with pytest.raises(OCFError, match=r"U\+00F1"):
+        artwork.generate_cover(
+            "OCF-SLP-005", locale="es", resolution=800, strict_locale=False, dry_run=True
+        )
+    report = artwork.generate_cover(
+        "OCF-SLP-005",
+        locale="es",
+        resolution=800,
+        strict_locale=False,
+        overrides={"font": unicode_font_fixture(tmp_path / "spanish-font.ttf")},
+    )
+    assert (
+        report["settings"]["function_content"]["primary"]["display_cue"] == "Activa el sueño sereno"
+    )
+    assert report["settings"]["title_resolution"]["fallback"] is True
+    assert report["human_approval"] is None
+    assert Path(report["path"]).is_file()
 
 
 @pytest.mark.parametrize("finish", ["dark", "light", "minimal"])

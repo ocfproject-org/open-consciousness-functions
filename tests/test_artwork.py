@@ -8,30 +8,49 @@ from ocf_tools.utils import OCFError
 
 
 def unicode_font_fixture(path):
-    """Temporary custom-font fixture: add a real E+acute outline, not a tofu alias."""
+    """Temporary font with real outlines for the accents exercised by tests."""
     from fontTools.pens.ttGlyphPen import TTGlyphPen
     from fontTools.ttLib import TTFont
 
     raw, _ = artwork._font_assets("pillow-aileron")
     font = TTFont(io.BytesIO(raw))
-    name = font.getBestCmap()[ord("E")]
-    pen = TTGlyphPen(font.getGlyphSet())
-    font.getGlyphSet()[name].draw(pen)
     units = font["head"].unitsPerEm
-    top = font["glyf"][name].yMax
-    pen.moveTo((round(0.3 * units), top + round(0.03 * units)))
-    pen.lineTo((round(0.45 * units), top + round(0.18 * units)))
-    pen.lineTo((round(0.55 * units), top + round(0.18 * units)))
-    pen.lineTo((round(0.38 * units), top + round(0.03 * units)))
-    pen.closePath()
-    new_name = "fixtureEacute"
-    font["glyf"][new_name] = pen.glyph()
-    font["hmtx"][new_name] = font["hmtx"][name]
-    order = font.getGlyphOrder()
-    font.setGlyphOrder(order if new_name in order else [*order, new_name])
-    for table in font["cmap"].tables:
-        if table.isUnicode():
-            table.cmap[ord("É")] = new_name
+    for base, accent, mark in (
+        ("E", "É", ((0.30, 0.03), (0.45, 0.18), (0.55, 0.18), (0.38, 0.03))),
+        (
+            "n",
+            "ñ",
+            (
+                (0.10, 0.04),
+                (0.23, 0.14),
+                (0.38, 0.14),
+                (0.49, 0.08),
+                (0.56, 0.14),
+                (0.60, 0.10),
+                (0.50, 0.02),
+                (0.37, 0.02),
+                (0.23, 0.08),
+                (0.14, 0.01),
+            ),
+        ),
+    ):
+        name = font.getBestCmap()[ord(base)]
+        pen = TTGlyphPen(font.getGlyphSet())
+        font.getGlyphSet()[name].draw(pen)
+        top = font["glyf"][name].yMax
+        points = [(round(x * units), top + round(y * units)) for x, y in mark]
+        pen.moveTo(points[0])
+        for point in points[1:]:
+            pen.lineTo(point)
+        pen.closePath()
+        new_name = f"fixtureU{ord(accent):04X}"
+        font["glyf"][new_name] = pen.glyph()
+        font["hmtx"][new_name] = font["hmtx"][name]
+        order = font.getGlyphOrder()
+        font.setGlyphOrder(order if new_name in order else [*order, new_name])
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[ord(accent)] = new_name
     font.save(path)
     font.close()
     return str(path)
