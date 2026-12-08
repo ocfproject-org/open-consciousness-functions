@@ -161,3 +161,17 @@ rather than substituting English. The first verified reference is Spanish
 Nutricia. It does not enable the template's optional stages, offer audio,
 or set the app's default. This is the script only, not a renderer timeline
 or a released recording.
+
+To inspect the default native recording order, explicitly opt in to template
+Locked-008:
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.complete_text_preview es OCF-BOD-010 --template OCF-TPL-SESSION-HPLUS-LOCKED-008
+```
+
+This default uses unnumbered relaxation and one separate Focus 10 count.
+It covers all 43 spoken events for the exact Nutricia source. It does not
+select optional tuning, Energy Ball, affirmation, or brief relaxation.
+The app must match the selected template and event identities before
+using previews for personal recording. Neither preview contains audio,
+timing, or a replacement for the app's saved takes.

@@ -53,3 +53,39 @@ def test_required_event_without_a_source_fails_closed(canonical, monkeypatch):
     monkeypatch.setattr(preview, "build_complete_session_plan", lambda *args, **kwargs: altered)
     with pytest.raises(OCFError, match="ambiguous or missing canonical narration"):
         preview.preview_complete_text("es", "OCF-BOD-010")
+
+
+def test_current_native_template_has_unnumbered_prep_and_exactly_one_initial_count():
+    template = "OCF-TPL-SESSION-HPLUS-LOCKED-008"
+    result = preview.preview_complete_text("es", "OCF-BOD-010", template=template)
+    assert result["template"]["id"] == template
+    assert len(result["events"]) == 43
+    prefix = result["events"][:17]
+    assert [item["section"] for item in prefix] == [
+        "function-opener",
+        "body-comfort",
+        "transmutation-box",
+        "transmutation-box",
+        "transmutation-box",
+        *(["relaxation"] * 11),
+        "focus-ten",
+    ]
+    assert all(item["key"].startswith("hplus.shared.settling.") for item in prefix[5:16])
+    assert [row["text"].splitlines()[0] for row in result["events"][17:27]] == [
+        number + "." for number in "Uno Dos Tres Cuatro Cinco Seis Siete Ocho Nueve Diez".split()
+    ]
+    assert all(row["source"] == "relaxation-short-001.yaml" for row in result["events"][17:27])
+    assert result["events"][27]["id"] == "focus-ten.ready"
+    assert all("{{" not in row["text"] for row in result["events"])
+    assert result["official_audio_available"] is result["production_authorized"] is False
+
+
+def test_ordered_preview_does_not_resolve_unselected_external_cue():
+    name = "ordered-preparation-001.yaml"
+    with pytest.raises(OCFError, match="symbolic cues are not available"):
+        preview.preview_shared("es", name)
+    selected = {"hplus.shared.focus10.approach"}
+    result = preview.preview_shared("es", name, keys=selected)
+    assert [item["key"] for item in result["entries"]] == list(selected)
+    with pytest.raises(OCFError, match="belong to the exact source"):
+        preview.preview_shared("es", name, keys={"missing"})

@@ -31,7 +31,7 @@ def _document(path, *, root):
     return raw, data
 
 
-def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
+def preview_shared(locale, filename, *, revision=None, keys=None, root=REPO_ROOT):
     """Verify a complete shared resource against the canonical structure.
 
     Drafts may be absent from the localized spoken manifest. This reader
@@ -70,6 +70,10 @@ def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
         or not draft["entries"]
     ):
         raise OCFError("a complete exact-locale draft in source order is required")
+    if keys is not None:
+        keys = frozenset(keys)
+        if not keys or not keys <= draft["entries"].keys():
+            raise OCFError("selected narration keys must belong to the exact source")
     entries = []
     for key, entry in draft["entries"].items():
         source = original["entries"][key]
@@ -78,6 +82,8 @@ def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
         for field in ("version", "timing", "variables", "cue_template"):
             if entry.get(field) != source.get(field):
                 raise OCFError(f"{key}: draft changed source {field}")
+        if keys is not None and key not in keys:
+            continue
         if source.get("cue_template") is not None:
             raise OCFError(f"{key}: symbolic cues are not available in shared text preview")
         text = entry.get("text")
@@ -98,9 +104,13 @@ def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
             "comparison_sha256": hashlib.sha256(original_raw).hexdigest(),
             "translation_source_verified": False,
         }
+    if keys is not None:
+        source["selected_keys"] = [entry["key"] for entry in entries]
     return {
         "schema": (
-            "ocf-shared-text-preview/v1" if revision is None else "ocf-shared-text-preview/v2"
+            "ocf-shared-text-preview/v1"
+            if revision is None and keys is None
+            else "ocf-shared-text-preview/v2"
         ),
         "status": "provisional",
         "production_authorized": False,
