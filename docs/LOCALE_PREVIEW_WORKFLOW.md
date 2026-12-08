@@ -75,3 +75,22 @@ In a native app build that offers the localized template:
 
 No cloud voice account or official translated recording is required to
 make a personal session. Only share audio you have permission to share.
+
+## Choosing a consistent cue prefix
+
+Use one natural trigger word per locale for cues that take English
+`Plus`. The prefix signals intent; it is not a literal instruction
+to increase something. In this first preview, Spanish proposes
+`Activa` and Brazilian Portuguese proposes `Ative`. For example, the
+Spanish Nutricia modes are “Activa el modo de mayor aprovechamiento”
+and “Activa el modo de menor retención.” English remains `Plus`.
+
+Write the complete phrase in the function's display and spoken cue
+fields. A consistent prefix is a terminology convention, not a
+string-concatenation rule. Articles, word order, accent marks and
+pronunciation belong to the locale. Test the prefix with primary,
+increase/decrease, release, recall, close and cancel commands before
+treating it as stable. A release phrase must still mean release; a
+legacy or unbound command does not gain a new cue. Keep command IDs,
+historical aliases, and existing recordings unchanged. Mention the
+locale and specific phrase when reporting an awkward or ambiguous cue.

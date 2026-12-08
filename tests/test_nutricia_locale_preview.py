@@ -15,7 +15,8 @@ FOOD_LESS = "OCF-CMD-BOD-010-FOOD-LESS"
 
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    ("locale", "spoken"), [("es", "Plus Menos Retención"), ("pt-BR", "Plus Menos Retenção")]
+    ("locale", "spoken"),
+    [("es", "Activa el modo de menor retención"), ("pt-BR", "Ative o modo de menor retenção")],
 )
 def test_nutricia_preview_preserves_modes_symbols_and_review_gate(locale, spoken):
     catalog = LocaleCatalog()
@@ -29,7 +30,9 @@ def test_nutricia_preview_preserves_modes_symbols_and_review_gate(locale, spoken
     assert translated["audio"]["script_status"] == "draft"
     assert [item["command_id"] for item in translated["secondary_commands"]] == [FOOD_LESS]
     assert translated["secondary_commands"][0]["spoken_cue"]["text"] == spoken
-    assert translated["activation"]["spoken_cue"]["text"] != spoken
+    primary = translated["activation"]["spoken_cue"]["text"]
+    assert primary != spoken and primary.split()[0] == spoken.split()[0]
+    assert translated["activation"]["display_cue"]["text"] == primary.upper()
     for key, entry in translated["entries"].items():
         assert entry["status"] == "draft"
         assert entry["text"] != canonical["entries"][key]["text"]
@@ -37,7 +40,7 @@ def test_nutricia_preview_preserves_modes_symbols_and_review_gate(locale, spoken
 
     resource = pack.get("hplus.function.ocf-bod-010.function-body")
     text, references = expand(resource, locale, catalog, draft_review=True)
-    assert spoken in text
+    assert spoken in text and primary in text
     assert "Plus Food Less" not in text
     assert {ref["provenance"]["command_id"] for ref in references} == {
         FOOD_LESS,
