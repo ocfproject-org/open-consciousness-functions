@@ -113,3 +113,22 @@ timeline, or shared preparation/return sections are included. Do not
 add it to the existing English catalog, replace an English taught
 cue, or present this as a complete translated session pack. The app
 and site must opt in separately; this command does not ship either.
+
+### Preview a shared closing or return passage
+
+Shared narration drafts live in their canonical locale YAML files, even
+when deliberately kept out of the spoken locale manifest. Inspect one
+complete, non-revisioned source resource at a time:
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.shared_text_preview es hplus-waking-return.yaml
+```
+
+The separate `ocf-shared-text-preview/v1` format identifies the exact source
+file and byte hash. Each text entry has its original key and any declared
+unresolved variables. Treat placeholders as guidance, not words to speak.
+Missing entries, English substitutions, mismatched structure, and shared
+symbolic cues that need external resolution are not exported. The preview
+does not register a draft, resolve a playable session, or supply timing,
+a backing track, or official audio. Apps and websites must opt in
+explicitly and label this as provisional reference text.

@@ -1,0 +1,111 @@
+"""Export an exact-locale shared text draft, never a playable session."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import yaml
+
+from .locale import CANONICAL_LOCALE, message_variables, normalize_tag
+from .paths import REPO_ROOT
+from .utils import OCFError
+
+_NAME = re.compile(r"[a-z][a-z0-9-]{0,95}\.yaml")
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
+
+
+def _document(path, *, root):
+    if not path.is_file() or path.resolve() != path or not path.is_relative_to(root):
+        raise OCFError(f"{path.name}: exact locale source file required")
+    with path.open("rb") as source:
+        raw = source.read(256 * 1024 + 1)
+    if len(raw) > 256 * 1024:
+        raise OCFError(f"{path.name}: preview source is too large")
+    data = yaml.safe_load(raw)
+    if not isinstance(data, dict):
+        raise OCFError(f"{path.name}: invalid preview source document")
+    return raw, data
+
+
+def preview_shared(locale, filename, *, root=REPO_ROOT):
+    """Verify a complete shared resource against the canonical structure.
+
+    Drafts may be absent from the localized spoken manifest. This reader
+    does not register them, render them, or resolve external symbolic cues.
+    """
+    if not locale or locale == CANONICAL_LOCALE or locale != normalize_tag(locale):
+        raise OCFError("an exact non-English locale tag is required")
+    if not _NAME.fullmatch(filename):
+        raise OCFError("a canonical shared narration filename is required")
+    locales = Path(root).resolve() / "locales"
+    canonical = locales / CANONICAL_LOCALE
+    _, manifest = _document(canonical / "manifest.yaml", root=locales)
+    matches = [
+        row
+        for row in manifest["resources"]
+        if row["file"] == filename and row["domain"] == "narration" and not row.get("revision")
+    ]
+    if len(matches) != 1:
+        raise OCFError("select a non-revisioned canonical shared narration resource")
+    _, original = _document(canonical / filename, root=locales)
+    raw, draft = _document(locales / locale / filename, root=locales)
+    if (
+        draft.get("locale") != locale
+        or draft.get("domain") != "narration"
+        or draft.get("schema_version") != original.get("schema_version")
+        or not isinstance(draft.get("entries"), dict)
+        or tuple(draft["entries"]) != tuple(original["entries"])
+        or not draft["entries"]
+    ):
+        raise OCFError("a complete exact-locale draft in source order is required")
+    entries = []
+    for key, entry in draft["entries"].items():
+        source = original["entries"][key]
+        if not isinstance(entry, dict) or entry.get("status") != "draft":
+            raise OCFError(f"{key}: draft text required")
+        for field in ("version", "timing", "variables", "cue_template"):
+            if entry.get(field) != source.get(field):
+                raise OCFError(f"{key}: draft changed source {field}")
+        if source.get("cue_template") is not None:
+            raise OCFError(f"{key}: symbolic cues are not available in shared text preview")
+        text = entry.get("text")
+        if not isinstance(text, str) or not text.strip() or _CONTROL.search(text):
+            raise OCFError(f"{key}: invalid draft text")
+        variables = source.get("variables", [])
+        if set(message_variables(text)) != set(variables):
+            raise OCFError(f"{key}: draft changed source variables")
+        if text == source.get("text") and not any(
+            text == "{" + variable + "}" for variable in variables
+        ):
+            raise OCFError(f"{key}: unchanged source wording is not a translated draft")
+        entries.append({"key": key, "text": text, "variables": variables})
+    return {
+        "schema": "ocf-shared-text-preview/v1",
+        "status": "provisional",
+        "production_authorized": False,
+        "official_audio_available": False,
+        "locale": locale,
+        "source": {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()},
+        "entries": entries,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("locale")
+    parser.add_argument("filename")
+    args = parser.parse_args(argv)
+    try:
+        result = preview_shared(args.locale, args.filename)
+    except (OCFError, OSError, yaml.YAMLError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
