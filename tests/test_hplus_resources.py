@@ -115,7 +115,14 @@ def test_standard_shared_and_function_resources_resolve_without_local_sources(ow
     assert relaxation["timeline"][-1]["narration_required"] is False
     # An authored draft must fail at cue review, rather than be treated as
     # missing or reach strict production narration with unreviewed wording.
-    if owner in {"OCF-BOD-010", "OCF-FND-003", "OCF-FND-004", "OCF-FND-005", "OCF-FND-006"}:
+    if owner in {
+        "OCF-BOD-010",
+        "OCF-FND-002",
+        "OCF-FND-003",
+        "OCF-FND-004",
+        "OCF-FND-005",
+        "OCF-FND-006",
+    }:
         with pytest.raises(CueTemplateError, match="requires locale terminology review"):
             resolve_document(doc, "es")
     else:
