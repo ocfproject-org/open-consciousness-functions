@@ -82,3 +82,21 @@ source. For a revisioned resource, supply the exact `--revision` value. The tool
 does not send any text to a service, create a locale manifest, run speech
 synthesis, publish audio, or claim that the wording is accurate. No
 transcript timing is carried over to a newly recorded local-language mix.
+
+
+### Reviewing shared-state wording
+
+With a complete draft of the exact shared-state revision, export text
+and resolved state-intention phrases for review:
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.shared_state_text_preview es shared-session-003.yaml --revision OCF-SHARED-SESSION-003
+```
+
+The preview verifies the cue IDs, prefix, expected resources and draft
+structure. It inserts only the exact locale's draft phrases and records
+which shared cue each reference used. It rejects missing locales,
+other revisions, and external function commands. The English comparison
+hash is not authorship provenance. Nothing is registered for speech,
+audio rendering, or installation. This is a shared resource, not the
+complete function session or an official recording.
