@@ -10,7 +10,7 @@ from ocf_tools.utils import OCFError
 
 @pytest.fixture(scope="module")
 def spanish():
-    return worklist(REPO_ROOT, "es")
+    return worklist(REPO_ROOT, "es", cue_prefix="Activa", terminology_note="Fixture role review")
 
 
 @pytest.mark.unit
@@ -24,9 +24,13 @@ def test_inventory_covers_functions_shared_preparation_and_revisioned_scripts(sp
         for b in batches
     )
     assert any(b["file"] == "ordered-preparation-001.yaml" for b in batches)
-    brazilian = worklist(REPO_ROOT, "pt-BR")
-    assert brazilian == (spanish | {"locale": "pt-BR"})
-    assert verify(spanish, brazilian | {"locale": "es"})["filled"] == 0
+    brazilian = worklist(
+        REPO_ROOT, "pt-BR", cue_prefix="Ative", terminology_note="Fixture role review"
+    )
+    assert brazilian["batches"] == spanish["batches"]
+    assert brazilian["cue_convention"]["prefix"] == "Ative"
+    assert spanish["cue_convention"]["prefix"] == "Activa"
+    assert verify(spanish, deepcopy(spanish))["filled"] == 0
 
 
 @pytest.mark.unit
@@ -68,4 +72,17 @@ def test_materializes_only_complete_draft_narration_without_changing_source(span
     assert draft["locale"] == "es"
     assert set(draft["entries"]) == {unit["path"][1] for unit in batch["units"]}
     assert {row["status"] for row in draft["entries"].values()} == {"draft"}
-    assert worklist(REPO_ROOT, "es") == spanish
+    assert (
+        worklist(REPO_ROOT, "es", cue_prefix="Activa", terminology_note="Fixture role review")
+        == spanish
+    )
+
+
+@pytest.mark.unit
+def test_inventory_without_locale_terminology_cannot_accept_translations():
+    inventory = worklist(REPO_ROOT, "es")
+    translated = deepcopy(inventory)
+    translated["batches"][0]["units"][0]["translation"] = "Texto de prueba"
+    assert verify(inventory, deepcopy(inventory))["filled"] == 0
+    with pytest.raises(OCFError, match="settle the locale cue prefix"):
+        verify(inventory, translated)

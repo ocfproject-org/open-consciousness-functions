@@ -30,9 +30,25 @@ def _locale_tag(tag):
     return tag
 
 
-def worklist(root, locale):
+def worklist(root, locale, *, cue_prefix=None, terminology_note=None):
     """Read manifest-registered authored text only, including every named revision."""
     _locale_tag(locale)
+    if (cue_prefix is None) != (terminology_note is None):
+        raise OCFError("provide both the locale cue prefix and its terminology decision")
+    if cue_prefix is not None and (
+        not isinstance(cue_prefix, str)
+        or not 1 <= len(cue_prefix) <= 64
+        or cue_prefix.strip() != cue_prefix
+        or _CONTROL.search(cue_prefix)
+        or not isinstance(terminology_note, str)
+        or not terminology_note.strip()
+        or len(terminology_note) > 500
+        or _CONTROL.search(terminology_note)
+    ):
+        raise OCFError("invalid locale cue terminology decision")
+    convention = (
+        None if cue_prefix is None else {"prefix": cue_prefix, "decision": terminology_note}
+    )
     manifest = Path(root) / MANIFEST
     raw_manifest = manifest.read_bytes()
     batches = []
@@ -97,6 +113,7 @@ def worklist(root, locale):
         "status": "translation-worklist",
         "locale": locale,
         "source_locale": "en-US",
+        "cue_convention": convention,
         "source_manifest_sha256": _digest(raw_manifest),
         "batches": batches,
     }
@@ -160,6 +177,8 @@ def verify(expected, returned):
             text = unit["translation"]
             if text is None:
                 continue
+            if expected["cue_convention"] is None:
+                raise OCFError("settle the locale cue prefix before translating")
             if not isinstance(text, str) or text.strip() != text or not 0 < len(text) <= 24_000:
                 raise OCFError(f"invalid translated text: {where}")
             if _CONTROL.search(text):
@@ -215,9 +234,16 @@ def main(argv=None):
     parser.add_argument("--input", type=Path)
     parser.add_argument("--file")
     parser.add_argument("--revision")
+    parser.add_argument("--cue-prefix")
+    parser.add_argument("--terminology-note")
     args = parser.parse_args(argv)
     try:
-        exported = worklist(args.root, args.locale)
+        exported = worklist(
+            args.root,
+            args.locale,
+            cue_prefix=args.cue_prefix,
+            terminology_note=args.terminology_note,
+        )
         if args.action != "export":
             if args.input is None or args.input.stat().st_size > 16 * 1024 * 1024:
                 raise OCFError("provide a bounded returned worklist")
