@@ -112,7 +112,7 @@ def test_second_batch_cannot_choose_another_prefix_or_keep_english(spanish):
 @pytest.mark.unit
 def test_complete_function_materializer_preserves_source_data_and_requires_every_field(spanish):
     returned = deepcopy(spanish)
-    assert returned["schema_version"] == 2
+    assert returned["schema_version"] == 3
     batch = next(b for b in returned["batches"] if b["function_id"] == "OCF-FND-004")
     filename = batch["file"]
     assert len(batch["units"]) == 33
@@ -176,3 +176,34 @@ def test_every_function_materializes_from_schema_valid_authority(locale):
             for key in unit["path"]:
                 cursor = cursor[key]
             assert cursor == unit["translation"], (batch["file"], unit["path"])
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("locale", "condition"),
+    [
+        ("es", "Elige deliberadamente un patrón no deseado y sigue el procedimiento del comando."),
+        ("pt-BR", "Escolha deliberadamente um padrão indesejado e siga o procedimento do comando."),
+    ],
+)
+def test_dissolve_requires_localized_trigger_prose(locale, condition):
+    expected = worklist(REPO_ROOT, locale)
+    edited = deepcopy(expected)
+    batch = next(row for row in edited["batches"] if row["function_id"] == "OCF-EXP-003")
+    source = "Deliberate selection of an unwanted pattern followed by the command procedure."
+    trigger = next(u for u in batch["units"] if u["path"] == ["lifecycle", "trigger_conditions", 0])
+    assert trigger["source"] == source
+    prefix = edited["cue_convention"]["prefix"]
+    for unit in batch["units"]:
+        if unit is not trigger:
+            unit["translation"] = (
+                (prefix if unit["active_cue"] else "Preview:") + " " + unit["source"]
+            )
+    with pytest.raises(OCFError, match="complete translated function"):
+        function_draft(REPO_ROOT, expected, edited, batch["file"])
+    trigger["translation"] = condition
+    draft = function_draft(REPO_ROOT, expected, edited, batch["file"])
+    original = yaml.safe_load((REPO_ROOT / "locales/en-US" / batch["file"]).read_bytes())
+    assert original["lifecycle"]["trigger_conditions"] == [source]
+    assert draft["lifecycle"]["trigger_conditions"] == [condition]
+    assert structural_contract(original) == structural_contract(draft)

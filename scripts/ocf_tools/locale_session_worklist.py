@@ -151,6 +151,8 @@ def worklist(root, locale):
                             row["description"],
                         )
                     )
+            for index, condition in enumerate(document["lifecycle"].get("trigger_conditions", [])):
+                units.append(_unit(["lifecycle", "trigger_conditions", index], {"text": condition}))
             for index, note in enumerate(document.get("safety", {}).get("notes", [])):
                 units.append(_unit(["safety", "notes", index], {"text": note}))
             for index, row in enumerate(document.get("changelog", [])):
@@ -194,7 +196,7 @@ def worklist(root, locale):
             }
         )
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "translation-worklist",
         "locale": locale,
         "source_locale": "en-US",

@@ -3,8 +3,8 @@
 The worklist reads the canonical English locale manifest. It includes
 all 59 function files and 18 shared narration resources, including
 named revisions. The initial inventory includes 399 narration entries
-and 1,736 guide, cue and procedure fields, including descriptions, uses,
-relationships, safety notes and the function changelog. A resource can be shared by
+and 1,753 guide, cue and procedure fields, including descriptions, uses,
+relationships, lifecycle conditions, safety notes and the function changelog. A resource can be shared by
 many sessions; translate its original entry once. Worklists are
 temporary authoring files, never a second content authority.
 
@@ -19,7 +19,9 @@ temporary authoring files, never a second content authority.
    bytes; batches cannot choose their own prefix. Inventory-only export
    is possible before the decision exists, but translated inputs are not
    accepted until it does. Active cue fields must follow the convention;
-   English carryover is rejected unless explicitly excepted. The tool
+   English carryover is rejected unless explicitly excepted. In lifecycle
+   prose, refer to the selected command by role (for example, “primary
+   command”) rather than duplicating its spoken phrase. The tool
    validates complete phrases without constructing them.
    Start with neutral Spanish, then Brazilian Portuguese. Export their
    worklists from a clean pinned source. Translate each whole group:
@@ -67,7 +69,7 @@ PYTHONPATH=scripts python -m ocf_tools.locale_session_worklist materialize-funct
   --file OCF-FND-004-Relax.yaml > /tmp/ocf-relax-es.yaml
 ```
 
-Version 2 worklists add required guide fields. Re-export after an upgrade
+Version 3 worklists include ordered lifecycle condition prose. Re-export after an upgrade
 or source change and transfer only translation values whose source text
 and exact authoring path still match. Review the materialized draft
 before moving it into the locale. Never write the report over canonical
