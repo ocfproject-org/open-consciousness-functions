@@ -145,3 +145,19 @@ symbolic cues that need external resolution are not exported. The preview
 does not register a draft, resolve a playable session, or supply timing,
 a backing track, or official audio. Apps and websites must opt in
 explicitly and label this as provisional reference text.
+
+### Compose a complete default narration preview
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.complete_text_preview es OCF-BOD-010
+```
+
+This uses the canonical Locked-007 session's default event order, including
+shared preparation, long relaxation, Focus 11 open and close, all four
+function-body passes, the sleep entry, waking return, and the function
+closer. Every spoken event must have text from the exact locale and the
+selected resource revision. The preview rejects a missing translation
+rather than substituting English. The first verified reference is Spanish
+Nutricia. It does not enable the template's optional stages, offer audio,
+or set the app's default. This is the script only, not a renderer timeline
+or a released recording.
