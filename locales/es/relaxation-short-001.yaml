@@ -1,0 +1,51 @@
+# Provisional Spanish text. No translated audio is published.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.relaxation.short.begin:
+    status: draft
+    version: 1.0.0
+    text: Deja que tu cuerpo se acomode sobre su apoyo. Respira con comodidad. Mientras
+      cuento lentamente del uno al diez, deja que tu cuerpo se relaje un poco más
+      con cada número.
+  hplus.shared.relaxation.short.one:
+    status: draft
+    version: 1.0.0
+    text: Uno.
+  hplus.shared.relaxation.short.two:
+    status: draft
+    version: 1.0.0
+    text: Dos.
+  hplus.shared.relaxation.short.three:
+    status: draft
+    version: 1.0.0
+    text: Tres.
+  hplus.shared.relaxation.short.four:
+    status: draft
+    version: 1.0.0
+    text: Cuatro.
+  hplus.shared.relaxation.short.five:
+    status: draft
+    version: 1.0.0
+    text: Cinco.
+  hplus.shared.relaxation.short.six:
+    status: draft
+    version: 1.0.0
+    text: Seis.
+  hplus.shared.relaxation.short.seven:
+    status: draft
+    version: 1.0.0
+    text: Siete.
+  hplus.shared.relaxation.short.eight:
+    status: draft
+    version: 1.0.0
+    text: Ocho.
+  hplus.shared.relaxation.short.nine:
+    status: draft
+    version: 1.0.0
+    text: Nueve.
+  hplus.shared.relaxation.short.ten:
+    status: draft
+    version: 1.0.0
+    text: Diez.

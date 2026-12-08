@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 import yaml
+from ocf_tools.cue_templates import CueTemplateError
 from ocf_tools.indexes import load_all_functions
 from ocf_tools.locale import LocaleCatalog, LocalizationError, iter_events, resolve_document
 from ocf_tools.narration_pacing import plan_event_pacing
@@ -112,8 +113,12 @@ def test_standard_shared_and_function_resources_resolve_without_local_sources(ow
         for part in ("begin", "face", "shoulders", "hands", "torso", "legs")
     ]
     assert relaxation["timeline"][-1]["narration_required"] is False
-    with pytest.raises(LocalizationError):
-        resolve_document(doc, "es")
+    if owner in {"OCF-BOD-010", "OCF-FND-004"}:
+        with pytest.raises(CueTemplateError, match="requires locale terminology review"):
+            resolve_document(doc, "es")
+    else:
+        with pytest.raises(LocalizationError):
+            resolve_document(doc, "es")
 
 
 def test_all_55_legacy_functions_have_review_files_without_fabricated_missing_speech():

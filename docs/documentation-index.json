@@ -1456,6 +1456,28 @@
       "last_verified_implementation_checkpoint": null,
       "maintenance": "manual",
       "missing_information": [],
+      "path": "docs/LOCALE_PREVIEW_WORKFLOW.md",
+      "proposed_correction": "use docs/README.md for authoritative navigation",
+      "purpose": "Function translation previews and personal recording",
+      "related_commands": [
+        "locale coverage",
+        "locale validate",
+        "validate"
+      ],
+      "related_schemas": [],
+      "sha256": "feeed9bb5d69f31241879abd4a2b81626e89d26d8cbc0d69ed8379ad12ed54cc",
+      "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
+    },
+    {
+      "audience": "contributors and agents",
+      "broken_references": [],
+      "canonical_source": "schemas and scripts/ocf_tools; CLI capabilities is the live command index",
+      "duplicate_or_contradictory_information": [],
+      "historical": false,
+      "implementation_baseline": "351985e8362879d8a2ddac74c36327641d9a6402",
+      "last_verified_implementation_checkpoint": null,
+      "maintenance": "manual",
+      "missing_information": [],
       "path": "docs/LOCALIZATION.md",
       "proposed_correction": "use docs/README.md for authoritative navigation",
       "purpose": "Localization, Language Fallback, and Language-Aware TTS",
@@ -1475,7 +1497,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "37df8a0a2aa2072234196530d46931d950b548355b18b51451539b1dd97c6b6f",
+      "sha256": "f1400d0b15390f21b4334341d5e8397f1a22c11083ad1efe2bb27aee57050115",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -4900,5 +4922,5 @@
   ],
   "generator": "ocf.doc_inventory/1",
   "schema_version": "1.0",
-  "total": 228
+  "total": 229
 }
