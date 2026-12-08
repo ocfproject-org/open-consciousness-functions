@@ -1,0 +1,13 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 1.0.0
+    text: Para prepararte para este ejercicio de OCF, acomoda tu cuerpo de la manera que te resulte más
+      cómoda. Ya te aseguraste de que no habrá interrupciones durante este tiempo de aprendizaje. Ahora
+      adopta la postura que más te relaje. Afloja la ropa que te apriete. Estira los brazos y las piernas
+      y deja que caigan, flojos y relajados. Gira la cabeza lentamente de un lado a otro. Respira con
+      calma y profundidad. Esperaré mientras lo haces.
