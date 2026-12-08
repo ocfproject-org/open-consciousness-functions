@@ -90,6 +90,40 @@ def test_preview_preserves_literal_variable_without_rendering(tmp_path):
     }
 
 
-def test_preview_cannot_export_revisioned_shared_resource():
+def test_preview_does_not_guess_shared_revision():
     with pytest.raises(OCFError, match="non-revisioned"):
         preview_shared("es", "shared-session-003.yaml")
+
+
+@pytest.mark.parametrize(
+    "revision", ["OCF-RELAXATION-LONG-002", "OCF-SHARED-SESSION-002", "wrong-revision"]
+)
+def test_long_relaxation_does_not_fallback_to_an_alias_or_wrong_revision(revision):
+    with pytest.raises(OCFError, match="exact primary revision"):
+        preview_shared("es", "relaxation-long-002.yaml", revision=revision)
+
+
+def test_long_relaxation_preview_pins_exact_locale_and_primary_revision():
+    name = "relaxation-long-002.yaml"
+    revision = "OCF-SHARED-SESSION-003"
+    result = preview_shared("es", name, revision=revision)
+    locale_root = REPO_ROOT / "locales"
+    assert result["schema"] == "ocf-shared-text-preview/v2"
+    assert result["source"] == {
+        "file": name,
+        "sha256": hashlib.sha256((locale_root / "es" / name).read_bytes()).hexdigest(),
+        "revision": revision,
+        "canonical_sha256": hashlib.sha256((locale_root / "en-US" / name).read_bytes()).hexdigest(),
+    }
+    assert result["status"] == "provisional"
+    assert result["official_audio_available"] is result["production_authorized"] is False
+    assert len(result["entries"]) == 11
+    assert result["entries"][1]["text"].startswith("Uno.\n")
+    assert result["entries"][-1]["text"].startswith("Diez.\n")
+    with pytest.raises(OCFError, match="exact locale source file"):
+        preview_shared("pt-BR", name, revision=revision)
+
+
+def test_preview_keeps_symbolic_dependencies_blocked():
+    with pytest.raises(OCFError, match="symbolic cues are not available"):
+        preview_shared("es", "optional-preparation-003.yaml")
