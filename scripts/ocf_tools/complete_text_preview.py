@@ -13,19 +13,24 @@ from .shared_text_preview import preview_shared
 from .utils import OCFError
 
 _TEMPLATE = "OCF-TPL-SESSION-HPLUS-LOCKED-007"
+_NATIVE_TEMPLATE = "OCF-TPL-SESSION-HPLUS-LOCKED-008"
 _REVISION = "OCF-SHARED-SESSION-003"
 _SHARED = {
     "shared-session-003.yaml": _REVISION,
     "relaxation-long-002.yaml": _REVISION,
     "hplus-shared-session-002.yaml": None,
     "hplus-waking-return.yaml": None,
+    "ordered-preparation-001.yaml": None,
+    "relaxation-short-001.yaml": None,
 }
 
 
-def preview_complete_text(locale, function_id):
+def preview_complete_text(locale, function_id, *, template=_TEMPLATE):
     """Map canonical event identities to exact drafts; never return English speech."""
+    if template not in {_TEMPLATE, _NATIVE_TEMPLATE}:
+        raise OCFError("unsupported complete text preview template")
     function = preview_function(locale, function_id)
-    plan = build_complete_session_plan(function_id, locale="en-US", template=_TEMPLATE)
+    plan = build_complete_session_plan(function_id, locale="en-US", template=template)
     canonical = plan["template_plan"]
     if canonical.get("narration_revision") != _REVISION:
         raise OCFError("the default preview template revision changed")
@@ -64,8 +69,15 @@ def preview_complete_text(locale, function_id):
                     if filename == "shared-session-003.yaml":
                         preview = preview_state_text(locale, filename, revision)
                     else:
+                        keys = None
+                        if filename == "ordered-preparation-001.yaml":
+                            keys = {
+                                record["key"]
+                                for record in resources.values()
+                                if record.get("resource_file") == filename
+                            }
                         preview = preview_shared(
-                            locale, filename, revision=revision, root=REPO_ROOT
+                            locale, filename, revision=revision, keys=keys, root=REPO_ROOT
                         )
                     shared_text[filename] = {row["key"]: row for row in preview["entries"]}
                     sources[filename] = preview["source"]
@@ -96,7 +108,7 @@ def preview_complete_text(locale, function_id):
         "production_authorized": False,
         "official_audio_available": False,
         "template": {
-            "id": _TEMPLATE,
+            "id": template,
             "version": plan["template"]["version"],
             "revision": _REVISION,
         },
@@ -109,9 +121,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("locale")
     parser.add_argument("function_id")
+    parser.add_argument("--template", choices=(_TEMPLATE, _NATIVE_TEMPLATE), default=_TEMPLATE)
     args = parser.parse_args(argv)
     try:
-        result = preview_complete_text(args.locale, args.function_id)
+        result = preview_complete_text(args.locale, args.function_id, template=args.template)
     except (OCFError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
