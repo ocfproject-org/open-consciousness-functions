@@ -113,7 +113,10 @@ def test_long_relaxation_preview_pins_exact_locale_and_primary_revision():
         "file": name,
         "sha256": hashlib.sha256((locale_root / "es" / name).read_bytes()).hexdigest(),
         "revision": revision,
-        "canonical_sha256": hashlib.sha256((locale_root / "en-US" / name).read_bytes()).hexdigest(),
+        "comparison_sha256": hashlib.sha256(
+            (locale_root / "en-US" / name).read_bytes()
+        ).hexdigest(),
+        "translation_source_verified": False,
     }
     assert result["status"] == "provisional"
     assert result["official_audio_available"] is result["production_authorized"] is False
@@ -127,3 +130,29 @@ def test_long_relaxation_preview_pins_exact_locale_and_primary_revision():
 def test_preview_keeps_symbolic_dependencies_blocked():
     with pytest.raises(OCFError, match="symbolic cues are not available"):
         preview_shared("es", "optional-preparation-003.yaml")
+
+
+def test_same_revision_english_prose_edit_is_not_translation_provenance(tmp_path):
+    name = "relaxation-long-002.yaml"
+    revision = "OCF-SHARED-SESSION-003"
+    stock = REPO_ROOT / "locales"
+    en, es = tmp_path / "locales/en-US", tmp_path / "locales/es"
+    en.mkdir(parents=True)
+    es.mkdir(parents=True)
+    for relative in ("en-US/manifest.yaml", f"en-US/{name}", f"es/{name}"):
+        (tmp_path / "locales" / relative).write_bytes((stock / relative).read_bytes())
+
+    first = preview_shared("es", name, revision=revision, root=tmp_path)
+    original = en / name
+    wording = original.read_text(encoding="utf-8")
+    old = "You can close your eyes or let your gaze rest softly."
+    assert old in wording
+    original.write_text(wording.replace(old, "Keep your gaze gently lowered."), encoding="utf-8")
+    second = preview_shared("es", name, revision=revision, root=tmp_path)
+
+    assert first["entries"] == second["entries"]
+    assert first["source"]["sha256"] == second["source"]["sha256"]
+    assert first["source"]["comparison_sha256"] != second["source"]["comparison_sha256"]
+    assert first["source"]["revision"] == second["source"]["revision"] == revision
+    assert first["source"]["translation_source_verified"] is False
+    assert second["source"]["translation_source_verified"] is False

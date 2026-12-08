@@ -95,7 +95,8 @@ def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
     if revision is not None:
         source |= {
             "revision": revision,
-            "canonical_sha256": hashlib.sha256(original_raw).hexdigest(),
+            "comparison_sha256": hashlib.sha256(original_raw).hexdigest(),
+            "translation_source_verified": False,
         }
     return {
         "schema": (
