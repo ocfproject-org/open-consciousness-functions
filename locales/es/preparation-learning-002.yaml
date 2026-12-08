@@ -1,0 +1,209 @@
+# Provisional Spanish text; not registered for strict narration.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  preparation.learning.v3.orientation:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'En esta preparación, te familiarizarás con Enfoque Diez y Enfoque Once.
+
+      En Enfoque Diez, tu cuerpo descansa profundamente mientras tu mente se mantiene clara.
+
+      En Enfoque Once, tu Canal de Acceso, tu conciencia se abre
+
+      al aprendizaje y a la comunicación en todo tu ser.
+
+      Practicarás cómo abrir y cerrar este período de trabajo,
+
+      y después volverás por completo a tu estado habitual de vigilia en Enfoque Uno.'
+  preparation.learning.v3.intro:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Pasaremos de Enfoque Diez a Enfoque Once y de vuelta varias veces.
+
+      En cada ocasión, familiarízate con el estado que estás experimentando.
+
+      No tienes que forzar nada ni buscar una sensación en particular.
+
+      Deja que tu propia experiencia te resulte reconocible.'
+  preparation.learning.v3.open-1:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Conserva la calma de Enfoque Diez al dirigir tu atención a todo tu ser.
+
+      Elige abrir tu Canal de Acceso,
+
+      una conexión entre tu mente consciente, tu conciencia subconsciente,
+
+      tus emociones, tu cuerpo físico y tu yo superior.
+
+      Piensa o di mentalmente: «{{ state.access.open }}».
+
+      Deja que se abra mientras tu cuerpo sigue relajado y cómodo.'
+  preparation.learning.v3.ready-1:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Tu Canal de Acceso está abierto.
+
+      Familiarízate con esta apertura en todo tu ser.
+
+      Deja que la gratitud conecte tu mente, tus emociones, tu cuerpo y tu yo superior.
+
+      Mantén la calma y la receptividad, y nota cómo se siente esta forma de trabajar.'
+  preparation.learning.v3.open-2:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Ahora elige abrir de nuevo tu Canal de Acceso.
+
+      Piensa o di mentalmente: «{{ state.access.open }}».
+
+      Deja que esa transición conocida se dé mientras tu cuerpo sigue relajado.'
+  preparation.learning.v3.ready-2:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Tu Canal de Acceso está abierto.
+
+      Reconoce este estado de trabajo consciente y la conexión en todo tu ser.
+
+      Nota qué te ayuda a distinguirlo del reposo en Enfoque Diez.
+
+      Permanece aquí y permite que la experiencia te resulte más familiar.'
+  preparation.learning.v3.open-3:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Una vez más, elige abrir tu Canal de Acceso.
+
+      Piensa o di mentalmente: «{{ state.access.open }}».
+
+      Permítete volver a ese estado de trabajo consciente que ya conoces.'
+  preparation.learning.v3.ready-3:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Tu Canal de Acceso está abierto.
+
+      Descansa en esta conexión con todo tu ser.
+
+      Deja que la experiencia se asiente sin tener que seguir más instrucciones.'
+  preparation.learning.v3.integrate:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Has practicado cómo abrir tu Canal de Acceso
+
+      y volver a la calma consciente de Enfoque Diez.
+
+      Conserva la capacidad de reconocer cada estado.
+
+      Tú eliges cuándo abrir el canal y cuándo cerrarlo.
+
+      Lo aprendido sigue disponible mientras te preparas para volver por completo a la vigilia.'
+  preparation.learning.v3.return:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Ahora volveremos de Enfoque Diez al estado normal de vigilia.
+
+      Mientras cuento hacia atrás hasta Uno, devuelve tu atención a tu cuerpo
+
+      y al espacio que te rodea.
+
+      Conserva lo que has aprendido y comprendido.
+
+
+      Diez. Nueve. Ocho. Siete. Seis.
+
+      Cinco. Cuatro. Tres. Dos.
+
+
+      Uno.
+
+      Estás en plena vigilia.
+
+      Abre los ojos o vuelve a mirar con más atención.
+
+      Siente las manos y los pies, y empieza a moverte con comodidad.
+
+      Tómate un momento para recuperar tu claridad habitual
+
+      antes de seguir con tu día.'
