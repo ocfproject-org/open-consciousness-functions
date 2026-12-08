@@ -137,6 +137,24 @@ def worklist(root, locale):
         if domain == "function":
             for label in ("title", "description"):
                 units.append(_unit([label, "text"], document[label]))
+            for group in ("metadata_entries", "category_labels"):
+                for key, value in document.get(group, {}).items():
+                    units.append(_unit([group, key, "text"], value))
+            for group in ("tags", "common_uses"):
+                for index, value in enumerate(document.get(group, [])):
+                    units.append(_unit([group, index, "text"], value))
+            for group in ("related_functions", "complementary_functions"):
+                for index, row in enumerate(document.get("relationships", {}).get(group, [])):
+                    units.append(
+                        _unit(
+                            ["relationships", group, index, "description", "text"],
+                            row["description"],
+                        )
+                    )
+            for index, note in enumerate(document.get("safety", {}).get("notes", [])):
+                units.append(_unit(["safety", "notes", index], {"text": note}))
+            for index, row in enumerate(document.get("changelog", [])):
+                units.append(_unit(["changelog", index, "change"], {"text": row["change"]}))
             commands = [(["activation"], document["activation"])] + [
                 (["secondary_commands", index], item)
                 for index, item in enumerate(document["secondary_commands"])
@@ -176,7 +194,7 @@ def worklist(root, locale):
             }
         )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "translation-worklist",
         "locale": locale,
         "source_locale": "en-US",
@@ -295,9 +313,63 @@ def narration_draft(root, expected, returned, filename, revision=None):
     return document
 
 
+def _detach_aliases(value):
+    if isinstance(value, dict):
+        return {key: _detach_aliases(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_detach_aliases(item) for item in value]
+    return value
+
+
+def function_draft(root, expected, returned, filename):
+    """Assemble one complete function draft without registration or release authority."""
+    from .function_catalog import structural_contract
+
+    verify(expected, returned)
+    matches = [
+        batch
+        for batch in returned["batches"]
+        if batch["domain"] == "function" and batch["file"] == filename
+    ]
+    if len(matches) != 1:
+        raise OCFError("choose one exact function filename")
+    batch = matches[0]
+    if not batch["units"] or any(unit["translation"] is None for unit in batch["units"]):
+        raise OCFError("a complete translated function resource is required")
+    raw = (Path(root) / MANIFEST).with_name(filename).read_bytes()
+    if _digest(raw) != batch["source_sha256"]:
+        raise OCFError("source changed after worklist validation")
+    # YAML aliases may share command instruction objects across distinct paths.
+    # Walk into each occurrence so localization does not mutate another field.
+    document = _detach_aliases(yaml.safe_load(raw))
+    before = structural_contract(document)
+    document["locale"] = returned["locale"]
+    document["localization"]["status"] = "needs-review"
+    document["audio"]["script_status"] = "draft"
+    document["editorial"]["command_review"] = "needs-review"
+    for row in document["record_metadata"]["commands"]:
+        # A verified English recording contributes no translated speech evidence.
+        row.pop("observed_phrase", None)
+    for unit in batch["units"]:
+        *path, leaf = unit["path"]
+        cursor = document
+        for key in path:
+            cursor = cursor[key]
+        if cursor[leaf] != unit["source"]:
+            raise OCFError(f"protected source text changed at {unit['path']!r}")
+        cursor[leaf] = unit["translation"]
+        if isinstance(cursor, dict) and leaf == "text":
+            cursor["status"] = "draft"
+    if structural_contract(document) != before:
+        raise OCFError("translated draft changed the structural contract")
+    return document
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("export", "check", "materialize-narration"))
+    parser.add_argument(
+        "action", choices=("export", "check", "materialize-narration", "materialize-function")
+    )
     parser.add_argument("locale")
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--input", type=Path)
@@ -312,6 +384,12 @@ def main(argv=None):
             returned = json.loads(args.input.read_bytes())
             if args.action == "materialize-narration":
                 draft = narration_draft(args.root, exported, returned, args.file, args.revision)
+                print(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), end="")
+                return 0
+            if args.action == "materialize-function":
+                if args.revision is not None:
+                    raise OCFError("function resources do not accept a narration revision")
+                draft = function_draft(args.root, exported, returned, args.file)
                 print(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), end="")
                 return 0
             exported = verify(exported, returned)

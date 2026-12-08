@@ -776,9 +776,11 @@
       "path": "docs/BULK_LOCALE_SESSIONS.md",
       "proposed_correction": "use docs/README.md for authoritative navigation",
       "purpose": "Bulk session translation previews",
-      "related_commands": [],
+      "related_commands": [
+        "validate"
+      ],
       "related_schemas": [],
-      "sha256": "3398377a88a1b498e84d14d01d6cd5f9dd8395872c440337f4902351cbb5ed71",
+      "sha256": "fffdabd5e9ef6bb4671db2ce987f9f846addbf8999f5b8f16a8e0a204a56501a",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
