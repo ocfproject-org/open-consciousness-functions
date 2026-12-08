@@ -90,6 +90,69 @@ def test_preview_preserves_literal_variable_without_rendering(tmp_path):
     }
 
 
-def test_preview_cannot_export_revisioned_shared_resource():
+def test_preview_does_not_guess_shared_revision():
     with pytest.raises(OCFError, match="non-revisioned"):
         preview_shared("es", "shared-session-003.yaml")
+
+
+@pytest.mark.parametrize(
+    "revision", ["OCF-RELAXATION-LONG-002", "OCF-SHARED-SESSION-002", "wrong-revision"]
+)
+def test_long_relaxation_does_not_fallback_to_an_alias_or_wrong_revision(revision):
+    with pytest.raises(OCFError, match="exact primary revision"):
+        preview_shared("es", "relaxation-long-002.yaml", revision=revision)
+
+
+def test_long_relaxation_preview_pins_exact_locale_and_primary_revision():
+    name = "relaxation-long-002.yaml"
+    revision = "OCF-SHARED-SESSION-003"
+    result = preview_shared("es", name, revision=revision)
+    locale_root = REPO_ROOT / "locales"
+    assert result["schema"] == "ocf-shared-text-preview/v2"
+    assert result["source"] == {
+        "file": name,
+        "sha256": hashlib.sha256((locale_root / "es" / name).read_bytes()).hexdigest(),
+        "revision": revision,
+        "comparison_sha256": hashlib.sha256(
+            (locale_root / "en-US" / name).read_bytes()
+        ).hexdigest(),
+        "translation_source_verified": False,
+    }
+    assert result["status"] == "provisional"
+    assert result["official_audio_available"] is result["production_authorized"] is False
+    assert len(result["entries"]) == 11
+    assert result["entries"][1]["text"].startswith("Uno.\n")
+    assert result["entries"][-1]["text"].startswith("Diez.\n")
+    with pytest.raises(OCFError, match="exact locale source file"):
+        preview_shared("pt-BR", name, revision=revision)
+
+
+def test_preview_keeps_symbolic_dependencies_blocked():
+    with pytest.raises(OCFError, match="symbolic cues are not available"):
+        preview_shared("es", "optional-preparation-003.yaml")
+
+
+def test_same_revision_english_prose_edit_is_not_translation_provenance(tmp_path):
+    name = "relaxation-long-002.yaml"
+    revision = "OCF-SHARED-SESSION-003"
+    stock = REPO_ROOT / "locales"
+    en, es = tmp_path / "locales/en-US", tmp_path / "locales/es"
+    en.mkdir(parents=True)
+    es.mkdir(parents=True)
+    for relative in ("en-US/manifest.yaml", f"en-US/{name}", f"es/{name}"):
+        (tmp_path / "locales" / relative).write_bytes((stock / relative).read_bytes())
+
+    first = preview_shared("es", name, revision=revision, root=tmp_path)
+    original = en / name
+    wording = original.read_text(encoding="utf-8")
+    old = "You can close your eyes or let your gaze rest softly."
+    assert old in wording
+    original.write_text(wording.replace(old, "Keep your gaze gently lowered."), encoding="utf-8")
+    second = preview_shared("es", name, revision=revision, root=tmp_path)
+
+    assert first["entries"] == second["entries"]
+    assert first["source"]["sha256"] == second["source"]["sha256"]
+    assert first["source"]["comparison_sha256"] != second["source"]["comparison_sha256"]
+    assert first["source"]["revision"] == second["source"]["revision"] == revision
+    assert first["source"]["translation_source_verified"] is False
+    assert second["source"]["translation_source_verified"] is False
