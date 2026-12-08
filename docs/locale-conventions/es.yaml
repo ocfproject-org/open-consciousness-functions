@@ -1,0 +1,11 @@
+schema_version: 1
+locale: es
+status: provisional
+prefix: Activa
+boundary: word
+pronunciation: "Spanish activa, stress on ti (ac-TI-va)."
+decision: >-
+  A Spanish prompt to activate the named mode or action. Use the full phrase
+  to distinguish ordinary activation, less, release and cancel. This is the
+  preview convention, not a native-speaker approval or a render gate.
+exceptions: {}

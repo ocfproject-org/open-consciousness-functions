@@ -59,7 +59,17 @@ descriptions, commands, controls and lifecycle directly in canonical locale YAML
 do not maintain a source checksum, approval hash, or duplicate text manifest.
 Raw/resolved fingerprints are derived cache or recording metadata, never source
 authority or a manual editing prerequisite.
-Review remaining vocabulary ONE function at a time; wait for explicit user input.
+Review changes to established vocabulary one function at a time; wait for
+explicit user input before changing approved cues. For a **new locale**,
+settle and document its natural cue prefix and pronunciation **before**
+starting its first translation batch. Test the convention across command
+roles. Write complete locale-native phrases in the existing per-locale
+function YAML; never prepend English Plus as a fallback or construct a
+phrase by concatenation. Preserve command IDs, existing learned phrases,
+and English source and generated behavior. Bulk preview translations can
+move through technical review without waiting for native-speaker review;
+label them provisional and keep recording and release eligibility separate.
+See [bulk translation workflow](docs/BULK_LOCALE_SESSIONS.md).
 
 - `locales/`: the sole per-locale function definitions plus shared localized
   UI/narration resources; see `docs/PER_LOCALE_FUNCTION_AUTHORITY.md`.
