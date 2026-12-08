@@ -75,7 +75,10 @@ def test_canonical_text_preview_is_not_renderable_or_a_recording(catalog, locale
     ("locale", "function"),
     [("en-US", FUNCTION), ("es-MX", FUNCTION), ("es", "OCF-FND-001"), ("pt-br", FUNCTION)],
 )
-def test_preview_does_not_fall_back(catalog, locale, function):
+def test_preview_does_not_fall_back(catalog, locale, function, monkeypatch):
+    if (locale, function) == ("es", "OCF-FND-001"):
+        # Exercise a deliberately missing exact draft, regardless of translation progress.
+        monkeypatch.delitem(catalog.require(locale).localized_functions, function, raising=False)
     with pytest.raises(OCFError):
         preview_function(locale, function, catalog=catalog)
 
