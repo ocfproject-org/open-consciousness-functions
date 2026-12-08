@@ -1,0 +1,41 @@
+# Unreviewed Spanish text preview, not registered for spoken resolution.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: |-
+      Ahora vas a pasar a un sueño tranquilo, natural y reparador mientras te guío.
+      Cuando llegue a veinte, estarás en un sueño natural y reparador.
+      Recuerda: cuanto más alto sea el número, más se profundizará tu relajación
+      y más fácil y tranquilamente te irás quedando en un sueño natural y pleno.
+      Ahora voy a contar. Diez. Once.
+      Doce. Trece.
+      Catorce.
+      Quince.
+      Dieciséis.
+      Diecisiete.
+      Dieciocho.
+      Diecinueve.
+      Veinte.
+      Veinte.
