@@ -94,3 +94,22 @@ treating it as stable. A release phrase must still mean release; a
 legacy or unbound command does not gain a new cue. Keep command IDs,
 historical aliases, and existing recordings unchanged. Mention the
 locale and specific phrase when reporting an awkward or ambiguous cue.
+
+## Text preview export for app and website contributors
+
+Generate an opt-in function preview from the canonical locale YAML:
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.function_text_preview es OCF-BOD-010
+```
+
+The distinct `ocf-function-text-preview/v1` schema includes the exact
+locale, draft file hash, guide, command IDs and ordered function script
+sections with authored repeat counts. The producer refuses missing or
+incomplete drafts instead of substituting English. Consumers must show
+that it is provisional and use it only as text or for an explicit
+personal-recording choice. No official audio, download, renderer
+timeline, or shared preparation/return sections are included. Do not
+add it to the existing English catalog, replace an English taught
+cue, or present this as a complete translated session pack. The app
+and site must opt in separately; this command does not ship either.
