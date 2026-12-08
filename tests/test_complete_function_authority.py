@@ -87,6 +87,7 @@ def test_all_58_dry_run_resources_preserve_behavior_and_validate():
 def test_all_functions_load_without_any_physical_global_registry(tmp_path):
     import shutil
 
+    import yaml
     from ocf_tools.commands import localized_cue
     from ocf_tools.function_catalog import load_functions
     from ocf_tools.locale import LocaleCatalog
@@ -113,11 +114,20 @@ def test_all_functions_load_without_any_physical_global_registry(tmp_path):
     )
     assert all(record.path.is_relative_to(tmp_path / "locales/en-US") for record in records)
     for tag in ("es", "pt-BR"):
-        coverage = catalog.function_completeness(tag)
-        assert coverage["OCF-BOD-010"] == {"status": "needs-review", "missing": []}
-        assert {row["status"] for fid, row in coverage.items() if fid != "OCF-BOD-010"} == {
-            "missing"
+        root = tmp_path / "locales" / tag
+        manifest = yaml.safe_load((root / "manifest.yaml").read_bytes())
+        preview_ids = {
+            yaml.safe_load((root / resource["file"]).read_bytes())["function_id"]
+            for resource in manifest["resources"]
+            if resource["domain"] == "function"
         }
+        coverage = catalog.function_completeness(tag)
+        assert "OCF-BOD-010" in preview_ids
+        assert set(coverage) == {record.id for record in records}
+        assert {fid for fid, row in coverage.items() if row["status"] != "missing"} == preview_ids
+        assert all(
+            coverage[fid] == {"status": "needs-review", "missing": []} for fid in preview_ids
+        )
     for record in records:
         for command in record.command_records:
             if command.data.get("availability", "active") == "active" and command.data.get(
