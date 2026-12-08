@@ -31,6 +31,9 @@ resources:
   - file: "relaxation-short-001.yaml"
     domain: "narration"
     description: "Unreviewed Spanish short relaxation script; no translated audio."
+  - file: "OCF-FND-004-Relax.yaml"
+    domain: "function"
+    description: "Unreviewed Spanish Relax preview; no translated audio."
 notes: |
   TEST FIXTURE. Coverage is intentionally partial: `focus.eleven.hold`,
   `focus.eleven.release`, and `function.release.command` are absent so the
