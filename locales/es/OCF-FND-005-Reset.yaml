@@ -1,0 +1,895 @@
+# Unreviewed Spanish function draft. No official translated recording.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-FND-005
+title:
+  text: Restablecer
+  status: draft
+  version: 1.0.0
+description:
+  text: Pasa del cansancio y la falta de energía a un estado de mayor alerta, claridad, fuerza y confianza.
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-fnd-005.lifecycle.scopes.capability.description:
+    text: La capacidad aprendida sigue disponible para usarla cuando decidas.
+    status: draft
+activation:
+  command_id: OCF-CMD-FND-005-PRIMARY
+  display_cue:
+    text: ACTIVA EL RESTABLECIMIENTO
+    status: draft
+  spoken_cue:
+    text: Activa el restablecimiento
+    status: draft
+    version: 1.0.0
+  label:
+    text: Clave principal de activación
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Esta es la clave principal de la función.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Úsala solo cuando decidas activar la función descrita.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-INHALE-CLOSE-OPEN
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-fnd-005.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inhala.
+      status: draft
+      version: 1.0.0
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: Cierra los ojos.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Sostén el aire.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Piensa o di la clave.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Exhala.
+      status: draft
+      version: 1.0.0
+  - id: open-eyes
+    operation: open-eyes
+    instruction:
+      text: Abre los ojos.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-FND-005-LEGACY-01
+  display_cue:
+    text: PLUS-RESET, RESET
+    status: draft
+  label:
+    text: Frase histórica de compatibilidad
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Es una frase de compatibilidad, no una nueva clave canónica.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: El registro conserva esta frase por compatibilidad, sin afirmar su autenticidad histórica.
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      source: legacy-command
+      command_id: OCF-CMD-FND-005-LEGACY-01
+    availability: historical-lookup
+    documentation:
+      visible: false
+      order: 101
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: Energía
+  status: draft
+  semantic_id: energy
+- text: Confianza
+  status: draft
+  semantic_id: confidence
+- text: Claridad mental
+  status: draft
+  semantic_id: mental-clarity
+common_uses:
+- text: Reflexionar sobre el paso del cansancio a una mayor disposición para actuar.
+  status: draft
+- text: Practicar una intención de claridad y confianza sin pasar por alto la fatiga persistente ni el malestar
+    emocional.
+  status: draft
+- semantic_id: low-mood-shift
+  text: Si sientes desánimo pasajero o agotamiento, usa Restablecer para orientarte hacia un estado más claro
+    y activo.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: after-waking
+  text: Después de despertar de un sueño normal, usa Restablecer como transición consciente hacia las actividades
+    del día.
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-LAB89'
+- semantic_id: after-let-go
+  text: Después de usar Soltar ante una frustración inmediata, explora Restablecer como una práctica separada
+    para reorientarte.
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-LAB89'
+- semantic_id: getting-started
+  text: Antes de la primera actividad del día, usa Restablecer con la intención de ganar claridad y disposición.
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: compare-recharge
+  text: Elige Restablecer si quieres salir de un estado no deseado y Recarga rápida si solo buscas renovar
+    tu energía por un momento.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migración de la estructura; no cambió la narración ni las claves en la fuente.
+entries:
+  hplus.function.ocf-fnd-005.opener:
+    status: draft
+    version: 1.2.0
+    text: Este ejercicio de OCF te enseñará a restablecer con rapidez tu estado físico y mental, pasando del
+      cansancio y la falta de energía a un estado de mayor alerta, claridad y confianza.
+  hplus.function.ocf-fnd-005.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-FND-005
+      allowed:
+      - cue.primary
+    text: |-
+      A partir de este momento, puedes restablecer con rapidez tu estado físico y mental cuando lo decidas.
+
+      Cuando te sientas sin energía, con cansancio o con el ánimo bajo, puedes pasar a un estado de energía renovada, claridad, fuerza y confianza.
+
+      Tu mente consciente, tu mente subconsciente, tu cuerpo y todo tu ser trabajan en conjunto para recuperar tu equilibrio y estado de alerta naturales.
+
+      Para activar esta capacidad, inhala profundamente, cierra los ojos y sostén el aire con suavidad.
+
+      Mientras sostienes el aire, di en silencio para ti:
+      «{{ cue.primary }}».
+
+      Luego exhala despacio por la boca y abre los ojos.
+      Tu estado físico y mental empieza a cambiar de inmediato.
+      El cansancio y la sensación de pesadez disminuyen a medida que recuperas energía y vitalidad en todo el cuerpo.
+      Tu mente se vuelve más clara y ágil, lo que te ayuda a concentrarte y actuar con eficacia.
+      Tus emociones vuelven al equilibrio mientras aumentan la confianza, la fuerza y la atención sostenida.
+      Todo tu ser entra en el estado renovado y alerta que elegiste.
+
+      Esta capacidad de restablecer tu estado físico y mental sigue a tu disposición cuando decidas usarla.
+
+      Cada vez que uses «{{ cue.primary }}», este cambio te resultará más fácil y natural.
+  hplus.function.ocf-fnd-005.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-FND-005
+      allowed:
+      - cue.primary
+    text: |-
+      Recuerda: cuando quieras pasar del cansancio o la falta de energía a un estado renovado y alerta, inhala profundamente, cierra los ojos y sostén el aire con suavidad.
+
+      Di en silencio para ti:
+      «{{ cue.primary }}».
+
+      Luego exhala despacio por la boca y abre los ojos.
+      Con esto termina el ejercicio Restablecer de OCF.
+slug: reset
+classification:
+  primary_domain: foundation
+  secondary_domains: []
+category_labels:
+  foundation:
+    text: Fundamentos
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-fnd-005.lifecycle.scopes.capability.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-fnd-005.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-fnd-005.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-fnd-005.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-FND-005
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP CUE — ALIGN TITLE OR NARRATION
+    recommended_title: Reset
+    recommended_primary_cue: PLUS-RESET
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: 'When tired/weary/emotionally low: inhale, close eyes/hold, complete repeated cue, exhale/open
+      eyes into energized clear confident waking state. Not neutral global reset, ending other functions, or
+      Recharge sleep.'
+    pair_reason: RESET is memorable for changing a selected tired/low pattern. Correct purpose documentation
+      should distinguish it from neutralizing every function; do not silently change the actual energetic/confident
+      intent.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb, outcome
+      or contextual mode can reinforce an umbrella title without copying it. RESET is memorable for changing
+      a selected tired/low pattern. Correct purpose documentation should distinguish it from neutralizing every
+      function; do not silently change the actual energetic/confident intent.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer approval
+    documentary_intent: Change an unwanted tired/emotionally-low pattern into an asserted energetic/confident
+      one; not a generic software reset for all functions.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured timing;
+        do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every composed
+        nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech and
+        final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-FND-005-LEGACY-01
+    command_status: unchanged
+    commands:
+    - PLUS-RESET, RESET
+    name: RESET
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Reset
+  compatibility:
+    state: historical-lookup
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded primary wording is historical
+      lookup. Existing controls remain unchanged.
+  historical_lookup:
+  - text: Plus Reset Reset
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-FND-005-PRIMARY
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-fnd-005.title
+    short_description_key: functions.ocf-fnd-005.short-description
+    purpose_key: functions.ocf-fnd-005.purpose
+  commands:
+  - id: OCF-CMD-FND-005-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-fnd-005-primary.label
+      usage_key: commands.ocf-cmd-fnd-005-primary.usage
+      purpose_key: functions.ocf-fnd-005.purpose
+      explanation_key: commands.ocf-cmd-fnd-005-primary.explanation
+      display_cue_key: commands.ocf-cmd-fnd-005-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-fnd-005-primary.spoken-cue
+  - id: OCF-CMD-FND-005-LEGACY-01
+    localization:
+      label_key: commands.ocf-cmd-fnd-005-legacy-01.label
+      usage_key: commands.ocf-cmd-fnd-005-legacy-01.usage
+      purpose_key: functions.ocf-fnd-005.purpose
+      explanation_key: commands.ocf-cmd-fnd-005-legacy-01.explanation
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup. Preserve
+      procedures, controls, semantics, provenance and separately flagged metadata questions. Later user instruction
+      releases the draft-pilot freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's request.
+      Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-fnd-005.closer
+    - hplus.function.ocf-fnd-005.function-body
+    review_note: Shorten two body mentions and one closer mention from Plus Reset Reset to Plus Reset. Preserve
+      title, breathing and eye sequence, and surrounding suggestions. Retain repeated legacy phrase as historical
+      lookup; introduce no mode or release. Preserve energized waking-state intent, deliberate availability
+      and absence of permanent stimulation; do not reinterpret as cancelling other functions.
+    approval_response: '1'
+    review_position: 7
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PURPOSE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-FND-005:purpose
+    decision_source: Please do
+    status: accepted
+    review_note: 'Reset: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:opener
+      kind: structural-inference
+      line_candidates:
+      - 1
+      - 2
+      - 60
+      - 171
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: main
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:main
+      kind: structural-inference
+      line_candidates:
+      - 29
+      - 30
+      - 41
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: closer
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:closer
+      kind: structural-inference
+      line_candidates:
+      - 56
+      - 171
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: preparation
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 8
+      - 12
+      - 24
+      - 57
+      - 61
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: command_association
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:command_association
+      kind: structural-inference
+      line_candidates:
+      - 32
+      - 43
+      - 54
+      - 169
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: future_use
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:future_use
+      kind: structural-inference
+      line_candidates:
+      - 30
+      - 39
+      - 41
+      - 50
+      - 55
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: return
+      confidence: low
+      id: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2:return
+      kind: structural-inference
+      line_candidates:
+      - 63
+      - 154
+      - 166
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: purpose
+      confidence: medium
+      id: review:OCF-FND-005:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: opener
+      confidence: medium
+      id: review:OCF-FND-005:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 25
+      - 29
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: main
+      confidence: medium
+      id: review:OCF-FND-005:main
+      kind: function-specification-inference
+      line_candidates:
+      - 30
+      - 51
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: association
+      confidence: medium
+      id: review:OCF-FND-005:association
+      kind: function-specification-inference
+      line_candidates:
+      - 30
+      - 40
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-FND-005:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 30
+      - 51
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: future_use
+      confidence: medium
+      id: review:OCF-FND-005:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 30
+      - 55
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-FND-005:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 171
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: closer
+      confidence: medium
+      id: review:OCF-FND-005:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 52
+      - 61
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-FND-005:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 62
+      - 139
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: handoff
+      confidence: medium
+      id: review:OCF-FND-005:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 140
+      - 171
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-FND-005:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 26
+      - 51
+      scope: document
+      source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+      path: +Transcripts From available tapes/Reset/Reset.lrc
+      related_sha256:
+      - 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+      - e797d342208474f4d3025f789032ff8251782447e62f60a9bc1f435205cb5289
+      sha256: cbf2f89334e5618592c781f1b8b2460ebd9d35fe3dab800447e926c4f1fd292d
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Reset/Reset.ocr.pdf
+      related_sha256: []
+      sha256: d333e6a7df2afaa0b25b89ad57fc1781dadda2902784a6d3b7f9744c27f84494
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+      path: +Transcripts From available tapes/Reset/Reset.srt
+      related_sha256:
+      - 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+      - cbf2f89334e5618592c781f1b8b2460ebd9d35fe3dab800447e926c4f1fd292d
+      sha256: e797d342208474f4d3025f789032ff8251782447e62f60a9bc1f435205cb5289
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+      path: +Transcripts From available tapes/Reset/Reset.txt
+      related_sha256:
+      - cbf2f89334e5618592c781f1b8b2460ebd9d35fe3dab800447e926c4f1fd292d
+      - e797d342208474f4d3025f789032ff8251782447e62f60a9bc1f435205cb5289
+      sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Reset/folder.jpg
+      related_sha256: []
+      sha256: c2aaa9fb44cb10f12da629f91ad100c821b4602153f50b492fdf0b36c4e9286e
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Reset/release_info.nfo
+      related_sha256: []
+      sha256: b619fc431674de901258ef88d8fcf8430873c3e2572459592dd37923918af6c0
+  specifications:
+    analysis_review:
+      claim_categories:
+      - guaranteed-fatigue-removal
+      - incoming-energy-metaphor-or-mechanism
+      - immediate-cognitive-and-emotional-improvement
+      - automatic-whole-system-learning
+      family: fatigue-emotion-pattern-change
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 40
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: supported
+          summary: Pair the deliberately selected legacy cue with the target response and breathing procedure;
+            canonical spelling/compatibility remains separate metadata.
+        closer:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 61
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 52
+          status: supported
+          summary: Reinforce future remembering/use and close the learning context to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 139
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 62
+          status: supported
+          summary: Counted sleep-to-twenty segment is present; automatic integration is a source assertion,
+            not established mechanism.
+        conversion:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 51
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: inferred
+          summary: Preserve voluntary target selection and learned association where appropriate; breath holding,
+            guaranteed response and automatic whole-system learning require editorial review rather than scientific
+            endorsement.
+        future_use:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 55
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: supported
+          summary: On-demand pattern-change routine, with asserted fatigue release and growing effectiveness
+            from repeated use.
+        handoff:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 171
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 140
+          status: supported
+          summary: Waking countdown and eyes-open return, followed by target cue reminder.
+        identity:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 40
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 51
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: supported
+          summary: notice-tired-or-emotionally-low-condition; choose-change; inhale-close-eyes-and-hold; internally-issue-reset-cue;
+            exhale-and-open-eyes
+        opener:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 29
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 25
+          status: supported
+          summary: Orient to the target function and establish receptive learning context before the instruction.
+        preparation:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 24
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 2
+          status: supported
+          summary: Supported uninterrupted relaxed posture, settling movements/breathing, temporary setting-aside
+            in repository representation and counted ten-state entry.
+        provenance:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 171
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are not independent
+            corroboration. Source accuracy/authentication remains unresolved. No evidence here that RESET cancels
+            other function commands. Sleep/health-related fatigue cannot be assumed resolved by a cue.
+        purpose:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 2
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 1
+          status: supported
+          summary: Change an unwanted tired/emotionally-low pattern into an asserted energetic/confident one;
+            not a generic software reset for all functions.
+        rehearsal:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 51
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 30
+          status: not-present
+          summary: Repeated instruction does not establish a distinct listener performance trial; apparent
+            ambient transcription artifacts are not practice evidence.
+        safety_claims:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 51
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 26
+          status: supported
+          summary: guaranteed-fatigue-removal; incoming-energy-metaphor-or-mechanism; immediate-cognitive-and-emotional-improvement;
+            automatic-whole-system-learning. Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 29
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 25
+          status: supported
+          summary: Reference learning shell uses ten preparation, eleven opening, ten closure, sleep-to-twenty
+            and waking return where the available ending supports it; not an OCF runtime requirement.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+            end_line: 171
+            file: +Transcripts From available tapes/Reset/Reset.txt
+            source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. No evidence here
+            that RESET cancels other function commands. Sleep/health-related fatigue cannot be assumed resolved
+            by a cue.
+      source_extent:
+        content_group_sha256: be7ab29d56522cbc9ff76e957248ab106350d338a7e323cfdbfd3240d89d113f
+        end_line: 171
+        file: +Transcripts From available tapes/Reset/Reset.txt
+        source_sha256: 7c0ffbc8d6d4d781e1edcc474d1e8069651f7508a4f180b604309b6138646bc2
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-FND-005:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-FND-005:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-FND-005:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-FND-005:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-FND-005:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-FND-005:main
+        operations:
+        - notice-tired-or-emotionally-low-condition
+        - choose-change
+        - inhale-close-eyes-and-hold
+        - internally-issue-reset-cue
+        - exhale-and-open-eyes
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-FND-005:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-FND-005:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-FND-005:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-FND-005:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-FND-005:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - No evidence here that RESET cancels other function commands. Sleep/health-related fatigue cannot be assumed
+      resolved by a cue.
+    - Preserve voluntary target selection and learned association where appropriate; breath holding, guaranteed
+      response and automatic whole-system learning require editorial review rather than scientific endorsement.
+    states:
+      preferred: []
+      required: []
+      status: unknown
