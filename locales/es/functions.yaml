@@ -27,3 +27,93 @@ entries:
     text: "En el undécimo estado, el material de {function_name} es tuyo para leer."
     variables: ["function_name"]
     version: "1.0.0"
+  function.learning.attend:
+    text: Escucha lo que pueda servirte y date espacio para comprenderlo.
+    status: draft
+  function.learning.rehearse:
+    text: 'Trátalo como una habilidad que puedes practicar: prueba los pasos deliberadamente
+      y nota lo que puedes reconocer y repetir.'
+    status: draft
+  function.learning.reflect:
+    text: Deja descansar la práctica por ahora. Puedes retomarla después, recordar los
+      pasos y decidir cómo quieres usarlos.
+    status: draft
+  function.release.command:
+    text: Usa {command} para cerrar cuando termine el ejercicio.
+    status: draft
+  pilot.relax.purpose:
+    text: Practica cómo soltar un esfuerzo que ya no necesitas. Busca una postura con
+      apoyo en la que puedas hacer una pausa de unos minutos. Sigue respirando con normalidad.
+    status: draft
+  pilot.relax.practice:
+    text: Deja que la superficie debajo de ti sostenga tu peso. Elige un lugar que puedas
+      aflojar sin moverlo. Reduce el esfuerzo en esa zona durante dos respiraciones.
+      Nota la diferencia entre mantener la tensión y descansar.
+    status: draft
+  pilot.relax.associate:
+    text: Usa {command} como recordatorio deliberado de notar un esfuerzo innecesario
+      y soltar un poco de él. Las palabras señalan una acción que tú eliges.
+    status: draft
+  pilot.relax.rehearse:
+    text: Piensa {command} una vez. Identifica un pequeño esfuerzo que puedes dejar
+      de hacer. Deja que disminuya y sigue respirando a tu ritmo habitual.
+    status: draft
+  pilot.relax.future:
+    text: Elige un momento cotidiano en el que te ayudaría hacer una pausa breve. Ensaya
+      cómo reconocer el momento, usar tu comando y reducir un esfuerzo innecesario.
+    status: draft
+  pilot.hearing.purpose:
+    text: Practica elegir cuánta atención prestar a un sonido. Esto cambia tu tarea,
+      no el volumen ni tu capacidad auditiva. Mantente atento a las señales importantes.
+    status: draft
+  pilot.hearing.practice:
+    text: Elige un sonido que puedas oír fácilmente. Presta atención a sus cambios durante
+      tres respiraciones. Luego deja que sea un sonido más de la habitación mientras
+      notas otro. Compara estas dos maneras de prestar atención.
+    status: draft
+  pilot.hearing.associate:
+    text: '{command} te recuerda que prestes más atención a un sonido elegido. «Activa
+      la atenuación de sonidos» te recuerda que le des menos prioridad y vuelvas a ampliar
+      la atención. Ningún comando cambia el volumen.'
+    status: draft
+  pilot.hearing.rehearse:
+    text: Piensa {command} y sigue un sonido durante una respiración. Piensa «Activa
+      la atenuación de sonidos» y vuelve a incluir la habitación. Termina escuchando
+      con normalidad, sin elegir un sonido en particular.
+    status: draft
+  pilot.hearing.future:
+    text: Recuerda una situación en la que quieras escuchar con atención y otra en la
+      que un sonido de fondo inofensivo merezca menos atención. Ensaya cómo elegir el
+      recordatorio apropiado. Detén el ejercicio si algún sonido exige una respuesta
+      real.
+    status: draft
+  pilot.sleep-easy.purpose:
+    text: Practica cómo hacer espacio para el descanso en un lugar poco familiar. Empieza
+      solo si es seguro descansar y nadie depende de tu atención. Este ensayo breve
+      termina en vigilia. Podrás usar la rutina más adelante, cuando decidas dormir.
+    status: draft
+  pilot.sleep-easy.practice:
+    text: 'Piensa en un lugar seguro donde podrías descansar fuera de casa. Elige un
+      ajuste práctico: apoya la cabeza, cambia la luz o deja una tarea para la mañana.
+      Haz ese ajuste en el ensayo. Deja descansar el cuerpo sobre su apoyo durante tres
+      respiraciones.'
+    status: draft
+  pilot.sleep-easy.associate:
+    text: Asocia {command} con comprobar que es seguro descansar, hacer un ajuste útil
+      y dejar para después el esfuerzo de resolver ahora las tareas de mañana. Es un
+      recordatorio de esos pasos, no una garantía de sueño.
+    status: draft
+  pilot.sleep-easy.rehearse:
+    text: Piensa {command}. Comprueba el entorno imaginado y haz el ajuste que elegiste.
+      Concédete tres respiraciones sin intentar quedarte dormido. Luego vuelve a prestar
+      atención a esta habitación.
+    status: draft
+  pilot.sleep-easy.future:
+    text: Cuando uses esta rutina para dormir, atiende primero cualquier problema práctico
+      que lo requiera. Cuando sea seguro descansar, sigue los pasos que practicaste
+      sin forzar el resultado. Puedes detener o cambiar la rutina cuando lo necesites.
+    status: draft
+  pilot.function.complete:
+    text: El ensayo ha terminado. Nota la habitación y el apoyo debajo de ti. Mueve
+      las manos y los pies y mira a tu alrededor antes de pasar a tu siguiente actividad.
+    status: draft
