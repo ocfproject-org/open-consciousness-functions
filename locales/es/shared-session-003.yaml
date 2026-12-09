@@ -1,4 +1,8 @@
 # Provisional Spanish text; not registered for strict narration.
+# Withheld: hplus.optional.affirmation.gateway and hplus.optional.affirmation.synccreation.
+# The corresponding source notes in ../en-US/shared-session-003.yaml state that
+# internal selection approval did not clear publication rights. Do not export,
+# render, or use English fallback for those entries in this draft.
 schema_version: '1.0'
 locale: es
 domain: narration
@@ -117,85 +121,6 @@ entries:
     text: 'Afirma ahora tu intención.
 
       Deja que estas palabras expresen lo que eliges traer a esta experiencia.'
-  hplus.optional.affirmation.gateway:
-    status: draft
-    version: 3.0.0
-    timing:
-      pacing_units:
-      - instruction
-      - instruction
-      - instruction
-      - instruction
-      - instruction
-    text: 'Soy más que mi cuerpo físico.
-
-
-      Como soy más que la materia física,
-
-      puedo percibir aquello que trasciende el mundo físico.
-
-
-      Por eso, deseo profundamente expandirme, experimentar,
-
-      conocer, comprender, dirigir y utilizar
-
-      esas energías y sistemas energéticos superiores
-
-      que puedan ser beneficiosos y constructivos para mí
-
-      y para quienes vengan después de mí.
-
-
-      También deseo profundamente la ayuda, la cooperación,
-
-      la asistencia y la comprensión de aquellas personas
-
-      cuya sabiduría, desarrollo y experiencia
-
-      sean iguales o superiores a los míos.
-
-
-      Les pido orientación y protección
-
-      frente a cualquier influencia o fuente
-
-      que pueda darme menos de lo que he expresado que deseo.'
-  hplus.optional.affirmation.synccreation:
-    status: draft
-    version: 3.0.0
-    timing:
-      pacing_units:
-      - instruction
-      - instruction
-      - instruction
-      - instruction
-      - instruction
-      - instruction
-    text: 'Soy un espíritu milagroso que manifiesta mi cuerpo físico sagrado
-
-      y mi maravillosa encarnación física.
-
-
-      Deseo profundamente explorar mi verdadera naturaleza
-
-      durante este ejercicio y a lo largo de mi vida.
-
-
-      Abro mi corazón y mi mente para hacerlo.
-
-      Sabiendo que estoy plenamente en conexión con la fuente de todo bien,
-
-      afirmo que la conciencia y la energía más elevadas me sostienen.
-
-
-      Agradezco profundamente la ayuda que recibo hoy.
-
-
-      Llevo lo vivido durante este ejercicio
-
-      de vuelta a la realidad física, para mi mayor bien
-
-      y el bien de todos los demás seres.'
   hplus.optional.affirmation.ocf:
     status: draft
     version: 3.0.0
