@@ -46,6 +46,9 @@ resources:
   - file: "OCF-EMO-001-Let-Go.yaml"
     domain: "function"
     description: "Unreviewed Spanish Let Go guide and script; no translated audio."
+  - file: "OCF-EMO-003-Empathize.yaml"
+    domain: "function"
+    description: "Unreviewed Spanish Empathize guide and script; no translated audio."
 notes: |
   TEST FIXTURE. Coverage is intentionally partial: `focus.eleven.hold`,
   `focus.eleven.release`, and `function.release.command` are absent so the
