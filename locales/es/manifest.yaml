@@ -254,6 +254,12 @@ resources:
   domain: function
   description: Provisional Spanish guide, cues and script; no official translated
     audio.
+- file: shared-commands.yaml
+  domain: ui
+  description: Provisional Spanish shared interface labels.
+- file: shared-original-draft-ui.yaml
+  domain: ui
+  description: Provisional Spanish shared interface labels.
 notes: Authoring checkpoint only. Separate text previews are opt-in. Reviewed-only
   publishing, synthesis, shared-revision activation and consumer rollout require their
   own checks and remain unchanged.
