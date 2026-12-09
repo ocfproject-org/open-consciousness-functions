@@ -6,6 +6,8 @@ boundary: word
 pronunciation: "Brazilian Portuguese ative, stress on ti (a-TI-ve)."
 decision: >-
   A Brazilian Portuguese prompt to activate the named mode or action. Use
-  the full phrase to distinguish ordinary activation, less, release and
-  cancel. This is a preview convention, not a review or a render gate.
+  the full phrase to distinguish ordinary activation, increase/decrease,
+  release, retrieval, close, cancel and state-channel actions. See
+  pt-BR-cue-guide.md for role examples and pronunciation notes. This is a
+  preview convention, not human review or authorization to render.
 exceptions: {}
