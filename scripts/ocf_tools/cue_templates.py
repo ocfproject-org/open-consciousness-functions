@@ -389,9 +389,20 @@ def _external_provenance(owner, symbol, text, provenance, catalog):
     }
 
 
-def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
+def expand(
+    entry, locale, catalog, *, draft_review=False, external_locale=None,
+    _function_text_preview_value=None,
+):
     contract = entry.cue_template
     owner_field, owner_id = validate_contract(contract)
+    if _function_text_preview_value is not None and (
+        not draft_review
+        or owner_field != "function_id"
+        or locale == "en-US"
+        or entry.locale != locale
+        or external_locale is not None
+    ):
+        raise CueTemplateError("preview values require exact-locale draft function narration")
     if owner_field == "shared_state":
         from .shared_state_cues import expand as expand_shared
 
@@ -464,13 +475,25 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                 result.append(piece["text"])
                 continue
             target, selector, _, external = targets[piece["symbol"]]
-            text, provenance = value(
-                target,
-                selector,
-                (external_locale or locale) if external else locale,
-                catalog,
-                draft_review=draft_review and not external,
+            use_preview_value = _function_text_preview_value is not None and (
+                selector == "function.title" or external
             )
+            if use_preview_value:
+                text, provenance = _function_text_preview_value(target, selector)
+                if (
+                    provenance.get("locale") != locale
+                    or provenance.get("function_id") != target.id
+                    or provenance.get("production_authorized") is not False
+                ):
+                    raise CueTemplateError(f"{piece['symbol']}: invalid draft preview provenance")
+            else:
+                text, provenance = value(
+                    target,
+                    selector,
+                    (external_locale or locale) if external else locale,
+                    catalog,
+                    draft_review=draft_review and not external,
+                )
             if not isinstance(text, str) or not text.strip() or "{" in text or "}" in text:
                 raise CueTemplateError(
                     f"{piece['symbol']}: empty/circular/nested cue value is forbidden"

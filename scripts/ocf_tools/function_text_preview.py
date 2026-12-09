@@ -7,10 +7,31 @@ import hashlib
 import json
 from pathlib import Path
 
-from .cue_templates import expand
+from .cue_templates import CueTemplateError, expand, value
 from .function_catalog import completeness, structural_contract
 from .locale import CANONICAL_LOCALE, LocaleCatalog, normalize_tag
 from .utils import OCFError
+
+
+def _complete_draft(function_id, locale, pack, canonical):
+    source = canonical.localized_functions.get(function_id)
+    draft = pack.localized_functions.get(function_id)
+    if (
+        not source
+        or not draft
+        or draft["locale"] != locale
+        or draft["function_id"] != function_id
+        or source["function_id"] != function_id
+    ):
+        raise OCFError(f"{function_id}: exact {locale} function draft is missing")
+    if (
+        draft["localization"]["status"] != "needs-review"
+        or draft["audio"]["script_status"] != "draft"
+        or completeness(draft, source) != {"status": "needs-review", "missing": []}
+        or structural_contract(draft) != structural_contract(source)
+    ):
+        raise OCFError(f"{function_id}: a complete compatible draft is required")
+    return draft
 
 
 def preview_function(locale, function_id, *, catalog=None):
@@ -22,17 +43,36 @@ def preview_function(locale, function_id, *, catalog=None):
         raise OCFError("locale catalog contains validation problems")
     pack = catalog.require(locale)
     canonical = catalog.require(CANONICAL_LOCALE)
-    source = canonical.localized_functions.get(function_id)
-    draft = pack.localized_functions.get(function_id)
-    if not source or not draft or draft["locale"] != locale:
-        raise OCFError(f"{function_id}: exact {locale} function draft is missing")
-    if (
-        draft["localization"]["status"] != "needs-review"
-        or draft["audio"]["script_status"] != "draft"
-        or completeness(draft, source) != {"status": "needs-review", "missing": []}
-        or structural_contract(draft) != structural_contract(source)
-    ):
-        raise OCFError(f"{function_id}: a complete compatible draft is required")
+    draft = _complete_draft(function_id, locale, pack, canonical)
+
+    def preview_value(owner, selector):
+        # expand() validates both contracts and pins the canonical symbol target
+        # before this resolver can inspect a separate exact-locale function draft.
+        target = _complete_draft(owner.id, locale, pack, canonical)
+        if selector != "function.title":
+            text, provenance = value(owner, selector, locale, catalog, draft_review=True)
+            return text, provenance | {"function_id": owner.id}
+        key = owner.documentation.get("title_key")
+        if not key:
+            raise CueTemplateError(f"{owner.id}: missing localized title binding")
+        entry, resolution = catalog.raw_resource(key, locale, domain="ui", fallback=False)
+        if (
+            resolution.origin_locale != locale
+            or entry.locale != locale
+            or entry.status != "draft"
+            or target["title"]["status"] != "draft"
+            or entry.text != target["title"]["text"]
+            or entry.cue_template is not None
+            or entry.variables
+        ):
+            raise CueTemplateError(f"{owner.id}: invalid exact localized draft title")
+        return entry.text, {
+            "key": key,
+            "locale": locale,
+            "function_id": owner.id,
+            "status": "draft",
+            "production_authorized": False,
+        }
 
     commands = []
     for row in [draft["activation"], *draft.get("secondary_commands", [])]:
@@ -74,12 +114,18 @@ def preview_function(locale, function_id, *, catalog=None):
         if entry.cue_template is None:
             text = entry.text
         else:
-            text, references = expand(entry, locale, catalog, draft_review=True)
+            text, references = expand(
+                entry, locale, catalog, draft_review=True,
+                _function_text_preview_value=preview_value,
+            )
             if any(
                 (row["provenance"].get("spoken_locale") or row["provenance"].get("locale"))
                 != locale
-                or row["provenance"].get("external")
                 or row["provenance"].get("production_authorized")
+                or (
+                    row["provenance"].get("external")
+                    and row["provenance"].get("production_authorized") is not False
+                )
                 for row in references
             ):
                 raise OCFError(f"{key}: preview requires exact-locale function-owned wording")
