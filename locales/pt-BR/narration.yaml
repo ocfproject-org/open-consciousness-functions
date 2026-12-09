@@ -1,0 +1,88 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  session.focus-cycle.opener:
+    text: Este é o exercício de atenção do Open Consciousness.
+    version: 1.0.0
+    timing:
+      preferred_duration: 5.0
+    status: draft
+  session.focus-cycle.settle:
+    text: Deixe o corpo encontrar a posição mais confortável e permita que os ombros
+      baixem.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.tenth-state.enter:
+    text: Passe agora para o décimo estado de relaxamento profundo.
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.tenth-state.hold:
+    text: Permaneça aqui enquanto a contagem começa. Não há mais nada a fazer.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.eleventh-state.enter:
+    text: Eleve o foco para o décimo primeiro estado.
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.instruction:
+    text: Mantenha esse estado e a atenção em um objeto que você escolheu.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.return:
+    text: Volte agora ao décimo estado e depois retorne à vigília.
+    version: 1.0.0
+    timing:
+      preferred_duration: 7.0
+    status: draft
+  session.focus-cycle.close:
+    text: A função continua com você até que escolha liberá-la. O exercício termina
+      agora.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  preparation.settle.body:
+    text: Acomode o corpo até que não precise sustentar nada.
+    version: 1.0.0
+    status: draft
+  preparation.interruption.check:
+    text: Verifique se este período não será interrompido.
+    version: 1.0.0
+    status: draft
+  preparation.breathe.slowly:
+    text: Respire devagar e de modo regular, sem forçar a profundidade.
+    version: 1.0.0
+    status: draft
+  preparation.release.tension:
+    text: Solte a tensão que está carregando.
+    version: 1.0.0
+    status: draft
+  preparation.ready:
+    text: A preparação terminou. O canal está aberto.
+    version: 1.0.0
+    status: draft
+  focus.eleven.hold:
+    text: O décimo primeiro estado continua enquanto a atenção permanece em um só
+      objeto.
+    version: 1.0.0
+    notes: 'Focus-state hold wording. Deliberately not the Focus 11 function material,
+
+      which remains unmigrated.
+
+      '
+    status: draft
+  focus.eleven.release:
+    text: Deixe o décimo primeiro estado quando achar que é hora.
+    version: 1.0.0
+    status: draft
