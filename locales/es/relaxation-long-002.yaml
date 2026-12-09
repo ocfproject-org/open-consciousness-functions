@@ -1,0 +1,320 @@
+# Provisional Spanish text; not registered for strict narration.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: 'Ponte en una posición cómoda y tómate un momento para acomodarte.
+
+      Si un pequeño ajuste te ayuda, hazlo ahora.
+
+      Luego deja que tu respiración fluya con calma y sin prisa.
+
+      Puedes cerrar los ojos o dejar que tu mirada repose suavemente.
+
+
+      En esta parte del ejercicio no tienes que resolver nada.
+
+      Puedes limitarte a escuchar.
+
+      Te guiaré por diez pasos,
+
+      dando tiempo a tu cuerpo para relajarse mientras tu mente se mantiene clara.'
+  hplus.shared.relaxation.support:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Uno.
+
+      Siente el apoyo firme debajo de ti.
+
+      Nota en qué puntos ya descansa tu cuerpo
+
+      y deja que el apoyo sostenga tu peso.
+
+      Al soltar el aire en la próxima respiración, acomódate un poco más.
+
+      No hay prisa por relajarte.
+
+      Deja que la relajación avance, respiración a respiración,
+
+      mientras te das este tiempo para descansar.'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: 'Dos.
+
+      Lleva la atención a tu rostro.
+
+      Deja que la frente se alise al relajarse tu expresión.
+
+      Afloja los músculos alrededor de los ojos
+
+      y deja que tus ojos descansen sin esfuerzo.
+
+      Afloja las mejillas y suelta las pequeñas tensiones alrededor de la boca.
+
+      A medida que tu rostro se relaja, deja que esa calma se extienda.
+
+      Un poco menos de esfuerzo. Un poco más de comodidad.'
+  hplus.shared.relaxation.jaw-neck:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Tres.
+
+      Deja que la mandíbula se afloje.
+
+      Deja que la lengua repose con naturalidad
+
+      y suelta cualquier tensión debajo de la mandíbula.
+
+      Deja que esta relajación continúe por los lados y la parte posterior del cuello.
+
+      Tu cabeza descansa cómodamente en su apoyo.
+
+      Relaja el cuello tanto como el rostro.
+
+      Deja que esos músculos se aflojen al exhalar
+
+      y disfruta de acomodarte un poco más profundamente.'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Cuatro.
+
+      Deja que los hombros se relajen.
+
+      Al volver a exhalar, deja que desciendan naturalmente.
+
+      Deja que esa sensación de alivio se extienda por la parte alta de la espalda
+
+      y entre los omóplatos.
+
+      Suelta la tensión que has acumulado ahí.
+
+      Deja que te resulte un poco más fácil descansar.
+
+      Tus hombros están sueltos y la parte alta de la espalda está relajada.'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Cinco.
+
+      Sigue el recorrido de esta relajación por ambos brazos.
+
+      Desde la parte alta de los brazos hasta los codos,
+
+      y a través de los antebrazos y las muñecas, deja que se aflojen los músculos.
+
+      Deja que las manos descansen cómodamente.
+
+      Los dedos se aflojan y desaparece cualquier pequeño esfuerzo por apretar.
+
+      Nada que alcanzar. Nada que sostener.
+
+      Solo la sensación agradable de tus brazos y manos en reposo.'
+  hplus.shared.relaxation.chest-breathing:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Seis.
+
+      Nota el movimiento suave del pecho al respirar.
+
+      Deja que el aire entre y salga a un ritmo cómodo.
+
+      No es necesario que respires más hondo ni más despacio.
+
+      Simplemente deja que tu cuerpo se relaje con ese ritmo conocido.
+
+      El aire entra, el aire sale.
+
+      Con calma y facilidad.
+
+      Y cada vez que sueltas el aire, descansas un poco más cómodamente.'
+  hplus.shared.relaxation.abdomen-lower-back:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Siete.
+
+      Deja que el abdomen se afloje.
+
+      Permite que se mueva naturalmente con la respiración,
+
+      sin meterlo ni mantenerlo contraído.
+
+      Deja que también se relajen los músculos de la cintura y de la parte baja de la espalda.
+
+      Deja que la espalda descanse cómodamente mientras el abdomen se afloja.
+
+      Con cada respiración tranquila, hay menos tensión que sostener
+
+      y más comodidad para descansar.'
+  hplus.shared.relaxation.hips-thighs:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Ocho.
+
+      Lleva la atención a las caderas y los muslos.
+
+      Deja que los músculos de esa zona suelten todo esfuerzo innecesario.
+
+      Permite que ambas piernas descansen cómodamente,
+
+      cada una en su posición natural.
+
+      Siente cómo su peso se asienta en el apoyo que tienen debajo.
+
+      Puedes dejarlas ahí, relajadas y tranquilas,
+
+      mientras tu atención sigue bajando por el cuerpo.'
+  hplus.shared.relaxation.lower-legs-feet:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Nueve.
+
+      Deja que la relajación continúe por las rodillas,
+
+      las pantorrillas y alrededor de los tobillos.
+
+      Afloja los pies y deja que los dedos se relajen.
+
+      Permite que descansen los pequeños músculos de cada pie.
+
+      Desde las caderas hasta la punta de los dedos de los pies,
+
+      la parte inferior de tu cuerpo descansa cómodamente.
+
+      Quédate un momento con esa sensación.'
+  hplus.shared.relaxation.whole-body-awareness:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Diez.
+
+      Ahora descansa con todo el cuerpo relajado.
+
+      Deja que la relajación se profundice, de la cabeza a los pies.
+
+      Tu rostro está relajado. Tus hombros están sueltos.
+
+      Tus brazos, tu espalda y tus piernas descansan con un apoyo cómodo.
+
+      Tu respiración sigue su ritmo natural.
+
+      Tu mente está tranquila, clara y atenta.
+
+
+      Si aparece un pensamiento, deja que pase.
+
+      Vuelve suavemente al sonido de mi voz
+
+      y a la comodidad de tu cuerpo en reposo.
+
+      Deja que la relajación se profundice sin tratar de provocar nada.
+
+      Permanece aquí, con el cuerpo relajado y la mente clara y atenta,
+
+      mientras pasamos a la siguiente parte del ejercicio.'
