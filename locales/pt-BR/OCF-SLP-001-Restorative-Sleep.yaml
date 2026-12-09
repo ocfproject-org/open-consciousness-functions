@@ -1,0 +1,968 @@
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-SLP-001
+title:
+  text: Sono restaurador
+  status: draft
+  version: 1.0.0
+description:
+  text: Sono profundo e restaurador que favorece os processos naturais de cura, reparo,
+    renovação e regeneração do corpo.
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-slp-001.lifecycle.scopes.capability.description:
+    text: A capacidade aprendida de orientar o eu integral para a recuperação durante
+      o sono permanece disponível quando você decide usá-la.
+    status: draft
+  functions.ocf-slp-001.lifecycle.scopes.application.description:
+    text: Cada período de sono escolhido é uma aplicação temporária da habilidade
+      aprendida e duradoura.
+    status: draft
+activation:
+  command_id: OCF-CMD-SLP-001-PRIMARY
+  display_cue:
+    text: Ative o sono restaurador
+    status: draft
+  spoken_cue:
+    text: Ative o sono restaurador
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando principal de ativação
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este é o comando principal da função.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use somente quando decidir ativar a função descrita.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-CLOSE-NATURAL
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-slp-001.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: optional-restoration-target
+    operation: select-target-area
+    instruction:
+      text: Deixe a intenção abranger todo o corpo. Se quiser, inclua uma região específica
+        que deseja restaurar.
+      status: draft
+      version: 1.0.0
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: Feche os olhos.
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inspire profundamente.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Segure o ar sem forçar.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Com o ar ainda preso, diga o comando mentalmente.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Depois, solte o ar devagar pela boca.
+      status: draft
+      version: 1.0.0
+  - id: breathe-normally
+    operation: breathe-normally
+    instruction:
+      text: Continue respirando naturalmente.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-SLP-001-LEGACY-01
+  display_cue:
+    text: PLUS-HEAL, HEAL
+    status: draft
+  label:
+    text: Frase antiga de compatibilidade
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: É uma frase de compatibilidade, não um novo comando canônico.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: O registro mantém a frase por compatibilidade. Isso não comprova sua autenticidade
+      histórica.
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      source: legacy-command
+      command_id: OCF-CMD-SLP-001-LEGACY-01
+    availability: historical-lookup
+    documentation:
+      visible: false
+      order: 101
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: sono
+  status: draft
+  semantic_id: sleep
+- text: descanso
+  status: draft
+  semantic_id: rest
+- text: renovação
+  status: draft
+  semantic_id: renewal
+common_uses:
+- text: Estabelecer uma intenção de descanso restaurador antes de dormir.
+  status: draft
+- text: Refletir sobre a sensação de renovação sem supor que as imagens durante o
+    sono tratem doenças ou substituam cuidados.
+  status: draft
+- semantic_id: bedtime-rest
+  text: Antes de uma noite comum de sono, use Sono restaurador para definir uma intenção
+    de descanso e recuperação.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-LAB89'
+- semantic_id: after-demanding-day
+  text: Depois de um dia exigente, explore Ajuste geral do corpo e depois Sono restaurador
+    como dois exercícios de autocuidado separados.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-ODYS3'
+- semantic_id: recovery-mindset
+  text: Na hora de dormir, deixe as tarefas do dia de lado e volte a atenção para
+    o descanso restaurador, sem exigir que o sono tenha um resultado específico.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: comfort-oriented-evening
+  text: Se houver um desconforto noturno leve e conhecido, compare Conforto físico
+    e Sono restaurador como práticas separadas, sem ignorar os sintomas.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-PAIN'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração estrutural, sem mudanças na narração nem nos comandos.
+entries:
+  hplus.function.ocf-slp-001.opener:
+    status: draft
+    version: 1.2.0
+    text: Este exercício de OCF vai ensinar você a orientar seu eu integral para a
+      recuperação profunda, a cura, o reparo e a regeneração ao longo do sono natural.
+  hplus.function.ocf-slp-001.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-SLP-001
+      allowed:
+      - cue.primary
+    text: 'A partir de agora, sempre que se preparar para dormir, você pode orientar
+      seu eu integral para a cura profunda, a recuperação e a regeneração durante
+      o descanso.
+
+
+      Deixe essa intenção abranger todo o corpo e todo o seu ser. Se houver uma região
+      específica que queira restaurar, inclua-a na intenção.
+
+
+      Quando se sentir à vontade, apenas feche os olhos.
+
+
+      Inspire profundamente e segure o ar sem forçar.
+
+
+      Com o ar ainda preso, diga mentalmente:
+
+      “{{ cue.primary }}”.
+
+
+      Depois, solte o ar devagar pela boca e continue respirando naturalmente.
+
+
+      Deixe-se levar com facilidade a um sono profundo, tranquilo e natural.
+
+
+      Enquanto sua mente consciente descansa, deixe sua mente subconsciente, seu eu
+      superior e seu corpo físico agirem em conjunto, direcionando seus recursos naturais
+      à cura, ao reparo, à renovação e à regeneração.
+
+
+      Deixe os processos naturais de manutenção e recuperação do corpo agirem em harmonia,
+      favorecendo o equilíbrio, a recuperação e a renovação da vitalidade em todo
+      o seu ser.
+
+
+      As regiões afetadas pelo cansaço, pela tensão ou pelo desequilíbrio recebem
+      o cuidado e a atenção de que precisam para se recuperar naturalmente.
+
+
+      Esse padrão restaurador continua por si só ao longo do sono, sem precisar de
+      orientação, observação ou esforço consciente.
+
+
+      Ao terminar de dormir, acorde naturalmente, com uma sensação profunda de descanso
+      e renovação, com energia, clareza e força renovadas.
+
+
+      Sua capacidade de recorrer a esse padrão de sono restaurador permanece disponível
+      para quando você decidir usá-la. A cada uso, fica mais fácil e familiar entrar
+      no sono restaurador e orientar seu eu integral para a renovação.'
+  hplus.function.ocf-slp-001.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-SLP-001
+      allowed:
+      - cue.primary
+    text: 'Lembre-se: sempre que quiser orientar seu eu integral para a cura, a recuperação
+      e a regeneração durante o sono, apenas feche os olhos.
+
+
+      Inspire profundamente e segure o ar sem forçar.
+
+
+      Diga mentalmente:
+
+      “{{ cue.primary }}”.
+
+
+      Depois, solte o ar devagar pela boca e continue descansando naturalmente.
+
+
+      Assim termina seu exercício Sono restaurador de OCF.'
+slug: restorative-sleep
+classification:
+  primary_domain: sleep
+  secondary_domains:
+  - body
+category_labels:
+  sleep:
+    text: sono
+    status: draft
+  body:
+    text: corpo
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-slp-001.lifecycle.scopes.capability.description
+    application:
+      persistence: temporary
+      activation: manual
+      description_key: functions.ocf-slp-001.lifecycle.scopes.application.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: health
+  medical_relevance: true
+  notes:
+  - Prática de bem-estar autodirigida. Não substitui avaliação nem tratamento médico
+    profissional. Não há garantia de efeitos.
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-slp-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-slp-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-slp-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-SLP-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RENAME TITLE/CUE — UPDATE TEACHING
+    recommended_title: Restorative Sleep
+    recommended_primary_cue: PLUS-RESTORATIVE SLEEP
+    prior_review_note: Approve paired title/cue, scope clarification and explicit
+      body/reinforcement/closer association plan; approve controls together. No narration
+      replacement text selected.
+    contextual_review: Select restoration intention, deep inhale/gentle hold/cue/slow
+      mouth candle-like exhale. Total-self healing/restoration/regeneration during
+      natural sleep; lasting availability is not perpetual active application.
+    pair_reason: A sleep qualifier makes restoration more distinctive. Retain body-restoration/healing
+      intent as an intended goal if selected; do not reflexively replace it with generic
+      relaxation or imply an established result.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation;
+      a concise verb, outcome or contextual mode can reinforce an umbrella title without
+      copying it. A sleep qualifier makes restoration more distinctive. Retain body-restoration/healing
+      intent as an intended goal if selected; do not reflexively replace it with generic
+      relaxation or imply an established result.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer
+      approval
+    documentary_intent: Sleep with claimed body restoration/healing/regeneration.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved
+        active changes; generated references are current metadata, not proof of taught
+        speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit
+        mappings and every composed nonspoken marker; preserve originals. No recording
+        relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-SLP-001-LEGACY-01
+    command_status: proposed
+    commands:
+    - PLUS-HEAL, HEAL
+    name: RESTORATIVE SLEEP
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Restorative Sleep
+  compatibility:
+    legacy_commands:
+    - PLUS-HEAL, HEAL
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded
+      primary wording is historical lookup. Existing controls remain unchanged.
+    state: historical-lookup
+  historical_lookup:
+  - text: PLUS-RESTORE
+    kind: former-primary
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-SLP-001-PRIMARY
+  - text: Plus Heal Heal
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-SLP-001-PRIMARY
+  status:
+    evidence: community-hypothesis
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral
+      result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-slp-001.title
+    short_description_key: functions.ocf-slp-001.short-description
+    purpose_key: functions.ocf-slp-001.purpose
+  commands:
+  - id: OCF-CMD-SLP-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-slp-001-primary.label
+      usage_key: commands.ocf-cmd-slp-001-primary.usage
+      purpose_key: functions.ocf-slp-001.purpose
+      explanation_key: commands.ocf-cmd-slp-001-primary.explanation
+      display_cue_key: commands.ocf-cmd-slp-001-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-slp-001-primary.spoken-cue
+  - id: OCF-CMD-SLP-001-LEGACY-01
+    localization:
+      label_key: commands.ocf-cmd-slp-001-legacy-01.label
+      usage_key: commands.ocf-cmd-slp-001-legacy-01.usage
+      purpose_key: functions.ocf-slp-001.purpose
+      explanation_key: commands.ocf-cmd-slp-001-legacy-01.explanation
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical
+      lookup. Preserve procedures, controls, semantics, provenance and separately
+      flagged metadata questions. Later user instruction releases the draft-pilot
+      freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation
+      at the user's request. Options and Nutricia kept unchanged; Comfort and Regenerate
+      already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-slp-001.closer
+    - hplus.function.ocf-slp-001.function-body
+    review_note: Change display cue to PLUS-RESTORATIVE SLEEP. Replace one body mention
+      and one closer mention from Plus Heal Heal to Plus Restorative Sleep. Preserve
+      title, restoration suggestions, chosen intention, overall balance and inhale/hold/cue/candle-like
+      exhale. Retain superseded cue wording as historical lookup; introduce no mode
+      or release. Preserve restoration during the selected sleep period and lasting
+      availability of the ability. Frozen Sleep Easy pilot resources remain untouched.
+    approval_response: '1'
+    review_position: 9
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:opener
+      kind: structural-inference
+      line_candidates:
+      - 3
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: main
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:main
+      kind: structural-inference
+      line_candidates:
+      - 33
+      - 43
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: closer
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:closer
+      kind: structural-inference
+      line_candidates:
+      - 57
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: preparation
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 8
+      - 12
+      - 58
+      - 61
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: command_association
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:command_association
+      kind: structural-inference
+      line_candidates:
+      - 35
+      - 45
+      - 55
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: future_use
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:future_use
+      kind: structural-inference
+      line_candidates:
+      - 41
+      - 51
+      - 56
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: return
+      confidence: low
+      id: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411:return
+      kind: structural-inference
+      line_candidates:
+      - 63
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: purpose
+      confidence: medium
+      id: review:OCF-SLP-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: opener
+      confidence: medium
+      id: review:OCF-SLP-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 28
+      - 33
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: main
+      confidence: medium
+      id: review:OCF-SLP-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 52
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: association
+      confidence: medium
+      id: review:OCF-SLP-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 42
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-SLP-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 57
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: future_use
+      confidence: medium
+      id: review:OCF-SLP-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 57
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-SLP-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 250
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: closer
+      confidence: medium
+      id: review:OCF-SLP-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 53
+      - 61
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-SLP-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 62
+      - 250
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-SLP-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 79
+      - 250
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-SLP-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 33
+      - 52
+      scope: document
+      source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match
+      does not establish absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+      path: +Transcripts From available tapes/Restorative Sleep/Restorative Sleep.lrc
+      related_sha256:
+      - 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+      - 87159852728cc959461f68b48bfe248023a9426dda2693c967cf20790a06b25b
+      sha256: 85c661baeb865f229d8c5ad1bdda074253652573fba23b6a900c94f285606701
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Restorative Sleep/Restorative Sleep.ocr.pdf
+      related_sha256: []
+      sha256: 53eda45365d92bb4cb5adb600c860503c32ee71e590b59a7848d48ea6ce00924
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+      path: +Transcripts From available tapes/Restorative Sleep/Restorative Sleep.srt
+      related_sha256:
+      - 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+      - 85c661baeb865f229d8c5ad1bdda074253652573fba23b6a900c94f285606701
+      sha256: 87159852728cc959461f68b48bfe248023a9426dda2693c967cf20790a06b25b
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+      path: +Transcripts From available tapes/Restorative Sleep/Restorative Sleep.txt
+      related_sha256:
+      - 85c661baeb865f229d8c5ad1bdda074253652573fba23b6a900c94f285606701
+      - 87159852728cc959461f68b48bfe248023a9426dda2693c967cf20790a06b25b
+      sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Restorative Sleep/folder.jpg
+      related_sha256: []
+      sha256: 7c770cc9c1ea5ec8042ac3eeed6dc6d2cb7fb3dbf91fb7273c2e6eabb4601ae3
+  specifications:
+    analysis_review:
+      claim_categories:
+      - guaranteed-sleep-entry
+      - physiological-healing-regeneration
+      - guaranteed-refreshed-waking
+      family: sleep-restoration-claims
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 42
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: supported
+          summary: Deliberate legacy cue paired with selected goal and breathing;
+            canonical variants/aliases are separate identity metadata, not silently
+            changed source speech.
+        closer:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 61
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 53
+          status: supported
+          summary: Future-use reinforcement and learning-context closure to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 250
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 62
+          status: supported
+          summary: Sleep-to-twenty shell present; repeated ASR numbers do not establish
+            reinforcement or measured timing.
+        conversion:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 52
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: inferred
+          summary: Preserve deliberate agency/selection where useful, but guaranteed
+            outcomes, breath holding and automatic whole-system learning need review.
+            Reframing a physical/metaphysical goal is a material choice, not assumed
+            equivalence.
+        future_use:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 57
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: supported
+          summary: Sleep activation with claimed overnight restoration and refreshed
+            waking; no user-specified waking interval established.
+        handoff:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 250
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 79
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Final waking ending is absent after repetitive twenties; don't infer intended
+            session termination from function title. Canonical RESTORE differs from
+            source cue.
+        identity:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 42
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 52
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: supported
+          summary: choose-sleep-restoration-goal; inhale-and-hold; issue-legacy-heal-heal-cue;
+            exhale; enter-sleep
+        opener:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 33
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 28
+          status: supported
+          summary: Orient to the function and establish receptive learning context
+            before the target instruction.
+        preparation:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 27
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 3
+          status: supported
+          summary: Supported uninterrupted relaxation, temporary repository setting-aside
+            and counted ten-state entry where described.
+        provenance:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 250
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations
+            are not independent corroboration. Source accuracy/authentication remains
+            unresolved. Final waking ending is absent after repetitive twenties; don't
+            infer intended session termination from function title. Canonical RESTORE
+            differs from source cue.
+        purpose:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 2
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 1
+          status: supported
+          summary: Sleep with claimed body restoration/healing/regeneration.
+        rehearsal:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 57
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Final waking ending is absent after repetitive twenties; don't infer intended
+            session termination from function title. Canonical RESTORE differs from
+            source cue.
+        safety_claims:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 52
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 33
+          status: supported
+          summary: guaranteed-sleep-entry; physiological-healing-regeneration; guaranteed-refreshed-waking.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 33
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 28
+          status: supported
+          summary: Reference learning shell uses ten preparation, eleven opening,
+            ten close and sleep-to-twenty/waking return where preserved; not runtime
+            OCF state requirements.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+            end_line: 250
+            file: +Transcripts From available tapes/Restorative Sleep/Restorative
+              Sleep.txt
+            source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Final waking ending is absent after repetitive twenties; don't infer intended
+            session termination from function title. Canonical RESTORE differs from
+            source cue.
+      source_extent:
+        content_group_sha256: b58bbe16b2153dfda65cb0f401d262dded7e4c8bae428b9758f9651403f4f4c8
+        end_line: 250
+        file: +Transcripts From available tapes/Restorative Sleep/Restorative Sleep.txt
+        source_sha256: 059b990045c92c24597d27bba2795a4c825f5113799809cbba4101428f7d9411
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-SLP-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-SLP-001:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-SLP-001:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-SLP-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-SLP-001:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-SLP-001:main
+        operations:
+        - choose-sleep-restoration-goal
+        - inhale-and-hold
+        - issue-legacy-heal-heal-cue
+        - exhale
+        - enter-sleep
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-SLP-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-SLP-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-SLP-001:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-SLP-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-SLP-001:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Final waking ending is absent after repetitive twenties; don't infer intended
+      session termination from function title. Canonical RESTORE differs from source
+      cue.
+    - Preserve deliberate agency/selection where useful, but guaranteed outcomes,
+      breath holding and automatic whole-system learning need review. Reframing a
+      physical/metaphysical goal is a material choice, not assumed equivalence.
+    states:
+      preferred: []
+      required: []
+      status: unknown
