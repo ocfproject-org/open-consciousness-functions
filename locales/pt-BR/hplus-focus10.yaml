@@ -1,0 +1,26 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.focus10.learn:
+    status: draft
+    version: 1.0.0
+    text: Passe agora ao décimo estado de relaxamento total enquanto eu guio você.
+  hplus.shared.focus10.count:
+    status: draft
+    version: 1.0.0
+    variables:
+    - count
+    text: '{count}'
+  hplus.shared.focus10.enter:
+    status: draft
+    version: 1.0.0
+    text: Dez
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 1.0.0
+    text: Relaxe com calma e serenidade no décimo estado.
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 1.0.0
+    text: Relaxe e sinta calma e serenidade no estado Dez.

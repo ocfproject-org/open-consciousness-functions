@@ -1,0 +1,35 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: Você se lembrará do que aprendeu e poderá usar esta função quando quiser,
+      a partir de agora. Você agirá com todo o seu ser quando der conscientemente,
+      em vigília, o sinal de ação que acabou de aprender. Quanto mais usar o sinal
+      e a função, mais natural e fácil será usá-los.
+  hplus.shared.focus11.close:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+      - instruction
+      - instruction
+    text: Você vai fechar agora seu canal de acesso enquanto eu guio você. Dez. Dez.
+      Você está voltando ao estado Dez de relaxamento total enquanto o sinal de acesso
+      desaparece. Dez. O sinal de acesso enfraquece cada vez mais. Dez. O sinal termina.
+      O canal de acesso está fechado e ficará assim até o próximo exercício de aprendizagem
+      de uma função.

@@ -1,0 +1,25 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 1.0.0
+    text: Você vai abrir agora seu canal de acesso enquanto eu guio você.
+  hplus.shared.focus11.open:
+    status: draft
+    version: 1.0.0
+    text: Onze
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Todo o seu ser, desde a mente consciente em vigília até cada parte viva
+      de você, está aberto para compreender e pôr em prática a instrução que está
+      prestes a receber. Deixe que ela se torne conhecimento de todo o seu organismo.
+
+
+      Esta é a instrução para todo o seu ser.'
