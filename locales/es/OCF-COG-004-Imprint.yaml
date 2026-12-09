@@ -1,0 +1,1018 @@
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-COG-004
+title:
+  text: Grabar en la memoria
+  status: draft
+  version: 1.0.0
+description:
+  text: Registra y conserva información y experiencias para recordarlas con claridad y
+    fiabilidad.
+  status: draft
+  version: 1.0.2
+metadata_entries:
+  functions.ocf-cog-004.lifecycle.scopes.capability.description:
+    text: La capacidad aprendida de grabar información en la memoria sigue disponible.
+    status: draft
+  functions.ocf-cog-004.lifecycle.scopes.baseline.description:
+    text: Lo que grabas deliberadamente se conserva. El almacenamiento es distinto de un
+      acto concreto de recuperación.
+    status: draft
+  functions.ocf-cog-004.lifecycle.scopes.application.description:
+    text: Un solo acto deliberado de registro o recuperación; ninguno sigue ejecutándose
+      de manera continua.
+    status: draft
+activation:
+  command_id: OCF-CMD-COG-004-PRIMARY
+  display_cue:
+    text: ACTIVA EL REGISTRO EN LA MEMORIA
+    status: draft
+  spoken_cue:
+    text: Activa el registro en la memoria
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando principal de activación
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este es el comando principal de la función.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Úsalo solo cuando decidas activar la función descrita.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-IMPRINT
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-cog-004.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: memory
+    operation: select-memory
+    instruction:
+      text: Elige la información o la experiencia que quieras recordar.
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inhala.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Retén el aire.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Piensa o di el comando.
+      status: draft
+      version: 1.0.0
+  - id: focus-memory
+    operation: focus-target
+    instruction:
+      text: Centra la atención en lo que has elegido.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Exhala.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-COG-004-RECALL
+  display_cue:
+    text: ACTIVA LA RECUPERACIÓN DE LO GRABADO
+    status: draft
+  spoken_cue:
+    text: Activa la recuperación de lo grabado
+    status: draft
+  label:
+    text: Comando de recuperación
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este comando recupera información elegida o grabada en la memoria.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Úsalo para recuperar información o una experiencia que hayas elegido o grabado
+      en la memoria con esta función.
+    status: draft
+    version: 1.0.0
+  role: retrieval
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-COG-004-RECALL
+    documentation:
+      visible: true
+      order: 11
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-THINK-COMMAND
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-cog-004.function-body
+      before_steps: []
+    relationships:
+      retrieves:
+      - OCF-CMD-COG-004-PRIMARY
+  procedure_steps:
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Piensa o di el comando.
+      status: draft
+      version: 1.0.0
+- command_id: OCF-CMD-COG-004-LEGACY-01
+  display_cue:
+    text: PLUS-IMPRINT, IMPRINT
+  label:
+    text: Frase histórica de compatibilidad
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Esta frase se conserva por compatibilidad; no es un nuevo comando canónico.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: El registro conserva esta frase por compatibilidad; no implica que se haya comprobado
+      su autenticidad histórica.
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      source: legacy-command
+      command_id: OCF-CMD-COG-004-LEGACY-01
+    availability: historical-lookup
+    documentation:
+      visible: false
+      order: 101
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: memoria
+  status: draft
+  semantic_id: memory
+- text: aprendizaje
+  status: draft
+  semantic_id: learning
+- text: atención
+  status: draft
+  semantic_id: attention
+common_uses:
+- text: Prestar atención deliberada a algo que quieres recordar.
+  status: draft
+- text: Comparar el registro de información con la recuperación, que se describe por separado,
+    sin dar por hecho que la memoria sea infalible.
+  status: draft
+- semantic_id: encode-study-material
+  text: Después de estudiar un concepto clave, elígelo expresamente para grabarlo en la
+    memoria y vuelve más tarde para comprobar si lo recuerdas.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-ODYS1'
+- semantic_id: remember-command
+  text: Usa Grabar en la memoria para recordar cuándo usar otra función aprendida. En 1989,
+    una persona contó que lo hizo con Nutricia.
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-LAB89'
+- semantic_id: meaningful-experience
+  text: Después de una experiencia importante, elige algunos detalles concretos que quieras
+    recordar. Más tarde, compara tus recuerdos con tus notas.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: new-vocabulary
+  text: Al estudiar otro idioma, usa Grabar en la memoria con un grupo pequeño de palabras
+    y comprueba cuánto recuerdas en una práctica posterior.
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: pairs-with-recall
+  text: Después de grabar deliberadamente una información en la memoria, usa Recordar más
+    adelante para practicar su recuperación.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WISH90'
+relationships:
+  related_functions:
+  - function_id: OCF-COG-006
+    description_key: relationships.rel-cog004-cog006.description
+    description:
+      text: Compara guardar y conservar información de forma deliberada con elegir después
+        qué material aprendido quieres recuperar. El comando de recuperación de Grabar
+        en la memoria no es la misma función que Recordar.
+      status: draft
+      version: 1.0.0
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migración de la estructura; se conservaron la narración y los comandos.
+entries:
+  hplus.function.ocf-cog-004.opener:
+    status: draft
+    version: 1.2.0
+    text: Este ejercicio de OCF te enseñará a guardar y conservar información, conocimientos
+      y experiencias en la memoria para recordarlos más adelante.
+  hplus.function.ocf-cog-004.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-COG-004
+      allowed:
+      - cue.id.OCF-CMD-COG-004-RECALL
+      - cue.primary
+    text: |-
+      A partir de ahora, tienes la capacidad de registrar, guardar y recordar información y experiencias de manera consciente cuando quieras.
+
+      Tu mente consciente, tu mente subconsciente y la totalidad de tu ser colaboran para fortalecer tu capacidad de recordar.
+
+      Cuando quieras conservar información o una experiencia, dirige tu atención a lo que quieres recordar.
+
+      Inhala profundamente y retén el aire con suavidad.
+
+      Mientras retienes el aire, di en silencio para ti:
+      «{{ cue.primary }}».
+
+      Mantén la atención en la información o experiencia que elegiste.
+
+      Luego exhala lentamente por la boca.
+
+      Tu mente recibe y organiza la información elegida, la conecta con lo que ya sabes y la guarda en la memoria a largo plazo.
+
+      Los detalles importantes de lo que elegiste grabar en la memoria se conservan.
+
+      Los procesos naturales de tu memoria siguen consolidando y organizando esa información, ya sea que estés en vigilia, en reposo o durante el sueño.
+
+      Cuando quieras recuperar algo que grabaste en la memoria, piensa en lo que quieres recordar.
+
+      Di en silencio para ti:
+      «{{ cue.id.OCF-CMD-COG-004-RECALL }}».
+
+      La información elegida llega a tu conciencia y te permite recordar sus detalles y su significado.
+
+      Tu capacidad de grabar y recuperar información de manera consciente queda disponible de forma permanente.
+
+      Cada vez que usas «{{ cue.primary }}», guardar y conservar información se vuelve más fácil y natural.
+  hplus.function.ocf-cog-004.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-COG-004
+      allowed:
+      - cue.primary
+    text: |-
+      Recuerda: cuando quieras conservar información o una experiencia, dirige tu atención a lo que quieres recordar.
+
+      Inhala profundamente y retén el aire con suavidad.
+
+      Di en silencio para ti:
+      «{{ cue.primary }}».
+
+      Mantén la atención en la información que elegiste y luego exhala lentamente por la boca.
+
+      Para recuperar información que grabaste en la memoria, piensa en lo que quieres recordar y di en silencio:
+      «Activa la recuperación de lo grabado».
+
+      Así concluye tu ejercicio de Grabar en la memoria de OCF.
+slug: imprint
+classification:
+  primary_domain: cognition
+  secondary_domains: []
+category_labels:
+  cognition:
+    text: cognición
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-cog-004.lifecycle.scopes.capability.description
+    baseline:
+      persistence: permanent
+      description_key: functions.ocf-cog-004.lifecycle.scopes.baseline.description
+      activation: automatic
+    application:
+      persistence: temporary
+      description_key: functions.ocf-cog-004.lifecycle.scopes.application.description
+      activation: manual
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-cog-004.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-cog-004.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-cog-004.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: approved
+  proposals:
+  - id: OCF-TITLE-CUE-COG-004
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP CUE — ALIGN TITLE OR NARRATION
+    recommended_title: Imprint
+    recommended_primary_cue: PLUS-IMPRINT
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: 'Selected information/experience encoding: inhale/hold/complete
+      repeated cue/focus target/exhale. Plus Recall retrieves imprinted material. Registry
+      suggestion/intention rehearsal understates actual memory encoding/consolidation;
+      the shorter Imprint is not independently taught.'
+    pair_reason: IMPRINT clearly identifies deliberate encoding. The separate PLUS-RECALL
+      retrieval record is functional reuse, not a duplicate activation to delete.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation;
+      a concise verb, outcome or contextual mode can reinforce an umbrella title without
+      copying it. IMPRINT clearly identifies deliberate encoding. The separate PLUS-RECALL
+      retrieval record is functional reuse, not a duplicate activation to delete.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer
+      approval
+    documentary_intent: Deliberately encode selected experience/information and later retrieve
+      it using a separate recall cue.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active
+        changes; generated references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings
+        and every composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-COG-004-LEGACY-01
+    - OCF-CMD-COG-004-RECALL
+    command_status: unchanged
+    commands:
+    - PLUS-IMPRINT, IMPRINT
+    - PLUS-RECALL
+    name: IMPRINT
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Imprint
+  compatibility:
+    state: historical-lookup
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded primary
+      wording is historical lookup. Existing controls remain unchanged.
+  historical_lookup:
+  - text: Plus Imprint Imprint
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-COG-004-PRIMARY
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result
+      is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-cog-004.title
+    short_description_key: functions.ocf-cog-004.short-description
+    purpose_key: functions.ocf-cog-004.purpose
+  commands:
+  - id: OCF-CMD-COG-004-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-cog-004-primary.label
+      usage_key: commands.ocf-cmd-cog-004-primary.usage
+      purpose_key: functions.ocf-cog-004.purpose
+      explanation_key: commands.ocf-cmd-cog-004-primary.explanation
+      display_cue_key: commands.ocf-cmd-cog-004-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-cog-004-primary.spoken-cue
+    observed_phrase:
+      text: Plus Imprint
+      narration_key: hplus.function.ocf-cog-004.function-body
+      relationship: canonical-match
+  - id: OCF-CMD-COG-004-RECALL
+    localization:
+      label_key: commands.ocf-cmd-cog-004-recall.label
+      usage_key: commands.ocf-cmd-cog-004-recall.usage
+      purpose_key: functions.ocf-cog-004.purpose
+      explanation_key: commands.ocf-cmd-cog-004-recall.explanation
+  - id: OCF-CMD-COG-004-LEGACY-01
+    localization:
+      label_key: commands.ocf-cmd-cog-004-legacy-01.label
+      usage_key: commands.ocf-cmd-cog-004-legacy-01.usage
+      purpose_key: functions.ocf-cog-004.purpose
+      explanation_key: commands.ocf-cmd-cog-004-legacy-01.explanation
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical
+      lookup. Preserve procedures, controls, semantics, provenance and separately flagged
+      metadata questions. Later user instruction releases the draft-pilot freeze; pilot
+      bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation
+      at the user's request. Options and Nutricia kept unchanged; Comfort and Regenerate
+      already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-cog-004.closer
+    - hplus.function.ocf-cog-004.function-body
+    review_note: Shorten two body mentions and one closer mention from Plus Imprint Imprint
+      to Plus Imprint. Preserve title, breathing/attention sequence and memory suggestions.
+      Keep Plus Recall active and unchanged; retain repeated legacy phrase as historical
+      lookup.
+    approval_response: '1'
+    review_position: 4
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PERSISTENCE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-COG-004:persistence
+    decision_source: Please do
+    status: accepted
+    review_note: 'Imprint: 1'
+    approval_response: approve
+  - id: REL-COG004-COG006
+    kind: approved-relationship
+    source_commit: 0e7ca1199969f41f282b8cff5a5fb0ee459fdb46
+    scope: Optional listener-guide relationship only; no narration, cue, lifecycle or DSP
+      change.
+    decision_source: Explicit owner approval to implement the existing relationship-map
+      suggestions, 2026-11-10.
+    status: accepted
+    approval_response: Draft optional suggestions should all be implemented vs being suggestions
+      in the guides/relationship-map.html
+    review_note: 'Original proposal description retained verbatim. Directional optional
+      relationship; no reciprocal approval inferred. Original evidence: [{"field": "description",
+      "function_id": "OCF-COG-004", "sha256": "098e88038844417a6241fc8ae022de3ada9529b0e189e64b2d68691b6c607c92"},
+      {"field": "description", "function_id": "OCF-COG-006", "sha256": "f1121b371e1d9c5a81ad6fd3197fb75a81f5d4ae79f40daf939066db0d4e0c01"}]'
+    relationship_id: REL-COG004-COG006
+    related_function_id: OCF-COG-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:opener
+      kind: structural-inference
+      line_candidates:
+      - 1
+      - 3
+      - 63
+      - 145
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: main
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:main
+      kind: structural-inference
+      line_candidates:
+      - 31
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: closer
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:closer
+      kind: structural-inference
+      line_candidates:
+      - 55
+      - 145
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: preparation
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 8
+      - 11
+      - 13
+      - 58
+      - 64
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: command_association
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:command_association
+      kind: structural-inference
+      line_candidates:
+      - 33
+      - 40
+      - 43
+      - 50
+      - 53
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: future_use
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:future_use
+      kind: structural-inference
+      line_candidates:
+      - 41
+      - 51
+      - 54
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: return
+      confidence: low
+      id: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9:return
+      kind: structural-inference
+      line_candidates:
+      - 66
+      - 133
+      - 143
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: purpose
+      confidence: medium
+      id: review:OCF-COG-004:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: opener
+      confidence: medium
+      id: review:OCF-COG-004:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 26
+      - 31
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: main
+      confidence: medium
+      id: review:OCF-COG-004:main
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 51
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: association
+      confidence: medium
+      id: review:OCF-COG-004:association
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 40
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-COG-004:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 51
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: future_use
+      confidence: medium
+      id: review:OCF-COG-004:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 39
+      - 54
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: suspend_cancel_reset
+      confidence: medium
+      id: review:OCF-COG-004:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 36
+      - 40
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: closer
+      confidence: medium
+      id: review:OCF-COG-004:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 52
+      - 64
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-COG-004:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 65
+      - 119
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: handoff
+      confidence: medium
+      id: review:OCF-COG-004:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 120
+      - 145
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-COG-004:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 28
+      - 51
+      scope: document
+      source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does
+      not establish absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+      path: +Transcripts From available tapes/Imprint/Imprint.lrc
+      related_sha256:
+      - 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+      - ab8de4e160d2ac2c511e5f486fc1097a873e94fd9a9f8908aef1edb90684852d
+      sha256: 97133fe82cd64df199750e2b7331d468b02dcff2c7e740a4dbc27ad80fbd899f
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Imprint/Imprint.ocr.pdf
+      related_sha256: []
+      sha256: 7e82dd7172c41ccb219970dd598486825868b590b22a3cd926301856b60d05d8
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+      path: +Transcripts From available tapes/Imprint/Imprint.srt
+      related_sha256:
+      - 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+      - 97133fe82cd64df199750e2b7331d468b02dcff2c7e740a4dbc27ad80fbd899f
+      sha256: ab8de4e160d2ac2c511e5f486fc1097a873e94fd9a9f8908aef1edb90684852d
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+      path: +Transcripts From available tapes/Imprint/Imprint.txt
+      related_sha256:
+      - 97133fe82cd64df199750e2b7331d468b02dcff2c7e740a4dbc27ad80fbd899f
+      - ab8de4e160d2ac2c511e5f486fc1097a873e94fd9a9f8908aef1edb90684852d
+      sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Imprint/folder.jpg
+      related_sha256: []
+      sha256: 9d96aacfaf9283e0df265fe2919a8449ebe4fd3257456043dc8b446841989500
+  specifications:
+    analysis_review:
+      claim_categories:
+      - guaranteed-detailed-sensory-encoding
+      - indefinite-retention
+      - immediate-perfect-retrieval
+      - automatic-whole-system-learning
+      family: cognitive-encoding-retrieval
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 40
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 32
+          status: supported
+          summary: Imprint cue is paired with attention/encoding; recall cue retrieves
+            the selected sensory record. Legacy repeated imprint command differs from the
+            canonical shortened metadata.
+        closer:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 64
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 52
+          status: supported
+          summary: Reinforce remembered use, close learning context to ten, sleep interval
+            and waking return; final encoding reminder.
+        consolidation:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 119
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 65
+          status: supported
+          summary: Sleep-to-twenty interval described; repeated ASR twenties are not intelligible
+            reinforcement evidence.
+        conversion:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 51
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 32
+          status: inferred
+          summary: Preserve selection/attention/recall linkage; guarantees and implied
+            anatomical storage cannot be accepted as mechanisms. Do not invent an erase
+            command.
+        future_use:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 54
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 39
+          status: supported
+          summary: Encode a chosen target on demand; invoke recall for the whole retained
+            record or selected parts.
+        handoff:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 145
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 120
+          status: supported
+          summary: Waking countdown/eyes open and final reminder.
+        identity:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 40
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 32
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 51
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 32
+          status: supported
+          summary: select-information-or-experience; inhale-and-hold; internally-issue-imprint-cue;
+            focus-attention-on-target; exhale; later-issue-recall-cue
+        opener:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 31
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 26
+          status: supported
+          summary: Introduce memory placement and receptivity before target attention/cue
+            association.
+        preparation:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 25
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 3
+          status: supported
+          summary: Supported uninterrupted relaxation, temporary setting-aside and counted
+            ten-state entry.
+        provenance:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 145
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations
+            are not independent corroboration. Source accuracy/authentication remains unresolved.
+            Source precision/retention claims and legacy versus canonical command shortening
+            require review; no confirmed automatic subconscious process.
+        purpose:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 2
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 1
+          status: supported
+          summary: Deliberately encode selected experience/information and later retrieve
+            it using a separate recall cue.
+        rehearsal:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 51
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 32
+          status: not-present
+          summary: Two instruction presentations; no distinct explicit encoding-and-retrieval
+            listener trial is established.
+        safety_claims:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 51
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 28
+          status: supported
+          summary: guaranteed-detailed-sensory-encoding; indefinite-retention; immediate-perfect-retrieval;
+            automatic-whole-system-learning. Claims are classified as source assertions,
+            not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 31
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 26
+          status: supported
+          summary: Eleven learning context, ten-state close, sleep-to-twenty interval,
+            waking return.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+            end_line: 40
+            file: +Transcripts From available tapes/Imprint/Imprint.txt
+            source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+            start_line: 36
+          status: supported
+          summary: Retention is said to persist until directed otherwise, but no specific
+            erase/reset command is supplied.
+      source_extent:
+        content_group_sha256: 9ff0aa8cb788e9ed3c9a1f65710ec2756dda5fd7035ff6554908b781146d6421
+        end_line: 145
+        file: +Transcripts From available tapes/Imprint/Imprint.txt
+        source_sha256: 679b468816d71bae4c02ec9a4192f074472735a466aecf1fcab0fbde8e9266e9
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-COG-004:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-COG-004:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-COG-004:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-COG-004:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-COG-004:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-COG-004:main
+        operations:
+        - select-information-or-experience
+        - inhale-and-hold
+        - internally-issue-imprint-cue
+        - focus-attention-on-target
+        - exhale
+        - later-issue-recall-cue
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-COG-004:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-COG-004:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-COG-004:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-COG-004:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-COG-004:suspend_cancel_reset
+        operations:
+        - documented-suspend-cancel-reset
+        status: inferred
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Source precision/retention claims and legacy versus canonical command shortening
+      require review; no confirmed automatic subconscious process.
+    - Preserve selection/attention/recall linkage; guarantees and implied anatomical storage
+      cannot be accepted as mechanisms. Do not invent an erase command.
+    states:
+      preferred: []
+      required: []
+      status: unknown
