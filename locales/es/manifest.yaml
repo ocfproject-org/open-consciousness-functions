@@ -25,6 +25,9 @@ resources:
   - file: "functions.yaml"
     domain: "narration"
     description: "Illustrative Spanish function templates (test fixture)."
+  - file: "OCF-FND-001-Access-to-Energy.yaml"
+    domain: "function"
+    description: "Unreviewed Spanish Access to Energy guide and script; no translated audio."
   - file: "OCF-BOD-010-Nutricia.yaml"
     domain: "function"
     description: "Unreviewed Nutricia preview text and script; no translated audio."
@@ -43,9 +46,12 @@ resources:
   - file: "OCF-FND-006-Release.yaml"
     domain: "function"
     description: "Unreviewed Spanish guide and function script; no translated audio."
-  - file: "OCF-FND-001-Access-to-Energy.yaml"
+  - file: "OCF-EMO-001-Let-Go.yaml"
     domain: "function"
-    description: "Unreviewed Spanish Access to Energy guide and script; no translated audio."
+    description: "Unreviewed Spanish Let Go guide and script; no translated audio."
+  - file: "OCF-EMO-002-Offload.yaml"
+    domain: "function"
+    description: "Unreviewed Spanish Offload guide and script; no translated audio."
 notes: |
   TEST FIXTURE. Coverage is intentionally partial: `focus.eleven.hold`,
   `focus.eleven.release`, and `function.release.command` are absent so the

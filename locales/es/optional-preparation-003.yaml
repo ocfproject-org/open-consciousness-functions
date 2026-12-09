@@ -1,0 +1,73 @@
+# Provisional Spanish text; not registered for strict narration.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.optional.resonant-tuning.v3.begin:
+    status: draft
+    version: 1.0.0
+    text: 'Deja que tu respiración encuentre un ritmo cómodo.
+
+
+      Afloja la mandíbula y deja que los hombros descansen.
+
+
+      Toma aire con suavidad.
+
+
+      Al soltarlo, deja que surja un zumbido suave.
+
+
+      Elige un tono que te salga con facilidad y mantenlo solo durante la parte de la exhalación que te
+      resulte cómoda.
+
+
+      Deja que la siguiente respiración llegue de forma natural.
+
+
+      Quizá notes una vibración suave en los labios, la garganta o el pecho. Deja que tu atención repose
+      en la respiración y el sonido.
+
+
+      Si lo prefieres, respira en silencio y escucha.
+
+
+      Continúa a tu propio ritmo. Te avisaré cuando sea hora de terminar.
+
+
+      Empieza ahora.'
+  hplus.optional.resonant-tuning.v3.complete:
+    status: draft
+    version: 1.0.0
+    text: 'Deja que el zumbido termine de forma natural.
+
+
+      Vuelve a respirar con normalidad y en silencio.
+
+
+      Descansa aquí un momento antes de continuar.'
+  hplus.optional.energy-ball.v3.begin:
+    status: draft
+    version: 2.0.0
+    text: 'Para formar o renovar tu Bola de Energía, piensa o di mentalmente: «{{ cue.id.OCF-CMD-EXP-007-PRIMARY
+      }}».'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.begin
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-PRIMARY
+      external_commands:
+        OCF-CMD-EXP-007-PRIMARY: OCF-EXP-007
+  hplus.optional.energy-ball.v3.complete:
+    status: draft
+    version: 2.0.0
+    text: 'Deja que permanezca a tu alrededor, con el tamaño y las cualidades que elijas, mientras continuamos.
+
+
+      Cuando decidas recoger toda la bola y llevarla de nuevo a tu interior, piensa o di mentalmente:
+      «{{ cue.id.OCF-CMD-EXP-007-DEFLATE }}».'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.complete
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+      external_commands:
+        OCF-CMD-EXP-007-DEFLATE: OCF-EXP-007

@@ -1,0 +1,9 @@
+# Provisional Spanish text; not registered for strict narration.
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  hplus.shared.focus20.close.ready:
+    status: draft
+    version: 1.0.0
+    text: Relájate y siente calma y serenidad en el vigésimo estado.
