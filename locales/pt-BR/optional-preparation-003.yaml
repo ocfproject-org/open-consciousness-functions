@@ -1,0 +1,73 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.optional.resonant-tuning.v3.begin:
+    status: draft
+    version: 1.0.0
+    text: 'Deixe sua respiração encontrar um ritmo tranquilo.
+
+
+      Relaxe a mandíbula e deixe os ombros descansarem.
+
+
+      Inspire de um jeito confortável.
+
+
+      Ao expirar, deixe surgir um som suave de boca fechada.
+
+
+      Escolha um tom que venha com facilidade e mantenha o som durante a parte da
+      expiração que for confortável.
+
+
+      Deixe a próxima respiração vir naturalmente.
+
+
+      Talvez perceba uma vibração suave nos lábios, na garganta ou no peito. Deixe
+      a atenção repousar na respiração e no som.
+
+
+      Se preferir, respire em silêncio e escute.
+
+
+      Continue no seu próprio ritmo. Eu vou avisar quando for hora de terminar.
+
+
+      Comece agora.'
+  hplus.optional.resonant-tuning.v3.complete:
+    status: draft
+    version: 1.0.0
+    text: 'Deixe o som terminar naturalmente.
+
+
+      Volte a respirar em silêncio, como de costume.
+
+
+      Descanse aqui por um momento antes de continuarmos.'
+  hplus.optional.energy-ball.v3.begin:
+    status: draft
+    version: 2.0.0
+    text: 'Para criar ou renovar sua Bola de Energia, pense ou diga mentalmente: «{{
+      cue.id.OCF-CMD-EXP-007-PRIMARY }}».'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.begin
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-PRIMARY
+      external_commands:
+        OCF-CMD-EXP-007-PRIMARY: OCF-EXP-007
+  hplus.optional.energy-ball.v3.complete:
+    status: draft
+    version: 2.0.0
+    text: 'Deixe a bola permanecer ao seu redor com o tamanho e as características
+      que escolher enquanto continuamos.
+
+
+      Quando quiser trazer toda a bola de volta para dentro de si, pense ou diga mentalmente:
+      «{{ cue.id.OCF-CMD-EXP-007-DEFLATE }}».'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.complete
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+      external_commands:
+        OCF-CMD-EXP-007-DEFLATE: OCF-EXP-007

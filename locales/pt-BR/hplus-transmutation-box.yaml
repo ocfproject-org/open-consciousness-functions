@@ -1,0 +1,49 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared opening. Preserves the
+      transmutation box and its heavy lid, with a brief invitation to visualize opening
+      it. No authenticated historical source was supplied.
+    text: 'Volte agora sua atenção para a Caixa de Transmutação.
+
+      Imagine-a claramente à sua frente, firme e segura.
+
+      Levante a tampa pesada e abra a caixa por completo.'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared placement passage. Preserves
+      setting aside present worries, anxieties, and concerns while including distractions
+      and unnecessary demands on attention. Items are set aside for the exercise,
+      not erased or permanently discarded. No authenticated historical source was
+      supplied.
+    text: 'Coloque na caixa todas as preocupações, ansiedades, inquietações e distrações
+      que carrega neste momento.
+
+      Tudo o que pede sua atenção pode ficar aqui por enquanto.
+
+      Você não precisa levar nada disso para esta experiência.
+
+      Deixe que cada preocupação tome uma forma e coloque-a na caixa.
+
+      Faça isso sem pressa. Por agora, deixe tudo de lado.'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied closing passage. Preserves
+      tightly closing the heavy lid, turning away, and slow deep breathing. Clarifies
+      that concerns can remain in the box for the duration of the exercise while attention
+      becomes available for learning. No historical source was authenticated.
+    text: 'Agora feche a tampa pesada da sua Caixa de Transmutação.
+
+      Feche bem, sabendo que tudo lá dentro pode ficar ali enquanto você continua.
+
+      Afaste-se da caixa.
+
+      Respire devagar e profundamente.
+
+      Deixe a mente ficar quieta, aberta e preparada.'

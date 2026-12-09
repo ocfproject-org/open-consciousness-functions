@@ -1,0 +1,14 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 1.0.0
+    text: Para se preparar para este exercício de função da OCF, mova-se até encontrar
+      a posição mais confortável para você. Depois de garantir que não haverá interrupções
+      durante este período de aprendizagem, acomode o corpo na posição em que ele
+      possa relaxar mais. Afrouxe qualquer roupa apertada. Estique os braços e as
+      pernas e deixe-os cair, soltos e relaxados. Vire devagar a cabeça de um lado
+      para o outro. Respire com facilidade e profundidade. Vou esperar enquanto você
+      faz isso.
