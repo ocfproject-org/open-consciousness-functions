@@ -166,7 +166,7 @@ entries:
     version: 1.1.0
     notes: Deepening through experience, not an assertion that a state has been achieved.
   focus.ten.learning.introduction:
-    text: En OCF, llamamos Foco Diez a la relajación física profunda acompañada de
+    text: En OCF, llamamos Enfoque Diez a la relajación física profunda acompañada de
       una conciencia cómoda y tranquila. Dejaremos que la cuenta reúna el descanso
       que has empezado, una parte del cuerpo a la vez. Permite que cada número acompañe
       un pequeño alivio de la tensión sin perder la conciencia. Diez y su señal de
@@ -236,7 +236,7 @@ entries:
     notes: 'Learning-specific count: whole-body resting; knowing or sensing is sufficient.'
   focus.ten.learning.count.ten:
     text: Diez. Relajación física y conciencia tranquila, juntas. Descansa con esa
-      combinación. Foco Diez.
+      combinación. Enfoque Diez.
     status: draft
     version: 1.0.0
     requires_events:
@@ -316,8 +316,8 @@ entries:
     notes: Recognition/reinforcement of a personally chosen detail; no imposed universal
       sensation.
   focus.eleven.learning.introduction:
-    text: Foco Once es el estado de trabajo de OCF para aprender, ensayar y dirigir
-      la atención. También llamamos a este estado tu Canal de acceso. El cuerpo puede
+    text: Enfoque Once es el estado de trabajo de OCF para aprender, ensayar y dirigir
+      la atención. También llamamos a este estado tu Canal de Acceso. El cuerpo puede
       seguir descansando mientras la atención queda disponible para la tarea que elijas.
     status: draft
     version: 1.1.1
@@ -354,7 +354,7 @@ entries:
     notes: Spoken during the independently defined opening transition, followed by
       an experiential pause.
   focus.eleven.learning.ready:
-    text: Foco Once. El Canal de acceso está listo para dirigir tu atención a una
+    text: Enfoque Once. El Canal de Acceso está listo para dirigir tu atención a una
       tarea. Deja que el descanso del cuerpo quede en segundo plano mientras llevas
       la atención a una respiración natural.
     status: draft
@@ -384,7 +384,7 @@ entries:
       absent imagery.
   focus.eleven.learning.practice.complete:
     text: Deja que la atención repose un momento. Nota algo que te permita reconocer
-      esta forma de trabajar y asocia ese detalle con Foco Once. Descansa con la asociación
+      esta forma de trabajar y asocia ese detalle con Enfoque Once. Descansa con la asociación
       que has empezado a formar.
     status: draft
     version: 1.1.0
@@ -404,7 +404,7 @@ entries:
     text: 'Cada función puede tener su propio comando de activación: una señal breve
       y deliberada que te recuerda el proceso que has practicado. Ensayas el comando
       junto con los pasos para que te ayude a recordar algo reconocible. Aquí no asignaremos
-      ese comando. Las señales de estado de Foco abren el período de trabajo, indican
+      ese comando. Las señales de estado de Enfoque abren el período de trabajo, indican
       que está listo y lo cierran; el comando de una función recuerda su proceso particular.
       Tú eliges cuándo te resulta útil.'
     status: draft
@@ -443,7 +443,7 @@ entries:
     version: 1.1.0
     notes: Accompanies the independently defined closing transition.
   focus.ten.learning.return.ready:
-    text: Foco Diez. Tu Canal de acceso está cerrado. Descansa con el cuerpo apoyado
+    text: Enfoque Diez. Tu Canal de Acceso está cerrado. Descansa con el cuerpo apoyado
       y la conciencia tranquila aquí.
     status: draft
     version: 1.1.1
@@ -453,7 +453,7 @@ entries:
       in Focus Ten.
   focus.ten.learning.return.recognize:
     text: Nota un detalle familiar de este descanso. Deja que conecte este regreso
-      con el Foco Diez que exploraste antes. Has practicado abrir un período de trabajo
+      con el Enfoque Diez que exploraste antes. Has practicado abrir un período de trabajo
       y volver a cerrarlo. Pasa un rato reconociendo el regreso y deja que la secuencia
       se vuelva más familiar.
     status: draft
@@ -474,7 +474,7 @@ entries:
     notes: Review/future pacing, not another firing of auditory cues. Intentional
       context is essential.
   session.return.learning.begin:
-    text: Deja ahora el descanso de Foco Diez y vuelve a la conciencia habitual de
+    text: Deja ahora el descanso de Enfoque Diez y vuelve a la conciencia habitual de
       la vigilia. Deja que la habitación y el resto del día vuelvan a estar presentes.
       Lo que apartaste sigue a tu disposición cuando elijas retomarlo.
     status: draft
