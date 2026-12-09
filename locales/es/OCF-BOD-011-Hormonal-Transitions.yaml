@@ -1,0 +1,876 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-BOD-011
+title:
+  text: Transiciones Hormonales
+  status: draft
+  version: 1.0.0
+description:
+  text: Explora la comodidad física, la calma emocional y la claridad mental durante
+    los cambios hormonales de la vida.
+  status: draft
+  version: 1.0.0
+metadata_entries:
+  functions.ocf-bod-011.lifecycle.scopes.capability.description:
+    text: Puedes volver a la práctica centrada en la intención de equilibrio durante
+      los cambios hormonales.
+    status: draft
+  functions.ocf-bod-011.lifecycle.scopes.baseline.description:
+    text: La narración representa una adaptación continua a necesidades hormonales
+      cambiantes, no unos niveles fijos ni más actividad endocrina.
+    status: draft
+  functions.ocf-bod-011.lifecycle.scopes.application.description:
+    text: Puedes reforzar de forma consciente y opcional la intención de regulación
+      y adaptación.
+    status: draft
+activation:
+  command_id: OCF-CMD-BOD-011-PRIMARY
+  display_cue:
+    text: ACTIVA EL EQUILIBRIO HORMONAL
+    status: draft
+  spoken_cue:
+    text: Activa el equilibrio hormonal
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando de activación principal
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este es el comando principal de la función.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Úsalo solo cuando decidas activar esta función.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-bod-011.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inspira profundamente.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Contén la respiración con suavidad.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Mientras contienes la respiración, repite el comando mentalmente.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Luego exhala despacio por la boca.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: transiciones
+  status: draft
+  semantic_id: transitions
+- text: equilibrio emocional
+  status: draft
+  semantic_id: emotional-balance
+- text: bienestar físico
+  status: draft
+  semantic_id: comfort
+common_uses:
+- text: Practicar la serenidad durante transiciones hormonales que estés experimentando.
+  status: draft
+- text: Reflexionar sobre la comodidad física y emocional sin afirmar que se regulan
+    los niveles hormonales ni sustituir la atención.
+  status: draft
+- semantic_id: menopause-transition
+  text: Durante los cambios relacionados con la menopausia, usa la práctica como una
+    reflexión opcional sobre el cuerpo y las emociones, aparte del tratamiento de
+    los síntomas.
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migración de la estructura sin cambios en la narración ni en los comandos.
+entries:
+  hplus.function.ocf-bod-011.opener:
+    status: draft
+    version: 1.1.0
+    text: En este ejercicio de OCF, explorarás la comodidad física, la calma emocional
+      y la claridad mental durante los cambios hormonales de la vida.
+  hplus.function.ocf-bod-011.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-011
+      allowed:
+      - cue.primary
+    text: 'Imagina que los sistemas naturales de regulación y adaptación del cuerpo
+      funcionan de manera coordinada.
+
+
+      Representa los sistemas hormonales comunicándose y adaptándose a necesidades
+      que cambian con cada etapa de la vida. Imagina que el cuerpo atraviesa los cambios
+      de manera gradual, sin tensión innecesaria.
+
+
+      Durante una transición hormonal, dirige la atención hacia una sensación de comodidad,
+      energía y bienestar. Deja que ceda la tensión innecesaria.
+
+
+      Da espacio a emociones más serenas y a pensamientos claros. Imagina que respondes
+      a las situaciones cotidianas con equilibrio y confianza.
+
+
+      Vuelve a la imagen de un cuerpo que se adapta conforme cambian sus necesidades.
+      Representa la regulación y la adaptación como procesos continuos, tanto si estás
+      despierto como si descansas o duermes, sin intentar controlar sus resultados.
+
+
+      Si quieres retomar la práctica, inspira profundamente y contén la respiración
+      con suavidad. Repite mentalmente «{{ cue.primary }}». Luego exhala despacio
+      por la boca.
+
+
+      Al exhalar, vuelve a la imagen de adaptación y a las sensaciones de comodidad,
+      estabilidad emocional y claridad mental.
+
+
+      Con la práctica, el comando puede ayudarte a recordar esta intención con más
+      naturalidad.'
+  hplus.function.ocf-bod-011.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-011
+      allowed:
+      - cue.primary
+    text: 'Para volver a la imagen de adaptación y equilibrio durante los cambios
+      hormonales, inspira profundamente y contén la respiración con suavidad.
+
+
+      Repite mentalmente «{{ cue.primary }}». Luego exhala despacio por la boca.
+
+
+      Aquí termina tu ejercicio de OCF Transiciones Hormonales.'
+slug: passages
+classification:
+  primary_domain: body
+  secondary_domains:
+  - lifestyle
+category_labels:
+  body:
+    text: cuerpo
+    status: draft
+  lifestyle:
+    text: estilo de vida
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-bod-011.lifecycle.scopes.capability.description
+    baseline:
+      persistence: permanent
+      description_key: functions.ocf-bod-011.lifecycle.scopes.baseline.description
+      activation: automatic
+    application:
+      persistence: temporary
+      description_key: functions.ocf-bod-011.lifecycle.scopes.application.description
+      activation: manual
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-011.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-011.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-011.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-BOD-011
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RENAME TITLE/CUE — UPDATE TEACHING
+    recommended_title: Hormonal Transitions
+    recommended_primary_cue: PLUS-HORMONE BALANCE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit
+      body/reinforcement/closer association plan; approve controls together. No narration
+      replacement text selected.
+    contextual_review: Hormonal adaptation through premenstrual/perimenopausal/menopausal/postmenopausal
+      transitions, not generic life change. Inhale/hold/cue/exhale; gratitude is optional,
+      not a cue. Adaptive balance is not fixed hormone levels.
+    pair_reason: Passages and the abstract verb pair conceal the hormonal-transition
+      context. HORMONE BALANCE states that intent; EASE TRANSITION would be a different
+      experiential framing and must not be assumed equivalent.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation;
+      a concise verb, outcome or contextual mode can reinforce an umbrella title without
+      copying it. Passages and the abstract verb pair conceal the hormonal-transition
+      context. HORMONE BALANCE states that intent; EASE TRANSITION would be a different
+      experiential framing and must not be assumed equivalent.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer
+      approval
+    documentary_intent: Claimed relief/support for physical/mental/emotional effects
+      of hormonal transitions.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved
+        active changes; generated references are current metadata, not proof of taught
+        speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit
+        mappings and every composed nonspoken marker; preserve originals. No recording
+        relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-BOD-011-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-EQUALIZE-HARMONIZE
+    name: PASSAGES
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Passages
+  compatibility:
+    state: historical-lookup
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded
+      primary wording is historical lookup. Existing controls remain unchanged.
+  historical_lookup:
+  - text: Passages
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  - text: PLUS-EQUALIZE-HARMONIZE
+    kind: former-primary
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-BOD-011-PRIMARY
+  - text: Plus Equalize Harmonize
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-BOD-011-PRIMARY
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral
+      result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-bod-011.title
+    short_description_key: functions.ocf-bod-011.short-description
+    purpose_key: functions.ocf-bod-011.purpose
+  commands:
+  - id: OCF-CMD-BOD-011-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-bod-011-primary.label
+      usage_key: commands.ocf-cmd-bod-011-primary.usage
+      purpose_key: functions.ocf-bod-011.purpose
+      explanation_key: commands.ocf-cmd-bod-011-primary.explanation
+      display_cue_key: commands.ocf-cmd-bod-011-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-bod-011-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical
+      lookup. Preserve procedures, controls, semantics, provenance and separately
+      flagged metadata questions. Later user instruction releases the draft-pilot
+      freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation
+      at the user's request. Options and Nutricia kept unchanged; Comfort and Regenerate
+      already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-bod-011.closer
+    - hplus.function.ocf-bod-011.function-body
+    review_note: Change title from Passages to Hormonal Transitions and update exercise
+      sign-off. Replace two body mentions and one closer mention from Plus Equalize
+      Harmonize to Plus Hormone Balance. Preserve premenstrual/perimenopausal/menopausal/postmenopausal
+      scope, automatic adaptation to changing needs, physical comfort, emotional stability,
+      mental clarity, inhale/hold/cue/candle-like exhale and optional gratitude in
+      closer. Retain Passages and superseded cue as historical lookup; introduce no
+      mode or release. Adaptive balance does not mean fixed hormone levels or permanently
+      heightened endocrine activity; gratitude is not a cue.
+    approval_response: '1'
+    review_position: 21
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PERSISTENCE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-BOD-011:persistence
+    decision_source: Please do
+    status: accepted
+    review_note: 'Hormonal Transitions: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:main
+      kind: structural-inference
+      line_candidates:
+      - 41
+      - 42
+      - 49
+      - 106
+      - 116
+      - 184
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: closer
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:closer
+      kind: structural-inference
+      line_candidates:
+      - 56
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: preparation
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:preparation
+      kind: structural-inference
+      line_candidates:
+      - 4
+      - 5
+      - 6
+      - 58
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: command_association
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:command_association
+      kind: structural-inference
+      line_candidates:
+      - 43
+      - 50
+      - 108
+      - 117
+      - 187
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: future_use
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:future_use
+      kind: structural-inference
+      line_candidates:
+      - 42
+      - 49
+      - 106
+      - 116
+      - 184
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: return
+      confidence: low
+      id: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88:return
+      kind: structural-inference
+      line_candidates:
+      - 79
+      - 130
+      - 164
+      - 172
+      - 183
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: purpose
+      confidence: medium
+      id: review:OCF-BOD-011:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 3
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: opener
+      confidence: medium
+      id: review:OCF-BOD-011:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 36
+      - 41
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: main
+      confidence: medium
+      id: review:OCF-BOD-011:main
+      kind: function-specification-inference
+      line_candidates:
+      - 42
+      - 55
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: association
+      confidence: medium
+      id: review:OCF-BOD-011:association
+      kind: function-specification-inference
+      line_candidates:
+      - 42
+      - 54
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-BOD-011:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 42
+      - 55
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: future_use
+      confidence: medium
+      id: review:OCF-BOD-011:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 184
+      - 190
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-BOD-011:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 191
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: closer
+      confidence: medium
+      id: review:OCF-BOD-011:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 56
+      - 77
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-BOD-011:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 78
+      - 128
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: handoff
+      confidence: medium
+      id: review:OCF-BOD-011:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 129
+      - 191
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-BOD-011:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 42
+      - 55
+      scope: document
+      source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match
+      does not establish absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+      path: +Transcripts From available tapes/Passages/Passages.lrc
+      related_sha256:
+      - 5e62b5d2207e4507b13bcba6911685c64643b4ab5e4b99b2863d233dbb3d4e85
+      - d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+      sha256: 1be14d7210af703f0ccadf16802253399540cfac3bb0f64a8a5b68f5c7123b03
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+      path: +Transcripts From available tapes/Passages/Passages.srt
+      related_sha256:
+      - 1be14d7210af703f0ccadf16802253399540cfac3bb0f64a8a5b68f5c7123b03
+      - d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+      sha256: 5e62b5d2207e4507b13bcba6911685c64643b4ab5e4b99b2863d233dbb3d4e85
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+      path: +Transcripts From available tapes/Passages/Passages.txt
+      related_sha256:
+      - 1be14d7210af703f0ccadf16802253399540cfac3bb0f64a8a5b68f5c7123b03
+      - 5e62b5d2207e4507b13bcba6911685c64643b4ab5e4b99b2863d233dbb3d4e85
+      sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Passages/folder.jpg
+      related_sha256: []
+      sha256: e7df09f56add830d7e44044d6214da954ee354d7315153b2fe415db397698683
+  specifications:
+    analysis_review:
+      claim_categories:
+      - hormonal-symptom-relief
+      - organ-and-circulatory-equalization
+      - spiritual-physical-mechanism
+      - gratitude-amplification
+      family: hormone-related-symptom-support-claims
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 54
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: supported
+          summary: Pair source cue/breathing with the selected body-related response;
+            actual canonical and legacy command variants stay in identity metadata.
+        closer:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 77
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 56
+          status: supported
+          summary: Access closes to ten until listener chooses to reopen; no standard
+            remember-and-act paragraph is established here.
+        consolidation:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 128
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 78
+          status: supported
+          summary: Sleep-to-twenty shell present; physiological/automatic integration
+            is not established by that instruction.
+        conversion:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 55
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: inferred
+          summary: Symptom-support and physiological regulation are different claims.
+            Optional gratitude is documented, not a required religious/metaphysical
+            interpretation or OCF mechanism.
+        future_use:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 190
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 184
+          status: supported
+          summary: Use the cue/breathing procedure as described for the selected response;
+            asserted effectiveness is a claim, not an observed result.
+        handoff:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 191
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 129
+          status: supported
+          summary: Initial waking count is followed by body/spiritual equalization
+            suggestions and a second ten-to-one waking return; final cue/gratitude
+            reminder.
+        identity:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 54
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 55
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: supported
+          summary: identify-desired-hormonal-symptom-relief; inhale-and-hold; issue-equalize-harmonize-cue;
+            exhale; optionally-express-gratitude
+        opener:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 41
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 36
+          status: supported
+          summary: Introduce a body-oriented intended response and receptive learning
+            context, not evidence that the physiology changed.
+        preparation:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 35
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 4
+          status: supported
+          summary: Supported uninterrupted posture, settling movements/breathing,
+            repository representation for temporary setting-aside and counted ten-state
+            preparation.
+        provenance:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 191
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations
+            are not independent corroboration. Source accuracy/authentication remains
+            unresolved. Source-designated derivative is unauthenticated. Count/repetition/ambient
+            artifacts do not establish exact timing or original underlay; unspecified
+            cancellation remains unknown.
+        purpose:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 3
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 1
+          status: supported
+          summary: Claimed relief/support for physical/mental/emotional effects of
+            hormonal transitions.
+        rehearsal:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 55
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: not-present
+          summary: No distinct listener test of physiological outcome is established;
+            teaching repetition and ASR ambient tokens are not outcome verification.
+        safety_claims:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 55
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 42
+          status: supported
+          summary: hormonal-symptom-relief; organ-and-circulatory-equalization; spiritual-physical-mechanism;
+            gratitude-amplification. Claims are classified as source assertions, not
+            accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 41
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 36
+          status: supported
+          summary: Reference learning shell prepares ten, opens eleven, closes to
+            ten and uses sleep-to-twenty plus waking return where preserved; runtime
+            OCF requirements remain separate and unknown.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+            end_line: 191
+            file: +Transcripts From available tapes/Passages/Passages.txt
+            source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Source-designated derivative is unauthenticated. Count/repetition/ambient
+            artifacts do not establish exact timing or original underlay; unspecified
+            cancellation remains unknown.
+      source_extent:
+        content_group_sha256: 71a7f2beadadac0f70530dd5f60da8f9417d77d62a00c52720506c91cfbf3641
+        end_line: 191
+        file: +Transcripts From available tapes/Passages/Passages.txt
+        source_sha256: d5376e95889c5200e9f081ca6c61b7bca72e23080a6838ef7dbbfbd7f0d69a88
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-BOD-011:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-BOD-011:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-BOD-011:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-BOD-011:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-BOD-011:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-BOD-011:main
+        operations:
+        - identify-desired-hormonal-symptom-relief
+        - inhale-and-hold
+        - issue-equalize-harmonize-cue
+        - exhale
+        - optionally-express-gratitude
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-BOD-011:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-BOD-011:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-BOD-011:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-BOD-011:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-BOD-011:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Source-designated derivative is unauthenticated. Count/repetition/ambient artifacts
+      do not establish exact timing or original underlay; unspecified cancellation
+      remains unknown.
+    - Symptom-support and physiological regulation are different claims. Optional
+      gratitude is documented, not a required religious/metaphysical interpretation
+      or OCF mechanism.
+    states:
+      preferred: []
+      required: []
+      status: unknown

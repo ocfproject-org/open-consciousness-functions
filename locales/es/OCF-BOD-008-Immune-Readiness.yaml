@@ -1,0 +1,871 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-BOD-008
+title:
+  text: Preparación Inmunitaria
+  status: draft
+  version: 1.0.0
+description:
+  text: Visualiza cómo las defensas del cuerpo reconocen amenazas, protegen el tejido
+    sano y vuelven al equilibrio.
+  status: draft
+  version: 1.0.1
+metadata_entries: {}
+activation:
+  command_id: OCF-CMD-BOD-008-PRIMARY
+  display_cue:
+    text: ACTIVA LA PREPARACIÓN INMUNITARIA
+    status: draft
+  spoken_cue:
+    text: Activa la preparación inmunitaria
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando de activación principal
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este es el comando principal de la función.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Úsalo solo cuando decidas activar esta función.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-bod-008.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inspira profundamente.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Contén la respiración con suavidad.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Mientras contienes la respiración, repite el comando mentalmente.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Luego exhala despacio por la boca.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: conciencia corporal
+  status: draft
+  semantic_id: body-awareness
+- text: visualización
+  status: draft
+  semantic_id: visualization
+- text: equilibrio
+  status: draft
+  semantic_id: balance
+common_uses:
+- text: Visualizar respuestas de protección coordinadas y una vuelta al equilibrio.
+  status: draft
+- text: Reflexionar sobre la preparación inmunitaria como intención, no como prueba
+    de protección contra enfermedades ni sustituto de la atención adecuada.
+  status: draft
+- semantic_id: immune-themed-visualization
+  text: Durante una meditación de bienestar, imagina procesos de protección coordinados
+    y una vuelta al equilibrio habitual.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: historical-multi-practice
+  text: Consulta el informe de 1991 que describe la combinación histórica de Immunizing,
+    Circulation y De-Discomfort, sin considerarla un protocolo terapéutico comprobado.
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-IMMUNE'
+- semantic_id: compare-tuneup
+  text: Compara Preparación Inmunitaria con Puesta a Punto del Cuerpo al elegir el
+    tema de una sesión de autocuidado no médico.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migración de la estructura sin cambios en la narración ni en los comandos.
+entries:
+  hplus.function.ocf-bod-008.opener:
+    status: draft
+    version: 1.2.0
+    text: En este ejercicio de OCF, visualizarás las defensas naturales del cuerpo
+      como un sistema coordinado de protección y vuelta al equilibrio.
+  hplus.function.ocf-bod-008.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-008
+      allowed:
+      - cue.primary
+    text: 'Imagina que las defensas naturales del cuerpo actúan de manera coordinada
+      y precisa.
+
+
+      El sistema inmunitario reconoce organismos perjudiciales y otras amenazas y
+      responde a lo que requiere atención. Imagina que las células defensivas colaboran:
+      reconocen organismos perjudiciales, retiran células infectadas o dañadas y coordinan
+      sus respuestas.
+
+
+      Representa cómo el sistema distingue entre lo que forma parte del cuerpo y lo
+      que puede dañarlo. Imagina que protege el tejido sano y dirige su actividad
+      adonde se necesita.
+
+
+      La memoria inmunitaria conserva información de encuentros anteriores. Imagina
+      que el sistema reconoce una amenaza conocida y coordina su respuesta.
+
+
+      Cuando la amenaza ya no requiere atención, imagina que la actividad innecesaria
+      cede y el cuerpo retorna a su equilibrio habitual.
+
+
+      Representa estos procesos como algo continuo, tanto si estás despierto como
+      si descansas o duermes, sin que tengas que dirigirlos conscientemente.
+
+
+      Para volver a la visualización, inspira profundamente y contén la respiración
+      con suavidad. Repite mentalmente «{{ cue.primary }}». Luego exhala despacio
+      por la boca.
+
+
+      Al exhalar, vuelve a la imagen de las defensas naturales funcionando de forma
+      coordinada y equilibrada. Con la práctica, puede resultarte más natural recordar
+      esa imagen mediante el comando.'
+  hplus.function.ocf-bod-008.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-008
+      allowed:
+      - cue.primary
+    text: 'Para volver a la imagen de unas defensas naturales coordinadas, inspira
+      profundamente y contén la respiración con suavidad.
+
+
+      Repite mentalmente «{{ cue.primary }}». Luego exhala despacio por la boca.
+
+
+      Aquí termina tu ejercicio de OCF Preparación Inmunitaria.'
+slug: immunizing
+classification:
+  primary_domain: body
+  secondary_domains: []
+category_labels:
+  body:
+    text: cuerpo
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: health
+  medical_relevance: true
+  notes:
+  - Práctica de bienestar autodirigida. No sustituye la evaluación ni el tratamiento
+    de un profesional de la salud. No se garantizan resultados.
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-008.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-008.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-008.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-BOD-008
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RENAME TITLE/CUE — UPDATE TEACHING
+    recommended_title: Immune Readiness
+    recommended_primary_cue: PLUS-IMMUNE READY
+    prior_review_note: Approve paired title/cue, scope clarification and explicit
+      body/reinforcement/closer association plan; approve controls together. No narration
+      replacement text selected.
+    contextual_review: Immune-specific surveillance, coordinated response, memory,
+      healthy-tissue protection and return to balance. Inhale/hold/cue/exhale; no
+      eye-closing step is taught. Readiness must retain response scope, not generic
+      alertness.
+    pair_reason: IMMUNE READY is a clearer positive target than generic ALERT/DESTROY
+      and avoids confusing ordinary alertness. Retaining immune-system intent versus
+      redesigning readiness requires an explicit decision.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation;
+      a concise verb, outcome or contextual mode can reinforce an umbrella title without
+      copying it. IMMUNE READY is a clearer positive target than generic ALERT/DESTROY
+      and avoids confusing ordinary alertness. Retaining immune-system intent versus
+      redesigning readiness requires an explicit decision.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer
+      approval
+    documentary_intent: Claimed ongoing strengthening of organism-control systems,
+      optionally intensified by a cue.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved
+        active changes; generated references are current metadata, not proof of taught
+        speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit
+        mappings and every composed nonspoken marker; preserve originals. No recording
+        relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-BOD-008-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-ALERT, DESTROY
+    name: IMMUNIZING
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Immunizing
+  compatibility:
+    state: historical-lookup
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded
+      primary wording is historical lookup. Existing controls remain unchanged.
+  historical_lookup:
+  - text: Immunizing
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  - text: PLUS-ALERT, DESTROY
+    kind: former-primary
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-BOD-008-PRIMARY
+  - text: Plus Alert Destroy
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-BOD-008-PRIMARY
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral
+      result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-bod-008.title
+    short_description_key: functions.ocf-bod-008.short-description
+    purpose_key: functions.ocf-bod-008.purpose
+  commands:
+  - id: OCF-CMD-BOD-008-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-bod-008-primary.label
+      usage_key: commands.ocf-cmd-bod-008-primary.usage
+      purpose_key: functions.ocf-bod-008.purpose
+      explanation_key: commands.ocf-cmd-bod-008-primary.explanation
+      display_cue_key: commands.ocf-cmd-bod-008-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-bod-008-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical
+      lookup. Preserve procedures, controls, semantics, provenance and separately
+      flagged metadata questions. Later user instruction releases the draft-pilot
+      freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation
+      at the user's request. Options and Nutricia kept unchanged; Comfort and Regenerate
+      already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-bod-008.closer
+    - hplus.function.ocf-bod-008.function-body
+    review_note: Change title from Immunizing to Immune Readiness and update exercise
+      sign-off. Replace two body mentions and one closer mention from Plus Alert Destroy
+      to Plus Immune Ready. Preserve immune-specific surveillance, coordinated response,
+      memory, healthy-tissue protection, automatic maintenance, return to balance,
+      and inhale/hold/cue/slow mouth exhale. Do not add eye-closing instruction. Retain
+      Immunizing and superseded cue as historical lookup; introduce no mode or release.
+    approval_response: '1'
+    review_position: 20
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PURPOSE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-BOD-008:purpose
+    decision_source: Please do
+    status: accepted
+    review_note: 'Immune Readiness: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:opener
+      kind: structural-inference
+      line_candidates:
+      - 83
+      - 207
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: main
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:main
+      kind: structural-inference
+      line_candidates:
+      - 50
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: closer
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:closer
+      kind: structural-inference
+      line_candidates:
+      - 75
+      - 207
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: preparation
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:preparation
+      kind: structural-inference
+      line_candidates:
+      - 11
+      - 18
+      - 24
+      - 33
+      - 43
+      - 78
+      - 84
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: command_association
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:command_association
+      kind: structural-inference
+      line_candidates:
+      - 57
+      - 73
+      - 204
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: future_use
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:future_use
+      kind: structural-inference
+      line_candidates:
+      - 59
+      - 74
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: return
+      confidence: low
+      id: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4:return
+      kind: structural-inference
+      line_candidates:
+      - 86
+      - 166
+      - 168
+      - 188
+      - 201
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: purpose
+      confidence: medium
+      id: review:OCF-BOD-008:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 51
+      - 56
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: opener
+      confidence: medium
+      id: review:OCF-BOD-008:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 44
+      - 50
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: main
+      confidence: medium
+      id: review:OCF-BOD-008:main
+      kind: function-specification-inference
+      line_candidates:
+      - 51
+      - 59
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: association
+      confidence: medium
+      id: review:OCF-BOD-008:association
+      kind: function-specification-inference
+      line_candidates:
+      - 57
+      - 59
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-BOD-008:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 51
+      - 74
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: future_use
+      confidence: medium
+      id: review:OCF-BOD-008:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 57
+      - 74
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-BOD-008:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 208
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: closer
+      confidence: medium
+      id: review:OCF-BOD-008:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 72
+      - 84
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-BOD-008:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 85
+      - 165
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: handoff
+      confidence: medium
+      id: review:OCF-BOD-008:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 166
+      - 208
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-BOD-008:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 51
+      - 59
+      scope: document
+      source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match
+      does not establish absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+      path: +Transcripts From available tapes/Immunizing/Immunizing.lrc
+      related_sha256:
+      - 0ed530a1ec99cd14dfd4950e86c2a9f77c78a876d8a9a8e7ec2130f143b028ec
+      - 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+      sha256: 906b2271a6ad38971daef683fccc87c4294d0906ed6335653e15a1c84887b17c
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Immunizing/Immunizing.ocr.pdf
+      related_sha256: []
+      sha256: 391ef98a568caef41ffcf9ea7bc321a2089cd5c51d73f4d050ce14464a3b53be
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+      path: +Transcripts From available tapes/Immunizing/Immunizing.srt
+      related_sha256:
+      - 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+      - 906b2271a6ad38971daef683fccc87c4294d0906ed6335653e15a1c84887b17c
+      sha256: 0ed530a1ec99cd14dfd4950e86c2a9f77c78a876d8a9a8e7ec2130f143b028ec
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+      path: +Transcripts From available tapes/Immunizing/Immunizing.txt
+      related_sha256:
+      - 0ed530a1ec99cd14dfd4950e86c2a9f77c78a876d8a9a8e7ec2130f143b028ec
+      - 906b2271a6ad38971daef683fccc87c4294d0906ed6335653e15a1c84887b17c
+      sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Immunizing/folder.jpg
+      related_sha256: []
+      sha256: 5e406b0cd5869af4af59d6b0f42e03a3879a956f38900648a1890b41bcc69d5c
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Immunizing/release_info.nfo
+      related_sha256: []
+      sha256: ea49f015655c7f3dfadcfc8737dc546d66db50a597918d693f42689ba44dc4f8
+  specifications:
+    analysis_review:
+      claim_categories:
+      - immune-system-strengthening
+      - destructive-organism-elimination
+      - persistent-medical-protection
+      family: immune-enhancement-intensification
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 59
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 57
+          status: supported
+          summary: Pair source cue/breathing with the selected body-related response;
+            actual canonical and legacy command variants stay in identity metadata.
+        closer:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 84
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 72
+          status: supported
+          summary: Reinforce remembered future use and close the learning context
+            to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 165
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 85
+          status: supported
+          summary: Sleep-to-twenty shell present; physiological/automatic integration
+            is not established by that instruction.
+        conversion:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 59
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 51
+          status: inferred
+          summary: Immune efficacy/infection prevention cannot transfer as factual
+            OCF outcomes. No universal wellness substitute is asserted; mechanism/purpose
+            and safety need review.
+        future_use:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 74
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 57
+          status: supported
+          summary: Use the cue/breathing procedure as described for the selected response;
+            asserted effectiveness is a claim, not an observed result.
+        handoff:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 208
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 166
+          status: supported
+          summary: Counted waking/eyes-open return with target command reminder where
+            intelligible.
+        identity:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 59
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 57
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 59
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 51
+          status: supported
+          summary: associate-body-protection-with-increased-strength; imagine-organism-control-and-removal;
+            inhale-hold-and-issue-alert-destroy-cue; exhale
+        opener:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 50
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 44
+          status: supported
+          summary: Introduce a body-oriented intended response and receptive learning
+            context, not evidence that the physiology changed.
+        preparation:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 43
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 11
+          status: supported
+          summary: Supported uninterrupted posture, settling movements/breathing,
+            repository representation for temporary setting-aside and counted ten-state
+            preparation.
+        provenance:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 208
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations
+            are not independent corroboration. Source accuracy/authentication remains
+            unresolved. Source-designated derivative is unauthenticated. Count/repetition/ambient
+            artifacts do not establish exact timing or original underlay; unspecified
+            cancellation remains unknown.
+        purpose:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 56
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 51
+          status: supported
+          summary: Claimed ongoing strengthening of organism-control systems, optionally
+            intensified by a cue.
+        rehearsal:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 74
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 51
+          status: not-present
+          summary: No distinct listener test of physiological outcome is established;
+            teaching repetition and ASR ambient tokens are not outcome verification.
+        safety_claims:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 59
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 51
+          status: supported
+          summary: immune-system-strengthening; destructive-organism-elimination;
+            persistent-medical-protection. Claims are classified as source assertions,
+            not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 50
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 44
+          status: supported
+          summary: Reference learning shell prepares ten, opens eleven, closes to
+            ten and uses sleep-to-twenty plus waking return where preserved; runtime
+            OCF requirements remain separate and unknown.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+            end_line: 208
+            file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+            source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Source-designated derivative is unauthenticated. Count/repetition/ambient
+            artifacts do not establish exact timing or original underlay; unspecified
+            cancellation remains unknown.
+      source_extent:
+        content_group_sha256: e732bb210f1d211d42e718356d3c466d602e1f6dc91102742d14d66d35f68140
+        end_line: 208
+        file: +Transcripts From available tapes/Immunizing/Immunizing.txt
+        source_sha256: 30828edc165219e385b49e6c32631ea08ab5d968367c81f52c3298992669d4b4
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-BOD-008:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-BOD-008:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-BOD-008:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-BOD-008:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-BOD-008:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-BOD-008:main
+        operations:
+        - associate-body-protection-with-increased-strength
+        - imagine-organism-control-and-removal
+        - inhale-hold-and-issue-alert-destroy-cue
+        - exhale
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-BOD-008:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-BOD-008:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-BOD-008:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-BOD-008:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-BOD-008:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Source-designated derivative is unauthenticated. Count/repetition/ambient artifacts
+      do not establish exact timing or original underlay; unspecified cancellation
+      remains unknown.
+    - Immune efficacy/infection prevention cannot transfer as factual OCF outcomes.
+      No universal wellness substitute is asserted; mechanism/purpose and safety need
+      review.
+    states:
+      preferred: []
+      required: []
+      status: unknown
