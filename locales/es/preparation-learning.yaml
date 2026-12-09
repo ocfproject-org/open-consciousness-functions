@@ -1,0 +1,526 @@
+schema_version: '1.0'
+locale: es
+domain: narration
+entries:
+  preparation.learning.orientation.begin:
+    text: Te damos la bienvenida a Aprender la preparación, de Open Consciousness
+      Functions (OCF). Hoy practicarás cómo relajar el cuerpo, iniciar un período
+      de trabajo y regresar de él. Busca una postura en la que tengas suficiente apoyo
+      para descansar. Puedes cerrar los ojos o dejarlos abiertos. Nota dónde descansa
+      ya tu peso y date tiempo para llegar aquí, con una respiración natural a la
+      vez.
+    status: draft
+    version: 1.1.0
+    notes: Learning-only orientation. OCF is a proper name. Invite exploration, not
+      an outcome test.
+  preparation.learning.orientation.control:
+    text: Tú mantienes el control. Ajusta la postura, muévete si lo necesitas, abre
+      los ojos, haz una pausa o detén la práctica. Deja que esas decisiones te ayuden.
+      Cuando estés lo bastante a gusto para comenzar, concédete este tiempo sin tener
+      que estar pendiente de lo que viene después.
+    status: draft
+    version: 1.1.0
+    notes: Establish autonomy early; do not turn this into repeated disclaimers later.
+  preparation.learning.orientation.method:
+    text: 'Cuando una indicación te invite a imaginar, recurre a tu propia forma de
+      percibir. Puede ser una imagen, un sonido, una sensación, una idea del espacio
+      o el simple hecho de comprender lo que quieres decir. No hace falta ver ninguna
+      imagen. Tenlo presente durante toda la práctica: OCF ofrece la estructura y
+      las señales; tú aportas la experiencia que las hace tuyas.'
+    status: draft
+    version: 1.1.0
+    notes: Aphantasia inclusion is essential. Do not translate knowing into an instruction
+      to visualize.
+  preparation.learning.setting-aside.begin:
+    text: Crea un lugar temporal para todo lo que pueda esperar durante este ejercicio.
+      Lo llamaremos tu Contenedor de atención. Dale una forma, una ubicación, un límite
+      perceptible o simplemente un significado que reconozcas. Que sea un lugar en
+      el que confíes para guardar las cosas y retomarlas después. Dedica un momento
+      a encontrar tu propia forma de percibirlo.
+    status: draft
+    version: 1.1.0
+    notes: Focus Container is replaceable display terminology for preparation.setting-aside.
+      Not a function command.
+  preparation.learning.setting-aside.place:
+    text: Nota un plan, una preocupación, una conversación pendiente o el impulso
+      de volver a revisar algo que puede esperar. Reconócelo y déjalo en el contenedor
+      por ahora. Si se te ocurre algo más, puedes ponerlo allí también. Nada se borra
+      ni se aparta por la fuerza. Les das a esas cosas un lugar temporal mientras
+      llevas tu atención a otra parte. Dedica unos momentos de silencio a apartar
+      lo que pueda esperar sin dificultad. Cuando un pensamiento tenga dónde esperar,
+      nota la atención que queda disponible aquí.
+    status: draft
+    version: 1.1.0
+    notes: Temporary attentional setting-aside, never suppression or a claim that
+      a concern is permanently resolved.
+  preparation.learning.setting-aside.complete:
+    text: Da por terminado el contenedor por ahora, cerrándolo del modo que tenga
+      sentido para ti. Todo seguirá disponible después. Si vuelve un pensamiento,
+      puedes reconocerlo y apartarlo otra vez. Vuelve al apoyo que tienes debajo y
+      al tiempo que te has reservado.
+    status: draft
+    version: 1.1.0
+    notes: Reusable completion intent; this learning explanation is not automatically
+      routine wording.
+  preparation.affirmation.learning.begin:
+    text: Una afirmación es una frase opcional que eliges para orientar la práctica.
+      Si has elegido una, escúchala o recuerda ahora su significado. Pasa unas cuantas
+      respiraciones con esa orientación y conserva lo que te sirva. Si no has elegido
+      palabras, disfruta de este espacio en silencio.
+    status: draft
+    version: 1.1.0
+    notes: Optional introduction only. No default affirmation is selected; configured
+      wording may follow at the practice event.
+  preparation.affirmation.words:
+    text: '{affirmation}'
+    variables:
+    - affirmation
+    status: draft
+    version: 1.0.0
+    notes: Configured OCF/user text, with no default value. Custom supplied words
+      are outside RC1 wording approval; caller must declare appropriate locale and
+      provenance. Not used by the unconfigured preview.
+  preparation.affirmation.complete:
+    text: Deja que ese momento termine. Conserva lo que te sirva de esa orientación
+      y deja descansar las palabras mientras continúas.
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional affirmation conclusion; does not guarantee belief or
+      an effect.
+  preparation.tuning.learning.begin:
+    text: 'La sintonización por resonancia también es opcional: unos instantes para
+      respirar, escuchar y hacer un sonido cómodo. Si suena un tono, escúchalo primero.
+      Si te resulta cómodo, acompáñalo con un zumbido suave durante parte de la exhalación,
+      en el tono que prefieras. Deja que la siguiente respiración llegue por sí sola.
+      Escuchar en silencio también es participar. Deja que se forme un ritmo sencillo.'
+    status: draft
+    version: 1.1.0
+    notes: Introduction, not an oHm audio implementation. No pitch/frequency or physiological
+      effect is prescribed.
+  preparation.tuning.complete:
+    text: Deja terminar cualquier sonido que estés haciendo. La respiración natural
+      continúa. Nota el silencio a tu alrededor y vuelve al apoyo que sostiene tu
+      cuerpo.
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional tuning conclusion. Do not imply that a particular sound
+      must have been generated.
+  preparation.relaxation.begin:
+    text: Presta atención a tu cuerpo sin prisa. Encuentra un lugar donde percibas
+      claramente el apoyo y empieza por ahí. El descanso puede crecer al notar lo
+      que ya sostiene tu peso.
+    status: draft
+    version: 1.1.0
+    notes: Progressive relaxation introduction; no forced breathing or required imagery.
+  preparation.relaxation.breath:
+    text: Sigue una respiración natural al entrar y salir. Deja que la siguiente ocurra
+      con un poco menos de intervención. Siente cómo la respiración puede seguir mientras
+      el resto de tu cuerpo tiene menos que hacer. Sigue así dos respiraciones más.
+      No pierdas de vista los puntos de contacto que tienes debajo.
+    status: draft
+    version: 1.1.0
+    notes: Experience ordinary breathing. Do not imply required breath-holding or
+      a physiological mechanism.
+  preparation.relaxation.face:
+    text: Deja descansar la expresión de tu rostro. Afloja la frente, deja reposar
+      los ojos como hayas elegido y busca una posición más cómoda para la mandíbula
+      y la lengua.
+    status: draft
+    version: 1.1.0
+    notes: Concrete bodily noticing; eyes may remain open.
+  preparation.relaxation.shoulders:
+    text: Nota el cuello y los hombros. Si te ayuda, haz un pequeño ajuste. Luego
+      permite que el apoyo haga parte del trabajo y que los hombros encuentren un
+      lugar cómodo donde descansar.
+    status: draft
+    version: 1.1.0
+    notes: Comfortable adjustment is permitted; do not translate into enforced immobility.
+  preparation.relaxation.hands:
+    text: Sigue el peso de los brazos hasta las manos. Deja que los dedos adopten
+      una postura de reposo. Nota el contacto que tienen debajo y déjalos sin ninguna
+      tarea por un rato.
+    status: draft
+    version: 1.1.0
+    notes: Sensory options, not sensations every listener must experience.
+  preparation.relaxation.torso:
+    text: Deja que la espalda se acomode sobre su apoyo. Nota los pequeños movimientos
+      de la respiración en el pecho y el abdomen. Permite que el movimiento y el reposo
+      estén presentes a la vez, con un poco menos de tensión.
+    status: draft
+    version: 1.1.0
+    notes: See whether means explore, not visualize. Breathing remains free.
+  preparation.relaxation.legs:
+    text: Lleva tu atención desde las caderas, por las piernas, hasta los pies. Deja
+      que el apoyo reciba su peso. Donde ya haya comodidad, descansa con ella; donde
+      te ayude un ajuste, hazlo.
+    status: draft
+    version: 1.1.0
+    notes: Utilize uneven comfort; no requirement of total relaxation.
+  preparation.relaxation.whole:
+    text: Incluye ahora el cuerpo entero. Nota el apoyo, el movimiento de la respiración
+      y la conciencia que puede seguirlos a ambos. Deja que estén presentes a la vez.
+      Concédete unos instantes tranquilos para disfrutar de hacer un poco menos. Deja
+      que la atención permanezca donde el descanso sea más claro y luego abarca las
+      zonas cercanas con la misma calma.
+    status: draft
+    version: 1.1.0
+    notes: Deepening through experience, not an assertion that a state has been achieved.
+  focus.ten.learning.introduction:
+    text: En OCF, llamamos Foco Diez a la relajación física profunda acompañada de
+      una conciencia cómoda y tranquila. Dejaremos que la cuenta reúna el descanso
+      que has empezado, una parte del cuerpo a la vez. Permite que cada número acompañe
+      un pequeño alivio de la tensión sin perder la conciencia. Diez y su señal de
+      estado te recordarán esta práctica cuando elijas usarlos en un ejercicio de
+      OCF.
+    status: draft
+    version: 1.1.0
+    notes: Learning explanation only; Ten is an intentional state association, not
+      a function activation command.
+  focus.ten.learning.count.one:
+    text: Uno. Deja que la superficie debajo de ti reciba un poco más de tu peso.
+      Acomódate sobre ese apoyo.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: support and settling. Bare number resources remain
+      separate.'
+  focus.ten.learning.count.two:
+    text: Dos. Afloja la expresión alrededor de los ojos y deja que la mandíbula encuentre
+      una postura de descanso más suave.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: face and jaw; no required mental image.'
+  focus.ten.learning.count.three:
+    text: Tres. Dale espacio al cuello y deja que los hombros descansen, sin sostenerlos
+      en una posición determinada.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: neck and shoulders; voluntary movement remains
+      available.'
+  focus.ten.learning.count.four:
+    text: Cuatro. Deja que el apoyo sostenga los brazos, con las manos quietas y los
+      dedos relajados.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: arms and hands.'
+  focus.ten.learning.count.five:
+    text: Cinco. Sigue una respiración cómoda. Deja que entre, se mueva y salga a
+      su propio ritmo.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: ordinary comfortable breathing, not prescribed
+      depth or breath holding.'
+  focus.ten.learning.count.six:
+    text: Seis. Deja descansar la espalda y permite que el centro del cuerpo se afloje
+      con el movimiento de la respiración.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: torso/center, an experiential reference rather
+      than an energy or neurological claim.'
+  focus.ten.learning.count.seven:
+    text: Siete. Deja que las caderas y las piernas se acomoden donde descansa su
+      peso.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: hips and legs.'
+  focus.ten.learning.count.eight:
+    text: Ocho. Deja descansar los pies. Por ahora, no tienen que llevarte a ninguna
+      parte.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: feet at rest, not inability to move.'
+  focus.ten.learning.count.nine:
+    text: Nueve. Percibe todo el cuerpo descansando sobre el apoyo, con la conciencia
+      tranquila aquí.
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: whole-body resting; knowing or sensing is sufficient.'
+  focus.ten.learning.count.ten:
+    text: Diez. Relajación física y conciencia tranquila, juntas. Descansa con esa
+      combinación. Foco Diez.
+    status: draft
+    version: 1.0.0
+    requires_events:
+    - focus.ten.enter
+    notes: Learning-specific count culmination. State/cue/DSP identity remains separate;
+      closing still uses the plain Ten resource.
+  focus.count.one:
+    text: Uno.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count; state transitions remain separate semantic events.
+  focus.count.two:
+    text: Dos.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count, localizable independently of semantic ordering.
+  focus.count.three:
+    text: Tres.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.four:
+    text: Cuatro.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.five:
+    text: Cinco.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.six:
+    text: Seis.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.seven:
+    text: Siete.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.eight:
+    text: Ocho.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.nine:
+    text: Nueve.
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.anchor.ten:
+    text: Diez.
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at a separately defined Focus-10 entry/return
+      event. Not an activation command; no change is inferred from the word itself.
+  focus.ten.learning.ready:
+    text: Deja que la cuenta se apague. Mantén juntos el descanso del cuerpo y la
+      conciencia que lo percibe. Pasa un rato aquí y permite que la experiencia se
+      vuelva familiar sin seguir más palabras.
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.ten.ready
+    notes: Ready-state recognition after the semantic transition, not a guaranteed
+      internal result.
+  focus.ten.learning.recognize:
+    text: 'Nota un detalle que te permita reconocer este descanso: el contacto debajo
+      de ti, la facilidad de una respiración o una atención que tiene menos que hacer.
+      Elige lo que destaque de forma natural. Quédate con ese detalle y asócialo con
+      Diez al practicar OCF de forma intencional. Esta es tu referencia personal para
+      volver a la práctica. Mantén suavemente ese detalle en segundo plano mientras
+      sigues respirando. Deja que el descanso siga su curso durante los próximos momentos.'
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement of a personally chosen detail; no imposed universal
+      sensation.
+  focus.eleven.learning.introduction:
+    text: Foco Once es el estado de trabajo de OCF para aprender, ensayar y dirigir
+      la atención. También llamamos a este estado tu Canal de acceso. El cuerpo puede
+      seguir descansando mientras la atención queda disponible para la tarea que elijas.
+    status: draft
+    version: 1.1.1
+    notes: Access Channel is replaceable display terminology. Focus Eleven is an operational/experiential
+      label, not a neurological assertion.
+  focus.eleven.learning.prime:
+    text: La señal de apertura con Once inicia tu transición deliberada. Otra señal,
+      la de disposición, indica que el período de trabajo está listo. Tendrás tiempo
+      entre ambas para acomodarte al cambio.
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.open
+    - focus.eleven.ready
+    notes: Prime opening versus readiness associations. Describe signal roles, never
+      an unapproved sound's timbre, pitch or frequency.
+  focus.eleven.learning.open.prepare:
+    text: Conserva el descanso del cuerpo. A continuación viene la señal de apertura.
+      Deja que Once marque tu decisión de empezar.
+    status: draft
+    version: 1.1.0
+    notes: Precedes the separately bound opening cue and Eleven.
+  focus.anchor.eleven:
+    text: Once.
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at an intentional opening event. No state change
+      is inferred by parsing this word.
+  focus.eleven.learning.transition:
+    text: Deja que la atención se reúna mientras el cuerpo permanece apoyado. Conserva
+      un detalle del descanso y permite que el silencio dé espacio a esta transición.
+    status: draft
+    version: 1.1.0
+    notes: Spoken during the independently defined opening transition, followed by
+      an experiential pause.
+  focus.eleven.learning.ready:
+    text: Foco Once. El Canal de acceso está listo para dirigir tu atención a una
+      tarea. Deja que el descanso del cuerpo quede en segundo plano mientras llevas
+      la atención a una respiración natural.
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.ready
+    notes: Ready describes the session's coordination point, not proof of a particular
+      mental state.
+  focus.eleven.learning.recognize:
+    text: Sigue esa respiración de principio a fin. Elige también la siguiente como
+      punto de atención. Si la atención se desvía, basta con notarlo para volver a
+      lo que elegiste. Explora unas cuantas respiraciones de este modo, con el cuerpo
+      en reposo y la atención activa. Nota qué te ayuda a reconocer esta combinación.
+    status: draft
+    version: 1.1.0
+    notes: Experiential attentional practice, not a particular function installation.
+  focus.eleven.learning.practice:
+    text: Amplía la atención para incluir el apoyo y los sonidos a tu alrededor. Luego
+      vuelve a una sola respiración. Pasa de un punto al campo más amplio a tu propio
+      ritmo. Mantén disponible el descanso del cuerpo en ambos. Date varios momentos
+      tranquilos para elegir, notar y volver a elegir. Cuando el campo se amplíe,
+      nota cómo caben varias sensaciones a la vez. Al seguir una sola respiración,
+      nota qué pasa a primer plano.
+    status: draft
+    version: 1.1.0
+    notes: Longer practice space follows. Narrowing/broadening is voluntary and accommodates
+      absent imagery.
+  focus.eleven.learning.practice.complete:
+    text: Deja que la atención repose un momento. Nota algo que te permita reconocer
+      esta forma de trabajar y asocia ese detalle con Foco Once. Descansa con la asociación
+      que has empezado a formar.
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement without a guaranteed repeatable state.
+  preparation.learning.function.concept:
+    text: 'Una función de OCF es un proceso mental que aprendes y ensayas para un
+      uso que eliges. Piensa en un futuro ejercicio para serenarte antes de una tarea
+      exigente. Su propósito sería ayudarte a empezar con más calma y firmeza. El
+      proceso podría ser sencillo: nota tu apoyo, toma una respiración cómoda y elige
+      un primer paso manejable. Prueba esas partes ahora. Reúne el apoyo, la respiración
+      y la intención de empezar, y nota un detalle útil de esa experiencia.'
+    status: draft
+    version: 1.1.0
+    notes: Neutral hypothetical future process, not a registered function or a promised
+      performance effect. Experience follows purpose; no command is assigned.
+  preparation.learning.command.explain:
+    text: 'Cada función puede tener su propio comando de activación: una señal breve
+      y deliberada que te recuerda el proceso que has practicado. Ensayas el comando
+      junto con los pasos para que te ayude a recordar algo reconocible. Aquí no asignaremos
+      ese comando. Las señales de estado de Foco abren el período de trabajo, indican
+      que está listo y lo cierran; el comando de una función recuerda su proceso particular.
+      Tú eliges cuándo te resulta útil.'
+    status: draft
+    version: 1.1.1
+    notes: Teach the command concept, not PLUS THINK or any other activation command.
+      Canonical commands remain function metadata and are not translated.
+  preparation.learning.command.rehearse:
+    text: 'Practica de nuevo la secuencia breve: el apoyo, una respiración cómoda
+      y un primer paso manejable. Nota qué te resulta más familiar al repetirla. Piensa
+      ahora en una tarea que empezarás más tarde. Ensaya cómo acudir a esa secuencia
+      conocida al comenzarla. Elige un primer paso lo bastante pequeño como para empezar
+      con comodidad. Nota cómo se siente comenzar con esa intención en lugar de lanzarte
+      de golpe a toda la tarea. En un futuro ejercicio de función también aprenderías
+      su comando, asociándolo deliberadamente con el proceso que practicaste. Después,
+      antes de una tarea apropiada, elegirías recordar el comando y seguir los pasos.
+      Por ahora, no asignes ningún comando. Reúne los pasos y el detalle útil que
+      notaste; después ensaya cómo elegir un momento para usarlos. Dale a ese ensayo
+      un poco de tiempo en silencio.'
+    status: draft
+    version: 1.1.0
+    notes: Concrete rehearsal of a neutral hypothetical sequence. Command remains
+      unassigned; the five-part model is reusable, not an activation phrase.
+  focus.eleven.learning.close.prepare:
+    text: Deja a un lado la práctica por ahora y mantenla disponible para después.
+      A continuación viene la señal de cierre, con Diez. Deja que marque el regreso
+      de la atención de trabajo al descanso físico con conciencia tranquila. Date
+      tiempo para acomodarte.
+    status: draft
+    version: 1.1.0
+    notes: Prime the closing cue, then Ten, then the separate F11-to-F10 DSP transition.
+  focus.ten.learning.return.transition:
+    text: Deja que la tarea pase a segundo plano. Nota el apoyo que tienes debajo,
+      la respiración natural y una conciencia que tiene menos que hacer. Permite que
+      el cuerpo descanse durante este regreso tranquilo.
+    status: draft
+    version: 1.1.0
+    notes: Accompanies the independently defined closing transition.
+  focus.ten.learning.return.ready:
+    text: Foco Diez. Tu Canal de acceso está cerrado. Descansa con el cuerpo apoyado
+      y la conciencia tranquila aquí.
+    status: draft
+    version: 1.1.1
+    requires_events:
+    - focus.ten.ready
+    notes: Closing is not the end of the session and does not leave the listener permanently
+      in Focus Ten.
+  focus.ten.learning.return.recognize:
+    text: Nota un detalle familiar de este descanso. Deja que conecte este regreso
+      con el Foco Diez que exploraste antes. Has practicado abrir un período de trabajo
+      y volver a cerrarlo. Pasa un rato reconociendo el regreso y deja que la secuencia
+      se vuelva más familiar.
+    status: draft
+    version: 1.1.0
+    notes: Learning-specific return recognition, distinct from the initial recognition
+      resource.
+  preparation.learning.cues.review:
+    text: 'Llévate estas asociaciones: Diez para el descanso físico con conciencia
+      tranquila; la señal de apertura con Once para una transición deliberada; la
+      señal de disposición para el período de trabajo; y el cierre con Diez para el
+      regreso. Los comandos de activación de las funciones son distintos y corresponden
+      a los procesos que se aprenden con ellos. Oír un número en otro contexto no
+      tiene por qué cambiar nada. Importan el contexto y el uso deliberado. En ejercicios
+      posteriores podrás usar las señales conocidas de forma más breve y volver aquí
+      cuando quieras repasarlas.'
+    status: draft
+    version: 1.1.0
+    notes: Review/future pacing, not another firing of auditory cues. Intentional
+      context is essential.
+  session.return.learning.begin:
+    text: Deja ahora el descanso de Foco Diez y vuelve a la conciencia habitual de
+      la vigilia. Deja que la habitación y el resto del día vuelvan a estar presentes.
+      Lo que apartaste sigue a tu disposición cuando elijas retomarlo.
+    status: draft
+    version: 1.1.0
+    notes: Explicit waking return. Setting-aside is temporary; no instruction to remain
+      in Focus Ten.
+  session.return.breath:
+    text: Nota tu respiración como parte de estar aquí, en la habitación. Deja que
+      su movimiento acerque el momento presente. Toma una respiración más amplia si
+      te resulta cómodo, o continúa respirando como ya lo haces.
+    status: draft
+    version: 1.1.0
+    notes: Reusable waking-return step, no required depth.
+  session.return.body:
+    text: Siente las manos, los pies y los lugares en los que tu cuerpo toca el apoyo.
+      Nota la postura en la que estás y deja que el cuerpo se prepare para moverse.
+    status: draft
+    version: 1.1.0
+    notes: Reusable body orientation; a conceptual sense of position is sufficient.
+  session.return.surroundings:
+    text: Incluye los sonidos y el espacio a tu alrededor. Recuerda dónde estás y
+      en qué momento del día te encuentras. Vuelve a prestar atención a lo que te
+      rodea.
+    status: draft
+    version: 1.1.0
+    notes: Reusable ordinary orientation, not a visualization request.
+  session.return.movement:
+    text: Empieza con un movimiento cómodo de los dedos de las manos o de los pies,
+      o cambia de postura. Deja que siga otro movimiento a medida que retomas la actividad
+      con comodidad.
+    status: draft
+    version: 1.1.0
+    notes: Reusable gradual movement, no claim of prior inability to move.
+  session.return.eyes:
+    text: Si tenías los ojos cerrados, ábrelos cuando estés listo. Si ya estaban abiertos,
+      mira alrededor con un poco más de interés. Deja que los detalles familiares
+      te ayuden a orientarte.
+    status: draft
+    version: 1.1.0
+    notes: Accommodate both open- and closed-eye participation.
+  session.return.learning.complete:
+    text: Antes de seguir, dedica un momento a estar aquí. Conserva en mente algo
+      útil de la práctica de hoy. Puedes usar estas asociaciones intencionalmente
+      en futuros ejercicios de OCF. Por ahora, termina la sesión de aprendizaje. Vuelve
+      a tu día a un ritmo cómodo.
+    status: draft
+    version: 1.1.0
+    notes: Last spoken block; the session-complete semantic cue follows. No final
+      cue sound is selected.
