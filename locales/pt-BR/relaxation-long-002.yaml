@@ -1,0 +1,321 @@
+# Brazilian Portuguese narration draft; not reviewed or active.
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 2.0.0
+    notes: Original OCF approved long-form introduction; no historical source authentication claimed.
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: 'Acomode-se e tire um instante para se aquietar.
+
+      Se um pequeno ajuste fizer diferença, faça-o agora.
+
+      Depois, deixe a respiração ficar tranquila, sem pressa.
+
+      Você pode fechar os olhos ou deixar o olhar repousar suavemente.
+
+
+      Nesta parte do exercício, não há nada que você precise resolver.
+
+      Você pode simplesmente ouvir.
+
+      Vou guiar você em dez etapas,
+
+      dando ao seu corpo tempo para relaxar enquanto sua percepção permanece clara.'
+  hplus.shared.relaxation.support:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Um.
+
+      Sinta a firmeza do apoio sob seu corpo.
+
+      Perceba onde seu corpo já repousa
+
+      e deixe que esse apoio receba seu peso.
+
+      Ao soltar o ar na próxima respiração, acomode-se um pouco melhor.
+
+      Não é preciso apressar o relaxamento.
+
+      Deixe que ele cresça a cada respiração,
+
+      enquanto você se dá esse tempo para repousar.'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: 'Dois.
+
+      Volte sua atenção para o rosto.
+
+      Deixe a testa se alisar enquanto a expressão relaxa.
+
+      Relaxe os músculos ao redor dos olhos
+
+      e deixe os olhos repousarem sem esforço.
+
+      Relaxe as bochechas e solte as pequenas tensões ao redor da boca.
+
+      À medida que o rosto relaxa, deixe que essa sensação se espalhe.
+
+      Um pouco menos de esforço. Um pouco mais de conforto.'
+  hplus.shared.relaxation.jaw-neck:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Três.
+
+      Deixe o maxilar relaxar.
+
+      Deixe a língua repousar naturalmente
+
+      e solte qualquer tensão abaixo do maxilar.
+
+      Deixe o relaxamento se espalhar pelas laterais e pela parte de trás do pescoço.
+
+      Sua cabeça repousa confortavelmente sobre o apoio.
+
+      Deixe o pescoço relaxar tanto quanto o rosto.
+
+      Relaxe esses músculos enquanto solta o ar
+
+      e aprecie a sensação de repousar um pouco mais profundamente.'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Quatro.
+
+      Relaxe os ombros.
+
+      Ao soltar o ar da próxima vez, deixe que encontrem uma posição natural de repouso.
+
+      Deixe essa sensação se espalhar pela parte superior das costas
+
+      e pelo espaço entre as escápulas.
+
+      Solte a tensão que vinha carregando ali.
+
+      Repousar pode ficar um pouco mais fácil.
+
+      Seus ombros repousam sem esforço e a parte superior das costas está relaxada.'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Cinco.
+
+      Acompanhe o relaxamento pelos dois braços.
+
+      Da parte de cima dos braços aos cotovelos,
+
+      pelos antebraços e punhos, deixe os músculos relaxarem.
+
+      Deixe as mãos repousarem com conforto.
+
+      Os dedos relaxam e qualquer esforço de segurar algo desaparece.
+
+      Nada para alcançar. Nada para segurar.
+
+      Só a sensação confortável dos braços e das mãos em repouso.'
+  hplus.shared.relaxation.chest-breathing:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Seis.
+
+      Perceba o movimento suave do peito enquanto respira.
+
+      Deixe o ar entrar e sair no ritmo que for confortável.
+
+      Não é preciso respirar mais fundo nem mais devagar.
+
+      Deixe o corpo simplesmente relaxar nesse ritmo familiar.
+
+      O ar entra. O ar sai.
+
+      Com calma e sem esforço.
+
+      E, cada vez que solta o ar, você repousa com mais conforto.'
+  hplus.shared.relaxation.abdomen-lower-back:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Sete.
+
+      Relaxe o abdômen.
+
+      Deixe que se mova naturalmente com a respiração,
+
+      sem encolhê-lo nem mantê-lo contraído.
+
+      Deixe os músculos da cintura e da região lombar relaxarem também.
+
+      Deixe as costas repousarem com conforto enquanto o abdômen relaxa.
+
+      A cada respiração tranquila, há menos tensão para carregar
+
+      e mais conforto para repousar.'
+  hplus.shared.relaxation.hips-thighs:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Oito.
+
+      Volte a atenção para o quadril e as coxas.
+
+      Deixe que os músculos soltem o esforço desnecessário.
+
+      Deixe as duas pernas repousarem com conforto,
+
+      cada uma em sua posição natural.
+
+      Sinta o peso das pernas se acomodando sobre o apoio.
+
+      Você pode deixá-las ali, relaxadas e à vontade,
+
+      enquanto sua atenção continua descendo pelo corpo.'
+  hplus.shared.relaxation.lower-legs-feet:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Nove.
+
+      Deixe o relaxamento passar pelos joelhos,
+
+      pelas panturrilhas e pela região dos tornozelos.
+
+      Relaxe os pés e deixe que os dedos também relaxem.
+
+      Deixe os pequenos músculos de cada pé repousarem.
+
+      Do quadril até a ponta dos dedos dos pés,
+
+      a parte inferior do seu corpo agora repousa com conforto.
+
+      Fique um instante com essa sensação.'
+  hplus.shared.relaxation.whole-body-awareness:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Dez.
+
+      Agora repouse com o corpo todo à vontade.
+
+      Deixe o relaxamento se aprofundar da cabeça aos pés.
+
+      Seu rosto está relaxado. Seus ombros repousam sem esforço.
+
+      Seus braços, suas costas e suas pernas estão apoiados com conforto.
+
+      A respiração segue naturalmente.
+
+      Sua mente está tranquila, clara e atenta.
+
+
+      Se surgir um pensamento, deixe-o passar.
+
+      Volte com suavidade ao som da minha voz
+
+      e ao conforto do seu corpo em repouso.
+
+      Deixe o relaxamento se aprofundar sem precisar fazer nada acontecer.
+
+      Permaneça aqui, com o corpo relaxado e a percepção clara,
+
+      enquanto passamos à próxima parte do exercício.'
