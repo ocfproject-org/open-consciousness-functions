@@ -1,0 +1,335 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: ui
+entries:
+  command.guide.canonical-note:
+    text: As frases dos comandos canônicos são exibidas exatamente como estão registradas,
+      sem tradução. Diferenças no roteiro e nas frases históricas são mostradas separadamente.
+    status: draft
+    version: 1.0.0
+  command.guide.command-review:
+    text: Situação da revisão do comando
+    status: draft
+    version: 1.0.0
+  command.guide.effects:
+    text: Efeitos pretendidos (não são resultados estabelecidos)
+    status: draft
+    version: 1.0.0
+  command.guide.fallback-note:
+    text: Alguns trechos explicativos usam o idioma alternativo registrado na exportação
+      legível por máquina.
+    status: draft
+    version: 1.0.0
+  command.guide.function:
+    text: Função
+    status: draft
+    version: 1.0.0
+  command.guide.function-count:
+    text: funções
+    status: draft
+    version: 1.0.0
+  command.guide.command-count:
+    text: registros estruturados de comandos
+    status: draft
+    version: 1.0.0
+  command.guide.index-title:
+    text: Índice de comandos das funções da OCF
+    status: draft
+    version: 1.0.0
+  command.guide.no-procedure:
+    text: Não há etapas estruturadas para este comando. Consulte a fonte documentada
+      e a situação da revisão.
+    status: draft
+    version: 1.0.0
+  command.guide.observed:
+    text: Frase gravada na fonte (não é a frase canônica)
+    status: draft
+    version: 1.0.0
+  command.guide.other-commands:
+    text: Modos e comandos especiais
+    status: draft
+    version: 1.0.0
+  command.guide.phrase:
+    text: Frase do comando
+    status: draft
+    version: 1.0.0
+  command.guide.procedure:
+    text: Etapas do procedimento
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.activation:
+    text: Sequência de ativação
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.mode:
+    text: Sequência do modo
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.increase:
+    text: Sequência do modo de aumento
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.decrease:
+    text: Sequência do modo de redução
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.retrieval:
+    text: Sequência de recuperação
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.close:
+    text: Sequência de encerramento
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.cancel:
+    text: Sequência de cancelamento
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.release:
+    text: Sequência de liberação
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.access-close:
+    text: Sequência de fechamento do Canal de Acesso
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.legacy-alias:
+    text: Sequência do nome alternativo histórico
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.auxiliary:
+    text: Sequência do comando auxiliar
+    status: draft
+    version: 1.0.0
+  command.guide.purpose:
+    text: Finalidade
+    status: draft
+    version: 1.0.0
+  command.guide.quick-title:
+    text: 'Comandos das funções da OCF: referência rápida'
+    status: draft
+    version: 1.0.0
+  command.guide.relationships:
+    text: Comandos relacionados
+    status: draft
+    version: 1.0.0
+  command.guide.role:
+    text: Papel
+    status: draft
+    version: 1.0.0
+  command.guide.source-status:
+    text: Disponibilidade da fonte histórica
+    status: draft
+    version: 1.0.0
+  command.guide.source-auth-note:
+    text: A disponibilidade da fonte não comprova sua autenticidade nem sua origem
+      histórica.
+    status: draft
+    version: 1.0.0
+  command.guide.scope:
+    text: Persistência da função
+    status: draft
+    version: 1.0.0
+  command.scope.temporary:
+    text: Temporária
+    status: draft
+    version: 1.0.0
+  command.scope.permanent:
+    text: Permanente
+    status: draft
+    version: 1.0.0
+  command.scope.persistent:
+    text: Permanece até ser alterada de propósito
+    status: draft
+    version: 1.0.0
+  command.scope.access-channel-close:
+    text: Canal de Acesso (independente da persistência da função)
+    status: draft
+    version: 1.0.0
+  command.guide.summary:
+    text: Descrição breve
+    status: draft
+    version: 1.0.0
+  command.guide.usage:
+    text: Como usar
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-normally:
+    text: Continue respirando normalmente.
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-slowly-deeply:
+    text: Respire devagar e profundamente.
+    status: draft
+    version: 1.0.0
+  command.procedure.close-eyes:
+    text: Feche os olhos.
+    status: draft
+    version: 1.0.0
+  command.procedure.exhale:
+    text: Expire.
+    status: draft
+    version: 1.0.0
+  command.procedure.focus-target:
+    text: Concentre a atenção no alvo escolhido.
+    status: draft
+    version: 1.0.0
+  command.procedure.hold-breath:
+    text: Prenda a respiração.
+    status: draft
+    version: 1.0.0
+  command.procedure.inhale:
+    text: Inspire.
+    status: draft
+    version: 1.0.0
+  command.procedure.open-eyes:
+    text: Abra os olhos.
+    status: draft
+    version: 1.0.0
+  command.procedure.other:
+    text: Siga a instrução específica da função registrada para esta etapa.
+    status: draft
+    version: 1.0.0
+  command.procedure.represent-result:
+    text: Represente o resultado desejado do seu jeito.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-memory:
+    text: Selecione uma informação ou experiência que queira lembrar.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-activity:
+    text: Escolha uma atividade.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-intention:
+    text: Escolha uma intenção.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-target-area:
+    text: Escolha a área em que deseja concentrar a atenção.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-dream-theme:
+    text: Escolha um tema para o sonho.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-purpose:
+    text: Escolha para que deseja usar esta função.
+    status: draft
+    version: 1.0.0
+  command.procedure.select-question:
+    text: Escolha uma pergunta para explorar.
+    status: draft
+    version: 1.0.0
+  command.procedure.think-command-during-exhale:
+    text: Pense no comando durante a expiração.
+    status: draft
+    version: 1.0.0
+  command.procedure.think-or-say-command:
+    text: Pense ou diga o comando.
+    status: draft
+    version: 1.0.0
+  command.relationship.cancels:
+    text: cancela
+    status: draft
+    version: 1.0.0
+  command.relationship.closes:
+    text: encerra
+    status: draft
+    version: 1.0.0
+  command.relationship.modifies:
+    text: modifica
+    status: draft
+    version: 1.0.0
+  command.relationship.pairs-with:
+    text: em conjunto com
+    status: draft
+    version: 1.0.0
+  command.relationship.releases:
+    text: libera
+    status: draft
+    version: 1.0.0
+  command.relationship.retrieves:
+    text: recupera de
+    status: draft
+    version: 1.0.0
+  command.review.approved:
+    text: Aprovado
+    status: draft
+    version: 1.0.0
+  command.review.needs-review:
+    text: Precisa de revisão
+    status: draft
+    version: 1.0.0
+  command.review.pending:
+    text: Revisão pendente
+    status: draft
+    version: 1.0.0
+  command.review.review-required:
+    text: Revisão obrigatória
+    status: draft
+    version: 1.0.0
+  command.review.superseded:
+    text: Substituído
+    status: draft
+    version: 1.0.0
+  command.source.available:
+    text: Há material de fonte disponível; a autenticação histórica continua sendo
+      registrada separadamente.
+    status: draft
+    version: 1.0.0
+  command.source.pending-source-review:
+    text: A disponibilidade da fonte ainda precisa ser analisada.
+    status: draft
+    version: 1.0.0
+  command.source.unavailable:
+    text: Fonte histórica indisponível.
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.explanation:
+    text: Este era o comando principal anterior. Use o comando principal vigente da
+      função Visão.
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.label:
+    text: Comando principal substituído
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.usage:
+    text: Este comando foi substituído. Use o comando principal vigente da função
+      Visão.
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.explanation:
+    text: Este era o modo de redução anterior. A função não usa mais modos de aumento
+      ou redução.
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.label:
+    text: Modo de redução substituído
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.usage:
+    text: Este comando foi substituído; a função não usa mais modos de aumento ou
+      redução.
+    status: draft
+    version: 1.0.0
+  command.guide.lifecycle-scopes:
+    text: Escopos do ciclo de vida
+    status: draft
+  command.guide.invocation-scope:
+    text: Uso do comando
+    status: draft
+  command.scope-kind.capability:
+    text: Capacidade aprendida / prontidão
+    status: draft
+  command.scope-kind.baseline:
+    text: Estado de base duradouro / efeito mantido
+    status: draft
+  command.scope-kind.application:
+    text: Uso individual / aplicação
+    status: draft
+  command.scope-kind.episode:
+    text: Episódio de resposta condicional
+    status: draft
