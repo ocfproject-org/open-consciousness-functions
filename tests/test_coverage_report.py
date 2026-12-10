@@ -1,6 +1,7 @@
 """Coverage math, honest context attribution, and retained-output boundaries."""
 
 import json
+import math
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -39,6 +40,46 @@ def test_statement_and_branch_gates_are_independent_and_exclusions_fail():
     summary["deselected_count"] = 1
     assert "deselect" in report.check(summary, floors)[-1]
     assert report.metrics(totals(lines=0, branches=0))["statement_percent"] == 0
+
+
+@pytest.mark.parametrize("report_name", ["combined", "unit", "integration"])
+@pytest.mark.parametrize("metric", ["statement_percent", "branch_percent"])
+@pytest.mark.parametrize("value", [math.nan, math.inf, -math.inf])
+def test_non_finite_coverage_measurements_fail_gates(report_name, metric, value):
+    summary = {
+        "pytest_exit_code": 0,
+        "reports": {
+            report_name: {
+                "excluded_lines": 0,
+                "statement_percent": 100,
+                "branch_percent": 100,
+            }
+        },
+    }
+    summary["reports"][report_name][metric] = value
+    floors = {"minimums": {report_name: {"statement_percent": 75, "branch_percent": 50}}}
+    failures = report.check(summary, floors)
+    assert len(failures) == 1
+    assert report_name in failures[0] and metric in failures[0] and "finite" in failures[0]
+
+
+@pytest.mark.parametrize(
+    ("statement", "branch", "expected_failure"),
+    [(75, 50, False), (74.99, 50, True), (75, 49.99, True)],
+)
+def test_finite_coverage_thresholds_remain_exact(statement, branch, expected_failure):
+    summary = {
+        "pytest_exit_code": 0,
+        "reports": {
+            "combined": {
+                "excluded_lines": 0,
+                "statement_percent": statement,
+                "branch_percent": branch,
+            }
+        },
+    }
+    floors = {"minimums": {"combined": {"statement_percent": 75, "branch_percent": 50}}}
+    assert bool(report.check(summary, floors)) is expected_failure
 
 
 def test_compact_receipt_source_sha_is_validated(monkeypatch):

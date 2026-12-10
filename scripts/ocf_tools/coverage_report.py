@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import math
 import os
 import platform
 import re
@@ -75,8 +76,11 @@ def check(summary, floors):
         if report["excluded_lines"]:
             failures.append(f"{name}: excluded statements are forbidden")
         for metric in ("statement_percent", "branch_percent"):
-            if report[metric] < minimum[metric]:
-                failures.append(f"{name}: {metric} {report[metric]:.8f} < {minimum[metric]}")
+            value = report[metric]
+            if not math.isfinite(value):
+                failures.append(f"{name}: {metric} must be finite (got {value})")
+            elif value < minimum[metric]:
+                failures.append(f"{name}: {metric} {value:.8f} < {minimum[metric]}")
     if summary.get("taxonomy_errors"):
         failures.append("tests must have exactly one audited unit/integration classification")
     if summary.get("deselected_count", 0):
