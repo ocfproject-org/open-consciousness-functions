@@ -55,12 +55,14 @@ def test_literal_wrong_command_cannot_bypass_owner_validation():
     ]
 
 
-def test_command_owner_matches_and_canonical_identity_survives_localization():
+def test_command_owner_matches_and_canonical_identity_survives_localization(monkeypatch):
+    from ocf_tools.commands import localized_cue
     from ocf_tools.indexes import load_all_functions
     from ocf_tools.locale import LocaleCatalog, NarrationResource, resolve_document
 
     catalog = LocaleCatalog()
-    # Synthetic locale declarations test identity without proposing translations.
+    # This exercises a key-only locale fixture, independent of actual Spanish Focus.
+    monkeypatch.delitem(catalog.require("es").localized_functions, "OCF-FND-002", raising=False)
     for kind, domain, text in (
         ("display", "ui", "TEST-FOCUS-ES"),
         ("spoken", "narration", "TEST SPOKEN ES"),
@@ -69,11 +71,17 @@ def test_command_owner_matches_and_canonical_identity_survives_localization():
         catalog.require("es").entries[key] = NarrationResource(
             key, "es", domain, text, status="reviewed"
         )
+    records = load_all_functions()
+    owner = next(record for record in records if record.id == "OCF-FND-002")
+    cue = localized_cue(owner, owner.command_records[0], "es", catalog=catalog, strict=True)
+    assert cue["command_id"] == "OCF-CMD-FND-002-PRIMARY"
+    assert cue["display_cue"] == "TEST-FOCUS-ES"
+    assert cue["spoken_cue"] == "TEST SPOKEN ES"
     doc = command_doc()
     resolved = resolve_document(doc, "es", catalog=catalog)
     assert resolved["timeline"][0]["variables"]["command"] == "PLUS-FOCUS"
     assert not validate_narration_usage(
-        resolved, Path("owner.yaml"), catalog, records=load_all_functions()
+        resolved, Path("owner.yaml"), catalog, records=records
     ).errors
 
 
