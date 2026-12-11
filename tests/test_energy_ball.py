@@ -21,7 +21,7 @@ pytestmark = pytest.mark.integration
 def test_energy_ball_catalog_commands_and_scopes():
     records = load_all_functions()
     owner = next(record for record in records if record.id == ID)
-    assert len(records) == 59 and all(record.id != "OCF-EXP-004" for record in records)
+    assert len(records) == 60 and all(record.id != "OCF-EXP-004" for record in records)
     pack = LocaleCatalog().require("en-US")
     data = pack.localized_functions[ID]
     assert pack.localized_function_files[ID] == "OCF-EXP-007-Energy-Ball.yaml"

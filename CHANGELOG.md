@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Sprout (`OCF-BOD-016`), an original guided intention exercise: approved
+  English narration, command guidance, and session plan. Audio is not released.
+
 - Narration-first `ocf audio render FUNCTION_ID --locale TAG --voice PROFILE
   --pacing normal|relaxed|sleep` auditions for functions with explicit
   function-content narration-plan bindings. Segments are synthesized from the

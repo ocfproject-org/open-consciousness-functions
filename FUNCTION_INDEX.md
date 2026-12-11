@@ -22,6 +22,7 @@ Complete index of every OCF function record. Sorted by OCF ID.
 | `OCF-BOD-013` | Body Tune-Up | TUNE-UP | `PLUS-TUNE-UP` | `PLUS-BALANCE, HEAL` | body | permanent | available | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-BOD-013-Body-Tune-Up.yaml | body-awareness (draft); renewal (draft); balance (draft) |
 | `OCF-BOD-014` | Regenerate | REGENERATE | `PLUS-REGENERATE` | `PLUS-BUILD, LIVE` | body | permanent | unavailable | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-BOD-014-Regenerate.yaml | renewal (draft); visualization (draft); body-awareness (draft) |
 | `OCF-BOD-015` | Temporary Numbing | SHORT FIX | `PLUS-NUMB` | `PLUS-GO NUMB, GO NUMB` / `PLUS-RELEASE` | body | temporary | unavailable | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-BOD-015-Temporary-Numbing.yaml | comfort (draft); body-awareness (draft); self-direction (draft) |
+| `OCF-BOD-016` | Sprout |  | `PLUS-SPROUT` |  | body | permanent | pending-source-review | in-progress | approved | none | 0 | 0 | locales/en-US/OCF-BOD-016-Sprout.yaml | intention (draft); hair-growth (draft); body-awareness (draft) |
 | `OCF-COG-001` | Information Access | ACCESS TO INFORMATION | `PLUS-ACCESS INFO` | `PLUS-RETRIEVE` | cognition | temporary | available | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-COG-001-Information-Access.yaml | memory (draft); reflection (draft); inner-awareness (draft) |
 | `OCF-COG-002` | Mental Calculation | BUY THE NUMBERS | `PLUS-CALCULATE` | `PLUS-CALCULATE` | cognition | permanent | available | planned | approved | unchanged | 0 | 0 | locales/en-US/OCF-COG-002-Mental-Calculation.yaml | numbers (draft); concentration (draft); thinking (draft) |
 | `OCF-COG-003` | Contemplation | CONTEMPLATION | `PLUS-OPEN` | `PLUS-OPEN` / `PLUS-CLOSED` | cognition | temporary | available | planned | approved | unchanged | 0 | 0 | locales/en-US/OCF-COG-003-Contemplation.yaml | reflection (draft); inner-awareness (draft); calm (draft) |
@@ -66,4 +67,4 @@ Complete index of every OCF function record. Sorted by OCF ID.
 | `OCF-SLP-005` | Sleep Easy | SLEEP EASY | `PLUS-SLEEP EASY` | `PLUS-QUIET, SLEEP` | sleep | temporary | unavailable | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-SLP-005-Sleep-Easy.yaml | sleep (draft); surroundings (draft); relaxation (draft) |
 | `OCF-SLP-006` | Stay Awake | STAY AWAKE | `PLUS-AWAKE` | `PLUS-ONE, AWAKE, ALERT, ONE, ONE` | sleep | temporary | unavailable | planned | approved | historical-lookup | 0 | 0 | locales/en-US/OCF-SLP-006-Stay-Awake.yaml | attention (draft); wakefulness (draft); self-direction (draft) |
 
-59 functions listed.
+60 functions listed.

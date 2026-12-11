@@ -140,6 +140,9 @@ resources:
 - file: OCF-BOD-015-Temporary-Numbing.yaml
   domain: function
   description: Sole editable localized function metadata and canonical narration.
+- file: OCF-BOD-016-Sprout.yaml
+  domain: function
+  description: Sole editable localized function metadata and canonical narration.
 - file: OCF-COG-001-Information-Access.yaml
   domain: function
   description: Sole editable localized function metadata and canonical narration.

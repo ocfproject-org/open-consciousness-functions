@@ -19,7 +19,7 @@ def spanish():
 @pytest.mark.unit
 def test_inventory_covers_functions_shared_preparation_and_revisioned_scripts(spanish):
     batches = spanish["batches"]
-    assert len([b for b in batches if b["domain"] == "function"]) == 59
+    assert len([b for b in batches if b["domain"] == "function"]) == 60
     assert len([b for b in batches if b["domain"] == "narration"]) == 18
     assert sum(unit["path"][0] == "entries" for b in batches for unit in b["units"]) == 399
     assert any(

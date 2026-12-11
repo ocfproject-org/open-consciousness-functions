@@ -2092,7 +2092,7 @@
       "verification": "structural schema only; not semantic, asset, rights or release approval"
     },
     {
-      "example_sha256": "187f75d42e16b7ec8a5b8720bee492d32101f3304392337a2527407bc9d91709",
+      "example_sha256": "e8c5a1f83397f545351a8fb31b5900924a3e97d8eccd3f9299e0e516baace5a4",
       "schema": "locale-manifest.schema.json",
       "source": "locales/en-US/manifest.yaml",
       "verification": "structural schema only; not semantic, asset, rights or release approval"

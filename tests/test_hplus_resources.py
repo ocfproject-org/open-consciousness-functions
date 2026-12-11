@@ -133,10 +133,11 @@ def test_all_55_legacy_functions_have_review_files_without_fabricated_missing_sp
     ]
     all_functions = load_all_functions()
     assert len(owners) == 55
-    assert len(all_functions) == 59
-    assert len(COMPLETE_OWNERS) == 59
+    assert len(all_functions) == 60
+    assert len(COMPLETE_OWNERS) == 60
     assert len(HISTORICAL_STANDARD_OWNERS) == 58
     assert {r.id for r in all_functions} - {r.id for r in owners} == {
+        "OCF-BOD-016",
         "OCF-EXP-003",
         "OCF-EXP-005",
         "OCF-EXP-006",
