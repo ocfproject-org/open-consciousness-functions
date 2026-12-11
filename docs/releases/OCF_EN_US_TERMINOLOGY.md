@@ -178,6 +178,17 @@ Translator context: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; su
 
 Review: Preserve the canonical cue and command semantics; localize terminology separately.
 
+## OCF-BOD-016 / OCF-CMD-BOD-016-PRIMARY
+
+Title: Sprout. Title status: reviewed.
+Display: `PLUS-SPROUT`. Complete speech: **Plus Sprout**.
+
+A guided intention exercise centered on hair growth in a chosen area of the body.
+
+Translator context: OCF-original cue; no predecessor or compatibility alias.
+
+Review: Preserve the canonical cue and command semantics; localize terminology separately.
+
 ## OCF-COG-001 / OCF-CMD-COG-001-PRIMARY
 
 Title: Information Access. Title status: canonical.
