@@ -1,9 +1,9 @@
 {
   "canonical_locale": "en-US",
-  "command_count": 84,
+  "command_count": 85,
   "fallback_count": 0,
   "fallbacks": [],
-  "function_count": 59,
+  "function_count": 60,
   "functions": [
     {
       "canonical_command_review": "approved",
@@ -5717,6 +5717,217 @@
         "requested_locale": "en-US",
         "resolved_locale": "en-US",
         "text": "Temporary Numbing"
+      }
+    },
+    {
+      "canonical_command_review": "approved",
+      "canonical_resource": "../locales/en-US/OCF-BOD-016-Sprout.yaml",
+      "command_review_label": {
+        "fallback": false,
+        "key": "command.review.approved",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "Approved"
+      },
+      "commands": [
+        {
+          "cue_presentation": {
+            "binding_status": "resolved",
+            "command_id": "OCF-CMD-BOD-016-PRIMARY",
+            "display_cue": "PLUS-SPROUT",
+            "display_fallback": false,
+            "display_locale": "en-US",
+            "requested_locale": "en-US",
+            "resource_status": "reviewed",
+            "spoken_cue": "Plus Sprout",
+            "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+            "spoken_fallback": false,
+            "spoken_locale": "en-US",
+            "version": null
+          },
+          "designation": "primary",
+          "documentation": {
+            "order": 1,
+            "visible": true
+          },
+          "effect_scope": "permanent",
+          "effect_scope_ref": "lifecycle.persistence",
+          "explanation": {
+            "fallback": false,
+            "key": "commands.ocf-cmd-bod-016-primary.explanation",
+            "requested_locale": "en-US",
+            "resolved_locale": "en-US",
+            "text": "Direct your intention to the total self for the area you choose."
+          },
+          "function_id": "OCF-BOD-016",
+          "id": "OCF-CMD-BOD-016-PRIMARY",
+          "label": {
+            "fallback": false,
+            "key": "commands.ocf-cmd-bod-016-primary.label",
+            "requested_locale": "en-US",
+            "resolved_locale": "en-US",
+            "text": "Set a hair-growth intention for a chosen area"
+          },
+          "localization": {
+            "explanation_key": "commands.ocf-cmd-bod-016-primary.explanation",
+            "label_key": "commands.ocf-cmd-bod-016-primary.label",
+            "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+            "usage_key": "commands.ocf-cmd-bod-016-primary.usage"
+          },
+          "phrase": "PLUS-SPROUT",
+          "phrase_ref": {
+            "source": "canonical-primary"
+          },
+          "procedure": {
+            "override_steps": [
+              {
+                "id": "choose-area",
+                "localization_key": "functions.ocf-bod-016.procedure.choose-area",
+                "operation": "select-target-area"
+              },
+              {
+                "id": "mental-cue",
+                "localization_key": "functions.ocf-bod-016.procedure.mental-cue",
+                "operation": "think-or-say-command"
+              },
+              {
+                "id": "hold-result",
+                "localization_key": "functions.ocf-bod-016.procedure.hold-result",
+                "operation": "represent-result"
+              }
+            ],
+            "status": "documented"
+          },
+          "procedure_status": "documented",
+          "procedure_steps": [
+            {
+              "id": "choose-area",
+              "instruction": {
+                "fallback": false,
+                "key": "OCF-BOD-016/OCF-CMD-BOD-016-PRIMARY/procedure_steps/0",
+                "requested_locale": "en-US",
+                "resolved_locale": "en-US",
+                "status": "reviewed",
+                "text": "Bring the area where you want hair to grow into your awareness."
+              },
+              "operation": "select-target-area"
+            },
+            {
+              "id": "mental-cue",
+              "instruction": {
+                "fallback": false,
+                "key": "OCF-BOD-016/OCF-CMD-BOD-016-PRIMARY/procedure_steps/1",
+                "requested_locale": "en-US",
+                "resolved_locale": "en-US",
+                "status": "reviewed",
+                "text": "Think or say the cue in your mind."
+              },
+              "operation": "think-or-say-command"
+            },
+            {
+              "id": "hold-result",
+              "instruction": {
+                "fallback": false,
+                "key": "OCF-BOD-016/OCF-CMD-BOD-016-PRIMARY/procedure_steps/2",
+                "requested_locale": "en-US",
+                "resolved_locale": "en-US",
+                "status": "reviewed",
+                "text": "Hold your desired result in awareness. You may picture it, imagine how it would feel, or simply know it."
+              },
+              "operation": "represent-result"
+            }
+          ],
+          "related_commands": [],
+          "role": "activation",
+          "scope_label": {
+            "fallback": false,
+            "key": "command.scope.permanent",
+            "requested_locale": "en-US",
+            "resolved_locale": "en-US",
+            "text": "Permanent"
+          },
+          "spoken": "Plus Sprout",
+          "spoken_review": "reviewed",
+          "usage": {
+            "fallback": false,
+            "key": "commands.ocf-cmd-bod-016-primary.usage",
+            "requested_locale": "en-US",
+            "resolved_locale": "en-US",
+            "text": "Choose the area, think or say the cue in your mind, and hold the desired result in awareness."
+          }
+        }
+      ],
+      "common_uses": [
+        {
+          "status": "draft",
+          "text": "Explore an intention related to a chosen area of the scalp, hairline, or body."
+        },
+        {
+          "status": "draft",
+          "text": "Explore an intended result through imagined touch or simple awareness instead of a mental picture."
+        }
+      ],
+      "effects": null,
+      "function_id": "OCF-BOD-016",
+      "lifecycle_scopes": [],
+      "localized_relationships": {
+        "complementary_functions": [],
+        "related_functions": []
+      },
+      "persistence": "permanent",
+      "persistence_label": {
+        "fallback": false,
+        "key": "command.scope.permanent",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "Permanent"
+      },
+      "purpose": {
+        "fallback": false,
+        "key": "functions.ocf-bod-016.purpose",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "A guided intention exercise centered on hair growth in a chosen area of the body."
+      },
+      "reimplementation_status": "in-progress",
+      "related_functions": [],
+      "relationship_proposals": [],
+      "short_description": {
+        "fallback": false,
+        "key": "functions.ocf-bod-016.purpose",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "A guided intention exercise centered on hair growth in a chosen area of the body."
+      },
+      "slug": "sprout",
+      "source_availability": "pending-source-review",
+      "source_availability_label": {
+        "fallback": false,
+        "key": "command.source.pending-source-review",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "Source availability is pending review."
+      },
+      "tags": [
+        {
+          "status": "draft",
+          "text": "intention"
+        },
+        {
+          "status": "draft",
+          "text": "hair-growth"
+        },
+        {
+          "status": "draft",
+          "text": "body-awareness"
+        }
+      ],
+      "title": {
+        "fallback": false,
+        "key": "functions.ocf-bod-016.title",
+        "requested_locale": "en-US",
+        "resolved_locale": "en-US",
+        "text": "Sprout"
       }
     },
     {

@@ -6,7 +6,7 @@ Current titles, commands, and narration resolve only from canonical locale resou
 
 Approved decisions are embedded in canonical locale resources. This report is a derived view, not another source authority. Approval does not imply listening or release approval.
 
-Counts: {"active_records": 84, "approved_candidate_narrations": 4, "functions": 59, "historical_only_command_records": 19, "narration_entries": 428, "remaining_metadata_teaching_differences": 0, "resolved_active_spoken_cues": 74, "stable_primary_identities": 59, "structured_command_identities": 103}.
+Counts: {"active_records": 85, "approved_candidate_narrations": 4, "functions": 60, "historical_only_command_records": 19, "narration_entries": 432, "remaining_metadata_teaching_differences": 0, "resolved_active_spoken_cues": 75, "stable_primary_identities": 60, "structured_command_identities": 104}.
 
 ## Approved implementation and remaining catalog decisions
 
@@ -135,6 +135,14 @@ Counts: {"active_records": 84, "approved_candidate_narrations": 4, "functions": 
 - Current display cue: `PLUS-NUMB`; complete teaching: **Plus Numb**.
 - Status: CANONICAL YAML; review flags retained separately; title: canonical.
 - Purpose: Temporarily reduce sensation and discomfort in a selected body area, restoring normal sensitivity when desired.
+- Pending title: None.
+- Other unselected proposal: null
+
+### OCF-BOD-016 — Sprout
+
+- Current display cue: `PLUS-SPROUT`; complete teaching: **Plus Sprout**.
+- Status: CANONICAL YAML; review flags retained separately; title: reviewed.
+- Purpose: A guided intention exercise centered on hair growth in a chosen area of the body.
 - Pending title: None.
 - Other unselected proposal: null
 

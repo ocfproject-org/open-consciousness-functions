@@ -27,6 +27,7 @@ Canonical command phrases are shown exactly as registered and are not translated
 | [Regenerate](../locales/en-US/OCF-BOD-014-Regenerate.yaml) | PLUS-REGENERATE | Primary activation command | Use only when you choose to activate the documented function. | Permanent |
 | [Temporary Numbing](../locales/en-US/OCF-BOD-015-Temporary-Numbing.yaml) | PLUS-NUMB | Primary activation command | Use only when you choose to activate the documented function. | Temporary |
 | [Temporary Numbing](../locales/en-US/OCF-BOD-015-Temporary-Numbing.yaml) | PLUS-RELEASE | Release command | Ends the temporary numbing response; normal sensitivity returns while the learned ability remains available. | Temporary |
+| [Sprout](../locales/en-US/OCF-BOD-016-Sprout.yaml) | PLUS-SPROUT | Set a hair-growth intention for a chosen area | Choose the area, think or say the cue in your mind, and hold the desired result in awareness. | Permanent |
 | [Information Access](../locales/en-US/OCF-COG-001-Information-Access.yaml) | PLUS-ACCESS INFO | Primary activation command | Use only when you choose to activate the documented function. | Temporary |
 | [Mental Calculation](../locales/en-US/OCF-COG-002-Mental-Calculation.yaml) | PLUS-CALCULATE | Primary activation command | Use only when you choose to activate the documented function. | Permanent |
 | [Contemplation](../locales/en-US/OCF-COG-003-Contemplation.yaml) | PLUS-OPEN | Primary activation command | Use only when you choose to activate the documented function. | Temporary |
@@ -91,4 +92,4 @@ Canonical command phrases are shown exactly as registered and are not translated
 | [Sleep Easy](../locales/en-US/OCF-SLP-005-Sleep-Easy.yaml) | PLUS-SLEEP EASY | Primary activation command | Use only when you choose to activate the documented function. | Temporary |
 | [Stay Awake](../locales/en-US/OCF-SLP-006-Stay-Awake.yaml) | PLUS-AWAKE | Primary activation command | Use only when you choose to activate the documented function. | Temporary |
 
-59 functions; 84 structured command records.
+60 functions; 85 structured command records.

@@ -1,0 +1,55 @@
+{
+  "approval": {
+    "human_review": "unknown",
+    "release_ready": false
+  },
+  "defaults": {
+    "file": "_shared.json",
+    "sha256": "8bc7e07e5ab3228d737b0a5686df474e800d9e30629c0fb385f5e601f31ecdb5"
+  },
+  "function_id": "OCF-BOD-016",
+  "generation": {
+    "binding_sha256": "c9c230215af693b185bd52c7cb8aca83edb08fb511a173b69057f3560abd8a2c",
+    "semantic_plan_sha256": "8c876593cddf61d5a1b531583e6903d315f1788f60fb6fb1460793318829255e"
+  },
+  "generator": "ocf.audio.plan/1",
+  "locale": "en-US",
+  "resources": [
+    {
+      "fallback": false,
+      "key": "hplus.function.ocf-bod-016.closer",
+      "locale": "en-US",
+      "raw_template_sha256": "2fef954cba91de52e71dfd626e6a355157d6b8f3f5f088f64ae6fbba46d9750c",
+      "requested_locale": "en-US",
+      "status": "reviewed",
+      "text_sha256": "a6af69302cfee768fd2189c34feba9cb29986b479d4455bd5431f4783354c815",
+      "version": "0.1.0"
+    },
+    {
+      "fallback": false,
+      "key": "hplus.function.ocf-bod-016.function-body",
+      "locale": "en-US",
+      "raw_template_sha256": "fb77c016d15733c8d4f997acf45d63148c69bdb2825e5a961de466378d262c22",
+      "requested_locale": "en-US",
+      "status": "reviewed",
+      "text_sha256": "b90a593e8a881b24187435b881ca8fc4f4dfccf20f710d5a6743e574d39cb987",
+      "version": "0.1.0"
+    },
+    {
+      "fallback": false,
+      "key": "hplus.function.ocf-bod-016.opener",
+      "locale": "en-US",
+      "requested_locale": "en-US",
+      "status": "reviewed",
+      "text_sha256": "f8c5af08c96b0c3bbcaa01a8c65c1c90b81bb035e9b822defd39e1639b89aae9",
+      "version": "0.1.0"
+    }
+  ],
+  "schema_version": "1.0",
+  "slots": {
+    "closer": "hplus.function.ocf-bod-016.closer",
+    "function_body": "hplus.function.ocf-bod-016.function-body",
+    "opener": "hplus.function.ocf-bod-016.opener"
+  },
+  "timing": "measured-speech-relative; expand template at render time"
+}

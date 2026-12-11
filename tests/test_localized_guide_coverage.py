@@ -34,7 +34,7 @@ def test_all_function_resources_appear_with_preparation_closure_explicitly_exclu
         "waking-alert",
         "waking-reorient",
     }
-    assert count == 197
+    assert count == 200
 
 
 def test_foundation_navigation_precedes_other_categories_in_markdown_and_offline_html():
@@ -43,4 +43,4 @@ def test_foundation_navigation_precedes_other_categories_in_markdown_and_offline
     html = portable_index_html(records).decode("utf-8")
     assert markdown.index("## foundation") < markdown.index("## automation")
     assert html.index("<h2>foundation</h2>") < html.index("<h2>automation</h2>")
-    assert len([line for line in markdown.splitlines() if line.startswith("- [")]) == 59
+    assert len([line for line in markdown.splitlines() if line.startswith("- [")]) == 60

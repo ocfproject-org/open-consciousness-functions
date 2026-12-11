@@ -4,7 +4,7 @@ GENERATED FILE — DO NOT EDIT DIRECTLY
 
 Command-design review generated from the canonical function records.
 
-59 functions total.
+60 functions total.
 
 ## Commands cataloged as unchanged
 
@@ -64,7 +64,7 @@ Adjustable-magnitude commands are normalized to the MORE/LESS grammar `N`.
 
 Approved vocabulary outside the unchanged and normalized legacy categories.
 
-20 approved command designs:
+21 approved command designs:
 
 | OCF ID | Legacy name | Legacy command | Canonical | Modes | Review | Compat |
 |---|---|---|---|---|---|---|
@@ -72,6 +72,7 @@ Approved vocabulary outside the unchanged and normalized legacy categories.
 | `OCF-BOD-004` | DE-TOX: BODY | `PLUS-CLEAN, CLEAR` | `PLUS-DETOX` |  | approved | historical-lookup |
 | `OCF-BOD-014` | REGENERATE | `PLUS-BUILD, LIVE` | `PLUS-REGENERATE` |  | approved | historical-lookup |
 | `OCF-BOD-015` | SHORT FIX | `PLUS-GO NUMB, GO NUMB` / `PLUS-RELEASE` | `PLUS-NUMB` |  | approved | historical-lookup |
+| `OCF-BOD-016` |  |  | `PLUS-SPROUT` |  | approved | none |
 | `OCF-EMO-002` | OFF-LOADING | `PLUS-FADE, FADE` | `PLUS-OFFLOAD` |  | approved | historical-lookup |
 | `OCF-EXP-001` | MOBIUS WEST | `PLUS-CHANGE, CHANGE` | `PLUS-MANIFEST` |  | approved | historical-lookup |
 | `OCF-EXP-002` | ZONING | `PLUS-INSULATE, INSULATE` / `PLUS-CANCEL` | `PLUS-INSULATE` | `PLUS-CANCEL` | approved | historical-lookup |

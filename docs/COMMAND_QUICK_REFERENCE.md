@@ -22,6 +22,7 @@ Canonical command phrases are shown exactly as registered and are not translated
 | [Body Tune-Up](../locales/en-US/OCF-BOD-013-Body-Tune-Up.yaml) | PLUS-TUNE-UP |  | Permanent | Enhance whole-body healing, repair, regeneration, and maintenance, with optional attention to specific areas. |
 | [Regenerate](../locales/en-US/OCF-BOD-014-Regenerate.yaml) | PLUS-REGENERATE |  | Permanent | Regenerate and restore damaged, weakened, or missing structures in a selected body part. |
 | [Temporary Numbing](../locales/en-US/OCF-BOD-015-Temporary-Numbing.yaml) | PLUS-NUMB | Release command: PLUS-RELEASE | Temporary | Temporarily reduce sensation and discomfort in a selected body area, restoring normal sensitivity when desired. |
+| [Sprout](../locales/en-US/OCF-BOD-016-Sprout.yaml) | PLUS-SPROUT |  | Permanent | A guided intention exercise centered on hair growth in a chosen area of the body. |
 | [Information Access](../locales/en-US/OCF-COG-001-Information-Access.yaml) | PLUS-ACCESS INFO |  | Temporary | Access stored knowledge, memories, and information, connecting what you've learned to answer questions. |
 | [Mental Calculation](../locales/en-US/OCF-COG-002-Mental-Calculation.yaml) | PLUS-CALCULATE |  | Permanent | Improve mathematical understanding, memory, calculation speed, accuracy, pattern recognition, and problem-solving. |
 | [Contemplation](../locales/en-US/OCF-COG-003-Contemplation.yaml) | PLUS-OPEN | Close command: PLUS-CLOSED | Temporary | Open communication with your total self for deeper reflection, insight, and understanding. |

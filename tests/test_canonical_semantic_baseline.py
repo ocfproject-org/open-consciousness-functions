@@ -12,9 +12,9 @@ pytestmark = pytest.mark.integration
 
 def test_all_canonical_resources_have_valid_structure_and_four_pass_schedules():
     rows = resources(REPO_ROOT)
-    assert len(rows) == 59
+    assert len(rows) == 60
     identities = {data["function_id"] for _, data in rows}
-    assert len(identities) == 59
+    assert len(identities) == 60
     schema = _load_schema("localized-function.schema.json")
     for _, data in rows:
         assert not validate_against_schema(data, schema), data["function_id"]
