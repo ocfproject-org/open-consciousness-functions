@@ -66,9 +66,9 @@ def test_portable_collection_can_be_relocated_without_external_links(tmp_path, c
         assert "localhost" not in text
     assert (relocated / "complete-guide.pdf").is_file()
     result = listening_guides.validate_portable_collection(relocated)
-    assert (result["files"], result["markdown"], result["html"], result["pdf"]) == (205, 67, 67, 68)
+    assert (result["files"], result["markdown"], result["html"], result["pdf"]) == (208, 68, 68, 69)
     assert result["individual_function_pdfs"] == 60
-    assert result["extracted_canonical_resources"] == 197
+    assert result["extracted_canonical_resources"] == 200
     record = load_function_by_id("OCF-EXP-007")
     pdf = relocated / "functions" / (listening_guides.function_guide_stem(record) + ".pdf")
     narration = " ".join(page.extract_text() for page in PdfReader(pdf).pages)

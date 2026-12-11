@@ -97,6 +97,10 @@ def test_every_active_shared_consumer_has_explicit_successor_binding():
     for record in records:
         binding = record.data["content"]["bindings"]
         assert binding["default_session_template"] == audio_defaults.TEMPLATE_ID
+        if record.id == "OCF-BOD-016":
+            # Sprout has no historical release on template 005.
+            assert binding["session_templates"] == [audio_defaults.TEMPLATE_ID]
+            continue
         if record.id == "OCF-EXP-007":
             assert binding["session_templates"] == [
                 audio_defaults.TEMPLATE_ID,
