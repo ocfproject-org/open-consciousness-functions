@@ -21,7 +21,9 @@ def test_inventory_covers_functions_shared_preparation_and_revisioned_scripts(sp
     batches = spanish["batches"]
     assert len([b for b in batches if b["domain"] == "function"]) == 60
     assert len([b for b in batches if b["domain"] == "narration"]) == 18
-    assert sum(unit["path"][0] == "entries" for b in batches for unit in b["units"]) == 399
+    assert sum(unit["path"][0] == "entries" for b in batches for unit in b["units"]) == 402
+    sprout = next(batch for batch in batches if batch.get("function_id") == "OCF-BOD-016")
+    assert sum(unit["path"][0] == "entries" for unit in sprout["units"]) == 3
     assert any(
         b["file"] == "relaxation-long-002.yaml" and b["revision"] == "OCF-SHARED-SESSION-003"
         for b in batches
