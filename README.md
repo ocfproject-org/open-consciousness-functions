@@ -26,11 +26,11 @@ find the right place for questions, issues, or contributions.
 
 ## Before using functions
 
-Complete [Preparation Learning](https://ocfproject.org/preparation-learning/)
-before using any OCF function. Only people who have already learned the
-official Human Plus preparation track may skip it. Use stereo headphones or
-earbuds at a comfortable level, and do not listen while driving, operating
-machinery, or doing anything that requires your attention.
+Complete Preparation Learning before using any OCF function. Only people who
+have already learned the official Human Plus preparation track may skip it.
+Open the [Preparation Learning session](https://ocfproject.org/preparation-learning/).
+Use stereo headphones or earbuds at a comfortable level, and do not listen
+while driving, operating machinery, or doing anything that requires your attention.
 
 <p align="center">
   <img src="brand/versions/0.3.0/presentation/readme-hero.png" alt="Open Consciousness Functions — Cosmic Path and Resonance Rings" width="100%">

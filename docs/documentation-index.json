@@ -255,7 +255,7 @@
         "voice doctor"
       ],
       "related_schemas": [],
-      "sha256": "8f6bfe53e60b5f2ec412438752f14fdd1b7912b8019eaf3fb93dc7c0b7bdfc10",
+      "sha256": "24d3773d371b1c188b406d2b36b7a6b2dbe7a9b32642a9860d1a101ea2c1562a",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -332,7 +332,7 @@
         "workspace clean"
       ],
       "related_schemas": [],
-      "sha256": "8569f93a942ea0cb223c319e118833ebb02dffebfa138528635573df4e86ee1e",
+      "sha256": "4812007bd3a4c1ace46de200da0483d9bb944599a4e8ef7c152eb6d1f26f94ba",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1935,7 +1935,7 @@
       "purpose": "Documentation map",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "c70460ae0c8d0c9038e0f605659f71daf14a865a7cf7060358506dcb21c7e3ad",
+      "sha256": "324fb5cb98426a34cbf18a178dc5f2539e55507cbfee720289168b46f378a9b1",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3658,12 +3658,12 @@
       "proposed_correction": "use docs/README.md for authoritative navigation",
       "purpose": "Locale packs",
       "related_commands": [
+        "locale coverage",
         "locale pseudo",
-        "locale resolve",
         "locale validate"
       ],
       "related_schemas": [],
-      "sha256": "3696ab6153975757694157be4066617aa8fd79459290ab6c4cfb9861ba51f814",
+      "sha256": "2a732a9252d2db0c052430521008cb8b65b7ea69a9ba64df657a0ecf965d0cf0",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
