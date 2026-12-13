@@ -1,53 +1,56 @@
 # Open Consciousness Functions
 
-**Choose a practice. Make it your own. Listen locally.**
+**Listen to a guided practice, make a session your own, or help build OCF.**
 
-OCF helps you create and use guided audio practices for intentions such as
-relaxation, attention, learning and sleep. Each *function* is a named practice
-with its own description, cues and documented instructions. Choose a function,
-read its guide, then use an available listening edition or create one with a
-voice you choose—including a private reference-based version of your own voice.
+Open Consciousness Functions (OCF) is an independent, open-source project
+that makes guided audio practices for relaxation, focus, and personal exploration
+freely available. Each *function* is a named practice with its own guide, cue
+(a short phrase used to invoke it), and instructions.
 
-You control the voice, optional session choices and listening experience. Keep
-your recordings, voice references and review notes on your own computer. The
-catalog includes both available and planned work; a listed function is not
-necessarily a finished recording or a promise of an effect.
+- **Listen in your browser:** [Start at ocfproject.org](https://ocfproject.org/start/),
+  [browse the listening library](https://ocfproject.org/functions/), or use the
+  [listening guide and stereo check](https://ocfproject.org/listening/).
+  No Python setup is needed. Find downloadable editions in the
+  [published audio releases](https://github.com/ocfproject-org/open-consciousness-functions-audio/releases).
+- **Use the app:** See [OCF app downloads and installation by platform](https://ocfproject.org/native-apps/).
+  The page distinguishes available previews, testing channels, and planned platforms.
+- **Make or improve a practice:** This Core repository contains the function
+  definitions, cues, translations, and local tools for authoring and rendering.
+  [Plan a session](docs/QUICKSTART.md), [use your own voice](docs/VOICE_PACKS.md),
+  or [contribute to Core](CONTRIBUTING.md).
 
-[Quickstart](docs/QUICKSTART.md) · [Use your own voice](docs/VOICE_PACKS.md) ·
-[Browse functions](FUNCTION_INDEX.md) · [Listening guide](docs/LISTENING_GUIDE.md)
-
-[Listen & Download OCF Audio](https://ocfproject-org.github.io/open-consciousness-functions-audio/)
-is the live public distribution companion. Its first public release,
-[audio-0.1.0-a6-20261111](https://github.com/ocfproject-org/open-consciousness-functions-audio/releases/tag/audio-0.1.0-a6-20261111),
-contains 59 published sessions. The canonical public Pages address is the
-organization URL above; the audio repository documents `ocfproject.org` as a
-planned custom-domain cutover, not the current live address.
+The [website and audio distribution source](https://github.com/ocfproject-org/open-consciousness-functions-audio)
+and the [Flutter app source](https://github.com/ocfproject-org/ocf-app) are
+maintained separately. [Get involved](https://ocfproject.org/get-involved/) to
+find the right place for questions, issues, or contributions.
 
 ## Before using functions
 
 Complete Preparation Learning before using any OCF function. Only people who
 have already learned the official Human Plus preparation track may skip it.
-Open the [Preparation Learning session](https://ocfproject-org.github.io/open-consciousness-functions-audio/preparation-learning/)
-from the public audio library.
+Open the [Preparation Learning session](https://ocfproject.org/preparation-learning/).
+Use stereo headphones or earbuds at a comfortable level, and do not listen
+while driving, operating machinery, or doing anything that requires your attention.
 
 <p align="center">
   <img src="brand/versions/0.3.0/presentation/readme-hero.png" alt="Open Consciousness Functions — Cosmic Path and Resonance Rings" width="100%">
 </p>
 
-## Get started
+## Create and review your own session
 
 1. **Choose one intention.** Browse the function catalog and read that function's
    instructions, cues and precautions. Tags help discovery; optional companion
    links help you compare separate practices.
-2. **Choose how to listen.** Open a completed edition in your private listening
-   portal or listener package. To create audio, choose an installed narrator,
-   your own authorized voice reference, or existing recordings.
+2. **Choose a voice.** Use an installed narrator, your own authorized voice
+   reference, or recordings you have permission to use. Keep voice references,
+   recordings, and private review notes on your own computer.
 3. **Preview, then create.** Inspect the session plan and required tools before
    rendering. Planning does not need an audio engine. Rendering writes a new
    edition, leaving earlier editions available for comparison.
 4. **Listen and review.** Start at a comfortable volume, use the matching
-   transcript, and save your notes. Technical verification and your listening
-   judgment are separate.
+   transcript, and save your notes. A listed function is not necessarily a
+   finished recording or a promise of an effect. Technical verification and
+   your listening judgment are separate.
 
 Follow the [step-by-step quickstart](docs/QUICKSTART.md) for these paths. If you
 already have a listener package, open its `guides/index.html`; a guide can be

@@ -3,7 +3,9 @@
 Start with [the project README](../README.md). Pick one workflow rather than
 loading the entire documentation tree:
 
-- Start as a listener or create your first session: [quickstart](QUICKSTART.md).
+- Listen without installing tools: [OCF listening library](https://ocfproject.org/functions/)
+  or [app installation by platform](https://ocfproject.org/native-apps/).
+- Create your first session locally: [quickstart](QUICKSTART.md).
 - Make a private reference-based voice: [voice pack walkthrough](VOICE_PACKS.md).
 - Edit a function: [canonical YAML workflow](CANONICAL_EDITING.md), within the
   [per-locale function authority](PER_LOCALE_FUNCTION_AUTHORITY.md) model.
