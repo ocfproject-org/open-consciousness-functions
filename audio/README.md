@@ -1,6 +1,8 @@
 # Audio
 
-Tooling and records for audio implementations of OCF functions.
+Tooling and records for creating and verifying audio implementations of OCF
+functions. To listen or download, start with the [public listening library](https://ocfproject.org/functions/)
+or the [published audio releases](https://github.com/ocfproject-org/open-consciousness-functions-audio/releases).
 
 For complete function sessions, start with [bulk planning and auditions](../docs/BULK_SESSIONS.md).
 Source plans in `session-plans/` are generated without audio engines; versioned
@@ -28,7 +30,7 @@ mixing and verified release packaging.
 
 A **function** is not the same thing as its **audio recording**:
 
-- a function capability is defined in `functions/`;
+- a function capability is defined by its [canonical locale resource](../locales/README.md);
 - an audio implementation (`manifest`) is one concrete recording of a script
   for that function;
 - a function may have **several** audio implementations;
