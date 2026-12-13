@@ -91,7 +91,9 @@ def test_readme_states_preparation_first_and_current_public_audio_release():
     assert "(https://ocfproject.org/start/)" in readme
     assert "(https://ocfproject.org/functions/)" in readme
     assert "(https://ocfproject.org/preparation-learning/)" in readme
-    assert "(https://github.com/ocfproject-org/open-consciousness-functions-audio/releases)" in readme
+    assert (
+        "(https://github.com/ocfproject-org/open-consciousness-functions-audio/releases)" in readme
+    )
     assert "ocfproject-org.github.io/open-consciousness-functions-audio" not in readme
     assert "planned custom-domain cutover" not in readme
     assert "meramsey.github.io" not in readme
