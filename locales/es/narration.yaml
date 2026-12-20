@@ -48,3 +48,9 @@ entries:
   preparation.ready:
     text: "La preparación está completa. El canal está abierto."
     version: "1.0.0"
+  focus.eleven.hold:
+    text: El undécimo estado se mantiene mientras la atención siga en un solo objeto.
+    status: draft
+  focus.eleven.release:
+    text: Deja el undécimo estado cuando estés listo.
+    status: draft

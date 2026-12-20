@@ -116,7 +116,10 @@ def test_standard_shared_and_function_resources_resolve_without_local_sources(ow
     # An authored draft must fail at cue review, rather than be treated as
     # missing or reach strict production narration with unreviewed wording.
     if owner in LocaleCatalog().require("es").localized_functions:
-        with pytest.raises(CueTemplateError, match="requires locale terminology review"):
+        with pytest.raises(
+            CueTemplateError,
+            match="requires locale terminology review|localized title requires review",
+        ):
             resolve_document(doc, "es")
     else:
         with pytest.raises(LocalizationError):

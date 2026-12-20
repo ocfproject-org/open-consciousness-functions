@@ -1,0 +1,418 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-EXP-003
+title:
+  text: Disolver
+  status: draft
+description:
+  text: Disuelve creencias, expectativas, reacciones emocionales y patrones recurrentes
+    no deseados.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-003.capability:
+    text: La capacidad aprendida está pensada para seguir disponible cuando decidas
+      usarla.
+    status: draft
+  functions.ocf-exp-003.application:
+    text: Cada activación elige una creencia, expectativa, reacción emocional o patrón
+      recurrente no deseado. El aprendizaje útil se conserva.
+    status: draft
+  functions.ocf-exp-003.artwork-description:
+    text: Suelta creencias no deseadas y patrones recurrentes
+    status: draft
+    version: 1.1.0
+  functions.ocf-exp-003.procedure.select-unwanted-pattern:
+    text: Elige la creencia, expectativa, reacción emocional o patrón recurrente no
+      deseado que quieres disolver.
+    status: draft
+    version: 1.0.0
+activation:
+  command_id: OCF-CMD-EXP-003-PRIMARY
+  display_cue:
+    text: ACTIVA LA DISOLUCIÓN DEL PATRÓN
+    status: draft
+  spoken_cue:
+    text: Activa la disolución del patrón
+    status: draft
+  label:
+    text: Principal
+    status: draft
+  explanation:
+    text: Disuelve de forma consciente una creencia, expectativa, reacción emocional
+      o patrón de vida recurrente no deseado que hayas elegido, conservando el aprendizaje
+      útil.
+    status: draft
+  usage:
+    text: Sigue deliberadamente los pasos en el orden indicado. Son instrucciones
+      propuestas para el ejercicio, no acciones ejecutadas por un programa.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-pattern
+        operation: select-intention
+      - id: inhale-deeply
+        operation: inhale
+      - id: hold-gently
+        operation: hold-breath
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      - id: exhale-slowly-easily
+        operation: exhale
+      evidence_keys:
+      - hplus.function.ocf-exp-003.function-body
+  procedure_steps:
+  - id: select-pattern
+    operation: select-intention
+    instruction:
+      text: Elige la creencia, expectativa, reacción emocional o patrón recurrente
+        no deseado que quieres disolver.
+      status: draft
+      version: 1.0.0
+  - id: inhale-deeply
+    operation: inhale
+    instruction:
+      text: Inspira.
+      status: draft
+      version: 1.0.0
+  - id: hold-gently
+    operation: hold-breath
+    instruction:
+      text: Contén la respiración.
+      status: draft
+      version: 1.0.0
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Piensa o di el comando.
+      status: draft
+      version: 1.0.0
+  - id: exhale-slowly-easily
+    operation: exhale
+    instruction:
+      text: Exhala.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: soltar
+  status: draft
+  semantic_id: letting-go
+- text: equilibrio emocional
+  status: draft
+  semantic_id: emotional-balance
+- text: dirección personal
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: Reflexionar sobre una creencia o expectativa no deseada que hayas elegido.
+  status: draft
+- text: Explorar cómo soltar un patrón recurrente y conservar lo aprendido.
+  status: draft
+- semantic_id: chosen-belief
+  text: Identifica una creencia limitante concreta y reflexiona sobre una alternativa
+    más realista que conserve lo que has aprendido.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-BELIEFS'
+- semantic_id: recurring-reaction
+  text: Si notas una reacción que se repite ante la incertidumbre, explora cómo atenuarla
+    sin dar por sentado que eso eliminará el riesgo.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRADERS'
+- semantic_id: choose-specific-target
+  text: Usa Disolver para una creencia o reacción concreta que hayas elegido, y elige
+    Descargar si lo que quieres abordar es una interferencia mental recurrente.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-exp003-exp006.description
+    description:
+      text: Distingue entre soltar un patrón no deseado y explorar una comprensión
+        intuitiva. Cada ejercicio puede elegirse por separado; ninguno es requisito
+        del otro.
+      status: draft
+      version: 0.0.1
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migración estructural, sin cambios en la narración ni en los comandos.
+entries:
+  hplus.function.ocf-exp-003.opener:
+    status: draft
+    version: 1.0.0
+    text: Este ejercicio de OCF te enseñará a disolver creencias, expectativas, reacciones
+      emocionales y patrones recurrentes no deseados, para liberar tu atención y tu
+      energía en favor de lo que elijas crear.
+    notes: New OCF-authored narration proposal informed by the user-supplied Plus
+      Dis-Create excerpt. Introduces conscious dissolution of selected beliefs, emotional
+      responses, and recurring life patterns. No historical transcript identity or
+      prior editorial approval is claimed. Proposed identity OCF-EXP-003 remains subject
+      to registration and review.
+  hplus.function.ocf-exp-003.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'A partir de ahora puedes disolver creencias, expectativas, reacciones emocionales
+      y patrones recurrentes no deseados cada vez que lo elijas.
+
+
+      Tu mente consciente, tu subconsciente, tu cuerpo, tu yo superior y todo tu ser
+      trabajan en conjunto para soltar los patrones que ya no te sirven.
+
+
+      Cuando quieras disolver un patrón concreto, identifica lo que quieres soltar.
+
+
+      Puede ser una creencia no deseada, una expectativa, una reacción emocional o
+      un patrón que se repite en tu vida.
+
+
+      Reconoce el patrón elegido sin necesidad de examinar todas las experiencias
+      o circunstancias que lo originaron.
+
+
+      Inspira profundamente y contén la respiración con suavidad.
+
+
+      Mientras contienes la respiración, di para tus adentros, en silencio:
+
+      «{{ cue.primary }}».
+
+
+      Luego exhala despacio por la boca.
+
+
+      Todo tu ser responde a tu intención y empieza a disolver el patrón elegido en
+      tu conciencia y en tu subconsciente.
+
+
+      Las creencias, las expectativas y los vínculos emocionales que mantienen el
+      patrón no deseado empiezan a perder su influencia.
+
+
+      El patrón deja de dominar tus pensamientos, tus sentimientos, tus decisiones
+      y tus reacciones.
+
+
+      Tu yo superior y tu conciencia más amplia cooperan con este proceso y permiten
+      que el patrón anterior se disuelva por completo.
+
+
+      Los recuerdos, conocimientos y aprendizajes útiles siguen disponibles sin continuar
+      reforzando el patrón no deseado.
+
+
+      La energía emocional y la atención que antes ocupaba ese patrón quedan disponibles
+      para nuevas experiencias, para la creatividad y para actuar con intención.
+
+
+      El proceso continúa de forma natural sin que tengas que prestarle atención constante
+      ni repetir el comando.
+
+
+      Al disolverse el patrón elegido, todo tu ser queda libre de su influencia no
+      deseada de manera duradera.
+
+
+      La capacidad aprendida de disolver patrones no deseados sigue disponible de
+      manera permanente cuando elijas usarla.
+
+
+      Cada vez que uses «{{ cue.primary }}», te resultará más fácil y natural soltar
+      patrones no deseados.'
+    notes: New OCF-authored programming passage, not a transcription or synonym-only
+      rewrite of the supplied comparison. Preserves deliberate selection, inhale-hold-command-exhale,
+      total-self cooperation, dissolution rather than temporary concealment, and energy
+      available for constructive use. Adds representation-neutral intention, useful
+      learning retained without repeating an old pattern, self-directed choice, and
+      patient integration without requiring distress or a fixed completion time. The
+      ability is intended to remain available; activation targets a consciously selected
+      pattern rather than every passing thought. No clinical or external outcome is
+      established by these suggestions. The supplied meditation prerequisites and
+      Focus-state sequence are not imported. One passage is intended for four scheduled
+      body repetitions; composition remains separate. The proposed primary command
+      is Plus Dissolve, supplied through cue.primary after registration and review.
+      Manifest remains independent. Editorial, rights/provenance, integration, and
+      audio review are pending.
+  hplus.function.ocf-exp-003.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'Recuerda: cuando quieras disolver una creencia, expectativa, reacción emocional
+      o patrón recurrente que no deseas, identifica lo que quieres soltar.
+
+
+      Inspira profundamente y contén la respiración con suavidad.
+
+
+      Di para tus adentros, en silencio:
+
+      «{{ cue.primary }}».
+
+
+      Luego exhala despacio por la boca.
+
+
+      Así concluye tu ejercicio de Disolver de OCF.'
+    notes: New OCF-authored closer with one purpose reminder, deliberate pattern selection,
+      the proposed primary cue, and the inhale-hold-command-exhale sequence. No repeated
+      reinforcement, second function command, or session-state transition is included.
+      Cue resolution requires the proposed function and its reviewed locale cue to
+      be registered. Editorial approval and finished-session review remain pending.
+slug: dissolve
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: experimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - Elegir deliberadamente un patrón no deseado y luego seguir el procedimiento del
+    comando.
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-003.capability
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-003.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - Las intenciones del ejercicio no establecen resultados clínicos ni externos.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New OCF draft informed by a user-supplied comparison; no historical
+      lineage or inherited rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Deliberate release of a selected unwanted pattern with useful learning retained.
+    prohibited_claims:
+    - No guaranteed psychological
+    - physiological
+    - medical or external result is claimed.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-003.title
+    purpose_key: functions.ocf-exp-003.purpose
+    short_description_key: functions.ocf-exp-003.purpose
+  commands:
+  - id: OCF-CMD-EXP-003-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-003-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-003-primary.label
+      usage_key: commands.ocf-cmd-exp-003-primary.usage
+      explanation_key: commands.ocf-cmd-exp-003-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+  editorial_decisions:
+  - id: REL-EXP003-EXP006
+    kind: approved-relationship
+    source_commit: 2b26883148ee1c218a917cd7ff4119943d2eb03f
+    scope: Optional approved function relationship; discovery guidance only, never
+      a runtime prerequisite.
+    decision_source: Explicit user-approved guide relationship review.
+    status: accepted
+    review_note: Approved optional relationship remains embedded in the canonical
+      locale resource. Evidence provenance and reciprocal approval are retained as
+      metadata.
+    approval_response: '1'
+    relationship_id: REL-EXP003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

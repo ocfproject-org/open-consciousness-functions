@@ -1,0 +1,7 @@
+schema_version: '1.0'
+locale: es
+domain: ui
+entries:
+  command.scope.conditional:
+    text: Aplicación condicional
+    status: draft
