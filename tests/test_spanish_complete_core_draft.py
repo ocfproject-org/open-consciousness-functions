@@ -50,7 +50,17 @@ def test_spanish_draft_has_named_distinct_access_cues_but_public_export_stays_ga
     assert "hplus.optional.affirmation.gateway" not in shared
     assert "hplus.optional.affirmation.synccreation" not in shared
     manifest = _yaml(directory / "manifest.yaml")
-    assert "shared-session-003.yaml" not in {row["file"] for row in manifest["resources"]}
+    registrations = [
+        row for row in manifest["resources"] if row["file"] == "shared-session-003.yaml"
+    ]
+    assert [row.get("revision") for row in registrations] == ["OCF-SHARED-SESSION-003"]
+    catalog = LocaleCatalog()
+    private_revision = catalog.with_revision("OCF-SHARED-SESSION-003", "es").require("es")
+    primary = catalog.require("es")
+    for key in ("hplus.shared.state-cue.access-open", "hplus.shared.state-cue.access-close"):
+        assert key not in primary.entries
+        assert private_revision.entries[key].status == "draft"
+        assert private_revision.entries[key].text == shared[key]["text"]
     with pytest.raises(OCFError, match="complete reviewed locale"):
         export_data(source_commit="0" * 40, locale="es")
 
