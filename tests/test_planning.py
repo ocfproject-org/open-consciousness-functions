@@ -33,9 +33,20 @@ def test_plan_accepts_profile_covering_all_required_semantic_states():
     assert result["valid"]
 
 
-def test_plan_rejects_missing_translation_wrong_owner_and_missing_dsp():
-    with pytest.raises(OCFError):
-        plan({**REQUEST, "locale": "es"})
+def test_plan_rejects_missing_translation_wrong_owner_and_missing_dsp(monkeypatch):
+    from functools import partial
+
+    from ocf_tools import planning
+    from ocf_tools.locale import LocaleCatalog
+
+    catalog = LocaleCatalog()
+    catalog.require("es").entries.clear()
+    with monkeypatch.context() as isolated:
+        isolated.setattr(
+            planning, "resolve_document", partial(planning.resolve_document, catalog=catalog)
+        )
+        with pytest.raises(OCFError):
+            plan({**REQUEST, "locale": "es"})
     with pytest.raises(OCFError):
         plan({**REQUEST, "function_id": "OCF-FND-002"})
     with pytest.raises(OCFError, match="lacks required"):

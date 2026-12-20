@@ -66,6 +66,8 @@ def test_sparse_installed_regional_pack_inherits_same_language_only():
     parent = catalog.require("es")
     catalog.packs["es-MX"] = LocalePack(dict(parent.manifest, locale="es-MX"), {})
     assert catalog.spoken(KEY, "es-MX") == catalog.spoken(KEY, "es")
+    parent.entries.pop("focus.eleven.hold")
+    assert catalog.spoken("focus.eleven.hold", "en-US")
     with pytest.raises(LocalizationError):
         catalog.spoken("focus.eleven.hold", "es-MX")
 

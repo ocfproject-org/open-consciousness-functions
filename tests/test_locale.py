@@ -255,7 +255,8 @@ def test_spoken_resolution_prefers_the_requested_locale():
 
 def test_strict_spoken_refuses_canonical_fallback():
     catalog = LocaleCatalog()
-    missing = "focus.eleven.hold"  # deliberately absent from the es fixture
+    missing = "focus.eleven.hold"
+    catalog.require("es").entries.pop(missing)
     with pytest.raises(LocalizationError):
         catalog.spoken(missing, "es")
     fallback = catalog.spoken(missing, "es", strict=False)
@@ -315,9 +316,14 @@ def test_resolve_document_strict_failure_lists_every_event():
             {"id": "b", "at": 1.0, "narration_key": "focus.eleven.release"},
         ],
     }
+    catalog = LocaleCatalog()
+    spanish = catalog.require("es")
+    spanish.entries.pop("focus.eleven.hold")
+    spanish.entries.pop("focus.eleven.release")
     with pytest.raises(LocalizationError) as excinfo:
-        resolve_document(doc, "es")
-    assert "a" in str(excinfo.value) and "b" in str(excinfo.value)
+        resolve_document(doc, "es", catalog=catalog)
+    message = str(excinfo.value)
+    assert "focus.eleven.hold" in message and "focus.eleven.release" in message
 
 
 def test_document_key_usage_counts_keyed_and_inline():
@@ -355,10 +361,15 @@ def test_repository_locale_packs_validate_without_errors():
 
 
 def test_partial_pack_is_reported_not_silently_accepted():
-    result = validate_locale_packs(LocaleCatalog())
-    texts = " ".join(i.message for i in result.issues)
-    assert "missing" in texts
-    assert "focus.eleven.hold" in LocaleCatalog().missing_keys("es")
+    catalog = LocaleCatalog()
+    missing = "focus.eleven.hold"
+    catalog.require("es").entries.pop(missing)
+    result = validate_locale_packs(catalog)
+    assert any(
+        issue.code == "locale-partial" and missing in issue.message
+        for issue in result.issues
+    )
+    assert missing in catalog.missing_keys("es")
 
 
 def test_locale_dir_is_repository_relative():
