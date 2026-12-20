@@ -1501,6 +1501,7 @@ def validate_session_library() -> ValidationResult:
     from .utils import OCFError
 
     result = ValidationResult()
+    base_catalog = None
     for path in STAGES_DIR.glob("*.yaml"):
         try:
             load_stage(str(path))
@@ -1565,7 +1566,9 @@ def validate_session_library() -> ValidationResult:
                     str(path),
                 )
             else:
-                catalog = LocaleCatalog()
+                if base_catalog is None:
+                    base_catalog = LocaleCatalog()
+                catalog = base_catalog
                 if doc.get("narration_revision") is not None:
                     catalog = catalog.with_revision(doc["narration_revision"], document_locale(doc))
                 result.extend(validate_narration_usage(doc, path, catalog))
