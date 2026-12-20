@@ -1,0 +1,413 @@
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-EXP-003
+title:
+  text: Dissolver
+  status: draft
+description:
+  text: Dissolva crenças, expectativas, reações emocionais e padrões recorrentes indesejados.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-003.capability:
+    text: Pretende-se que a capacidade aprendida permaneça disponível para uso deliberado.
+    status: draft
+  functions.ocf-exp-003.application:
+    text: Cada ativação seleciona uma crença, expectativa, reação emocional ou padrão
+      recorrente indesejado; o aprendizado útil permanece.
+    status: draft
+  functions.ocf-exp-003.artwork-description:
+    text: Libere crenças indesejadas e padrões recorrentes
+    status: draft
+    version: 1.1.0
+  functions.ocf-exp-003.procedure.select-unwanted-pattern:
+    text: Escolha a crença, expectativa, reação emocional ou padrão recorrente que
+      você deseja dissolver.
+    status: draft
+    version: 1.0.0
+activation:
+  command_id: OCF-CMD-EXP-003-PRIMARY
+  display_cue:
+    text: Ative a dissolução
+    status: draft
+  spoken_cue:
+    text: Ative a dissolução
+    status: draft
+  label:
+    text: Principal
+    status: draft
+  explanation:
+    text: Dissolva conscientemente uma crença, expectativa, reação emocional ou padrão
+      de vida recorrente e indesejado, preservando o aprendizado útil.
+    status: draft
+  usage:
+    text: Siga deliberadamente o procedimento na ordem indicada. São instruções propostas
+      para o exercício, não uma execução por software.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-pattern
+        operation: select-intention
+      - id: inhale-deeply
+        operation: inhale
+      - id: hold-gently
+        operation: hold-breath
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      - id: exhale-slowly-easily
+        operation: exhale
+      evidence_keys:
+      - hplus.function.ocf-exp-003.function-body
+  procedure_steps:
+  - id: select-pattern
+    operation: select-intention
+    instruction:
+      text: Escolha a crença, expectativa, reação emocional ou padrão recorrente que
+        você deseja dissolver.
+      status: draft
+      version: 1.0.0
+  - id: inhale-deeply
+    operation: inhale
+    instruction:
+      text: Inspire.
+      status: draft
+      version: 1.0.0
+  - id: hold-gently
+    operation: hold-breath
+    instruction:
+      text: Segure a respiração.
+      status: draft
+      version: 1.0.0
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pense ou diga o comando.
+      status: draft
+      version: 1.0.0
+  - id: exhale-slowly-easily
+    operation: exhale
+    instruction:
+      text: Expire.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: deixar ir
+  status: draft
+  semantic_id: letting-go
+- text: equilíbrio emocional
+  status: draft
+  semantic_id: emotional-balance
+- text: autodireção
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: Refletir sobre uma crença ou expectativa indesejada escolhida.
+  status: draft
+- text: Explorar como deixar ir um padrão recorrente sem perder o aprendizado útil.
+  status: draft
+- semantic_id: chosen-belief
+  text: Identifique uma crença limitante específica e reflita sobre uma alternativa
+    mais realista que preserve o que aprendeu.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-BELIEFS'
+- semantic_id: recurring-reaction
+  text: Depois de perceber uma reação recorrente à incerteza, explore a possibilidade
+    de suavizá-la, sem afirmar que isso eliminará riscos.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRADERS'
+- semantic_id: choose-specific-target
+  text: Use Dissolver para uma crença ou reação claramente escolhida. Se o alvo for
+    uma interferência mental recorrente, escolha a prática de descarga mental.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-exp003-exp006.description
+    description:
+      text: Distinga a liberação de um padrão indesejado escolhido da exploração da
+        compreensão intuitiva. Cada exercício pode ser escolhido de forma independente;
+        nenhum é pré-requisito para o outro.
+      status: draft
+      version: 0.0.1
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração estrutural; a narração e os comandos permanecem inalterados.
+entries:
+  hplus.function.ocf-exp-003.opener:
+    status: draft
+    version: 1.0.0
+    text: Este exercício da OCF vai ensinar você a dissolver crenças, expectativas,
+      reações emocionais e padrões recorrentes indesejados, liberando sua atenção
+      e sua energia para o que escolher criar.
+    notes: New OCF-authored narration proposal informed by the user-supplied Plus
+      Dis-Create excerpt. Introduces conscious dissolution of selected beliefs, emotional
+      responses, and recurring life patterns. No historical transcript identity or
+      prior editorial approval is claimed. Proposed identity OCF-EXP-003 remains subject
+      to registration and review.
+  hplus.function.ocf-exp-003.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'A partir de agora, você tem a capacidade de dissolver crenças, expectativas,
+      reações emocionais e padrões recorrentes indesejados sempre que decidir.
+
+
+      Sua mente consciente, sua mente subconsciente, seu ser físico, seu eu superior
+      e seu ser integral atuam em conjunto para liberar padrões que não servem mais.
+
+
+      Sempre que quiser dissolver um padrão específico, identifique o que você quer
+      soltar.
+
+
+      Pode ser uma crença indesejada, uma expectativa, uma reação emocional ou um
+      padrão recorrente na sua vida.
+
+
+      Reconheça o padrão escolhido sem precisar examinar todas as experiências ou
+      circunstâncias que o criaram.
+
+
+      Inspire profundamente e segure a respiração com suavidade.
+
+
+      Enquanto segura a respiração, diga silenciosamente a si:
+
+      "{{ cue.primary }}."
+
+
+      Depois, expire devagar pela boca.
+
+
+      Seu ser integral responde à sua intenção e inicia a dissolução do padrão escolhido
+      em toda a sua percepção consciente e subconsciente.
+
+
+      As crenças, expectativas e conexões emocionais que mantêm o padrão indesejado
+      começam a perder influência.
+
+
+      O padrão deixa de dominar seus pensamentos, sentimentos, escolhas e respostas.
+
+
+      Seu eu superior e sua percepção mais ampla colaboram com essa liberação, permitindo
+      que o padrão antigo se dissolva por completo.
+
+
+      Lembranças úteis, conhecimento e compreensão permanecem disponíveis, sem continuar
+      a reforçar o padrão indesejado.
+
+
+      A energia emocional e a atenção que o padrão ocupava ficam disponíveis para
+      novas experiências, criatividade e ações intencionais.
+
+
+      Essa dissolução prossegue naturalmente, sem exigir atenção consciente constante
+      nem a repetição de comandos.
+
+
+      À medida que o padrão escolhido se dissolve, seu ser integral se liberta de
+      maneira duradoura da influência indesejada.
+
+
+      A capacidade aprendida de dissolver padrões indesejados continua disponível
+      permanentemente sempre que decidir usá-la.
+
+
+      A cada vez que usa "{{ cue.primary }}", fica mais fácil e natural liberar padrões
+      indesejados.'
+    notes: New OCF-authored programming passage, not a transcription or synonym-only
+      rewrite of the supplied comparison. Preserves deliberate selection, inhale-hold-command-exhale,
+      total-self cooperation, dissolution rather than temporary concealment, and energy
+      available for constructive use. Adds representation-neutral intention, useful
+      learning retained without repeating an old pattern, self-directed choice, and
+      patient integration without requiring distress or a fixed completion time. The
+      ability is intended to remain available; activation targets a consciously selected
+      pattern rather than every passing thought. No clinical or external outcome is
+      established by these suggestions. The supplied meditation prerequisites and
+      Focus-state sequence are not imported. One passage is intended for four scheduled
+      body repetitions; composition remains separate. The proposed primary command
+      is Plus Dissolve, supplied through cue.primary after registration and review.
+      Manifest remains independent. Editorial, rights/provenance, integration, and
+      audio review are pending.
+  hplus.function.ocf-exp-003.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'Lembre-se: sempre que quiser dissolver uma crença, expectativa, reação
+      emocional ou padrão recorrente indesejado, identifique o que você quer soltar.
+
+
+      Inspire profundamente e segure a respiração com suavidade.
+
+
+      Diga silenciosamente a si:
+
+      "{{ cue.primary }}."
+
+
+      Depois, expire devagar pela boca.
+
+
+      Assim termina seu exercício Dissolver da OCF.'
+    notes: New OCF-authored closer with one purpose reminder, deliberate pattern selection,
+      the proposed primary cue, and the inhale-hold-command-exhale sequence. No repeated
+      reinforcement, second function command, or session-state transition is included.
+      Cue resolution requires the proposed function and its reviewed locale cue to
+      be registered. Editorial approval and finished-session review remain pending.
+slug: dissolve
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: experimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - Escolha deliberada de um padrão indesejado seguida do procedimento do comando.
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-003.capability
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-003.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - As intenções do exercício não estabelecem resultados clínicos nem externos.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New OCF draft informed by a user-supplied comparison; no historical
+      lineage or inherited rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Deliberate release of a selected unwanted pattern with useful learning retained.
+    prohibited_claims:
+    - No guaranteed psychological
+    - physiological
+    - medical or external result is claimed.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-003.title
+    purpose_key: functions.ocf-exp-003.purpose
+    short_description_key: functions.ocf-exp-003.purpose
+  commands:
+  - id: OCF-CMD-EXP-003-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-003-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-003-primary.label
+      usage_key: commands.ocf-cmd-exp-003-primary.usage
+      explanation_key: commands.ocf-cmd-exp-003-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+  editorial_decisions:
+  - id: REL-EXP003-EXP006
+    kind: approved-relationship
+    source_commit: 2b26883148ee1c218a917cd7ff4119943d2eb03f
+    scope: Optional approved function relationship; discovery guidance only, never
+      a runtime prerequisite.
+    decision_source: Explicit user-approved guide relationship review.
+    status: accepted
+    review_note: Approved optional relationship remains embedded in the canonical
+      locale resource. Evidence provenance and reciprocal approval are retained as
+      metadata.
+    approval_response: '1'
+    relationship_id: REL-EXP003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

@@ -1,0 +1,52 @@
+"""Provisional Brazilian Portuguese Core sources stay complete without enabling official delivery."""
+
+from pathlib import Path
+
+import pytest
+import yaml
+from ocf_tools.function_text_preview import preview_function
+from ocf_tools.locale import LocaleCatalog
+from ocf_tools.paths import LOCALES_DIR, REPO_ROOT
+from ocf_tools.public_site_export import export_data
+from ocf_tools.utils import OCFError
+
+pytestmark = pytest.mark.unit
+
+
+def _yaml(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def test_complete_portuguese_function_drafts_keep_canonical_identities():
+    catalog = LocaleCatalog()
+    english = catalog.require("en-US")
+    portuguese = catalog.require("pt-BR")
+    assert len(english.localized_functions) == len(portuguese.localized_functions) == 59
+    assert english.localized_functions.keys() == portuguese.localized_functions.keys()
+    assert portuguese.manifest["status"] == "machine"
+    assert portuguese.manifest["translation"]["reviewed_on"] is None
+    convention = _yaml(REPO_ROOT / "docs/locale-conventions/pt-BR.yaml")
+    assert convention["prefix"] == "Ative"
+    assert "a-TI-ve" in convention["pronunciation"]
+    for identity in english.localized_functions:
+        preview = preview_function("pt-BR", identity, catalog=catalog)
+        assert preview["status"] == "provisional"
+        assert preview["production_authorized"] is False
+        assert preview["official_audio_available"] is False
+
+
+def test_portuguese_draft_has_named_distinct_access_cues_but_public_export_stays_gated():
+    directory = LOCALES_DIR / "pt-BR"
+    shared = _yaml(directory / "shared-session-003.yaml")["entries"]
+    opened = shared["hplus.shared.state-cue.access-open"]
+    closed = shared["hplus.shared.state-cue.access-close"]
+    assert opened["text"].startswith("Ative ")
+    assert closed["text"].startswith("Ative ")
+    assert opened["text"] != closed["text"]
+    assert opened["status"] == closed["status"] == "draft"
+    assert "hplus.optional.affirmation.gateway" not in shared
+    assert "hplus.optional.affirmation.synccreation" not in shared
+    manifest = _yaml(directory / "manifest.yaml")
+    assert "shared-session-003.yaml" not in {row["file"] for row in manifest["resources"]}
+    with pytest.raises(OCFError, match="complete reviewed locale"):
+        export_data(source_commit="0" * 40, locale="pt-BR")

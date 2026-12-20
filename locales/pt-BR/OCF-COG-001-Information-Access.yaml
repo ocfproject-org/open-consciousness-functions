@@ -1,0 +1,851 @@
+# Brazilian Portuguese text draft; not reviewed or active.
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-COG-001
+title:
+  text: Acesso a Informações
+  status: draft
+  version: 1.0.0
+description:
+  text: Acesse conhecimentos, lembranças e informações guardadas, conectando o que aprendeu para
+    responder a perguntas.
+  status: draft
+  version: 1.0.0
+metadata_entries:
+  functions.ocf-cog-001.lifecycle.scopes.capability.description:
+    text: O acesso à biblioteca pessoal de conhecimentos continua disponível.
+    status: draft
+  functions.ocf-cog-001.lifecycle.scopes.baseline.description:
+    text: Os conhecimentos pessoais continuam a se organizar e a se conectar em segundo plano.
+    status: draft
+  functions.ocf-cog-001.lifecycle.scopes.application.description:
+    text: Um pedido de informação escolhido conscientemente, não uma busca permanente nem um fluxo
+      contínuo de respostas.
+    status: draft
+activation:
+  command_id: OCF-CMD-COG-001-PRIMARY
+  display_cue:
+    text: ATIVE O ACESSO A INFORMAÇÕES
+    status: draft
+  spoken_cue:
+    text: Ative o acesso a informações
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando principal de ativação
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este é o comando principal da função.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use apenas quando decidir ativar a função descrita.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-QUESTION
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-cog-001.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: question
+    operation: select-question
+    instruction:
+      text: Escolha a pergunta que deseja explorar.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Em seguida, diga o comando mentalmente.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: memória
+  status: draft
+  semantic_id: memory
+- text: reflexão
+  status: draft
+  semantic_id: reflection
+- text: percepção interior
+  status: draft
+  semantic_id: inner-awareness
+common_uses:
+- text: Refletir sobre conhecimentos e experiências que você já tem.
+  status: draft
+- text: Trazer informações relevantes à mente e conferir as impressões em fontes confiáveis quando
+    a exatidão for importante.
+  status: draft
+- semantic_id: retrieve-known-context
+  text: Ao tentar lembrar um detalhe que já encontrou antes, use Acesso a Informações como sinal
+    para consultar a própria memória e conferir o resultado.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: brainstorming
+  text: Ao buscar ideias, deixe que associações relevantes surjam antes de conferi-las em suas anotações
+    ou em outras fontes confiáveis.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: reflection-on-question
+  text: Com uma pergunta bem definida, explore quais lembranças ou intuições parecem relevantes,
+    sem supor que a resposta venha de uma fonte externa.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WISH90'
+- semantic_id: distinguish-recall
+  text: 'Compare Acesso a Informações com Lembrança: o primeiro favorece associações mais amplas,
+    enquanto a segunda busca algo que você recorda.'
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: insight-journal
+  text: Registre uma percepção que pareça útil, indique o que já sabia e anote o que seria necessário
+    para confirmá-la.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração estrutural; narração e comandos sem alterações.
+entries:
+  hplus.function.ocf-cog-001.opener:
+    status: draft
+    version: 1.2.0
+    text: Este exercício da OCF vai ensinar você a acessar sua biblioteca pessoal de informações,
+      conhecimentos e experiências, trazendo diretamente à consciência a informação que procura.
+  hplus.function.ocf-cog-001.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-COG-001
+      allowed:
+      - cue.primary
+    text: 'A partir de agora, deixe que sua capacidade de acessar sua biblioteca pessoal de informações,
+      conhecimentos e experiências fique mais forte, rápida e eficaz.
+
+
+      Tudo o que você aprendeu, observou, viveu e compreendeu contribui para essa biblioteca de conhecimentos
+      que existe em você.
+
+
+      Sua mente continua organizando essas informações e conectando lembranças, ideias e experiências
+      relacionadas, mesmo quando você não pensa nelas conscientemente.
+
+
+      Essa capacidade de organizar e acessar seus conhecimentos fica estabelecida em você de forma
+      permanente.
+
+
+      Quando quiser recuperar uma informação ou entender algo com mais clareza, você pode recorrer
+      diretamente a essa capacidade.
+
+
+      Primeiro, pense em uma pergunta ou em algo que deseja saber.
+
+
+      Depois, diga mentalmente:
+
+      «{{ cue.primary }}».
+
+
+      Deixe que informações, lembranças, ideias e entendimentos relevantes cheguem à sua consciência.
+
+
+      A informação pode surgir como palavras, lembranças, ideias, imagens ou simplesmente como compreensão.
+
+
+      Não é preciso vivenciá-la de uma forma específica. Apenas reconheça o que surgir.
+
+
+      Sua mente reúne conhecimentos e experiências relacionados, ajudando você a reconhecer conexões
+      e a compreender melhor o assunto.
+
+
+      Às vezes a informação fica clara na hora. Em outras ocasiões, detalhes e conexões adicionais
+      surgem naturalmente enquanto sua mente continua trabalhando com o pedido.
+
+
+      Cada vez que você usa esse comando, fica mais fácil e familiar acessar e reconhecer o conhecimento
+      relevante.
+
+
+      Sua biblioteca pessoal permanece disponível sempre que você decidir consultá-la.
+
+
+      Agora, para praticar, pense em algo que gostaria de lembrar ou compreender melhor.
+
+
+      Diga mentalmente:
+
+      «{{ cue.primary }}».
+
+
+      Permita que as informações ou os entendimentos relevantes que surgirem cheguem à sua consciência.
+
+
+      Você pode recorrer a essa capacidade quando quiser, enquanto sua mente continua organizando
+      e conectando seus conhecimentos automaticamente.'
+  hplus.function.ocf-cog-001.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-COG-001
+      allowed:
+      - cue.primary
+    text: 'Lembre-se: quando quiser acessar sua biblioteca pessoal de conhecimentos, pense primeiro
+      em uma pergunta ou na informação que procura.
+
+
+      Diga mentalmente:
+
+      «{{ cue.primary }}».
+
+
+      Deixe que lembranças, conhecimentos e entendimentos relevantes cheguem à sua consciência.
+
+
+      Assim termina o exercício Acesso a Informações da OCF.'
+slug: access-to-information
+classification:
+  primary_domain: cognition
+  secondary_domains:
+  - experimental
+category_labels:
+  cognition:
+    text: cognição
+    status: draft
+  experimental:
+    text: experimental
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-cog-001.lifecycle.scopes.capability.description
+    baseline:
+      persistence: permanent
+      description_key: functions.ocf-cog-001.lifecycle.scopes.baseline.description
+      activation: automatic
+    application:
+      persistence: temporary
+      description_key: functions.ocf-cog-001.lifecycle.scopes.application.description
+      activation: manual
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-cog-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-cog-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-cog-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-COG-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RENAME TITLE/CUE — UPDATE TEACHING
+    recommended_title: Information Access
+    recommended_primary_cue: PLUS-ACCESS INFO
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Requests knowledge/experience from the personal library. Cue then target in
+      instruction/closer; practice selects target first. No breath instruction. Different from detailed
+      event Recall; no external knowledge or accuracy verification is established.
+    pair_reason: Access to a personal information/experience library overlaps Recall. ACCESS INFO
+      may improve distinction, but neither name establishes information accuracy or an external knowledge
+      source.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise
+      verb, outcome or contextual mode can reinforce an umbrella title without copying it. Access
+      to a personal information/experience library overlaps Recall. ACCESS INFO may improve distinction,
+      but neither name establishes information accuracy or an external knowledge source.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer approval
+    documentary_intent: Access one's personal information/experience library; the source promises
+      immediate availability rather than verification of accuracy.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and
+        measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes;
+        generated references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and
+        every composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded
+        speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-COG-001-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-RETRIEVE
+    name: ACCESS TO INFORMATION
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Access to Information
+  compatibility:
+    state: historical-lookup
+    rationale: Primary wording approved in OCF-EDITORIAL-TITLE-CUES-004; superseded primary wording
+      is historical lookup. Existing controls remain unchanged.
+  historical_lookup:
+  - text: Access to Information
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  - text: PLUS-RETRIEVE
+    kind: former-primary
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-COG-001-PRIMARY
+  - text: Plus Retrieve
+    kind: former-teaching
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+    command_id: OCF-CMD-COG-001-PRIMARY
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-cog-001.title
+    short_description_key: functions.ocf-cog-001.short-description
+    purpose_key: functions.ocf-cog-001.purpose
+  commands:
+  - id: OCF-CMD-COG-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-cog-001-primary.label
+      usage_key: commands.ocf-cmd-cog-001-primary.usage
+      purpose_key: functions.ocf-cog-001.purpose
+      explanation_key: commands.ocf-cmd-cog-001-primary.explanation
+      display_cue_key: commands.ocf-cmd-cog-001-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-cog-001-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup.
+      Preserve procedures, controls, semantics, provenance and separately flagged metadata questions.
+      Later user instruction releases the draft-pilot freeze; pilot bindings follow current approved
+      titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-cog-001.closer
+    - hplus.function.ocf-cog-001.function-body
+    review_note: Change title from Access to Information to Information Access and update exercise
+      sign-off. Replace three body mentions and one closer mention from Plus Retrieve to Plus Access
+      Info. Preserve personal knowledge-library scope, cue-first then information-selection main
+      instruction and closer, target-first practice passage, and surrounding suggestions. Retain
+      Access to Information and Plus Retrieve as historical lookup. Introduce no breathing step,
+      mode or release; keep separate Recall cue unchanged.
+    approval_response: '1'
+    review_position: 23
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PERSISTENCE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-COG-001:persistence
+    decision_source: Please do
+    status: accepted
+    review_note: 'Information Access: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: preparation
+      confidence: low
+      id: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14:preparation
+      kind: structural-inference
+      line_candidates:
+      - 2
+      - 4
+      - 5
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: command_association
+      confidence: low
+      id: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14:command_association
+      kind: structural-inference
+      line_candidates:
+      - 27
+      - 43
+      - 45
+      - 48
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: purpose
+      confidence: medium
+      id: review:OCF-COG-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 1
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: opener
+      confidence: medium
+      id: review:OCF-COG-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 25
+      - 38
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: main
+      confidence: medium
+      id: review:OCF-COG-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 39
+      - 46
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: association
+      confidence: medium
+      id: review:OCF-COG-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 43
+      - 46
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-COG-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 47
+      - 50
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: future_use
+      confidence: medium
+      id: review:OCF-COG-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 43
+      - 49
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-COG-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 147
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: closer
+      confidence: unknown
+      id: review:OCF-COG-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 50
+      - 147
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: consolidation
+      confidence: unknown
+      id: review:OCF-COG-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 50
+      - 147
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-COG-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 50
+      - 147
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-COG-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 31
+      - 49
+      scope: document
+      source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish
+      absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+      path: +Transcripts From available tapes/Access to Information/Access to Information.lrc
+      related_sha256:
+      - 4ae2e83c07220e728061c0dc77a18caf1b0b3fb957e3c284af6f81998bf01177
+      - f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+      sha256: 7414cbe861aa8d7e18df1da8d7607235df1b8f6968ac01ab18f085eb2d2ea735
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+      path: +Transcripts From available tapes/Access to Information/Access to Information.srt
+      related_sha256:
+      - 7414cbe861aa8d7e18df1da8d7607235df1b8f6968ac01ab18f085eb2d2ea735
+      - f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+      sha256: 4ae2e83c07220e728061c0dc77a18caf1b0b3fb957e3c284af6f81998bf01177
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+      path: +Transcripts From available tapes/Access to Information/Access to Information.txt
+      related_sha256:
+      - 4ae2e83c07220e728061c0dc77a18caf1b0b3fb957e3c284af6f81998bf01177
+      - 7414cbe861aa8d7e18df1da8d7607235df1b8f6968ac01ab18f085eb2d2ea735
+      sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Access to Information/folder.jpg
+      related_sha256: []
+      sha256: a5e61729221674dda386a98d06507d1a8867907150167c6e5838fe63a7250a96
+  specifications:
+    analysis_review:
+      claim_categories:
+      - guaranteed-immediate-memory-access
+      - unverified-complete-personal-library
+      - experiential-multimodal-retrieval
+      family: cognitive-retrieval
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime
+        state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 46
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 43
+          status: supported
+          summary: Cue is paired with selection of desired information and an asserted immediate
+            response.
+        closer:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 147
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 50
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Closing/return
+            and end conditions unavailable after the practice invitation; do not invent them. Source
+            derivative accuracy and generation unverified.
+        consolidation:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 147
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 50
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Closing/return
+            and end conditions unavailable after the practice invitation; do not invent them. Source
+            derivative accuracy and generation unverified.
+        conversion:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 46
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 39
+          status: inferred
+          summary: Preserve voluntary recall/search and modality flexibility; perfect/immediate answers
+            require review and accuracy caveats, not equivalence claims.
+        future_use:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 49
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 43
+          status: supported
+          summary: Retrieval cue plus chosen information target; no breath-hold condition is specified
+            in the main instruction.
+        handoff:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 147
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 50
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Closing/return
+            and end conditions unavailable after the practice invitation; do not invent them. Source
+            derivative accuracy and generation unverified.
+        identity:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 46
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 43
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained;
+            source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 46
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 39
+          status: supported
+          summary: request-personal-information; internally-state-retrieval-cue; specify-information-target;
+            attend-to-words-images-feelings-or-sensations
+        opener:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 38
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 25
+          status: supported
+          summary: Frame the information-retrieval task and enter a receptive learning context.
+        preparation:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 24
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 2
+          status: supported
+          summary: Comfortable supported position, loosen clothing, eyes closed; count to ten; no
+            repository-box step in this inspected version.
+        provenance:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 147
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are
+            not independent corroboration. Source accuracy/authentication remains unresolved. Closing/return
+            and end conditions unavailable after the practice invitation; do not invent them. Source
+            derivative accuracy and generation unverified.
+        purpose:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 1
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 1
+          status: supported
+          summary: Access one's personal information/experience library; the source promises immediate
+            availability rather than verification of accuracy.
+        rehearsal:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 50
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 47
+          status: supported
+          summary: Explicitly recall a prior moment of knowledge/certainty, use the cue and explore
+            information while awaiting the narrator's return call.
+        safety_claims:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 49
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 31
+          status: supported
+          summary: guaranteed-immediate-memory-access; unverified-complete-personal-library; experiential-multimodal-retrieval.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 38
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 25
+          status: supported
+          summary: Ten-state preparation, eleven/access opening, then unspecified deeper learning
+            position; later return is missing in the available derivative.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+            end_line: 147
+            file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+            source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Closing/return
+            and end conditions unavailable after the practice invitation; do not invent them. Source
+            derivative accuracy and generation unverified.
+      source_extent:
+        content_group_sha256: aa0cd7e5f1ca26ad6c7bc6b3dbb78d426b761762fda0ecbdfc8ffee6e96bc478
+        end_line: 147
+        file: +Transcripts From available tapes/Access to Information/Access to Information.txt
+        source_sha256: f41db5dbb1bb123081cfb4dc8ce02d839c6b80f2d8c3f1213ee4e51b10a24a14
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-COG-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-COG-001:closer
+        operations: []
+        status: unknown
+      consolidation:
+        evidence_refs:
+        - review:OCF-COG-001:consolidation
+        operations: []
+        status: unknown
+      future_use:
+        evidence_refs:
+        - review:OCF-COG-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-COG-001:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-COG-001:main
+        operations:
+        - request-personal-information
+        - internally-state-retrieval-cue
+        - specify-information-target
+        - attend-to-words-images-feelings-or-sensations
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-COG-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-COG-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-COG-001:rehearsal
+        operations:
+        - documented-rehearsal
+        status: inferred
+      safety_claims:
+        evidence_refs:
+        - review:OCF-COG-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-COG-001:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Closing/return and end conditions unavailable after the practice invitation; do not invent
+      them. Source derivative accuracy and generation unverified.
+    - Preserve voluntary recall/search and modality flexibility; perfect/immediate answers require
+      review and accuracy caveats, not equivalence claims.
+    states:
+      preferred: []
+      required: []
+      status: unknown

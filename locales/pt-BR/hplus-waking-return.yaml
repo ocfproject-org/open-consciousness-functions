@@ -1,0 +1,71 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.waking.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial adaptation of the supplied shared waking countdown. Historical
+      source provenance was not supplied, so the wording is not presented as an authenticated
+      transcript. Preserves a full twenty-to-one return, increasing waking awareness,
+      restored physical and mental energy, clear sensory perception, and explicit
+      eye-opening at one. Removes the repeated seven and redundant midway instruction,
+      retaining a single uninterrupted count in the existing shared entry. Intended
+      for session endings that explicitly return the listener to waking awareness.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - phrase
+      - phrase
+      - instruction
+      - instruction
+    text: 'Agora vou contar de vinte até um.
+
+      A cada número, você vai despertar mais, sentindo que seu corpo se renova e percebendo
+      seu corpo físico e o ambiente.
+
+
+      Quando eu chegar a um, você estará em plena vigília, com o corpo e a mente descansados
+      e renovados.
+
+      Seus sentidos estarão claros, atentos e plenamente disponíveis.
+
+
+      Vinte. Dezenove. Dezoito. Dezessete. Dezesseis.
+
+      Quinze. Quatorze. Treze. Doze. Onze.
+
+      Dez. Nove. Oito. Sete. Seis.
+
+      Cinco. Quatro. Três. Dois.
+
+
+      Um. Desperte. Desperte.
+
+      Abra os olhos.
+
+      Você está em plena vigília, com clareza e atenção, com as energias renovadas
+      e em condições de continuar seu dia.'

@@ -1,0 +1,864 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-BOD-004
+title:
+  text: Detox
+  status: draft
+  version: 1.0.0
+description:
+  text: Visualize os processos naturais de limpeza, eliminação de resíduos e renovação
+    do corpo.
+  status: draft
+  version: 1.0.0
+metadata_entries: {}
+activation:
+  command_id: OCF-CMD-BOD-004-PRIMARY
+  display_cue:
+    text: ATIVE A RENOVAÇÃO CORPORAL
+    status: draft
+  spoken_cue:
+    text: Ative a renovação corporal
+    status: draft
+    version: 1.0.0
+  label:
+    text: Comando principal de ativação
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este é o comando principal da função.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use apenas quando decidir ativar esta função.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      order: 1
+      visible: true
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      before_steps: []
+      evidence_keys:
+      - hplus.function.ocf-bod-004.function-body
+      ref: OCF-PROC-CLOSE-INHALE-HOLD
+      status: documented
+    relationships: {}
+  procedure_steps:
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: Feche os olhos.
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: Inspire profundamente.
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: Segure a respiração sem forçar.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Enquanto segura a respiração, repita o comando mentalmente.
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: Depois, solte o ar devagar pela boca.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-BOD-004-LEGACY-01
+  display_cue:
+    text: PLUS-CLEAN, CLEAR
+    status: draft
+  label:
+    text: Frase histórica de compatibilidade
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Esta é uma frase de compatibilidade, não um novo comando canônico.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: O registro mantém a frase por compatibilidade, sem atestar sua autenticidade
+      histórica.
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      command_id: OCF-CMD-BOD-004-LEGACY-01
+      source: legacy-command
+    availability: historical-lookup
+    documentation:
+      order: 101
+      visible: false
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: consciência corporal
+  status: draft
+  semantic_id: body-awareness
+- text: renovação
+  status: draft
+  semantic_id: renewal
+- text: visualização
+  status: draft
+  semantic_id: visualization
+common_uses:
+- text: Visualizar os processos habituais de limpeza e manutenção do corpo.
+  status: draft
+- text: Refletir sobre uma sensação de frescor e equilíbrio, sem afirmar que a prática
+    elimina toxinas nem substituir o atendimento médico.
+  status: draft
+- semantic_id: post-indulgence-reflection
+  text: Depois de comer demais ou cometer outro excesso, escolha uma intenção suave
+    de retomar o equilíbrio, sem interpretar a prática como um método para eliminar
+    toxinas.
+  status: draft
+  notes: 'Use-case review; ocf-approved-sequence; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração da estrutura, sem alterações na narração ou nos comandos.
+entries:
+  hplus.function.ocf-bod-004.opener:
+    status: draft
+    version: 1.2.0
+    text: Neste exercício de OCF, você vai visualizar os processos naturais de limpeza,
+      renovação e manutenção do corpo e associá-los a uma sensação de equilíbrio.
+  hplus.function.ocf-bod-004.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-004
+      allowed:
+      - cue.primary
+    text: 'Imagine que os processos naturais de limpeza, renovação e manutenção do
+      corpo se complementam de forma harmoniosa.
+
+
+      O fígado, os rins, os pulmões, o sistema digestivo e outras vias naturais cumprem
+      suas funções. Imagine o corpo aproveitando o que é útil e processando os resíduos
+      e as substâncias de que não precisa mais.
+
+
+      Imagine órgãos, tecidos e demais sistemas funcionando em equilíbrio como parte
+      da nutrição, proteção e renovação do corpo.
+
+
+      Na visualização, imagine esse padrão como contínuo, durante a vigília, o repouso
+      e o sono, acompanhando as mudanças nas necessidades do corpo sem esforço consciente.
+
+
+      Para voltar à imagem, feche os olhos. Inspire profundamente e segure a respiração
+      sem forçar. Repita mentalmente «{{ cue.primary }}». Depois, solte o ar devagar
+      pela boca.
+
+
+      Ao soltar o ar, retome a imagem da limpeza, da renovação e da manutenção natural
+      do corpo inteiro.
+
+
+      Com a prática, pode ficar mais natural lembrar dessa imagem com o comando.'
+  hplus.function.ocf-bod-004.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-BOD-004
+      allowed:
+      - cue.primary
+    text: 'Para retomar a imagem de limpeza, renovação e manutenção natural do corpo,
+      feche os olhos.
+
+
+      Inspire profundamente e segure a respiração sem forçar. Repita mentalmente «{{
+      cue.primary }}». Depois, solte o ar devagar pela boca.
+
+
+      Aqui termina seu exercício de OCF Detox.'
+slug: de-tox-body
+classification:
+  primary_domain: body
+  secondary_domains:
+  - lifestyle
+category_labels:
+  body:
+    text: corpo
+    status: draft
+  lifestyle:
+    text: estilo de vida
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: health
+  medical_relevance: true
+  notes:
+  - Prática autônoma de bem-estar. Não substitui avaliação nem tratamento de profissionais
+    de saúde. Não há garantia de resultados.
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-004.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-004.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-004.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-BOD-004
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP CUE — ALIGN TITLE OR NARRATION
+    recommended_title: Body Cleansing
+    recommended_primary_cue: PLUS-CLEAN CLEAR
+    prior_review_note: Approve paired title/cue, scope clarification and explicit
+      body/reinforcement/closer association plan; approve controls together. No narration
+      replacement text selected.
+    contextual_review: Coordinated whole-body cleansing systems retain useful material
+      and process unneeded material. Close eyes, attend to systems, inhale/hold/cue/exhale.
+      Body Clarity would misleadingly suggest psychological clarity.
+    pair_reason: Names the retained bodily cleansing intent; avoids Body Clarity's
+      psychological ambiguity. Cue already matches complete taught words.
+    title_cue_relationship_or_exception: Names the retained bodily cleansing intent;
+      avoids Body Clarity's psychological ambiguity. Cue already matches complete
+      taught words.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Claimed removal of harmful/obstructing material and body equalization,
+      optionally accelerated by a cue.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved
+        active changes; generated references are current metadata, not proof of taught
+        speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit
+        mappings and every composed nonspoken marker; preserve originals. No recording
+        relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-BOD-004-LEGACY-01
+    command_status: proposed
+    commands:
+    - PLUS-CLEAN, CLEAR
+    name: 'DE-TOX: BODY'
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    command_ids: []
+    commands: []
+    names:
+    - 'De-Tox: Body'
+  compatibility:
+    rationale: Former primary vocabulary is discovery-only under OCF-EDITORIAL-TITLE-CUES-001;
+      secondary operational commands remain unchanged.
+    state: historical-lookup
+  historical_lookup:
+  - decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-title
+    text: 'De-Tox: Body'
+  - command_id: OCF-CMD-BOD-004-PRIMARY
+    decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-primary
+    text: PLUS-DETOX
+  - command_id: OCF-CMD-BOD-004-PRIMARY
+    decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-teaching
+    text: Plus Clean Clear
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral
+      result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    purpose_key: functions.ocf-bod-004.purpose
+    short_description_key: functions.ocf-bod-004.short-description
+    title_key: functions.ocf-bod-004.title
+  commands:
+  - id: OCF-CMD-BOD-004-PRIMARY
+    localization:
+      display_cue_key: commands.ocf-cmd-bod-004-primary.display-cue
+      explanation_key: commands.ocf-cmd-bod-004-primary.explanation
+      label_key: commands.ocf-cmd-bod-004-primary.label
+      purpose_key: functions.ocf-bod-004.purpose
+      spoken_cue_key: commands.ocf-cmd-bod-004-primary.spoken-cue
+      usage_key: commands.ocf-cmd-bod-004-primary.usage
+  - id: OCF-CMD-BOD-004-LEGACY-01
+    localization:
+      explanation_key: commands.ocf-cmd-bod-004-legacy-01.explanation
+      label_key: commands.ocf-cmd-bod-004-legacy-01.label
+      purpose_key: functions.ocf-bod-004.purpose
+      usage_key: commands.ocf-cmd-bod-004-legacy-01.usage
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-001
+    kind: approved-title-cue
+    source_commit: 21e63ac6f8bf5a7bce9506f033330df967aa4f97
+    scope: English primary cue, finalized title where supplied, exact teaching substitutions
+      and necessary presentation summaries; procedures/mechanisms/secondary controls
+      unchanged.
+    decision_source: Explicit user approval in the approved English title-cue migration
+      task
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-bod-004.closer
+    - hplus.function.ocf-bod-004.function-body
+    review_note: Detox is the selected title and cue. Preserve current bodily cleansing
+      scope; no Body Cleansing/Body Cleanse title or new medical mechanism.
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:opener
+      kind: structural-inference
+      line_candidates:
+      - 10
+      - 144
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: main
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:main
+      kind: structural-inference
+      line_candidates:
+      - 88
+      - 89
+      - 97
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: closer
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:closer
+      kind: structural-inference
+      line_candidates:
+      - 136
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: preparation
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:preparation
+      kind: structural-inference
+      line_candidates:
+      - 11
+      - 18
+      - 24
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: command_association
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:command_association
+      kind: structural-inference
+      line_candidates:
+      - 99
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: future_use
+      confidence: low
+      id: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc:future_use
+      kind: structural-inference
+      line_candidates:
+      - 97
+      - 101
+      - 135
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: purpose
+      confidence: medium
+      id: review:OCF-BOD-004:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 8
+      - 8
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: opener
+      confidence: medium
+      id: review:OCF-BOD-004:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 72
+      - 88
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: main
+      confidence: medium
+      id: review:OCF-BOD-004:main
+      kind: function-specification-inference
+      line_candidates:
+      - 89
+      - 103
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: association
+      confidence: medium
+      id: review:OCF-BOD-004:association
+      kind: function-specification-inference
+      line_candidates:
+      - 97
+      - 103
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-BOD-004:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 89
+      - 135
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: future_use
+      confidence: medium
+      id: review:OCF-BOD-004:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 97
+      - 135
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-BOD-004:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 352
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: closer
+      confidence: medium
+      id: review:OCF-BOD-004:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 131
+      - 146
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-BOD-004:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 152
+      - 352
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-BOD-004:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 193
+      - 352
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-BOD-004:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 89
+      - 103
+      scope: document
+      source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match
+      does not establish absence of an operation
+    sources:
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/De-Tox Body/De-Tox - Body.ocr.pdf
+      related_sha256: []
+      sha256: afb55ad44396eb21d51fac0ec8477b623b0ef57823e2d571acf03735a2264255
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+      path: +Transcripts From available tapes/De-Tox Body/De-Tox Body.lrc
+      related_sha256:
+      - 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+      - 54cdd690b3e51711a8447ae32dbaa9d4e687ebd1a30a983886ea78ab684e8e5f
+      sha256: 4a6423be9ac6cee29466049f0d12c89f8e69cf7343bf7e180334031aa35c2244
+    - authentication: operator-designated
+      completeness: explicit gaps
+      evidence_class: partial_source_transcript
+      normalized_content_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+      path: +Transcripts From available tapes/De-Tox Body/De-Tox Body.srt
+      related_sha256:
+      - 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+      - 4a6423be9ac6cee29466049f0d12c89f8e69cf7343bf7e180334031aa35c2244
+      sha256: 54cdd690b3e51711a8447ae32dbaa9d4e687ebd1a30a983886ea78ab684e8e5f
+    - authentication: operator-designated
+      completeness: explicit gaps
+      evidence_class: partial_source_transcript
+      normalized_content_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+      path: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+      related_sha256:
+      - 4a6423be9ac6cee29466049f0d12c89f8e69cf7343bf7e180334031aa35c2244
+      - 54cdd690b3e51711a8447ae32dbaa9d4e687ebd1a30a983886ea78ab684e8e5f
+      sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/De-Tox Body/folder.jpg
+      related_sha256: []
+      sha256: a4a148355e370f9f1ae3e81c9db20651cefda7aa3068af78df624e64587c32c0
+  specifications:
+    analysis_review:
+      claim_categories:
+      - physiological-detoxification
+      - guaranteed-material-removal-and-balance
+      - automatic-whole-system-learning
+      family: body-cleansing-intensification
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 103
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 97
+          status: supported
+          summary: Pair source cue/breathing with the selected body-related response;
+            actual canonical and legacy command variants stay in identity metadata.
+        closer:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 146
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 131
+          status: supported
+          summary: Reinforce remembered future use and close the learning context
+            to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 352
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 152
+          status: supported
+          summary: Sleep-to-twenty shell present; physiological/automatic integration
+            is not established by that instruction.
+        conversion:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 103
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 89
+          status: inferred
+          summary: Do not reproduce unsupported physiological/medical mechanisms as
+            fact or assume a psychological reinterpretation is equivalent. Useful
+            experiential operations and material purpose changes require explicit
+            content review; medical management and breath-hold issues remain outside
+            software efficacy claims.
+        future_use:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 135
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 97
+          status: supported
+          summary: Use the cue/breathing procedure as described for the selected response;
+            asserted effectiveness is a claim, not an observed result.
+        handoff:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 352
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 193
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Opening explanation and final waking ending are missing/unclear; later
+            numeric-only material cannot establish additional functions or reinforcement.
+            DETOX metadata is not rewritten legacy speech.
+        identity:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 103
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 97
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 103
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 89
+          status: supported
+          summary: associate-body-with-automatic-material-elimination; optionally-close-eyes-inhale-and-hold;
+            issue-legacy-clean-clear-cue; exhale
+        opener:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 88
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 72
+          status: supported
+          summary: Intelligible target instruction follows ten/eleven count material;
+            a complete opening explanation is not preserved, so its missing wording
+            remains unknown.
+        preparation:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 71
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 10
+          status: supported
+          summary: Supported uninterrupted posture, settling movements/breathing,
+            repository representation for temporary setting-aside and counted ten-state
+            preparation.
+        provenance:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 352
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 1
+          status: supported
+          summary: Complete available partial_source_transcript text inspected; shared
+            representations are not independent corroboration. Source accuracy/authentication
+            remains unresolved. Opening explanation and final waking ending are missing/unclear;
+            later numeric-only material cannot establish additional functions or reinforcement.
+            DETOX metadata is not rewritten legacy speech.
+        purpose:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 8
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 8
+          status: supported
+          summary: Claimed removal of harmful/obstructing material and body equalization,
+            optionally accelerated by a cue.
+        rehearsal:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 135
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 89
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Opening explanation and final waking ending are missing/unclear; later
+            numeric-only material cannot establish additional functions or reinforcement.
+            DETOX metadata is not rewritten legacy speech.
+        safety_claims:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 103
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 89
+          status: supported
+          summary: physiological-detoxification; guaranteed-material-removal-and-balance;
+            automatic-whole-system-learning. Claims are classified as source assertions,
+            not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 88
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 72
+          status: supported
+          summary: Reference learning shell prepares ten, opens eleven, closes to
+            ten and uses sleep-to-twenty plus waking return where preserved; runtime
+            OCF requirements remain separate and unknown.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+            end_line: 352
+            file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+            source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Opening explanation and final waking ending are missing/unclear; later
+            numeric-only material cannot establish additional functions or reinforcement.
+            DETOX metadata is not rewritten legacy speech.
+      source_extent:
+        content_group_sha256: f37942ad56ee007db6c49222e0397788c150b79559ee582e4c4b26cc8aef4a47
+        end_line: 352
+        file: +Transcripts From available tapes/De-Tox Body/De-Tox Body.txt
+        source_sha256: 2eba3f1368745e99e3473e8923fcc9236e55baf6159dacab6c98f327bb04c4fc
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-BOD-004:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-BOD-004:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-BOD-004:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-BOD-004:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-BOD-004:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-BOD-004:main
+        operations:
+        - associate-body-with-automatic-material-elimination
+        - optionally-close-eyes-inhale-and-hold
+        - issue-legacy-clean-clear-cue
+        - exhale
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-BOD-004:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-BOD-004:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-BOD-004:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-BOD-004:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-BOD-004:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Opening explanation and final waking ending are missing/unclear; later numeric-only
+      material cannot establish additional functions or reinforcement. DETOX metadata
+      is not rewritten legacy speech.
+    - Do not reproduce unsupported physiological/medical mechanisms as fact or assume
+      a psychological reinterpretation is equivalent. Useful experiential operations
+      and material purpose changes require explicit content review; medical management
+      and breath-hold issues remain outside software efficacy claims.
+    states:
+      preferred: []
+      required: []
+      status: unknown
