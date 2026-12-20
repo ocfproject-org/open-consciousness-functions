@@ -2275,7 +2275,7 @@
     "schemas/timed-transcript.schema.json": "b14be6e06fc5e8a7fa86719f1fb944eec51a5a9fee1079b17d66bbd4189583b6",
     "schemas/voice-dataset.schema.json": "0307327f3f52eeaaaed71abaa6d1950c0b665fc677b43547e2452e9c31000ed8",
     "schemas/voice-profile.schema.json": "bff61d964e36686802129b9631fed45c3baa5262d5359d330a0b3f59763ee40e",
-    "scripts/ocf_tools/agent_api.py": "9d6d5453ff75639b6ca8c0ea8977593f393fa5f3674eb070fb94665e0631d706",
+    "scripts/ocf_tools/agent_api.py": "565b5a0ab2269f6e7d787a5b824517b81c44bf25b51d584adcf5980d5fd7ee09",
     "scripts/ocf_tools/cli.py": "21d6ca0e4488769e5cfac9bb0d3c19c05dce39d2b75fbbd7e43e6ab3b502c42a",
     "scripts/ocf_tools/lsp_server.py": "a753b91b1b73609ecd6886470a037a9bbf1259e2a77f08203546e55ef4cbae09",
     "scripts/ocf_tools/mcp_server.py": "d8641d4160888abbe7152fca2117623de4dfb061793b95b161dbfb4534a2be54",
