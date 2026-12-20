@@ -69,6 +69,9 @@ def test_command_owner_matches_and_canonical_identity_survives_localization():
         catalog.require("es").entries[key] = NarrationResource(
             key, "es", domain, text, status="reviewed"
         )
+        field = kind + "_cue"
+        activation = catalog.require("es").localized_functions["OCF-FND-002"]["activation"]
+        activation[field] = {**activation[field], "text": text, "status": "reviewed"}
     doc = command_doc()
     resolved = resolve_document(doc, "es", catalog=catalog)
     assert resolved["timeline"][0]["variables"]["command"] == "PLUS-FOCUS"

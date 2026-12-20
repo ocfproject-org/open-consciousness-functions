@@ -70,6 +70,9 @@ def localized_fixture():
         pack.entries[key] = NarrationResource(
             key=key, locale="es", domain=domain, text=text, status="reviewed", version="1.0.0"
         )
+    activation = pack.localized_functions["OCF-EXP-001"]["activation"]
+    for field, text in (("display_cue", "TEST-CUE-ES"), ("spoken_cue", "TEST SPOKEN ES")):
+        activation[field] = {**activation[field], "text": text, "status": "reviewed"}
     return catalog
 
 
@@ -90,7 +93,9 @@ def test_localized_description_and_cue_require_review_without_english_fallback(
     with pytest.raises(LocalizationError, match="locale review"):
         artwork_content.function_artwork_content("OCF-EXP-001", "es", catalog=catalog)
     catalog.require("es").entries.pop(key)
-    catalog.require("es").entries.pop("commands.ocf-cmd-exp-001-primary.display-cue")
+    pack = catalog.require("es")
+    pack.entries.pop("commands.ocf-cmd-exp-001-primary.display-cue")
+    pack.localized_functions.pop("OCF-EXP-001")
     with pytest.raises(LocalizationError, match="missing resource"):
         artwork_content.function_artwork_content("OCF-EXP-001", "es", catalog=catalog)
 
