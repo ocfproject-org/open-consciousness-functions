@@ -51,11 +51,18 @@ def test_function_pages_filter_canonical_categories_without_release_promotion():
     assert all(row["category"] == "foundation" for row in foundation["items"])
     assert all("function_id" not in row and "source_path" not in row for row in foundation["items"])
 
-    incomplete = api.list_functions(locale="es", limit=50)
-    assert incomplete["items"]
-    statuses = {row["id"]: row["localization"]["status"] for row in incomplete["items"]}
-    assert statuses["OCF-BOD-010"] == "needs-review"
-    assert all(status in {"missing", "partial", "needs-review"} for status in statuses.values())
+    localized = api.list_functions(locale="es", limit=50)
+    assert localized["items"]
+    assert all(row["localization"]["status"] == "needs-review" for row in localized["items"])
+    assert localized["truncated"]
+    assert localized["next_offset"] == localized["limit"] == len(localized["items"])
+    ids = [row["id"] for row in localized["items"]]
+    while localized["truncated"]:
+        offset = localized.get("next_offset", localized["offset"] + localized["limit"])
+        localized = api.list_functions(locale="es", offset=offset, limit=50)
+        assert localized["items"]
+        ids.extend(row["id"] for row in localized["items"])
+    assert len(set(ids)) == len(ids) == localized["total"] == 59
 
     released = api.list_functions(release_ready=True, limit=50)
     assert released["items"] == [] and released["total"] == 0
