@@ -181,9 +181,19 @@ class Document:
         try:
             # Bound the representation graph (including repeated merge aliases)
             # before PyYAML constructs/expands mappings.
-            tree = yaml.compose(text, Loader=yaml.SafeLoader)
+            is_json = path.suffix.lower() == ".json"
+            # JSON also uses the tree to locate synthetic empty spans in
+            # unfinished buffers; retain the reference composer for those.
+            loader = yaml.SafeLoader if is_json else getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            try:
+                tree = yaml.compose(text, Loader=loader)
+            except yaml.YAMLError:
+                if loader is yaml.SafeLoader:
+                    raise
+                # Keep the historical marks and wording for invalid buffers.
+                tree = yaml.compose(text, Loader=yaml.SafeLoader)
             self._spans(tree)
-            if path.suffix.lower() == ".json":
+            if is_json:
                 self.data = json.loads(
                     text,
                     parse_constant=lambda value: (_ for _ in ()).throw(
