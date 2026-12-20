@@ -67,7 +67,7 @@ def test_sparse_installed_regional_pack_inherits_same_language_only():
     catalog.packs["es-MX"] = LocalePack(dict(parent.manifest, locale="es-MX"), {})
     assert catalog.spoken(KEY, "es-MX") == catalog.spoken(KEY, "es")
     with pytest.raises(LocalizationError):
-        catalog.spoken("focus.eleven.hold", "es-MX")
+        catalog.spoken("hplus.shared.focus10.ready", "es-MX")
 
 
 def test_regional_document_validation_agrees_with_resolution():
