@@ -1,0 +1,883 @@
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-FND-001
+title:
+  text: Acesso à Energia
+  status: draft
+  version: 1.0.0
+description:
+  text: Acesse e direcione a energia M para objetivos escolhidos, como vitalidade,
+    força, recuperação, proteção e clareza mental.
+  status: draft
+  version: 1.0.0
+metadata_entries:
+  functions.ocf-fnd-001.lifecycle.scopes.capability.description:
+    text: A habilidade aprendida continua disponível de forma permanente para uso
+      intencional no futuro.
+    status: draft
+activation:
+  command_id: OCF-CMD-FND-001-PRIMARY
+  display_cue:
+    text: ATIVE A ENERGIZAÇÃO
+    status: draft
+  spoken_cue:
+    text: Ative a energização
+    status: draft
+  label:
+    text: Comando principal de ativação
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este é o comando principal da função.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use apenas quando decidir ativar a função descrita.
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-M-ENERGY
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-fnd-001.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: purpose
+    operation: select-purpose
+    instruction:
+      text: Escolha o propósito ou objetivo para usar esta função.
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Diga o comando mentalmente.
+      status: draft
+      version: 1.0.0
+  - id: result
+    operation: represent-result
+    instruction:
+      text: Em seguida, mantenha em mente o resultado que deseja. Não é preciso formar
+        uma imagem. Basta saber o que você quer alcançar e deixar que todo o seu ser
+        responda a essa intenção.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-FND-001-ACCESS-CLOSE
+  display_cue:
+    text: ATIVE O FECHAMENTO DO CANAL DO FOCO ONZE
+    status: draft
+  spoken_cue:
+    text: Ative o fechamento do canal do Foco Onze
+    status: draft
+  label:
+    text: Comando de fechamento do canal de acesso
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: Este comando distinto fecha o canal de acesso.
+    status: draft
+    version: 1.0.0
+  usage:
+    text: Use para fechar o canal de acesso; este comando é diferente do comando de
+      ativação da função.
+    status: draft
+    version: 1.0.0
+  role: access-close
+  control:
+    designation: special
+    phrase_ref:
+      source: special-phrase
+      phrase_id: OCF-CMD-FND-001-ACCESS-CLOSE
+    documentation:
+      visible: true
+      order: 200
+    procedure:
+      ref: OCF-PROC-THINK-COMMAND
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-fnd-001.access-close
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: Pense no comando ou diga-o.
+      status: draft
+      version: 1.0.0
+tags:
+- text: energia
+  status: draft
+  semantic_id: energy
+- text: intenção
+  status: draft
+  semantic_id: intention
+- text: percepção interior
+  status: draft
+  semantic_id: inner-awareness
+common_uses:
+- text: Resgatar a sensação pessoal de vitalidade e de ter recursos à disposição.
+  status: draft
+- text: Explorar como direcionar a energia que você percebe para um propósito escolhido.
+  status: draft
+- semantic_id: energy-for-task
+  text: Antes de uma tarefa de rotina que pede entusiasmo, use Acesso à Energia para
+    se preparar com intenção.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração estrutural; narração e comandos permanecem inalterados.
+entries:
+  hplus.function.ocf-fnd-001.opener:
+    status: draft
+    version: 1.2.0
+    text: Este exercício da OCF vai ensinar você a reconhecer, acessar e direcionar
+      sua energia M, a vasta reserva de energia de todo o seu ser, para qualquer propósito
+      que você escolha conscientemente.
+  hplus.function.ocf-fnd-001.function-body:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-FND-001
+      allowed:
+      - cue.primary
+    text: 'A partir deste momento, você tem a capacidade de reconhecer, acessar e
+      direcionar a energia M de todo o seu ser.
+
+
+      A energia M está disponível em todo o seu ser e conecta sua mente consciente,
+      sua mente subconsciente e seu eu superior.
+
+
+      Você pode recorrer a essa energia quando quiser e direcioná-la aos objetivos
+      e propósitos que são importantes para você.
+
+
+      Você pode reconhecer a energia M como calor, luz, movimento, vibração ou uma
+      simples sensação de saber.
+
+
+      Não é preciso sentir nada em particular nem formar uma imagem mental. Você pode
+      acessar e direcionar a energia M apenas pela intenção consciente.
+
+
+      Sua mente consciente, sua mente subconsciente e seu eu superior trabalham em
+      conjunto e direcionam essa energia para o propósito que você escolher.
+
+
+      Você pode direcionar a energia M para a cura e a recuperação, a proteção e o
+      equilíbrio, a força e a resistência, a clareza de pensamento, a compreensão
+      ou uma percepção mais aguçada.
+
+
+      Você pode direcioná-la ao seu corpo físico, a todo o seu ser ou a propósitos
+      mais amplos que escolher conscientemente.
+
+
+      Sua intenção dá direção a essa energia e permite que todo o seu ser trabalhe
+      em favor do resultado que você deseja.
+
+
+      Essa capacidade de acessar e direcionar a energia M fica estabelecida em você
+      de forma permanente.
+
+
+      Quando quiser usá-la, pense primeiro no propósito ou resultado que deseja alcançar.
+
+
+      Diga mentalmente:
+
+      "{{ cue.primary }}."
+
+
+      Em seguida, mantenha em mente o resultado que deseja.
+
+
+      Não é preciso formar uma imagem. Basta saber o que você quer alcançar e deixar
+      que todo o seu ser responda a essa intenção.
+
+
+      Deixe sua energia M se organizar e fluir para o propósito escolhido, agindo
+      naturalmente, sem esforço desnecessário.
+
+
+      Quanto mais você usa esse comando, mais fácil e eficaz se torna direcionar sua
+      energia M.
+
+
+      Agora, reserve um momento para praticar.
+
+
+      Escolha algo que queira alcançar ou fortalecer.
+
+
+      Diga mentalmente:
+
+      "{{ cue.primary }}."
+
+
+      Reconheça o propósito que escolheu e permita que todo o seu ser direcione seus
+      recursos para esse resultado.
+
+
+      Sua capacidade de acessar e direcionar a energia M continua disponível sempre
+      que você decidir usá-la.'
+  hplus.function.ocf-fnd-001.closer:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-FND-001
+      allowed:
+      - cue.primary
+    text: 'Lembre-se: quando quiser acessar e direcionar sua energia M, pense no propósito
+      ou resultado que deseja.
+
+
+      Diga mentalmente:
+
+      "{{ cue.primary }}."
+
+
+      Mantenha em mente o resultado que deseja e deixe que todo o seu ser direcione
+      sua energia para esse propósito.
+
+
+      Assim termina seu exercício da OCF Acesso à Energia.'
+  hplus.function.ocf-fnd-001.access-close:
+    status: draft
+    version: 1.1.0
+    text: 'Para fechar o canal de acesso, diga mentalmente: Ative o fechamento do
+      canal do Foco Onze.'
+slug: energize
+classification:
+  primary_domain: foundation
+  secondary_domains:
+  - performance
+category_labels:
+  foundation:
+    text: fundamentos
+    status: draft
+  performance:
+    text: desempenho
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-fnd-001.lifecycle.scopes.capability.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-fnd-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-fnd-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-fnd-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-FND-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP — TITLE, CUE, AND TEACHING ALREADY CONSISTENT
+    recommended_title: Access to Energy
+    recommended_primary_cue: PLUS-ENERGIZE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit
+      body/reinforcement/closer association plan; approve controls together. No narration
+      replacement text selected.
+    contextual_review: Cue, picture result, direct M energy to selected purpose; no
+      breath requirement. Healing/protection/total-self direction exceeds simple energy
+      restoration. Separate Plus Release Eleven Access closes access channel; it is
+      not generic Release.
+    pair_reason: ENERGIZE is a clear positive cue. Distinguish experiential access/direction
+      of an energy reserve from a restorative nap; preserve the separate Release Eleven
+      Access resource and command.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation;
+      a concise verb, outcome or contextual mode can reinforce an umbrella title without
+      copying it. ENERGIZE is a clear positive cue. Distinguish experiential access/direction
+      of an energy reserve from a restorative nap; preserve the separate Release Eleven
+      Access resource and command.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Explore a purported internal energy reserve and direct a selected
+      portion toward an imagined use.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS
+        and measured timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved
+        active changes; generated references are current metadata, not proof of taught
+        speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit
+        mappings and every composed nonspoken marker; preserve originals. No recording
+        relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines;
+        recorded speech and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-FND-001-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-ENERGIZE
+    name: ACCESS TO ENERGY
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Access to Energy
+  compatibility:
+    state: unchanged
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral
+      result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-fnd-001.title
+    short_description_key: functions.ocf-fnd-001.short-description
+    purpose_key: functions.ocf-fnd-001.purpose
+  commands:
+  - id: OCF-CMD-FND-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-fnd-001-primary.label
+      usage_key: commands.ocf-cmd-fnd-001-primary.usage
+      purpose_key: functions.ocf-fnd-001.purpose
+      explanation_key: commands.ocf-cmd-fnd-001-primary.explanation
+  - id: OCF-CMD-FND-001-ACCESS-CLOSE
+    localization:
+      label_key: commands.ocf-cmd-fnd-001-access-close.label
+      usage_key: commands.ocf-cmd-fnd-001-access-close.usage
+      purpose_key: functions.ocf-fnd-001.purpose
+      explanation_key: commands.ocf-cmd-fnd-001-access-close.explanation
+  command_phrases:
+  - id: OCF-CMD-FND-001-ACCESS-CLOSE
+    phrase: Plus Release Eleven Access
+    source_narration_key: hplus.function.ocf-fnd-001.access-close
+    status: observed
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a:main
+      kind: structural-inference
+      line_candidates:
+      - 205
+      - 208
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: preparation
+      confidence: low
+      id: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 226
+      - 239
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: command_association
+      confidence: low
+      id: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a:command_association
+      kind: structural-inference
+      line_candidates:
+      - 73
+      - 206
+      - 211
+      - 228
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: future_use
+      confidence: low
+      id: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a:future_use
+      kind: structural-inference
+      line_candidates:
+      - 205
+      - 208
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: purpose
+      confidence: medium
+      id: review:OCF-FND-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: opener
+      confidence: medium
+      id: review:OCF-FND-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 55
+      - 65
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: main
+      confidence: medium
+      id: review:OCF-FND-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 66
+      - 96
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: association
+      confidence: medium
+      id: review:OCF-FND-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 73
+      - 96
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-FND-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 66
+      - 96
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: future_use
+      confidence: medium
+      id: review:OCF-FND-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 202
+      - 214
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: suspend_cancel_reset
+      confidence: medium
+      id: review:OCF-FND-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 226
+      - 239
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: closer
+      confidence: medium
+      id: review:OCF-FND-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 226
+      - 239
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-FND-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 244
+      - 251
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-FND-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 252
+      - 379
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-FND-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 76
+      - 96
+      scope: document
+      source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match
+      does not establish absence of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+      path: +Transcripts From available tapes/Access to Energy/Access to Energy.lrc
+      related_sha256:
+      - 9069cc4073e3e71c7fca207e1ef73e7514109a270f23adda09aa13475f46feb2
+      - a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+      sha256: c04536fedd5eba592fda4a7cbc6d595b4668df6a663dd7f826aaa65f38837933
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+      path: +Transcripts From available tapes/Access to Energy/Access to Energy.srt
+      related_sha256:
+      - a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+      - c04536fedd5eba592fda4a7cbc6d595b4668df6a663dd7f826aaa65f38837933
+      sha256: 9069cc4073e3e71c7fca207e1ef73e7514109a270f23adda09aa13475f46feb2
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+      path: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+      related_sha256:
+      - 9069cc4073e3e71c7fca207e1ef73e7514109a270f23adda09aa13475f46feb2
+      - c04536fedd5eba592fda4a7cbc6d595b4668df6a663dd7f826aaa65f38837933
+      sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Access to Energy/folder.jpg
+      related_sha256: []
+      sha256: dd4d869bce574585cf3cfb1dd54c24d933ee0427734f51c28cc12d45a64a3bb1
+  specifications:
+    analysis_review:
+      claim_categories:
+      - inner-energy-reserve
+      - energy-as-identity-or-metaphysical-mechanism
+      - enhanced-ability
+      - experiential-vigor-recall
+      family: experiential-energy-exploration
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication
+        or runtime state binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 73
+          status: supported
+          summary: Energize cue is paired with recalled vigor and representation of
+            a desired form of use; no breath-hold requirement is stated in this main
+            instruction.
+        closer:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 239
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 226
+          status: supported
+          summary: Leave exploration/access and close to ten, then practice imaginative
+            use rather than the usual immediate sleep consolidation.
+        consolidation:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 251
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 244
+          status: supported
+          summary: Post-close imaginative experimentation is described; sleep-to-twenty
+            is not established in this available text.
+        conversion:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 66
+          status: inferred
+          summary: Preserve voluntary target selection and learned association where
+            appropriate; breath holding, guaranteed response and automatic whole-system
+            learning require editorial review rather than scientific endorsement.
+        future_use:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 214
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 202
+          status: supported
+          summary: Energize cue followed by a representation of intended use; growing
+            effectiveness is asserted with deliberate repeated use.
+        handoff:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 379
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 252
+          status: unknown
+          summary: Investigated the full available source; this operation is not established.
+            Ending after imaginative practice is absent; source naming of M-energy
+            does not establish a physical mechanism or generation identity.
+        identity:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 73
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata
+            retained; source cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 66
+          status: supported
+          summary: recall-vigorous-experience; internally-issue-energize-cue; explore-felt-energy-source;
+            become-familiar-with-experience; gather-portion-for-use; represent-intended-use
+        opener:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 65
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 55
+          status: supported
+          summary: Orient to the target function and establish receptive learning
+            context before the instruction.
+        preparation:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 54
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 3
+          status: supported
+          summary: Comfortable posture, loosen clothing, eyes closed and counted ten-state
+            entry; no repository-box step established in this version.
+        provenance:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 379
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations
+            are not independent corroboration. Source accuracy/authentication remains
+            unresolved. Ending after imaginative practice is absent; source naming
+            of M-energy does not establish a physical mechanism or generation identity.
+        purpose:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 2
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 1
+          status: supported
+          summary: Explore a purported internal energy reserve and direct a selected
+            portion toward an imagined use.
+        rehearsal:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 66
+          status: supported
+          summary: Explicit guided inner exploration followed by post-close imaginative
+            play applying the function to senses/emotions/thoughts.
+        safety_claims:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 96
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 76
+          status: supported
+          summary: inner-energy-reserve; energy-as-identity-or-metaphysical-mechanism;
+            enhanced-ability; experiential-vigor-recall. Claims are classified as
+            source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 65
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 55
+          status: supported
+          summary: Access/exploration context closes to ten; subsequent imaginative
+            play occurs in ten. A final waking exit is not supplied.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+            end_line: 239
+            file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+            source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+            start_line: 226
+          status: supported
+          summary: Release-eleven-access phrase closes the training context, not an
+            established universal cancellation of the energy function.
+      source_extent:
+        content_group_sha256: b27f5af0adf19a49b88a8e3fe782ca62896b2710c0edf584a14cff737753299f
+        end_line: 379
+        file: +Transcripts From available tapes/Access to Energy/Access to Energy.txt
+        source_sha256: a78342b7802c66ffb76d8f1ac368487a2c7b09b6f75a92ffd657fbf4fddcaf3a
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-FND-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-FND-001:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-FND-001:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-FND-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-FND-001:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-FND-001:main
+        operations:
+        - recall-vigorous-experience
+        - internally-issue-energize-cue
+        - explore-felt-energy-source
+        - become-familiar-with-experience
+        - gather-portion-for-use
+        - represent-intended-use
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-FND-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-FND-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-FND-001:rehearsal
+        operations:
+        - documented-rehearsal
+        status: inferred
+      safety_claims:
+        evidence_refs:
+        - review:OCF-FND-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-FND-001:suspend_cancel_reset
+        operations:
+        - documented-suspend-cancel-reset
+        status: inferred
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Ending after imaginative practice is absent; source naming of M-energy does
+      not establish a physical mechanism or generation identity.
+    - Preserve voluntary target selection and learned association where appropriate;
+      breath holding, guaranteed response and automatic whole-system learning require
+      editorial review rather than scientific endorsement.
+    states:
+      preferred: []
+      required: []
+      status: unknown

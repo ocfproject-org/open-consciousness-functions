@@ -1,0 +1,8 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.focus20.close.ready:
+    status: draft
+    version: 1.0.0
+    text: Relaxe e sinta calma e serenidade no vigésimo estado.

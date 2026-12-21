@@ -1,0 +1,116 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: ui
+entries:
+  locale.list.header:
+    text: Pacotes de idioma
+    status: draft
+  locale.validate.header:
+    text: Validação de idiomas
+    status: draft
+  locale.validate.ok:
+    text: Todos os pacotes de idioma são válidos.
+    status: draft
+  locale.validate.failed:
+    text: A validação dos pacotes de idioma falhou.
+    status: draft
+  locale.resolve.header:
+    text: Narração resolvida
+    status: draft
+  locale.resolve.wrote:
+    text: Arquivo {path} gravado para o idioma {locale} ({keys} chaves resolvidas).
+    variables:
+    - path
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.coverage.line:
+    text: '{locale}: {covered} de {total} chaves canônicas ({percent}%)'
+    variables:
+    - locale
+    - covered
+    - total
+    - percent
+    version: 1.0.0
+    status: draft
+  locale.coverage.narration:
+    text: 'Narração em {locale}: {covered} de {total} chaves canônicas de fala'
+    variables:
+    - locale
+    - covered
+    - total
+    version: 1.0.0
+    status: draft
+  locale.missing.keys:
+    text: 'Faltam {count, plural, one {# chave canônica} other {# chaves canônicas}}
+      em {locale}: {keys}'
+    variables:
+    - locale
+    - count
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.unknown.keys:
+    text: '{locale} define chaves ausentes do pacote canônico: {keys}'
+    variables:
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.stale.translation:
+    text: O idioma {locale} foi traduzido de {source}@{version}; a versão canônica
+      agora é {canonical}
+    variables:
+    - locale
+    - source
+    - version
+    - canonical
+    version: 1.0.0
+    status: draft
+  locale.pseudo.built:
+    text: Pseudoidioma {locale} criado com base em {source}@{version} ({count} chaves).
+    variables:
+    - locale
+    - source
+    - version
+    - count
+    version: 1.0.0
+    status: draft
+  locale.unavailable:
+    text: 'Não há pacote para o idioma {locale}. Disponíveis: {available}'
+    variables:
+    - locale
+    - available
+    version: 1.0.0
+    status: draft
+  voice.locale.mismatch:
+    text: O perfil de voz {profile} está configurado para {profile_language}; a renderização
+      está em {locale}.
+    variables:
+    - profile
+    - profile_language
+    - locale
+    version: 1.0.0
+    status: draft
+  voice.locale.phonemes:
+    text: Foram aplicadas {count, plural, one {# orientação de pronúncia} other {#
+      orientações de pronúncia}} à narração em {locale}.
+    variables:
+    - count
+    - locale
+    version: 1.0.0
+    status: draft
+  export.locale.measured:
+    text: Tempos das legendas extraídos da fala renderizada por {backend} ({cues}
+      marcações).
+    variables:
+    - backend
+    - cues
+    version: 1.0.0
+    status: draft
+  export.locale.semantic:
+    text: Tempos das legendas extraídos da linha do tempo semântica; a fala traduzida
+      pode demorar mais.
+    version: 1.0.0
+    status: draft

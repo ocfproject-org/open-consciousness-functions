@@ -1,0 +1,156 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  preparation.learning.v3.orientation:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Nesta preparação, você vai se familiarizar com o Foco Dez e o Foco Onze.
+      No Foco Dez, seu corpo físico repousa profundamente e sua consciência permanece
+      clara. No Foco Onze, seu Canal de Acesso, sua consciência se abre para aprender
+      e se comunicar com todo o seu ser. Você vai praticar abrir e fechar esse período
+      de trabalho e então voltar por completo à sua vigília habitual no Foco Um.
+  preparation.learning.v3.intro:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Vamos passar do Foco Dez para o Foco Onze e voltar algumas vezes. A cada
+      vez, familiarize-se com o estado que está vivenciando. Não há nada a forçar
+      nem nenhuma sensação específica a procurar. Deixe que sua própria experiência
+      se torne reconhecível.
+  preparation.learning.v3.open-1:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Mantenha a tranquilidade do Foco Dez ao voltar a atenção para todo o seu
+      ser. Escolha abrir seu Canal de Acesso, uma ligação entre sua mente consciente,
+      sua percepção subconsciente, suas emoções, seu corpo e seu eu superior. Pense
+      ou diga mentalmente: «{{ state.access.open }}». Deixe a abertura acontecer enquanto
+      seu corpo continua confortavelmente relaxado.'
+  preparation.learning.v3.ready-1:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Seu Canal de Acesso agora está aberto. Familiarize-se com essa abertura
+      em todo o seu ser. Deixe que a gratidão conecte sua mente, suas emoções, seu
+      corpo e seu eu superior. Mantenha a receptividade com tranquilidade e perceba
+      como é para você trabalhar desse modo.
+  preparation.learning.v3.open-2:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Agora escolha abrir novamente seu Canal de Acesso. Pense ou diga mentalmente:
+      «{{ state.access.open }}». Deixe a transição conhecida acontecer enquanto seu
+      corpo permanece relaxado.'
+  preparation.learning.v3.ready-2:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Seu Canal de Acesso está aberto. Reconheça essa atenção ativa e a ligação
+      que percorre todo o seu ser. Observe o que ajuda a distinguir essa experiência
+      do repouso no Foco Dez. Fique aqui e deixe que ela se torne mais familiar.
+  preparation.learning.v3.open-3:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Mais uma vez, escolha abrir seu Canal de Acesso. Pense ou diga mentalmente:
+      «{{ state.access.open }}». Permita-se voltar a esse modo conhecido de direcionar
+      a atenção.'
+  preparation.learning.v3.ready-3:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: Seu Canal de Acesso está aberto. Descanse nessa conexão que percorre todo
+      o seu ser. Deixe a experiência se acomodar sem precisar seguir mais instruções.
+  preparation.learning.v3.integrate:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Você praticou a abertura do Canal de Acesso e o retorno à consciência tranquila
+      do Foco Dez. Guarde o que permite reconhecer cada estado. Você escolhe quando
+      abrir e quando fechar. O aprendizado continua disponível enquanto você se prepara
+      para despertar por completo.
+  preparation.learning.v3.return:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Agora voltaremos do Foco Dez à vigília habitual. Enquanto conto até um,
+      traga sua atenção de volta ao corpo e ao espaço ao redor. Guarde o aprendizado
+      e a compreensão que adquiriu. Dez. Nove. Oito. Sete. Seis. Cinco. Quatro. Três.
+      Dois. Um. Você está em plena vigília. Abra os olhos ou deixe o olhar ficar mais
+      atento. Sinta as mãos e os pés e comece a se mover com conforto. Reserve um
+      momento para se acomodar nessa consciência clara e habitual antes de continuar
+      o dia.

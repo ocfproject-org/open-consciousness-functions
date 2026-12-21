@@ -1,0 +1,50 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 1.0.0
+    notes: Preserve the approved "Fifteen. Sixty." wording; do not silently repair
+      counts.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: 'Agora você vai adormecer com facilidade e entrar em um sono normal e reparador,
+      enquanto eu guio você. Quando eu chegar a vinte, você estará em um sono normal,
+      natural e reparador. Lembre-se: quanto maior o número, mais profundo é o relaxamento
+      e mais fácil e tranquilo é mergulhar em um sono natural e pleno. Vou começar
+      a contar agora. Dez. Onze.
+
+      Doze. Treze.
+
+      Quatorze.
+
+      Quinze.
+
+      Dezesseis.
+
+      Dezessete.
+
+      Dezoito.
+
+      Dezenove.
+
+      Vinte.
+
+      Vinte.'
