@@ -33,17 +33,22 @@ partial locale reports missing sections; it never inherits English speech. See
 
 ## Adding a language
 
-1. Copy `locales/en-US/` to `locales/<tag>/`.
-2. Set `locale`, `language_name`, and `status` in the manifest. A pack is
-   `machine` until a speaker of that language has reviewed it.
-3. Set `translation.source_locale: en-US` and
-   `translation.source_semantic_version` to the version you copied.
-4. Translate the entries. Leave a key out rather than copying the English string
-   if you have not translated it — a missing key fails the strict spoken check,
-   which is the honest signal. Copying English would hide it.
-5. `ocf locale validate` — fix variable-contract errors before anything else.
-6. `ocf locale resolve --session audio/templates/sessions/OCF-TPL-SESSION-FOCUS-CYCLE-001.yaml --locale <tag>`
-   to see the session in that language.
+1. Decide and document a natural native-language cue prefix and its
+   pronunciation before translating. See the [cue-prefix convention](../docs/LOCALE_PREVIEW_WORKFLOW.md#choosing-a-consistent-cue-prefix).
+2. Create a locale manifest with its BCP-47 tag, language name, draft
+   status, en-US source locale/version, and pinned source commit in the
+   authoring record. Preserve IDs, roles, narration order, and symbolic
+   references when creating localized resources.
+3. Translate the whole batch: full display and spoken cues, guides,
+   complete sessions, shared sections, and affirmations. Record missing
+   translations honestly; never copy English into an untranslated spoken
+   entry or change existing English wording to suit a translation.
+4. Once the batch is complete, run `ocf locale validate --locale <tag>`,
+   `ocf locale coverage --locale <tag>`, and the structural and regression
+   checks. Check unchanged English wording and behavior and the absence
+   of spoken fallback. See the [translation preview workflow](../docs/LOCALE_PREVIEW_WORKFLOW.md).
+5. Keep the locale marked as a draft until review requirements are met.
+   A translated guide or valid session plan does not publish a recording.
 
 ## Manifest
 
