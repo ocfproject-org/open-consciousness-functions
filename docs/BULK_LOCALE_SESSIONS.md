@@ -82,3 +82,25 @@ source. For a revisioned resource, supply the exact `--revision` value. The tool
 does not send any text to a service, create a locale manifest, run speech
 synthesis, publish audio, or claim that the wording is accurate. No
 transcript timing is carried over to a newly recorded local-language mix.
+
+### Spanish draft sources and spoken-manifest coverage
+
+The Spanish catalog draft includes all 59 function identities. Validator
+`locale-partial` counts only keys in the effective spoken manifest, not drafts
+on disk. On the full-function Spanish baseline, all 106 reported keys are
+already authored as draft Spanish in unregistered shared narration files;
+none is a missing translation. They cover Preparation Learning, settling and
+relaxation, Focus 10/11/20 cues and counts, waking/return, and optional
+preparation cues. These are not unfilled affirmations, My Morning app labels,
+or missing function cues.
+
+`python -m ocf_tools.shared_text_preview es preparation-learning.yaml`
+reads the ordinary 66-line Preparation Learning RC1 text in source order.
+The same preview reads the unregistered body comfort, Focus 10/11/20,
+relaxation, shared session 002, Transmutation Box, and waking return drafts.
+It does not admit symbolic ordered/optional preparation or revisioned shared
+session 003, its Preparation Learning addendum, or the long relaxation
+selection. Those require reviewed revision-aware selection; do not add their
+drafts to the spoken manifest or reuse source-specific English affirmations
+to silence the warning. Preview text is not official Spanish audio, public
+site approval, or permission to enable a delivery target.

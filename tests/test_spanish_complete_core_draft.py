@@ -10,6 +10,7 @@ from ocf_tools.function_text_preview import preview_function
 from ocf_tools.locale import LocaleCatalog
 from ocf_tools.paths import LOCALES_DIR, REPO_ROOT
 from ocf_tools.public_site_export import export_data
+from ocf_tools.shared_text_preview import preview_shared
 from ocf_tools.utils import OCFError
 from ocf_tools.validators import validate_locale_packs
 
@@ -76,3 +77,31 @@ def test_spanish_validator_does_not_allow_active_english_or_changed_historical_a
         issue.message.split(":", 1)[0] for issue in issues if issue.code == "locale-command-invalid"
     }
     assert {active, historical} <= rejected
+
+
+def test_unregistered_spanish_shared_keys_are_authored_and_standard_preparation_is_readable():
+    catalog = LocaleCatalog()
+    en = catalog.require("en-US")
+    es = catalog.require("es")
+    absent = set(en.entries) - set(es.entries)
+    registered = {row["file"] for row in es.manifest["resources"]}
+    drafts = {}
+    for path in sorted((LOCALES_DIR / "es").glob("*.yaml")):
+        if path.name == "manifest.yaml" or path.name in registered:
+            continue
+        rows = _yaml(path).get("entries", {})
+        for key in absent & rows.keys():
+            row = rows[key]
+            assert row["status"] == "draft"
+            assert row["text"].strip()
+            drafts.setdefault(key, []).append(path.name)
+    assert not (absent - drafts.keys())
+
+    ordinary = preview_shared("es", "preparation-learning.yaml")
+    assert ordinary["production_authorized"] is ordinary["official_audio_available"] is False
+    assert [row["key"] for row in ordinary["entries"]] == list(
+        _yaml(LOCALES_DIR / "en-US" / "preparation-learning.yaml")["entries"]
+    )
+    assert len(ordinary["entries"]) == 66
+    with pytest.raises(OCFError, match="non-revisioned canonical shared narration"):
+        preview_shared("es", "shared-session-003.yaml")
