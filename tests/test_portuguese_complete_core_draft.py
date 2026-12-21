@@ -60,3 +60,28 @@ def test_portuguese_draft_has_named_distinct_access_cues_but_public_export_stays
         assert private_revision.entries[key].text == shared[key]["text"]
     with pytest.raises(OCFError, match="complete reviewed locale"):
         export_data(source_commit="0" * 40, locale="pt-BR")
+
+
+@pytest.mark.parametrize("key", [
+    "hplus.optional.energy-ball.v3.begin",
+    "hplus.optional.energy-ball.v3.complete",
+    "hplus.shared.settling.brief",
+])
+def test_portuguese_shared_cue_drafts_cannot_cross_owner_or_production(key):
+    from dataclasses import replace
+
+    from ocf_tools.cue_templates import CueTemplateError, expand
+
+    catalog = LocaleCatalog()
+    entry = catalog.require("pt-BR").entries[key]
+    text, refs = expand(entry, "pt-BR", catalog, draft_review=True)
+    assert "Ative" in text
+    assert refs and all(ref["provenance"]["production_authorized"] is False for ref in refs)
+    with pytest.raises(CueTemplateError):
+        expand(entry, "pt-BR", catalog)
+    with pytest.raises(CueTemplateError):
+        expand(entry, "es", catalog, draft_review=True)
+    with pytest.raises(CueTemplateError):
+        expand(replace(entry, file="imposter.yaml"), "pt-BR", catalog, draft_review=True)
+    with pytest.raises(CueTemplateError):
+        expand(entry, "pt-BR", catalog, draft_review=True, external_locale="en-US")
