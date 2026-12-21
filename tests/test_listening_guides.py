@@ -88,15 +88,14 @@ def test_readme_states_preparation_first_and_current_public_audio_release():
         "Only people who have already learned the official Human Plus preparation track may skip it."
         in readme
     )
+    assert "(https://ocfproject.org/start/)" in readme
+    assert "(https://ocfproject.org/functions/)" in readme
+    assert "(https://ocfproject.org/preparation-learning/)" in readme
     assert (
-        "github.com/ocfproject-org/open-consciousness-functions-audio/releases/tag/audio-0.1.0-a6-20261111"
-        in readme
+        "(https://github.com/ocfproject-org/open-consciousness-functions-audio/releases)" in readme
     )
-    assert "https://ocfproject-org.github.io/open-consciousness-functions-audio/" in readme
-    assert (
-        "https://ocfproject-org.github.io/open-consciousness-functions-audio/preparation-learning/"
-        in readme
-    )
+    assert "ocfproject-org.github.io/open-consciousness-functions-audio" not in readme
+    assert "planned custom-domain cutover" not in readme
     assert "meramsey.github.io" not in readme
     assert "preparing its first approved release" not in readme
     assert "Michael" not in readme
