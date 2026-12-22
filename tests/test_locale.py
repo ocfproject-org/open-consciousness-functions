@@ -255,7 +255,9 @@ def test_spoken_resolution_prefers_the_requested_locale():
 
 def test_strict_spoken_refuses_canonical_fallback():
     catalog = LocaleCatalog()
-    missing = "focus.eleven.hold"  # deliberately absent from the es fixture
+    missing = (
+        "hplus.shared.focus10.ready"  # Spanish draft intentionally not registered for strict speech
+    )
     with pytest.raises(LocalizationError):
         catalog.spoken(missing, "es")
     fallback = catalog.spoken(missing, "es", strict=False)
@@ -311,8 +313,8 @@ def test_resolve_document_strict_failure_lists_every_event():
         "schema_version": "1.0",
         "title": "Partial",
         "timeline": [
-            {"id": "a", "at": 0.0, "narration_key": "focus.eleven.hold"},
-            {"id": "b", "at": 1.0, "narration_key": "focus.eleven.release"},
+            {"id": "a", "at": 0.0, "narration_key": "hplus.shared.focus10.ready"},
+            {"id": "b", "at": 1.0, "narration_key": "hplus.shared.focus11.ready"},
         ],
     }
     with pytest.raises(LocalizationError) as excinfo:
@@ -358,7 +360,7 @@ def test_partial_pack_is_reported_not_silently_accepted():
     result = validate_locale_packs(LocaleCatalog())
     texts = " ".join(i.message for i in result.issues)
     assert "missing" in texts
-    assert "focus.eleven.hold" in LocaleCatalog().missing_keys("es")
+    assert "hplus.shared.focus10.ready" in LocaleCatalog().missing_keys("es")
 
 
 def test_locale_dir_is_repository_relative():

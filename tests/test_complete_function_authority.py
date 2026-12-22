@@ -108,9 +108,13 @@ def test_all_functions_load_without_any_physical_global_registry(tmp_path):
     first = records[0]
     data = catalog.require("en-US").localized_functions[first.id]
     assert schema_name(first.path, data, tmp_path) == "localized-function.schema.json"
+    definitions = service.definitions[first.id]
+    assert any(
+        definition.path == first.path and definition.locale == "en-US" for definition in definitions
+    )
     assert all(
-        definition.path.is_relative_to(tmp_path / "locales/en-US")
-        for definition in service.definitions[first.id]
+        definition.path.is_relative_to(tmp_path / "locales" / definition.locale)
+        for definition in definitions
     )
     assert all(record.path.is_relative_to(tmp_path / "locales/en-US") for record in records)
     for tag in ("es", "pt-BR"):

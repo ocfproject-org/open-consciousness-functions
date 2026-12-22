@@ -11,12 +11,15 @@ from ocf_tools.command_docs import (
     render_function_sheet,
     render_quick_reference,
 )
+from ocf_tools.locale import LocaleCatalog
 
 pytestmark = pytest.mark.unit
 
 
 def test_localized_command_data_preserves_canonical_phrases_and_fallback_provenance():
-    index = build_command_index("es")
+    catalog = LocaleCatalog()
+    catalog.require("es").entries.pop("command.guide.fallback-note", None)
+    index = build_command_index("es", catalog=catalog)
 
     assert index["locale"] == "es"
     assert index["function_count"] > 0
@@ -26,7 +29,9 @@ def test_localized_command_data_preserves_canonical_phrases_and_fallback_provena
 
     sleep = next(item for item in index["functions"] if item["function_id"] == "OCF-SLP-005")
     activation = next(item for item in sleep["commands"] if item["designation"] == "primary")
-    assert activation["phrase"] == "PLUS-SLEEP EASY"
+    assert activation["phrase"] == "Activa el sueño sereno"
+    assert activation["cue_presentation"]["display_locale"] == "es"
+    assert activation["cue_presentation"]["spoken_cue"] is None
     assert activation["observed_phrase"]["text"] == "Plus Sleep Easy"
     assert activation["cue_presentation"]["binding_status"] == "requires-locale-review"
 
@@ -35,7 +40,7 @@ def test_localized_command_data_preserves_canonical_phrases_and_fallback_provena
     fallback_text = index["guide_strings"][fallback_key]["text"]
     assert fallback_key in {row["key"] for row in index["fallbacks"]}
     assert fallback_text in rendered
-    assert "PLUS-SLEEP EASY" in rendered
+    assert "Activa el sueño sereno" in rendered
 
     index["guide_strings"][fallback_key]["text"] = "Localized fallback marker"
     assert "Localized fallback marker" in render_command_index(index)

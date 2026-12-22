@@ -88,8 +88,12 @@ def test_same_language_region_records_resource_fallback(monkeypatch):
 
 def test_missing_locale_resource_and_invalid_locale_fail_before_render(monkeypatch):
     _stub_voice(monkeypatch)
-    with pytest.raises(OCFError, match="unavailable|missing|does not exist|not found"):
+    with pytest.raises(OCFError, match="requires locale terminology review"):
         nf.plan_narration("OCF-SLP-005", locale="es", voice="OCF-VOICE-TEST")
+    catalog = LocaleCatalog()
+    catalog.require("es").entries.pop("commands.ocf-cmd-slp-005-primary.spoken-cue")
+    with pytest.raises(OCFError, match="unavailable|missing|does not exist|not found"):
+        nf.plan_narration("OCF-SLP-005", locale="es", voice="OCF-VOICE-TEST", catalog=catalog)
     with pytest.raises(OCFError, match="invalid locale"):
         nf.plan_narration("OCF-SLP-005", locale="bad_tag", voice="OCF-VOICE-TEST")
 

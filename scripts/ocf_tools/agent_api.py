@@ -16,6 +16,7 @@ from .paths import REPO_ROOT, SCHEMAS_DIR, work_root
 from .utils import OCFError
 
 MAX_PAGE = 50
+MAX_RESPONSE_BYTES = 32768
 
 
 def public(function):
@@ -23,7 +24,7 @@ def public(function):
     def call(*args, **kwargs):
         try:
             result = function(*args, **kwargs)
-            if len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > 32768:
+            if len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > MAX_RESPONSE_BYTES:
                 return {
                     "status": "response-too-large",
                     "truncated": True,
@@ -292,7 +293,7 @@ def list_functions(
     from .content import load_layers
     from .eligibility import eligibility
     from .indexes import load_all_functions
-    from .locale import LocaleCatalog, normalize_tag
+    from .locale import LocaleCatalog, locale_language, normalize_tag
     from .localized_authority import matches, metadata, title
 
     normalize_tag(locale)
@@ -327,7 +328,19 @@ def list_functions(
                 continue
             row["tts_renderable"] = eligible
         rows.append(row)
-    return page(rows, offset, limit)
+    result = page(rows, offset, limit)
+    if (
+        locale_language(locale) != "en"
+        and len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > MAX_RESPONSE_BYTES
+    ):
+        # Retain full records. The effective limit and cursor advance only over
+        # items actually returned; long localized prose cannot erase a whole page.
+        for effective_limit in range(len(result["items"]) - 1, 0, -1):
+            candidate = page(rows, offset, effective_limit)
+            candidate["next_offset"] = offset + len(candidate["items"])
+            if len(json.dumps(candidate, ensure_ascii=False).encode("utf-8")) <= MAX_RESPONSE_BYTES:
+                return candidate
+    return result
 
 
 @public

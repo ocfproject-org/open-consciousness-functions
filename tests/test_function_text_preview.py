@@ -75,7 +75,9 @@ def test_canonical_text_preview_is_not_renderable_or_a_recording(catalog, locale
     ("locale", "function"),
     [("en-US", FUNCTION), ("es-MX", FUNCTION), ("es", "OCF-FND-001"), ("pt-br", FUNCTION)],
 )
-def test_preview_does_not_fall_back(catalog, locale, function):
+def test_preview_does_not_fall_back(catalog, locale, function, monkeypatch):
+    if locale == "es":
+        monkeypatch.delitem(catalog.require("es").localized_functions, function)
     with pytest.raises(OCFError):
         preview_function(locale, function, catalog=catalog)
 

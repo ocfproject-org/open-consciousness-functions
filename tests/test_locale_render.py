@@ -79,7 +79,7 @@ class TestLocalizedRender:
         assert metadata.get("locale") is None
 
     def test_strict_render_fails_loudly_on_a_missing_translation(self, tmp_path):
-        path = write_doc(tmp_path, keyed_doc(keys=("focus.eleven.hold",)))
+        path = write_doc(tmp_path, keyed_doc(keys=("hplus.shared.focus10.ready",)))
         with pytest.raises(LocalizationError):
             render_narration(
                 load_timed_doc(path),
@@ -90,7 +90,7 @@ class TestLocalizedRender:
             )
 
     def test_explicit_fallback_renders_and_records_provenance(self, tmp_path):
-        path = write_doc(tmp_path, keyed_doc(keys=("focus.eleven.hold",)))
+        path = write_doc(tmp_path, keyed_doc(keys=("hplus.shared.focus10.ready",)))
         metadata = render_narration(
             load_timed_doc(path),
             tmp_path / "out.wav",
@@ -223,9 +223,9 @@ class TestLocalizedExport:
         assert "Comienza" in out or "ATENCIÓN" in out.upper()
 
     def test_cli_export_strict_failure_is_reported(self, tmp_path, capsys):
-        path = write_doc(tmp_path, keyed_doc(keys=("focus.eleven.hold",)))
+        path = write_doc(tmp_path, keyed_doc(keys=("hplus.shared.focus10.ready",)))
         assert main(["transcript", "export", str(path), "--format", "srt", "--locale", "es"]) == 1
-        assert "focus.eleven.hold" in capsys.readouterr().err
+        assert "hplus.shared.focus10.ready" in capsys.readouterr().err
 
     def test_cli_export_can_use_a_render_manifest(self, tmp_path, capsys):
         path = write_doc(tmp_path, keyed_doc())

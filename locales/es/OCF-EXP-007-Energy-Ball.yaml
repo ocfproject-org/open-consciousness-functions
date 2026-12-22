@@ -1,0 +1,878 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-EXP-007
+title:
+  text: Esfera de Energía
+  status: draft
+description:
+  text: Forma una esfera de energía giratoria alrededor de ti o de un espacio elegido,
+    llénala con las cualidades que elijas y mantenla a tu alrededor o recógela dentro
+    de ti.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-007.lifecycle.scopes.capability.description:
+    status: draft
+    version: 1.0.0
+    text: La capacidad aprendida sigue disponible después de recoger la esfera actual
+      dentro de ti.
+  functions.ocf-exp-007.lifecycle.scopes.application.description:
+    status: draft
+    version: 1.1.0
+    text: Una esfera de energía temporal puede permanecer a tu alrededor después de
+      la reproducción. Solo recogerla dentro de ti de forma deliberada termina esa
+      aplicación.
+  functions.ocf-exp-007.procedure.mentally-inflate:
+    status: draft
+    version: 1.1.0
+    text: 'Piensa o di mentalmente: «Activa la expansión de la esfera».'
+  functions.ocf-exp-007.procedure.mentally-deflate:
+    status: draft
+    version: 1.1.0
+    text: 'Piensa o di mentalmente: «Activa la recogida de la esfera».'
+activation:
+  command_id: OCF-CMD-EXP-007-PRIMARY
+  display_cue:
+    text: ACTIVA LA EXPANSIÓN DE LA ESFERA
+    status: draft
+  spoken_cue:
+    text: Activa la expansión de la esfera
+    status: draft
+  label:
+    text: Forma o reafirma la Esfera de Energía
+    status: draft
+  explanation:
+    text: Una nueva invocación establece tu esfera personal habitual. Repetir el comando
+      renueva la misma esfera activa con el tamaño y las cualidades que elegiste,
+      sin acumular esferas ni agrandarla. Puede tener cualquier color o aspecto, o
+      no tener una imagen mental.
+    status: draft
+  usage:
+    text: 'Piensa o di mentalmente: «Activa la expansión de la esfera». No necesitas
+      una respiración especial, una postura, un movimiento, cerrar los ojos, una imagen
+      ni una sensación. Una respiración cómoda y un empuje imaginario son ayudas opcionales.
+      Tú eliges cualquier cambio de tamaño, velocidad, color o cualidad imaginada.
+      Escuchar o leer el comando no lo activa.'
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      status: documented
+      override_steps:
+      - id: mentally-inflate
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-007.procedure.mentally-inflate
+  procedure_steps:
+  - id: mentally-inflate
+    operation: think-or-say-command
+    instruction:
+      status: draft
+      version: 1.1.0
+      text: 'Piensa o di mentalmente: «Activa la expansión de la esfera».'
+secondary_commands:
+- command_id: OCF-CMD-EXP-007-DEFLATE
+  display_cue:
+    text: ACTIVA LA RECOGIDA DE LA ESFERA
+    status: draft
+  spoken_cue:
+    text: Activa la recogida de la esfera
+    status: draft
+  label:
+    text: Recoge la Esfera de Energía dentro de ti
+    status: draft
+  explanation:
+    text: Recoge dentro de ti toda la esfera actual, incluso si la agrandaste. Solo
+      termina esta aplicación; la capacidad aprendida y las demás funciones no cambian.
+    status: draft
+  usage:
+    text: 'Piensa o di mentalmente: «Activa la recogida de la esfera». Escuchar o
+      leer el comando no lo activa. Cerrar el canal de acceso, reforzar el aprendizaje
+      durante el sueño, despertar o terminar la reproducción no recoge la esfera.'
+    status: draft
+  role: close
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-007-DEFLATE
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      status: documented
+      override_steps:
+      - id: mentally-deflate
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-007.procedure.mentally-deflate
+    relationships:
+      closes:
+      - OCF-CMD-EXP-007-PRIMARY
+  procedure_steps:
+  - id: mentally-deflate
+    operation: think-or-say-command
+    instruction:
+      status: draft
+      version: 1.1.0
+      text: 'Piensa o di mentalmente: «Activa la recogida de la esfera».'
+tags:
+- text: práctica mental
+  status: draft
+  semantic_id: mental-practice
+- text: límites personales
+  status: draft
+  semantic_id: personal-boundaries
+- text: comandos deliberados
+  status: draft
+  semantic_id: deliberate-cues
+common_uses:
+- text: Practicar con una intención elegida y decidir si prefieres mantener la esfera
+    a tu alrededor o recogerla dentro de ti.
+  status: draft
+- text: Practicar con tu esfera habitual antes de probar, de manera opcional, a extenderla
+    más.
+  status: draft
+- semantic_id: energy-ball-settle
+  text: Fija una intención antes de meditar o recurre a la imagen conocida para calmar
+    las distracciones al comenzar.
+  status: draft
+  notes: Use-case review; Monroe Institute REBAL practice context; OCF visualization
+    example
+- semantic_id: energy-ball-centering-pause
+  text: Haz una breve pausa para centrarte antes de hablar en público o de tener una
+    conversación difícil.
+  status: draft
+  notes: Use-case review; Monroe Institute REBAL practice tips; OCF visualization
+    example
+- semantic_id: energy-ball-chosen-quality
+  text: Como ejercicio de visualización, elige una cualidad como la calma o la estabilidad
+    y decide si prefieres conservar la imagen o recogerla dentro de ti.
+  status: draft
+  notes: Use-case review; OCF visualization example; not a claim of physical protection
+relationships:
+  related_functions: []
+  complementary_functions:
+  - function_id: OCF-FND-001
+    description_key: relationships.rel-exp007-fnd001.description
+    description:
+      text: para la práctica opcional de energización.
+      status: draft
+      version: 1.0.0
+changelog:
+- version: 0.1.0
+  change: Registra la enseñanza y los comandos originales de la Esfera de Energía
+    de OCF que revisó el responsable del proyecto.
+- version: 0.2.0
+  change: Sitúa los dos ciclos guiados en el nivel de enfoque diez y reserva las repeticiones
+    posteriores para asociar los comandos.
+- version: 0.3.0
+  change: Enseña a usar intenciones de sanación y protección, con una recogida opcional,
+    un final elegido y la recomendación opcional de Acceso a la Energía.
+entries:
+  hplus.function.ocf-exp-007.opener:
+    status: draft
+    version: 2.0.0
+    notes: Exact English script approved by the owner on 2026-11-22. Listening and
+      release approval remain separate.
+    text: 'Ahora aprenderás a formar una Esfera de Energía a tu alrededor, a cambiar
+      su tamaño y sus cualidades y a recogerla dentro de ti cuando lo elijas.
+
+
+      Puedes mantenerla a tu alrededor tanto tiempo como quieras.'
+  hplus.function.ocf-exp-007.guided-first:
+    status: draft
+    version: 3.0.0
+    text: 'Lleva la atención al centro del corazón, en medio del pecho.
+
+
+      Deja que un pequeño sol represente tu propia energía reunida.
+
+
+      Puedes imaginar su luz del color que quieras, sentir calor o movimiento, o simplemente
+      saber que ahí comienza tu Esfera de Energía.
+
+
+      No necesitas ver una imagen clara ni sentir nada físicamente.
+
+
+      Sigue el ejercicio de la manera que te resulte natural.'
+  hplus.function.ocf-exp-007.guided-healing-2:
+    status: draft
+    version: 1.0.0
+    text: 'Ahora deja que esa energía se abra hacia afuera desde el centro del corazón
+      y que crezca por dentro y alrededor de ti.
+
+
+      Deja que se extienda por delante de tu cuerpo.
+
+
+      Por detrás de tu espalda.
+
+
+      A tu izquierda y a tu derecha.
+
+
+      Más allá de la cabeza y de los pies.
+
+
+      Deja que forme una esfera completa a tu alrededor, con espacio para todo tu
+      cuerpo.
+
+
+      Descansas en su centro.'
+  hplus.function.ocf-exp-007.guided-healing-3:
+    status: draft
+    version: 1.0.0
+    text: 'Si te gustaría ampliarla, puedes volver a respirar profundamente, sin esfuerzo.
+
+
+      Al exhalar, imagina que soplas con suavidad para ampliar la esfera, como si
+      el aire llenara una burbuja.
+
+
+      Deja que se ensanche suavemente en todas las direcciones.
+
+
+      Puedes usar esta respiración cuando te ayude o simplemente decidir que la esfera
+      se expanda.'
+  hplus.function.ocf-exp-007.guided-healing-4:
+    status: draft
+    version: 1.0.0
+    text: 'Ahora haz girar tu Esfera de Energía.
+
+
+      Puedes imaginar que la empujas suavemente hacia un lado desde dentro.
+
+
+      O simplemente elige que empiece a girar.
+
+
+      Tú permaneces en calma, en el centro.
+
+
+      Deja que su movimiento se vuelva suave y continuo.
+
+
+      Puedes dejar que gire cada vez más rápido o que mantenga una velocidad que te
+      resulte adecuada.'
+  hplus.function.ocf-exp-007.guided-healing-5:
+    status: draft
+    version: 1.0.0
+    text: 'Puedes seguir viendo la esfera en tu mente, dejar que se vuelva transparente
+      o no imaginar su aspecto en absoluto.
+
+
+      Puede tener cualquier color o combinación de colores que elijas.
+
+
+      Puedes imaginar calor, una corriente en movimiento o el cosquilleo leve de la
+      electricidad estática.
+
+
+      También puedes seguir una sensación de movimiento o espacio, o simplemente saber
+      que la esfera está formada.
+
+
+      Su apariencia no determina si permanece a tu alrededor.'
+  hplus.function.ocf-exp-007.guided-healing-6:
+    status: draft
+    version: 1.0.0
+    text: 'Puedes imaginar que el campo giratorio adquiere cualidades magnéticas:
+      atrae lo que deseas y repele lo que no deseas.
+
+
+      Deja que esas cualidades adopten la forma que te resulte útil.
+
+
+      Si quieres sentir más apertura y receptividad, imagina que el campo se expande,
+      se vuelve más ligero y pierde densidad.
+
+
+      Si quieres sentir más contención y estabilidad, imagina que se acerca y se concentra.
+
+
+      Al acercarlo cambias su tamaño, pero aún puede rodearte por completo.
+
+
+      Elige el espacio y la cualidad que quieras para esta práctica.'
+  hplus.function.ocf-exp-007.guided-healing-start:
+    status: draft
+    version: 1.0.0
+    text: 'Para esta primera práctica, elige la sanación y la recuperación como intención.
+
+
+      Imagina que llenas tu Esfera de Energía con esa cualidad.
+
+
+      Puede tomar la forma de un color, calor, un flujo suave, una sensación que asocies
+      con la sanación o simplemente la propia intención.
+
+
+      Si ya aprendiste {{ function.title.OCF-FND-001 }} y quieres usarlo aquí, elige
+      primero el propósito o resultado que deseas para esta práctica de sanación.
+
+
+      Luego piensa o di mentalmente: «{{ cue.id.OCF-CMD-FND-001-PRIMARY }}».
+
+
+      Mantén en tu conciencia el resultado que deseas.
+
+
+      También puedes continuar simplemente imaginando o sosteniendo la intención de
+      sanación y recuperación dentro de tu esfera.
+
+
+      Deja que la esfera permanezca expandida y girando mientras descansas con esa
+      intención.
+
+
+      Dedica el próximo minuto a familiarizarte con la experiencia.
+
+
+      Tal vez notes alguna sensación o un cambio en cómo imaginas la esfera, o simplemente
+      descanses con la intención que elegiste.
+
+
+      Te avisaré cuando continuemos.
+
+
+      Comienza ahora.'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.id.OCF-CMD-FND-001-PRIMARY
+      - function.title.OCF-FND-001
+      external_commands:
+        OCF-CMD-FND-001-PRIMARY: OCF-FND-001
+      external_titles:
+      - OCF-FND-001
+  hplus.function.ocf-exp-007.guided-withdrawal:
+    status: draft
+    version: 1.0.0
+    text: 'Puedes mantener tu Esfera de Energía a tu alrededor o practicar cómo recogerla
+      dentro de ti.
+
+
+      Si quieres practicar cómo recogerla ahora, deja que el giro se calme y permite
+      que toda la esfera se recoja hacia dentro.
+
+      Si decides recogerla, reúne toda su energía de vuelta por el centro del corazón,
+      por muy lejos que la hayas expandido, y deja que se asiente en todo tu ser.
+
+
+      Si prefieres mantenerla a tu alrededor, déjala donde está y reconoce que podrás
+      recogerla dentro de ti cuando lo elijas.'
+  hplus.function.ocf-exp-007.guided-second:
+    status: draft
+    version: 3.0.0
+    text: 'Ahora pasa a la protección y el equilibrio.
+
+
+      Si recogiste la esfera dentro de ti, deja que la energía familiar del centro
+      del corazón se expanda otra vez a tu alrededor.
+
+
+      Si todavía te rodea, continúa con la misma esfera.
+
+
+      Déjala girar suavemente al tamaño y la velocidad que elijas.
+
+
+      Puedes usar la respiración adicional y el empuje imaginario siempre que te ayuden.'
+  hplus.function.ocf-exp-007.guided-protection-2:
+    status: draft
+    version: 1.0.0
+    text: 'Para esta práctica, imagina que llenas la esfera de energía protectora.
+
+
+      Elige un color, una sensación o una cualidad que exprese protección y equilibrio
+      para ti.
+
+
+      Puede ser la misma que elegiste para la sanación o una diferente.
+
+
+      También puedes limitarte a mantener la intención, sin imágenes ni sensaciones.
+
+
+      Si ya aprendiste {{ function.title.OCF-FND-001 }} y quieres usarlo aquí, elige
+      primero el propósito o el resultado que deseas para esta práctica de protección.
+
+
+      Luego piensa o di mentalmente: «{{ cue.id.OCF-CMD-FND-001-PRIMARY }}».
+
+
+      Mantén en tu conciencia el resultado que deseas.
+
+
+      También puedes continuar simplemente imaginando o sosteniendo la intención de
+      la cualidad protectora que elegiste.'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.id.OCF-CMD-FND-001-PRIMARY
+      - function.title.OCF-FND-001
+      external_commands:
+        OCF-CMD-FND-001-PRIMARY: OCF-FND-001
+      external_titles:
+      - OCF-FND-001
+  hplus.function.ocf-exp-007.guided-protection-3:
+    status: draft
+    version: 1.0.0
+    text: 'Puedes sentir la esfera más cerca y más concentrada, como una expresión
+      de límites firmes.
+
+
+      También puedes darle más espacio y una cualidad abierta y receptiva.
+
+
+      El tamaño, el color y las cualidades que elijas se pueden ajustar por separado.
+
+
+      Una esfera más grande puede seguir representando protección, y una esfera más
+      cercana no tiene por qué representar que dejes todo fuera.'
+  hplus.function.ocf-exp-007.guided-protection-4:
+    status: draft
+    version: 1.0.0
+    text: 'Si quieres que tu esfera rodee algo más que tu cuerpo, elige qué deseas
+      incluir.
+
+
+      Puedes incluirte a ti y a tu bicicleta, a tu vehículo y a sus pasajeros, a tu
+      hogar o a un ser querido que esté a tu lado.
+
+
+      Imagina que la esfera se expande más allá de ese espacio, por delante y por
+      detrás, a ambos lados, por arriba y por abajo.
+
+
+      Si te ayuda, toma otra respiración cómoda e imagina que la burbuja crece al
+      exhalar.
+
+
+      Da espacio dentro de ella a todo lo que has elegido.
+
+
+      Si incluyes a otra persona, deja que exprese tu deseo de que esté bien, sin
+      intervenir en lo que siente ni en lo que elige.
+
+
+      También puedes conservar el tamaño actual de la esfera a tu alrededor.'
+  hplus.function.ocf-exp-007.guided-protection-start:
+    status: draft
+    version: 1.0.0
+    text: 'Deja que siga girando con las cualidades protectoras que elegiste.
+
+
+      Conserva el color o el aspecto que te resulte útil, o simplemente ten presente
+      que está ahí.
+
+
+      Dedica el próximo minuto a familiarizarte con esta experiencia mientras la esfera
+      permanece expandida.
+
+
+      Te avisaré cuando continuemos.
+
+
+      Comienza ahora.'
+  hplus.function.ocf-exp-007.guided-continuation:
+    status: draft
+    version: 1.0.0
+    text: 'Si así lo eliges, deja que tu Esfera de Energía permanezca a tu alrededor
+      mientras continuamos.
+
+
+      Puede quedarse sin que tengas que mantener tu atención en ella.
+
+
+      Puedes recogerla dentro de ti siempre que quieras.'
+  hplus.function.ocf-exp-007.function-body:
+    status: draft
+    version: 3.0.0
+    notes: One association body used in two Focus Eleven passes and two quieter sleep
+      passes.
+    text: 'De ahora en adelante, cuando elijas formar tu Esfera de Energía, piensa
+      o di mentalmente: «{{ cue.primary }}».
+
+
+      Si ya está expandida, esto renueva la misma esfera con el tamaño y las cualidades
+      que elegiste.
+
+
+      Puedes cambiar su tamaño, color o cualidades con tu intención.
+
+
+      Se mantiene a tu alrededor hasta que decidas recogerla dentro de ti.
+
+
+      Cuando decidas hacerlo, piensa o di mentalmente: «{{ cue.id.OCF-CMD-EXP-007-DEFLATE
+      }}».
+
+
+      Así recoges dentro de ti toda la esfera, por muy lejos que la hayas expandido.
+
+
+      Puedes volver a formarla cuando quieras.
+
+
+      Puedes usar cualquiera de los dos comandos mientras respiras con normalidad
+      y con los ojos abiertos o cerrados.'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+  hplus.function.ocf-exp-007.access-close-prepare:
+    status: draft
+    version: 1.0.0
+    notes: Scoped preparation for closing Access without withdrawing the Energy Ball.
+    text: 'Deja que lo aprendido se asiente en tu comprensión.
+
+      El significado y los comandos que aprendiste siguen a tu disposición.
+
+      Conserva ese aprendizaje mientras permites que concluya este período de práctica.
+
+
+      Tu Esfera de Energía puede seguir a tu alrededor mientras cierras este canal
+      de acceso.'
+  hplus.function.ocf-exp-007.waking-descent:
+    status: draft
+    version: 1.0.0
+    text: 'Ahora contaré hacia atrás desde veinte.
+
+      Con cada número, despierta un poco más, recobra la atención y nota cada vez
+      más tu cuerpo y lo que te rodea.
+
+
+      Veinte. Diecinueve. Dieciocho. Diecisiete. Dieciséis.
+
+      Quince. Catorce. Trece. Doce. Once.'
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+  hplus.function.ocf-exp-007.waking-ten:
+    status: draft
+    version: 1.0.0
+    text: Diez.
+    timing:
+      pacing_units:
+      - countdown
+  hplus.function.ocf-exp-007.waking-count-to-one:
+    status: draft
+    version: 1.0.0
+    text: Nueve. Ocho. Siete. Seis. Cinco. Cuatro. Tres. Dos. Uno.
+    timing:
+      pacing_units:
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+  hplus.function.ocf-exp-007.waking-alert:
+    status: draft
+    version: 1.0.0
+    text: 'Despierta y abre los ojos. Nota la habitación a tu alrededor.
+
+      Tómate un momento para recuperar la claridad y la atención, descansar y disponerte
+      a continuar con energía renovada.'
+  hplus.function.ocf-exp-007.waking-reorient:
+    status: draft
+    version: 1.1.0
+    notes: C one is the spoken form of C1; One is a thought, not a count or OCF command.
+    text: Para volver a C uno, tu estado normal de conciencia en vigilia, piensa en
+      el número uno.
+  hplus.function.ocf-exp-007.closer:
+    status: draft
+    version: 2.0.0
+    notes: Chosen active or withdrawn state is retained.
+    text: 'Nota cómo descansa tu cuerpo sobre la superficie que tienes debajo.
+
+
+      Deja que tu atención abarque la habitación y los sonidos que te rodean.
+
+
+      Tu Esfera de Energía puede permanecer a tu alrededor con el tamaño y las cualidades
+      que elijas.
+
+
+      Los comandos que aprendiste quedan disponibles cuando quieras formarla, renovarla
+      o recogerla dentro de ti.
+
+
+      Tómate un momento antes de continuar.'
+slug: energy-ball
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: experimental
+    status: draft
+lifecycle:
+  persistence: temporary
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-007.lifecycle.scopes.capability.description
+    application:
+      persistence: temporary
+      activation: manual
+      description_key: functions.ocf-exp-007.lifecycle.scopes.application.description
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Es una práctica imaginativa; no se afirma que haya un campo físico, protección
+    real ni efectos garantizados.
+function_version:
+  current: 0.3.0
+  created: '2026-11-21'
+  updated: '2026-11-22'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-007.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-007.guided-first
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-2
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-3
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-4
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-5
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-6
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-start
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-withdrawal
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-second
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-2
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-3
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-4
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-start
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-continuation
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-007.access-close-prepare
+    repetitions: 1
+    role: access-close-preparation
+  - key: hplus.function.ocf-exp-007.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+    rationale: OCF-original cues; no predecessor or compatibility alias.
+  status:
+    maturity: experimental
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Practise imagining and deliberately changing one Energy Ball.
+    prohibited_claims:
+    - A measurable physical field, physical protection or guaranteed changes to other
+      people.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  editorial_decisions:
+  - id: REL-EXP007-FND001
+    kind: approved-relationship
+    source_commit: 92365b50b16b27eac85861855edab46f8e51c855
+    scope: Optional recommended learning for the energizing practice, never a prerequisite.
+    decision_source: Owner-approved Energy Ball implementation brief, 2026-11-22.
+    status: accepted
+    review_note: The reference resolves the canonical localized Access to Energy title.
+      This decision does not approve public audio or listening.
+    relationship_id: REL-EXP007-FND001
+    related_function_id: OCF-FND-001
+    relationship_type: complementary
+    presentation: recommended-learning
+    dependency: optional
+    reciprocal_approved: false
+  documentation:
+    title_key: functions.ocf-exp-007.title
+    purpose_key: functions.ocf-exp-007.purpose
+    short_description_key: functions.ocf-exp-007.purpose
+  commands:
+  - id: OCF-CMD-EXP-007-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-007-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-007-primary.label
+      usage_key: commands.ocf-cmd-exp-007-primary.usage
+      explanation_key: commands.ocf-cmd-exp-007-primary.explanation
+  - id: OCF-CMD-EXP-007-DEFLATE
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-007-deflate.spoken-cue
+      label_key: commands.ocf-cmd-exp-007-deflate.label
+      usage_key: commands.ocf-cmd-exp-007-deflate.usage
+      explanation_key: commands.ocf-cmd-exp-007-deflate.explanation
+content:
+  specifications:
+    metadata_ref: canonical-function-record
+    command_ref: canonical.command
+    extraction_status: unknown
+    maturity: reviewed
+    human_review: approved
+    states:
+      status: specified
+      required: []
+      preferred: []
+    preparation: []
+    blocks:
+      purpose:
+        status: specified
+        operations:
+        - practise-deliberate-establishment-enlargement-and-return
+        evidence_refs: []
+      opener:
+        status: specified
+        operations:
+        - introduce-familiar-personal-ball-and-return
+        evidence_refs: []
+      main:
+        status: specified
+        operations:
+        - imagine-expansion
+        - imagine-rotation
+        - optionally-enlarge
+        - optionally-use-energize-for-the-chosen-intention
+        - optionally-draw-entire-ball-back-within
+        evidence_refs: []
+      association:
+        status: specified
+        operations:
+        - associate-deliberate-mental-inflate
+        - associate-deliberate-mental-deflate
+        evidence_refs: []
+      rehearsal:
+        status: specified
+        operations:
+        - guided-healing-and-restoration-intention
+        - optional-withdrawal-or-continue-with-the-same-ball
+        - guided-protection-and-balance-intention
+        evidence_refs: []
+      future_use:
+        status: specified
+        operations:
+        - keep-one-current-ball
+        - retain-chosen-extent-and-qualities-on-reaffirmation
+        evidence_refs: []
+      suspend_cancel_reset:
+        status: specified
+        operations:
+        - deflate-current-application-only
+        evidence_refs: []
+      closer:
+        status: specified
+        operations:
+        - preserve-listener-chosen-ball-state
+        - retain-learned-availability
+        evidence_refs: []
+      consolidation:
+        status: not-applicable
+        operations: []
+        evidence_refs: []
+      handoff:
+        status: not-applicable
+        operations: []
+        evidence_refs: []
+      safety_claims:
+        status: specified
+        operations:
+        - imagination-not-a-physical-field-or-protection
+        evidence_refs: []
+    questions: []
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+    session_overrides:
+      enabled_stages:
+      - resonant-tuning
+      pacing_profile: OCF-PACING-ENERGY-BALL-LEARNING-003
+    focus_ten_practice_stage: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-LEARN-002
+    waking_return_stages:
+      full: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-WAKING-001
+      short: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-WAKING-003
+    excluded_optional_stages:
+    - energy-ball

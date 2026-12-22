@@ -451,6 +451,17 @@ def generate_cover(
         from .release import _function_title
 
         localized_title, title_resolution = _function_title(function_id, locale, catalog)
+        if not strict_locale and locale_language(locale) != "en":
+            from .localized_authority import metadata
+
+            draft = metadata(record, locale, catalog=catalog)
+            if draft is not None and draft["title"]["status"] == "draft":
+                localized_title = draft["title"]["text"]
+                title_resolution = title_resolution | {
+                    "resolved_locale": draft["locale"],
+                    "fallback": False,
+                    "status": "draft",
+                }
         identity_label = function_id
     else:
         raise OCFError("unsupported artwork session kind")
@@ -521,6 +532,37 @@ def generate_cover(
     missing = sorted(
         {ord(c) for text in texts for c in text if not c.isspace() and ord(c) not in glyphs}
     )
+    if (
+        missing
+        and not strict_locale
+        and record is not None
+        and locale_language(locale) != "en"
+        and title_override is None
+        and data["font"] == "pillow-aileron"
+        and title_resolution["resolved_locale"] != "en-US"
+    ):
+        # Keep the previously usable diagnostic preview if the bundled font
+        # cannot render new, unreviewed locale text. Never substitute selectively.
+        title_key = title_resolution["resource_key"]
+        source_title, _ = catalog.raw_resource(title_key, locale, domain="ui", fallback=False)
+        if source_title.status == "draft":
+            title, canonical_resolution = _function_title(function_id, "en-US", catalog)
+            title = unicodedata.normalize("NFC", title)
+            title_resolution = canonical_resolution | {
+                "requested_locale": locale,
+                "fallback": True,
+                "fallback_reason": "bundled-font-lacks-preview-glyphs",
+            }
+            if content is not None:
+                content = function_artwork_content(
+                    function_id, "en-US", catalog=catalog, strict=False
+                )
+                cue_text = (content["primary"] or {}).get("display_cue") if show_cue else None
+                description_text = content["description"] if show_description else None
+            texts = [brand["name"], title, footer, cue_text or "", description_text or ""]
+            missing = sorted(
+                {ord(c) for text in texts for c in text if not c.isspace() and ord(c) not in glyphs}
+            )
     if missing:
         raise OCFError(
             "font lacks required Unicode glyphs: "

@@ -51,3 +51,6 @@ entries:
     text: "Los tiempos de los subtítulos vienen del habla renderizada de {backend} ({cues} señales)."
     variables: ["backend", "cues"]
     version: "1.0.0"
+  export.locale.semantic:
+    text: "Los tiempos de los subtítulos se basan en la cronología semántica. La narración traducida puede durar más."
+    version: "1.0.0"

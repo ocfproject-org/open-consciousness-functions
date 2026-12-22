@@ -78,11 +78,16 @@ def preview_function(locale, function_id, *, catalog=None):
             if any(
                 (row["provenance"].get("spoken_locale") or row["provenance"].get("locale"))
                 != locale
-                or row["provenance"].get("external")
+                or (
+                    row["provenance"].get("external")
+                    and row["provenance"].get("production_authorized") is not False
+                )
                 or row["provenance"].get("production_authorized")
                 for row in references
             ):
-                raise OCFError(f"{key}: preview requires exact-locale function-owned wording")
+                raise OCFError(
+                    f"{key}: preview requires source-authorized exact-locale draft wording"
+                )
         if not text.strip():
             raise OCFError(f"{key}: empty narration")
         sections.append(

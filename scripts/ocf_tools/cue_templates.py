@@ -111,11 +111,23 @@ def value(owner, symbol, locale, catalog, *, draft_review=False):
         if not key:
             raise CueTemplateError(f"{owner.id}: missing localized title binding")
         entry, resolution = catalog.raw_resource(key, locale, domain="ui", fallback=False)
-        if resolution.origin_locale != "en-US" and entry.status not in {"reviewed", "canonical"}:
-            raise CueTemplateError(f"{owner.id}: localized title requires review")
         from .localized_authority import metadata as localized_metadata
 
         localized_owner = localized_metadata(owner, locale, catalog=catalog)
+        if resolution.origin_locale != "en-US" and entry.status not in {"reviewed", "canonical"}:
+            exact_draft = (
+                draft_review
+                and entry.status == "draft"
+                and entry.locale == locale
+                and resolution.origin_locale == locale
+                and entry.cue_template is None
+                and not entry.variables
+                and localized_owner is not None
+                and localized_owner["title"]["status"] == "draft"
+                and localized_owner.get("audio", {}).get("script_status") == "draft"
+            )
+            if not exact_draft:
+                raise CueTemplateError(f"{owner.id}: localized title requires review")
         if localized_owner is not None and entry.text != localized_owner["title"]["text"]:
             raise CueTemplateError(
                 f"{owner.id}: title alias conflicts with authoritative localized function YAML"
@@ -128,7 +140,10 @@ def value(owner, symbol, locale, catalog, *, draft_review=False):
             raise CueTemplateError(
                 f"{owner.id}: en-US title conflicts with authoritative function YAML"
             )
-        return entry.text, {"key": key, "locale": resolution.origin_locale, "function_id": owner.id}
+        provenance = {"key": key, "locale": resolution.origin_locale, "function_id": owner.id}
+        if draft_review and entry.status == "draft":
+            provenance.update(status="draft", production_authorized=False)
+        return entry.text, provenance
     command = select_command(owner, symbol)
     if draft_review and locale != "en-US" and ".variant." not in symbol:
         from .localized_authority import metadata as localized_metadata
@@ -469,7 +484,9 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                 selector,
                 (external_locale or locale) if external else locale,
                 catalog,
-                draft_review=draft_review and not external,
+                # Draft callers may resolve canonical-authorized external symbols from
+                # the same exact locale, never an alternate external locale.
+                draft_review=draft_review and (not external or external_locale is None),
             )
             if not isinstance(text, str) or not text.strip() or "{" in text or "}" in text:
                 raise CueTemplateError(

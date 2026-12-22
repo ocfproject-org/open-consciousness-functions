@@ -172,6 +172,7 @@ class Document:
         self.path, self.text = path, text
         self.data = None
         self.spans = []
+        self._span_index = {}
         self.diagnostics = []
         if len(text.encode("utf-8")) > MAX_BYTES:
             self.diagnostics.append(
@@ -252,18 +253,16 @@ class Document:
         self.spans.sort(key=lambda span: (span.start, span.end))
 
     def span(self, path, *, key=False):
+        if not self._span_index and self.spans:
+            for item in self.spans:
+                self._span_index.setdefault((item.path, item.key), item)
+        path = tuple(path)
         while path:
-            found = next(
-                (item for item in self.spans if item.path == tuple(path) and item.key == key), None
-            )
-            if found:
+            found = self._span_index.get((path, key))
+            if found is None and not key:
+                found = self._span_index.get((path, True))
+            if found is not None:
                 return found
-            if not key:
-                found = next(
-                    (item for item in self.spans if item.path == tuple(path) and item.key), None
-                )
-                if found:
-                    return found
             path = path[:-1]
         return Span((), "", 0, min(1, len(self.text)))
 

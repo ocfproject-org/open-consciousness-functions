@@ -72,6 +72,20 @@ def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path
     assert report["settings"]["locale"] == "es"
     assert report["settings"]["title"] == "Sleep Easy"
     assert report["settings"]["title_resolution"]["fallback"] is True
+    assert (
+        report["settings"]["title_resolution"]["fallback_reason"]
+        == "bundled-font-lacks-preview-glyphs"
+    )
+    assert report["settings"]["function_content"]["locale"] == "en-US"
+    with pytest.raises(OCFError, match="locale review|reviewed cue|strict artwork title"):
+        artwork.generate_cover("OCF-SLP-005", **(kwargs | {"strict_locale": True}))
+    explicit_font = tmp_path / "explicit.ttf"
+    explicit_font.write_bytes(artwork._font_assets("pillow-aileron")[0])
+    theme = json.loads(custom.read_text())
+    custom.write_text(json.dumps(theme | {"font": str(explicit_font)}))
+    with pytest.raises(OCFError, match="font lacks required Unicode glyphs"):
+        artwork.generate_cover("OCF-SLP-005", **kwargs)
+    custom.write_text(json.dumps(theme))
     assert report["settings"]["release_version"] == "review-1"
     assert report["settings"]["theme"]["palette"]["accent"] == "#125577"
     assert report["human_approval"] is None

@@ -1259,7 +1259,18 @@ def validate_locale_packs(catalog: LocaleCatalog | None = None) -> ValidationRes
             declared_commands = [
                 name for name in ("command", "release_command") if name in entry.variables
             ]
-            remaining = entry.text
+            # A source-identical historical lookup label is not an active translated cue.
+            # Do not whitelist foreign active cues, changed aliases, or Spanish narration.
+            exact_historical_label = (
+                entry.domain == "ui"
+                and source is not None
+                and entry.text == source.text
+                and re.fullmatch(
+                    r"commands\.ocf-cmd-[a-z0-9-]+-legacy-\d+\.display-cue",
+                    key,
+                )
+            )
+            remaining = "" if exact_historical_label else entry.text
             for command in sorted(commands, key=len, reverse=True):
                 remaining = re.sub(
                     r"(?<![A-Z0-9-])" + re.escape(command) + r"(?![A-Z0-9-])", "", remaining
@@ -1490,6 +1501,7 @@ def validate_session_library() -> ValidationResult:
     from .utils import OCFError
 
     result = ValidationResult()
+    base_catalog = None
     for path in STAGES_DIR.glob("*.yaml"):
         try:
             load_stage(str(path))
@@ -1554,7 +1566,9 @@ def validate_session_library() -> ValidationResult:
                     str(path),
                 )
             else:
-                catalog = LocaleCatalog()
+                if base_catalog is None:
+                    base_catalog = LocaleCatalog()
+                catalog = base_catalog
                 if doc.get("narration_revision") is not None:
                     catalog = catalog.with_revision(doc["narration_revision"], document_locale(doc))
                 result.extend(validate_narration_usage(doc, path, catalog))
