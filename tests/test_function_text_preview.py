@@ -2,10 +2,12 @@
 
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from ocf_tools.commands import localized_cue
+from ocf_tools.cue_templates import expand
 from ocf_tools.function_text_preview import main, preview_function
 from ocf_tools.indexes import load_function_by_id
 from ocf_tools.locale import LocaleCatalog, LocalizationError
@@ -68,6 +70,45 @@ def test_canonical_text_preview_is_not_renderable_or_a_recording(catalog, locale
         localized_cue(record, command, locale, catalog=catalog, strict=True)
     with pytest.raises(OCFError, match="complete reviewed locale"):
         export_data(source_commit="a" * 40, locale=locale)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("locale", ["es", "pt-BR"])
+def test_external_title_requires_explicit_nonproduction_provenance(catalog, locale, monkeypatch):
+    function = "OCF-EXP-007"
+    key = "hplus.function.ocf-exp-007.guided-healing-start"
+    title_key = "functions.ocf-fnd-001.title"
+    pack = catalog.require(locale)
+    entry = pack.entries[key]
+    title = pack.entries[title_key]
+
+    def title_reference():
+        text, references = expand(entry, locale, catalog, draft_review=True)
+        provenance = next(
+            row["provenance"]
+            for row in references
+            if row["symbol"] == "function.title.OCF-FND-001"
+        )
+        assert provenance["external"] is True
+        assert provenance["source_key"] == title_key and provenance["source_locale"] == locale
+        return text, provenance
+
+    # Canonical-authorized external wording is previewable only as an
+    # explicitly non-production, same-locale draft.
+    text, provenance = title_reference()
+    assert provenance["production_authorized"] is False
+    preview = preview_function(locale, function, catalog=catalog)
+    assert preview["production_authorized"] is False
+    assert next(row["text"] for row in preview["script_sections"] if row["key"] == key) == text
+
+    # A mixed-status catalog can still resolve the correct title and words.
+    # The public preview must refuse it without explicit draft authorization.
+    monkeypatch.setitem(pack.localized_functions["OCF-FND-001"]["title"], "status", "reviewed")
+    monkeypatch.setitem(pack.entries, title_key, replace(title, status="reviewed"))
+    resolved, provenance = title_reference()
+    assert resolved == text and "production_authorized" not in provenance
+    with pytest.raises(OCFError, match="source-authorized exact-locale draft wording"):
+        preview_function(locale, function, catalog=catalog)
 
 
 @pytest.mark.integration
