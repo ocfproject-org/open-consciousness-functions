@@ -25,12 +25,14 @@ def test_default_selection_uses_the_exact_local_state_authority(locale):
     assert value["locale"] == locale
     assert value["official_audio_available"] is value["production_authorized"] is False
     assert value["source"]["selected_keys"] == list(_KEYS)
-    assert value["source"]["comparison_sha256"] == hashlib.sha256(
-        (REPO_ROOT / "locales/en-US" / _NAME).read_bytes()
-    ).hexdigest()
-    assert value["cue_source"]["sha256"] == hashlib.sha256(
-        (REPO_ROOT / "locales" / locale / _NAME).read_bytes()
-    ).hexdigest()
+    assert (
+        value["source"]["comparison_sha256"]
+        == hashlib.sha256((REPO_ROOT / "locales/en-US" / _NAME).read_bytes()).hexdigest()
+    )
+    assert (
+        value["cue_source"]["sha256"]
+        == hashlib.sha256((REPO_ROOT / "locales" / locale / _NAME).read_bytes()).hexdigest()
+    )
     assert [row["key"] for row in value["entries"]] == list(_KEYS)
     for row, role in zip(value["entries"], ("open", "close"), strict=True):
         assert row["references"] == [

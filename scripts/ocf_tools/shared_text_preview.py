@@ -62,7 +62,9 @@ def _preview_shared(locale, filename, *, revision=None, selected_keys=None, root
     if len(matches) != 1:
         if revision is None:
             raise OCFError("select a non-revisioned canonical shared narration resource")
-        raise OCFError("select the exact primary revision of the canonical shared narration resource")
+        raise OCFError(
+            "select the exact primary revision of the canonical shared narration resource"
+        )
     original_raw, original = _document(canonical / filename, root=locales)
     raw, draft = _document(locales / locale / filename, root=locales)
     if (

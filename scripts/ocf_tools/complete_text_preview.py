@@ -71,7 +71,8 @@ def _canonical_events(plan, template, function_id, function_file, own):
                 raise OCFError(f"{event_id}: no allowed exact draft resource")
             if filename not in documents:
                 matches = [
-                    row for row in manifest["resources"]
+                    row
+                    for row in manifest["resources"]
                     if row["file"] == filename
                     and row["domain"] == domain
                     and row.get("revision") == revision

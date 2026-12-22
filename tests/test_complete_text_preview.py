@@ -22,7 +22,9 @@ def function_drafts():
 
 
 @pytest.mark.parametrize("locale", ["es", "pt-BR"])
-def test_default_preview_covers_every_canonical_event(canonical, monkeypatch, locale, function_drafts):
+def test_default_preview_covers_every_canonical_event(
+    canonical, monkeypatch, locale, function_drafts
+):
     monkeypatch.setattr(preview, "preview_function", lambda loc, _id: function_drafts[loc])
     monkeypatch.setattr(preview, "build_complete_session_plan", lambda *args, **kwargs: canonical)
     template = canonical["template"]["id"]
@@ -39,7 +41,8 @@ def test_default_preview_covers_every_canonical_event(canonical, monkeypatch, lo
         if filename == "function":
             continue
         expected = [
-            row["key"] for row in canonical["narration_resources"]
+            row["key"]
+            for row in canonical["narration_resources"]
             if row["resource_file"] == filename
         ]
         assert source["selected_keys"] == list(dict.fromkeys(expected))
@@ -55,7 +58,9 @@ def test_default_preview_covers_every_canonical_event(canonical, monkeypatch, lo
         assert len(count) == 10
 
 
-@pytest.mark.parametrize("change", ["missing", "order", "extra", "locale", "version", "owner", "named"])
+@pytest.mark.parametrize(
+    "change", ["missing", "order", "extra", "locale", "version", "owner", "named"]
+)
 def test_plan_selection_fails_closed(canonical, monkeypatch, change, function_drafts):
     monkeypatch.setattr(preview, "preview_function", lambda loc, _id: function_drafts[loc])
     altered = deepcopy(canonical)
