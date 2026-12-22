@@ -72,8 +72,8 @@ def records(monkeypatch, tmp_path):
     )
     monkeypatch.setattr(
         content,
-        "load_layers",
-        lambda id: (
+        "_project_layers",
+        lambda record, id, *, catalog: (
             {
                 "specifications": {
                     "extraction_status": "complete",

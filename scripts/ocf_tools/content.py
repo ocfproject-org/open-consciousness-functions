@@ -153,13 +153,17 @@ def _project_layers(owner, function_id: str, *, catalog=None) -> dict:
     return layers
 
 
-def discover(record, *, catalog=None) -> dict:
+def discover(record, *, catalog=None, use_record=False) -> dict:
     from .commands import is_active
     from .locale import LocaleCatalog
     from .localized_authority import description, metadata, title
 
     catalog = catalog or LocaleCatalog()
-    layers = load_layers(record.id)
+    layers = (
+        _project_layers(record, record.id, catalog=catalog)
+        if use_record
+        else load_layers(record.id)
+    )
     spec = layers.get("specifications")
     bindings = layers.get("bindings", {})
     command = record.data["canonical"]["command"]
