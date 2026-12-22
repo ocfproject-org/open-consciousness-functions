@@ -25,10 +25,14 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
         with:
           python-version: "3.12"
+      - name: Bootstrap patched pip
+        run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
       - name: Install repository test dependencies
-        run: |
-          python -m pip install --only-binary=:all: --upgrade pip==26.2.0
-          python -m pip install -r requirements-dev.txt
+        run: python -m pip install -r requirements-dev.txt
+      - name: Verify dependency bootstrap workflow policy
+        env:
+          PYTHONPATH: scripts
+        run: python -m pytest -q tests/test_dependency_security.py::test_every_ci_pip_install_bootstraps_patched_pip_first
       - name: Focused exact-locale draft preview regression
         env:
           PYTHONPATH: scripts
