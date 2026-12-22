@@ -1,0 +1,187 @@
+"""Assemble one default session's exact localized text, never an audio plan."""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from .complete_session import build_complete_session_plan
+from .function_text_preview import preview_function
+from .paths import REPO_ROOT
+from .shared_state_text_preview import _STATE_FILE, _WITHHELD, _preview_state_text
+from .shared_text_preview import _document, _preview_shared
+from .utils import OCFError
+
+_TEMPLATE = "OCF-TPL-SESSION-HPLUS-LOCKED-007"
+_NATIVE_TEMPLATE = "OCF-TPL-SESSION-HPLUS-LOCKED-008"
+_REVISION = "OCF-SHARED-SESSION-003"
+_SHARED = {
+    _STATE_FILE: _REVISION,
+    "relaxation-long-002.yaml": _REVISION,
+    "hplus-shared-session-002.yaml": None,
+    "hplus-waking-return.yaml": None,
+    "ordered-preparation-001.yaml": None,
+    "relaxation-short-001.yaml": None,
+}
+
+
+def _canonical_events(plan, template, function_id, function_file, own):
+    """Bind a complete ordered plan to exact canonical resource owners."""
+    canonical = plan["template_plan"]
+    if (
+        canonical.get("narration_revision") != _REVISION
+        or plan["template"]["id"] != template
+        or plan["function_id"] != function_id
+        or plan["locale"] != "en-US"
+    ):
+        raise OCFError("the default preview template revision or source changed")
+    resources = {row["id"]: row for row in plan["narration_resources"]}
+    if len(resources) != len(plan["narration_resources"]):
+        raise OCFError("canonical narration event IDs are ambiguous")
+
+    locales = REPO_ROOT / "locales"
+    canonical_root = locales / "en-US"
+    _, manifest = _document(canonical_root / "manifest.yaml", root=locales)
+    documents = {}
+    selected = {}
+    ordered = []
+    used = set()
+    for section in canonical["sections"]:
+        for event in section["timeline"]:
+            event_id, key = event["id"], event.get("narration_key")
+            if not key:
+                if event.get("text") or event.get("narration_required"):
+                    raise OCFError(f"{event_id}: narration has no canonical resource")
+                continue
+            source = resources.get(event_id)
+            if source is None or source.get("key") != key or event_id in used:
+                raise OCFError(f"{event_id}: ambiguous or missing canonical narration")
+            if source.get("locale") != "en-US" or key in _WITHHELD:
+                raise OCFError(f"{event_id}: unavailable or noncanonical selected narration")
+            used.add(event_id)
+            filename = source.get("resource_file")
+            is_own = filename == function_file and key in own
+            if event.get("slot_ref") and not is_own:
+                raise OCFError(f"{event_id}: wrong function narration owner")
+            if is_own:
+                domain, revision = "function", None
+            elif filename in _SHARED:
+                domain, revision = "narration", _SHARED[filename]
+            else:
+                raise OCFError(f"{event_id}: no allowed exact draft resource")
+            if filename not in documents:
+                matches = [
+                    row for row in manifest["resources"]
+                    if row["file"] == filename
+                    and row["domain"] == domain
+                    and row.get("revision") == revision
+                ]
+                if len(matches) != 1:
+                    raise OCFError(f"{event_id}: wrong canonical resource revision or owner")
+                _, document = _document(canonical_root / filename, root=locales)
+                if (
+                    document.get("locale") != "en-US"
+                    or document.get("domain") != domain
+                    or (is_own and document.get("function_id") != function_id)
+                ):
+                    raise OCFError(f"{event_id}: wrong canonical resource owner")
+                documents[filename] = document
+            original = documents[filename]["entries"].get(key)
+            if not isinstance(original, dict) or original.get("version") != source.get("version"):
+                raise OCFError(f"{event_id}: canonical narration version or key changed")
+            if event.get("variables"):
+                raise OCFError(f"{event_id}: unresolved narration variables")
+            if not is_own:
+                keys = selected.setdefault(filename, [])
+                if key not in keys:
+                    keys.append(key)
+            ordered.append((event_id, section["id"], key, filename, is_own))
+
+    if [row[0] for row in ordered] != list(resources):
+        raise OCFError("preview did not cover all canonical narration events in order")
+    return ordered, selected
+
+
+def preview_complete_text(locale, function_id, *, template=_TEMPLATE):
+    """Map canonical event identities to exact drafts; never return English speech.
+
+    Only default plans are exposed. There is no caller-selectable resource/key
+    subset or named affirmation option on this text-only review interface.
+    """
+    if template not in {_TEMPLATE, _NATIVE_TEMPLATE}:
+        raise OCFError("unsupported complete text preview template")
+    function = preview_function(locale, function_id)
+    plan = build_complete_session_plan(function_id, locale="en-US", template=template)
+    own = {row["key"]: row for row in function["script_sections"]}
+    ordered, selected = _canonical_events(
+        plan, template, function_id, function["source"]["file"], own
+    )
+    sources = {"function": function["source"]}
+    shared_text = {}
+    for filename, keys in selected.items():
+        revision = _SHARED[filename]
+        if filename == _STATE_FILE:
+            preview = _preview_state_text(locale, filename, revision, selected_keys=tuple(keys))
+        else:
+            preview = _preview_shared(
+                locale, filename, revision=revision, selected_keys=tuple(keys)
+            )
+        if (
+            preview["locale"] != locale
+            or preview["production_authorized"] is not False
+            or preview["official_audio_available"] is not False
+            or [row["key"] for row in preview["entries"]] != keys
+        ):
+            raise OCFError("preview reader returned a different resource selection")
+        shared_text[filename] = {row["key"]: row for row in preview["entries"]}
+        sources[filename] = preview["source"]
+
+    events = []
+    for event_id, section, key, filename, is_own in ordered:
+        row = own.get(key) if is_own else shared_text[filename].get(key)
+        if row is None or row.get("variables"):
+            raise OCFError(f"{event_id}: missing draft text or unresolved variables")
+        events.append(
+            {
+                "id": event_id,
+                "section": section,
+                "key": key,
+                "source": "function" if is_own else filename,
+                "text": row["text"],
+                "state_cues": row.get("references", []),
+            }
+        )
+    return {
+        "schema": "ocf-complete-session-text-preview/v1",
+        "status": "provisional",
+        "locale": locale,
+        "function_id": function_id,
+        "scope": "default-narration-text-only",
+        "production_authorized": False,
+        "official_audio_available": False,
+        "template": {
+            "id": template,
+            "version": plan["template"]["version"],
+            "revision": _REVISION,
+        },
+        "sources": sources,
+        "events": events,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("locale")
+    parser.add_argument("function_id")
+    parser.add_argument("--template", choices=(_TEMPLATE, _NATIVE_TEMPLATE), default=_TEMPLATE)
+    args = parser.parse_args(argv)
+    try:
+        result = preview_complete_text(args.locale, args.function_id, template=args.template)
+    except (OCFError, OSError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
