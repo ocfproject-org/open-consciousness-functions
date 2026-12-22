@@ -30,7 +30,7 @@ def test_shared_closing_exports_actual_draft_without_renderer_metadata():
 
 @pytest.mark.parametrize(
     ("locale", "name"),
-    [("es-MX", _NAME), ("en-US", _NAME), ("pt-BR", _NAME), ("es", "../" + _NAME)],
+    [("es-MX", _NAME), ("en-US", _NAME), ("pt-PT", _NAME), ("es", "../" + _NAME)],
 )
 def test_shared_preview_does_not_fallback_or_accept_paths(locale, name):
     with pytest.raises(OCFError):

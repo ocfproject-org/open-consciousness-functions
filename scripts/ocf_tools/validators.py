@@ -724,6 +724,7 @@ def validate_narration_usage(
     catalog: LocaleCatalog | None = None,
     *,
     records: list[FunctionRecord] | None = None,
+    ownership_catalog: LocaleCatalog | None = None,
 ) -> ValidationResult:
     """Check narration keys against the locale packs.
 
@@ -732,7 +733,7 @@ def validate_narration_usage(
     """
     result = ValidationResult()
     result.extend(
-        validate_command_ownership(data, path)
+        validate_command_ownership(data, path, catalog=ownership_catalog)
         if records is None
         else validate_command_ownership(data, path, records=records, catalog=catalog)
     )
@@ -1571,7 +1572,9 @@ def validate_session_library() -> ValidationResult:
                 catalog = base_catalog
                 if doc.get("narration_revision") is not None:
                     catalog = catalog.with_revision(doc["narration_revision"], document_locale(doc))
-                result.extend(validate_narration_usage(doc, path, catalog))
+                result.extend(
+                    validate_narration_usage(doc, path, catalog, ownership_catalog=base_catalog)
+                )
                 result.extend(validate_narration_hygiene(doc, path, catalog))
         except OCFError as exc:
             result.add("error", "template-invalid", str(exc), str(path))

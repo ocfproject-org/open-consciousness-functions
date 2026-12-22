@@ -123,7 +123,7 @@ def test_binding_migration_applies_only_canonical_plan_and_preserves_custom_temp
     )
     monkeypatch.setattr(service, "LocaleCatalog", lambda: object())
     monkeypatch.setattr(service, "load_function_by_id", lambda _: record)
-    monkeypatch.setattr(content, "validate_layers", lambda *_: [])
+    monkeypatch.setattr(content, "validate_layers", lambda *_, **_kw: [])
 
     rows = service.migrate_bindings([identity], dry_run=False)
     result = yaml.safe_load(path.read_text(encoding="utf-8"))["content"]["bindings"]
@@ -246,7 +246,7 @@ def test_binding_migration_surfaces_layer_validation_errors(monkeypatch, tmp_pat
     )
     monkeypatch.setattr(service, "LocaleCatalog", lambda: object())
     monkeypatch.setattr(service, "load_function_by_id", lambda _: record)
-    monkeypatch.setattr(content, "validate_layers", lambda *_: ["invalid binding shape"])
+    monkeypatch.setattr(content, "validate_layers", lambda *_, **_kw: ["invalid binding shape"])
 
     with pytest.raises(OCFError, match="invalid binding shape"):
         service.migrate_bindings([identity])

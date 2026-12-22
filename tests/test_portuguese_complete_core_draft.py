@@ -62,11 +62,14 @@ def test_portuguese_draft_has_named_distinct_access_cues_but_public_export_stays
         export_data(source_commit="0" * 40, locale="pt-BR")
 
 
-@pytest.mark.parametrize("key", [
-    "hplus.optional.energy-ball.v3.begin",
-    "hplus.optional.energy-ball.v3.complete",
-    "hplus.shared.settling.brief",
-])
+@pytest.mark.parametrize(
+    "key",
+    [
+        "hplus.optional.energy-ball.v3.begin",
+        "hplus.optional.energy-ball.v3.complete",
+        "hplus.shared.settling.brief",
+    ],
+)
 def test_portuguese_shared_cue_drafts_cannot_cross_owner_or_production(key):
     from dataclasses import replace
 
