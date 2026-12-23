@@ -72,6 +72,24 @@ An agreed v2 companion needs one immutable generation with:
   companion, all matching exact Core and Audio revisions, generation and
   schema/min-reader, immutable first-party path, bytes and digest.
 
+The private `review_core_audio_generation` adapter joins exact serialized Core
+candidate, guide/event and raw Preparation inventories to separately supplied
+Audio affirmation and historical-cue bytes/receipts. It requires the same
+locale, sequence, source revisions, stable identity inventories and separately
+pinned English hashes for all 15 components. Its result is a private source
+receipt: it cannot authorize a recording, timing or a publisher descriptor.
+The current App main revision `fbbf421eabcedaee35792e995be8178409c0be37`
+retains all five original registered English asset blobs and the registration
+manifest byte-for-byte. The English comparator accepts this exact clean
+revision and the earlier reviewed revision; an unrelated or dirty checkout
+is rejected. These existing App pins are distinct from private component-byte
+pins required for a new coherent generation.
+
+The ordinary regression tests exercise exact real Nutricia/Preparation Core
+projection joined to explicitly synthetic Audio receipts. Actual independent
+Audio affirmation/historical data, source-authenticated asset receipts and
+real full-generation native App admission remain separate integration gates.
+
 Before enabling any runtime endpoint, App and Audio maintainers must agree
 on the companion schema and atomic read/accept rules, verify actual source
 coverage, and run installed offline A-to-B/reject-C tests with existing

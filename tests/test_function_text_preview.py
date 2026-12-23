@@ -85,9 +85,7 @@ def test_external_title_requires_explicit_nonproduction_provenance(catalog, loca
     def title_reference():
         text, references = expand(entry, locale, catalog, draft_review=True)
         provenance = next(
-            row["provenance"]
-            for row in references
-            if row["symbol"] == "function.title.OCF-FND-001"
+            row["provenance"] for row in references if row["symbol"] == "function.title.OCF-FND-001"
         )
         assert provenance["external"] is True
         assert provenance["source_key"] == title_key and provenance["source_locale"] == locale

@@ -570,6 +570,24 @@
       "last_verified_implementation_checkpoint": null,
       "maintenance": "manual",
       "missing_information": [],
+      "path": "docs/APP_LOCALE_PACK_SOURCE_REVIEW.md",
+      "proposed_correction": "use docs/README.md for authoritative navigation",
+      "purpose": "Private all-locale app source review",
+      "related_commands": [],
+      "related_schemas": [],
+      "sha256": "fa04669267e463b01b2a1b53a6a30366565def71a9d0a85ade4ce7d9a6dede80",
+      "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
+    },
+    {
+      "audience": "contributors and agents",
+      "broken_references": [],
+      "canonical_source": "schemas and scripts/ocf_tools; CLI capabilities is the live command index",
+      "duplicate_or_contradictory_information": [],
+      "historical": false,
+      "implementation_baseline": "351985e8362879d8a2ddac74c36327641d9a6402",
+      "last_verified_implementation_checkpoint": null,
+      "maintenance": "manual",
+      "missing_information": [],
       "path": "docs/ARCHITECTURE.md",
       "proposed_correction": "use docs/README.md for authoritative navigation",
       "purpose": "Architecture",
@@ -4924,5 +4942,5 @@
   ],
   "generator": "ocf.doc_inventory/1",
   "schema_version": "1.0",
-  "total": 229
+  "total": 230
 }

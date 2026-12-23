@@ -16,7 +16,8 @@ from .locale import LocaleCatalog
 from .paths import REPO_ROOT
 from .utils import OCFError
 
-APP_REVISION = "19b3b6aa1fa7fc4fe6dde9cc3c3dfcc13a6432e8"
+APP_REVISION = "fbbf421eabcedaee35792e995be8178409c0be37"
+REVIEWED_APP_REVISIONS = {APP_REVISION, "19b3b6aa1fa7fc4fe6dde9cc3c3dfcc13a6432e8"}
 ASSETS = {
     "assets/personal/en-US.json",
     "assets/practice/affirmations.json",
@@ -34,11 +35,16 @@ def _read(root, rel):
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
-def compare(app, review):
+def compare(app, review, *, app_revision=APP_REVISION):
     """Compare exact authority surfaces and report rather than overwrite differences."""
     head = subprocess.check_output(["git", "-C", str(app), "rev-parse", "HEAD"], text=True).strip()
-    if head != APP_REVISION:
+    if app_revision not in REVIEWED_APP_REVISIONS or head != app_revision:
         raise OCFError("unexpected app baseline revision")
+    dirty = subprocess.check_output(
+        ["git", "-C", str(app), "status", "--porcelain", "--untracked-files=all"], text=True
+    ).strip()
+    if dirty:
+        raise OCFError("app baseline checkout is dirty")
     core_head = subprocess.check_output(
         ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True
     ).strip()
@@ -269,9 +275,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app", required=True, type=Path)
     parser.add_argument("--review", required=True, type=Path)
+    parser.add_argument("--app-revision", choices=sorted(REVIEWED_APP_REVISIONS), default=APP_REVISION)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
-    result = compare(args.app, json.loads(args.review.read_text(encoding="utf-8")))
+    result = compare(
+        args.app, json.loads(args.review.read_text(encoding="utf-8")), app_revision=args.app_revision
+    )
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8"
     )
