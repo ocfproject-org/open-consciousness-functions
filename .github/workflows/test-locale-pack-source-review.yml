@@ -1,0 +1,63 @@
+# Isolated Core producer contract rehearsal; no publishing or deployment.
+name: Private locale source review
+on:
+  push:
+    branches: [test/locale-pack-source-review-20261223]
+    paths: [".github/workflows/test-locale-pack-source-review.yml"]
+permissions:
+  contents: read
+jobs:
+  source-review:
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "6a7b424c1346a9a92e200e58259ecd442a11da39"
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Checkout exact existing App registration
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ocfproject-org/ocf-app
+          ref: "19b3b6aa1fa7fc4fe6dde9cc3c3dfcc13a6432e8"
+          persist-credentials: false
+          path: app-contract
+      - name: Keep baseline checkout outside canonical source
+        run: mv app-contract "$RUNNER_TEMP/ocf-app-contract"
+      - name: Exact source and real localized preview compatibility
+        env:
+          PYTHONPATH: scripts
+        run: |
+          test "$(git rev-parse HEAD)" = "6a7b424c1346a9a92e200e58259ecd442a11da39"
+          python -m pytest -q tests/test_locale_pack_source_review.py tests/test_complete_text_preview.py
+      - name: Project every actual canonical function without publishing
+        env:
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ocf-locale-contract"
+          output="$RUNNER_TEMP/ocf-locale-contract/review.json"
+          python -m ocf_tools.locale_pack_source_review --source-commit "$(git rev-parse HEAD)" --audio-revision 42d4790bb9068e32a0c1fc47e4d0185babb92281 --sequence 1 --output "$output"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert not x["productionAuthorized"] and not x["audioInventoryVerified"]; assert all(not row["audio"] for p in x["candidatePacks"].values() for row in p["payload"]["functions"]); print([(tag, len(p["payload"]["functions"]), len(p["payload"]["sharedBlocks"]), p["bytes"], p["sha256"]) for tag,p in x["candidatePacks"].items()])' "$output"
+          python -c 'import json,sys,pathlib; p=pathlib.Path(sys.argv[1]); x=json.loads(p.read_text()); [(p.parent/(tag+".json")).write_bytes((json.dumps(v["payload"],ensure_ascii=False,sort_keys=True,separators=(",",":"))+chr(10)).encode("utf-8")) for tag,v in x["candidatePacks"].items()]' "$output"
+      - name: Compare real registered English assets to complete source review
+        env:
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          python -m ocf_tools.app_english_baseline_review --app "$RUNNER_TEMP/ocf-app-contract" --review "$RUNNER_TEMP/ocf-locale-contract/review.json" --output "$RUNNER_TEMP/ocf-locale-contract/baseline-review.json"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert not x["productionAuthorized"]; [(print(k, json.dumps(v[:3],ensure_ascii=False)[:2500])) for k,v in x["differences"].items()]' "$RUNNER_TEMP/ocf-locale-contract/baseline-review.json"
+      - name: Lint and format
+        if: always()
+        run: |
+          ruff check scripts/ocf_tools/app_english_baseline_review.py
+          ruff format --diff scripts/ocf_tools/app_english_baseline_review.py
+      - name: Cleanup disposable checkout and data
+        if: always()
+        run: rm -rf app-contract "$RUNNER_TEMP/ocf-app-contract" "$RUNNER_TEMP/ocf-locale-contract"
