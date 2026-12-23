@@ -275,11 +275,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app", required=True, type=Path)
     parser.add_argument("--review", required=True, type=Path)
-    parser.add_argument("--app-revision", choices=sorted(REVIEWED_APP_REVISIONS), default=APP_REVISION)
+    parser.add_argument(
+        "--app-revision", choices=sorted(REVIEWED_APP_REVISIONS), default=APP_REVISION
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     result = compare(
-        args.app, json.loads(args.review.read_text(encoding="utf-8")), app_revision=args.app_revision
+        args.app,
+        json.loads(args.review.read_text(encoding="utf-8")),
+        app_revision=args.app_revision,
     )
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8"

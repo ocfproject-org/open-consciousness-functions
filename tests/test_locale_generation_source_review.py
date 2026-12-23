@@ -15,9 +15,7 @@ from ocf_tools.utils import OCFError
 def fixture():
     core = "a" * 40
     audio = "b" * 40
-    ids = {
-        kind: [kind + "-one", kind + "-two"] for kinds in COMPONENTS.values() for kind in kinds
-    }
+    ids = {kind: [kind + "-one", kind + "-two"] for kinds in COMPONENTS.values() for kind in kinds}
     receipts = {}
     contents = {}
     for locale in LOCALES:

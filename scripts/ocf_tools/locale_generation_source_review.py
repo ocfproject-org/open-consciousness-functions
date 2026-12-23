@@ -141,7 +141,8 @@ def validate_source_generation(
             )
             _inventory(receipt["identities"], identity_kinds, label)
             _require(
-                receipt["identities"] == {name: expected_identities[name] for name in identity_kinds},
+                receipt["identities"]
+                == {name: expected_identities[name] for name in identity_kinds},
                 f"{label}: canonical stable identities differ",
             )
             if locale == "en-US":
@@ -235,16 +236,16 @@ def _core_components(review):
             _require(
                 [item["ordinal"] for item in paragraphs] == list(range(len(paragraphs)))
                 and all(
-                    item["sharedBlock"] is None and isinstance(item["text"], str)
-                    or item["sharedBlock"] in shared and item["text"] is None
+                    item["sharedBlock"] is None
+                    and isinstance(item["text"], str)
+                    or item["sharedBlock"] in shared
+                    and item["text"] is None
                     for item in paragraphs
                 ),
                 f"{locale}: unresolved or reordered transcript reference",
             )
             transcript = [
-                shared[event["sharedBlock"]]
-                if event["sharedBlock"] is not None
-                else event["text"]
+                shared[event["sharedBlock"]] if event["sharedBlock"] is not None else event["text"]
                 for event in paragraphs
             ]
             _require(

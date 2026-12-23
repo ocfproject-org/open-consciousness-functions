@@ -37,8 +37,7 @@ def test_full_canonical_source_review_preserves_real_catalog_and_receipts():
         assert [row["id"] for row in payload["functions"]] == canonical
         assert all(not row["audio"] for row in payload["functions"])
         ids = [
-            (row["id"], [item["id"] for item in row["commands"]])
-            for row in payload["functions"]
+            (row["id"], [item["id"] for item in row["commands"]]) for row in payload["functions"]
         ]
         if stable is None:
             stable = ids
