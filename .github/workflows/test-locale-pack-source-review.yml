@@ -1,5 +1,5 @@
-# Focused historical test-only successor, no release or publishing.
-name: Historical locale regression residue
+# Isolated no-deploy proof for an exact public Staging display-only patch.
+name: Historical My Morning display rehearsal
 on:
   push:
     branches: [test/locale-pack-source-review-20261223]
@@ -7,55 +7,22 @@ on:
 permissions:
   contents: read
 jobs:
-  focused:
+  historical-morning:
     if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
-        with:
-          ref: "e4194881203be4120548893c6216f7dfbab4ca5f"
-          persist-credentials: false
-          lfs: true
-      - name: Verify actual public LFS brand asset was hydrated
-        run: |
-          asset=brand/imports/ocf-cosmic-path-brand-kit-v1/docs/quick-review.png
-          test "$(wc -c < "$asset")" -eq 380706
-          echo "49ccfe8780bdf01ca93ca8a14ca007b5cc529698f0717c9d9aeb6ff64165db7e  $asset" | sha256sum --check
-      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
-        with:
-          python-version: "3.12"
-      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
-      - run: python -m pip install -r requirements-dev.txt
-      - name: Exact historical residue and existing TTS gate
-        env:
-          PYTHONPATH: scripts
-        run: |
-          test "$(git rev-parse HEAD)" = "e4194881203be4120548893c6216f7dfbab4ca5f"
-          python -m pytest -q tests/test_historical_locale_residue.py tests/test_command_docs.py::test_localized_command_data_preserves_canonical_phrases_and_fallback_provenance tests/test_narration_first.py::test_missing_locale_resource_and_invalid_locale_fail_before_render
-      - name: Lint and format
-        if: always()
-        run: |
-          ruff check tests/test_historical_locale_residue.py tests/test_command_docs.py
-          ruff format --diff tests/test_historical_locale_residue.py tests/test_command_docs.py
-
-  companion:
-    name: Exact App locale companion CLI
-    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
-        with:
-          ref: "2edd158f4049270f7ea9f7574e1c4d729663acf2"
-          persist-credentials: false
-      - name: Read exact public Git inputs and run the companion verifier once
+      - name: Exact Staging CLI, four-path parity, and localized Chromium routes
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 2edd158f4049270f7ea9f7574e1c4d729663acf2
-          work="$(mktemp -d "$RUNNER_TEMP/ocf-companion.XXXXXX")"
+          work="$(mktemp -d "$RUNNER_TEMP/ocf-historical-site.XXXXXX")"
           trap 'rm -rf -- "$work"' EXIT
+          export GIT_TERMINAL_PROMPT=0
+          base=9f8b49b5f4956c7c29074784d00100f50dbc7719
+          stage=b8e5bf6b3576f408b2ef78a32e0e9618c5ab2cfa
+          audio=5ff8ad42432fc34e6e66a46e217310b8638b7843
+          deps=42d4790bb9068e32a0c1fc47e4d0185babb92281
           fetch_public() {
             local folder="$1" repository="$2"
             shift 2
@@ -63,26 +30,49 @@ jobs:
             git -C "$folder" remote add origin "https://github.com/ocfproject-org/$repository.git"
             git -C "$folder" config remote.origin.promisor true
             git -C "$folder" config remote.origin.partialCloneFilter blob:none
-            GIT_TERMINAL_PROMPT=0 git -C "$folder" -c credential.helper= fetch --quiet --depth=1 --filter=blob:none origin "$@"
+            git -C "$folder" -c credential.helper= fetch --quiet --depth=1 --filter=blob:none origin "$@"
           }
-          fetch_public "$work/app" ocf-app f8fcb0094df035f2cf549ede07af5b3a7fbcf86d
-          fetch_public "$work/audio" open-consciousness-functions-audio \
-            ce595bfba06d16eb0e97ccfc4c93dfa56280d5fe \
-            3219583e2a97afa4fb512fe8765fc4770e24dedd \
-            384bf002b7ad2be3205119bfa473e61401039a1b
-          fetch_public "$work/site" ocf-website-staging 9f8b49b5f4956c7c29074784d00100f50dbc7719
-          GIT_TERMINAL_PROMPT=0 node scripts/app_locale_companion_review.mjs \
-            "$work/app" "$work/audio" "$work/site" | tee "$work/receipt.json"
-          node - "$work/receipt.json" <<'NODE'
-          const assert = require('node:assert/strict');
-          const receipt = JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
-          assert.equal(receipt.negativeCasesPassed,4);
-          assert.equal(receipt.generatedAffirmationAssetsVerified,true);
-          assert.equal(receipt.productionAuthorized,false);
-          assert.equal(receipt.recordingReceiptVerified,false);
-          assert.equal(receipt.authoredTimingVerified,false);
-          assert.deepEqual(Object.keys(receipt.coverage),['es','pt-BR']);
-          for (const coverage of Object.values(receipt.coverage)) {
-            assert.deepEqual(coverage,{affirmations:783,guideFields:264,historicalReadings:65,preparationTranscriptExact:true});
+          fetch_public "$work/site" ocf-website-staging "$base" "$stage"
+          fetch_public "$work/audio" open-consciousness-functions-audio "$audio" "$deps"
+          git -C "$work/site" --no-pager diff --name-only "$base" "$stage"
+          git -C "$work/site" checkout --quiet --detach "$base"
+          for f in historical-morning-reading-overlay.mjs test-historical-morning-reading-overlay.mjs; do
+            git -C "$work/site" show "$stage:tools/$f" > "$work/$f"
+          done
+          node "$work/test-historical-morning-reading-overlay.mjs" "$work/site" "$work/audio"
+          node "$work/historical-morning-reading-overlay.mjs" "$work/site" "$work/audio" "$work/overlay"
+          cp -R "$work/overlay/." "$work/site/"
+          cat > "$work/expected-paths" <<'PATHS'
+          es/my-morning/index.html
+          es/practice-assets/js/morning-es.js
+          pt-br/my-morning/index.html
+          pt-br/practice-assets/js/morning-pt-br.js
+          PATHS
+          git -C "$work/site" diff --name-only > "$work/changed-paths"
+          diff -u "$work/expected-paths" "$work/changed-paths"
+          test -z "$(git -C "$work/site" ls-files --others --exclude-standard)"
+          git -C "$work/audio" show "$audio:docs/localization/historical-human-plus-cues.json" > "$work/readings.json"
+          git -C "$work/audio" show "$deps:package.json" > "$work/package.json"
+          git -C "$work/audio" show "$deps:package-lock.json" > "$work/package-lock.json"
+          (cd "$work" && npm ci --ignore-scripts --no-audit --no-fund)
+          test -x /usr/bin/google-chrome
+          node - "$work" <<'NODE'
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const root=process.argv[2];
+          let s=fs.readFileSync(path.join(root,'site/tools/test-localized-morning-routine.cjs'),'utf8');
+          function exact(old,next){
+            if(s.split(old).length!==2) throw Error('Historic browser anchor changed: '+old);
+            s=s.replace(old,()=>next);
           }
+          exact("   const history=choice.locator('option').filter({hasText:/Attention.*Plus Focus/}).first();",
+            "   const pack=require('./readings.json');\n   const lang=locale==='es'?'es':'pt-BR';\n   const reading=pack.rows['hplus-attention-booklet'][lang];\n   const history=choice.locator('option').filter({hasText:reading.cue}).first();\n   await history.waitFor({state:'attached'});\n   await region.getByRole('searchbox',{name:x.search}).fill(reading.cue);\n   await history.waitFor({state:'attached'});");
+          exact("   await choice.selectOption({label:await history.textContent()});",
+            "   await choice.selectOption({label:await history.textContent()});\n   assert((await region.locator('.routine-choice-info').innerText()).includes(pack.conventions[lang].originalLabel+': Plus Focus'));");
+          exact("   assert.equal(original.text,'Plus Focus');",
+            "   assert.equal(original.text,'Plus Focus');\n   assert.equal(original.command,'hplus-attention-booklet');\n   assert((await region.locator('.routine-cue').allTextContents()).includes(reading.cue));");
+          exact("   assert.deepEqual((await store(p)).rows.filter(r=>r.kind!=='custom'),[original,initial]);",
+            "   assert.deepEqual((await store(p)).rows.filter(r=>r.kind!=='custom'),[original,initial]);\n   assert.equal(await region.locator('.routine-reading .routine-cue').first().innerText(),reading.cue);\n   const disclosure=region.locator('.routine-reading .routine-provenance').first();\n   await disclosure.locator('summary').click();\n   assert((await disclosure.innerText()).includes(pack.conventions[lang].originalLabel+': Plus Focus'));");
+          fs.writeFileSync(path.join(root,'browser.cjs'),s);
           NODE
+          CHROMIUM=/usr/bin/google-chrome node "$work/browser.cjs" "$work/site"
