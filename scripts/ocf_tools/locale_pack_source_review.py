@@ -328,7 +328,7 @@ def build_source_review(source_commit, audio_revision, sequence):
     """Generate all current canonical IDs; no production descriptor is returned."""
     _require_revision(source_commit)
     _require(COMMIT.fullmatch(audio_revision), "exact proposed Audio revision required")
-    _require(type(sequence) is int and 1 <= sequence <= 2**53 - 1, "invalid review sequence")
+    _require(type(sequence) is int and 1 <= sequence <= 9_999_999_999, "invalid review sequence")
     catalog = LocaleCatalog()
     _require(not catalog.problems, "locale catalog has problems")
     ids = sorted(catalog.require("en-US").localized_functions)
