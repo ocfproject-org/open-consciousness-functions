@@ -36,9 +36,12 @@ def test_retained_spanish_v3_structure_cues_and_exact_count_cadence():
     assert "Activa el acceso a Once" in opened["text"]
     assert "Activa el cierre del acceso a Once" in closed["text"]
     assert closed["text"].splitlines().count("Diez.") == 4
-    assert re.findall(r"^([\w]+)\.$", sleep["text"], re.M) == (
-        "Diez Once Doce Trece Catorce Quince Dieciséis Diecisiete Dieciocho Diecinueve Veinte Veinte"
-    ).split()
+    assert (
+        re.findall(r"^([\w]+)\.$", sleep["text"], re.M)
+        == (
+            "Diez Once Doce Trece Catorce Quince Dieciséis Diecisiete Dieciocho Diecinueve Veinte Veinte"
+        ).split()
+    )
 
 
 def test_spanish_locked_007_default_text_keeps_exact_legacy_session_shape():
