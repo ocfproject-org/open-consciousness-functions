@@ -2,18 +2,19 @@ name: pypdf handbook compatibility rehearsal
 
 on:
   push:
-    branches: [test/pypdf-handbook-toc-20261223]
+    branches:
+      - test/pypdf-handbook-toc-20261223
 
 permissions:
   contents: read
 
 jobs:
-  ab:
+  comparative-guides:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9b2af2d40f6858a859d55cf0f7a1e440a00d1f06
+          ref: "9b2af2d40f6858a859d55cf0f7a1e440a00d1f06"
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
