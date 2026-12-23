@@ -113,6 +113,15 @@ def preview_complete_text(locale, function_id, *, template=_TEMPLATE):
         raise OCFError("unsupported complete text preview template")
     function = preview_function(locale, function_id)
     plan = build_complete_session_plan(function_id, locale="en-US", template=template)
+    return _preview_complete_plan(locale, function_id, function, plan, template)
+
+
+def _preview_complete_plan(locale, function_id, function, plan, template):
+    """Project a single validated canonical plan without rebuilding it per locale."""
+    if template not in {_TEMPLATE, _NATIVE_TEMPLATE}:
+        raise OCFError("unsupported complete text preview template")
+    if function["function_id"] != function_id or function["locale"] != locale:
+        raise OCFError("preview function identity or locale mismatch")
     own = {row["key"]: row for row in function["script_sections"]}
     ordered, selected = _canonical_events(
         plan, template, function_id, function["source"]["file"], own
