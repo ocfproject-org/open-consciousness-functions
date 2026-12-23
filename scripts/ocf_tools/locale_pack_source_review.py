@@ -16,7 +16,7 @@ import subprocess
 from pathlib import Path
 
 from .complete_session import build_complete_session_plan
-from .complete_text_preview import _NATIVE_TEMPLATE, _preview_complete_plan
+from .complete_text_preview import _NATIVE_TEMPLATE, _preview_complete_plan, _supplemental_keys
 from .function_text_preview import preview_function
 from .locale import LocaleCatalog, iter_events, resolve_document
 from .paths import REPO_ROOT
@@ -114,14 +114,16 @@ def _shared_id(filename, key):
     return "s-" + _digest(_json([filename, key]))[:48]
 
 
-def _project_function(identity, catalog, english_guide):
+def _project_function(identity, catalog, english_guide, *, plan=None):
     _require(FUNCTION.fullmatch(identity), f"{identity}: not a v1 function identity")
     canonical = catalog.require("en-US")
     filename = canonical.localized_function_files[identity]
-    plan = build_complete_session_plan(identity, locale="en-US", template=_NATIVE_TEMPLATE)
+    if plan is None:
+        plan = build_complete_session_plan(identity, locale="en-US", template=_NATIVE_TEMPLATE)
     english = _english_events(plan, catalog)
     source_rows = plan["narration_resources"]
     own = {row["key"] for row in canonical.localized_functions[identity]["narration"]["sequence"]}
+    own.update(_supplemental_keys(identity))
     result = {}
     for locale in LOCALES:
         pack = catalog.require(locale)
@@ -270,6 +272,46 @@ def _require_revision(source_commit):
     _require(not git("status", "--porcelain", "--untracked-files=all"), "source checkout is dirty")
 
 
+def _plan_inventory(ids):
+    """Enumerate every actual selected source across every function before projection."""
+    locales = REPO_ROOT / "locales"
+    plans, resources, documents, failures = {}, {}, {}, []
+    for identity in ids:
+        try:
+            plan = build_complete_session_plan(identity, locale="en-US", template=_NATIVE_TEMPLATE)
+            plans[identity] = plan
+            for row in plan["narration_resources"]:
+                resource = (row["resource_file"], row["key"], row["version"])
+                resources.setdefault(resource, set()).add(identity)
+        except OCFError as exc:
+            failures.append(f"{identity}: {exc}")
+    for (filename, key, version), identities in sorted(resources.items()):
+        for locale in LOCALES:
+            try:
+                path = locales / locale / filename
+                if path not in documents:
+                    _, documents[path] = _document(path, root=locales)
+                doc = documents[path]
+                entry = doc.get("entries", {}).get(key, {})
+                _require(doc.get("locale") == locale, "wrong source locale")
+                _require(entry.get("version") == version, "missing or outdated key/version")
+                _require(
+                    entry.get("status")
+                    in ({"reviewed", "canonical"} if locale == "en-US" else {"draft"}),
+                    "wrong source status",
+                )
+                _text(entry.get("text"), 16 * 1024)
+            except (OCFError, OSError) as exc:
+                failures.append(
+                    f"{locale}/{filename}/{key} ({', '.join(sorted(identities))}): {exc}"
+                )
+    _require(not failures, "source inventory incomplete:\n" + "\n".join(failures))
+    return plans, [
+        {"file": filename, "key": key, "version": version, "functions": sorted(identities)}
+        for (filename, key, version), identities in sorted(resources.items())
+    ]
+
+
 def build_source_review(source_commit, audio_revision, sequence):
     """Generate all current canonical IDs; no production descriptor is returned."""
     _require_revision(source_commit)
@@ -284,13 +326,16 @@ def build_source_review(source_commit, audio_revision, sequence):
     guide = export_data(source_commit=source_commit)
     en = {row["function_id"]: row for row in guide["functions"]}
     _require(set(en) == set(ids), "English guide inventory differs")
+    plans, inventory = _plan_inventory(ids)
     packs = {locale: {"functions": [], "shared": {}} for locale in LOCALES}
     evidence = {locale: [] for locale in LOCALES}
+    failed = []
     for identity in ids:
         try:
-            projected = _project_function(identity, catalog, en[identity])
+            projected = _project_function(identity, catalog, en[identity], plan=plans[identity])
         except OCFError as exc:
-            raise OCFError(f"{identity}: {exc}") from exc
+            failed.append(f"{identity}: {exc}")
+            continue
         for locale in LOCALES:
             value = projected[locale]
             packs[locale]["functions"].append(value["function"])
@@ -298,6 +343,7 @@ def build_source_review(source_commit, audio_revision, sequence):
                 prior = packs[locale]["shared"].setdefault(key, row)
                 _require(prior == row, "shared block collision across functions")
             evidence[locale].append(value["evidence"])
+    _require(not failed, "source projections incomplete:\n" + "\n".join(failed))
     candidates = {}
     for locale, pack in packs.items():
         blocks = pack["shared"]
@@ -328,6 +374,7 @@ def build_source_review(source_commit, audio_revision, sequence):
         "candidatePacks": candidates,
         "sourceReviewEvidence": {
             "functions": evidence,
+            "canonicalPlanResourceInventory": inventory,
             "preparationResourceInventory": _preparation_inventory(),
             "affirmations": "Audio repository has separate authority; not projected here.",
             "localizedPersonalTiming": "Not supplied. No timing is inferred from text.",

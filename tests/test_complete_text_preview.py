@@ -119,3 +119,14 @@ def test_optional_preparation_symbols_are_exact_and_nonproduction(locale):
     assert "{{" not in energy["text"]
     with pytest.raises(OCFError, match="symbolic cues"):
         _preview_shared(locale, "optional-preparation-003.yaml", selected_keys=keys)
+
+
+@pytest.mark.parametrize("locale", ["es", "pt-BR"])
+def test_energy_ball_function_owned_return_is_projected(locale):
+    value = preview.preview_complete_text(locale, "OCF-EXP-007", template=_TEMPLATES[1])
+    events = {row["id"]: row for row in value["events"]}
+    descent = events["return.descent"]
+    assert descent["source"] == "function"
+    assert descent["key"] == "hplus.function.ocf-exp-007.waking-descent"
+    assert "Twenty." not in descent["text"]
+    assert value["production_authorized"] is False

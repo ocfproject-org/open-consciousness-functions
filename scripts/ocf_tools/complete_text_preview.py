@@ -11,7 +11,7 @@ from .cue_templates import scan, validate_contract
 from .function_text_preview import preview_function
 from .paths import REPO_ROOT
 from .shared_state_text_preview import _STATE_FILE, _WITHHELD, _preview_state_text
-from .shared_text_preview import _document, _preview_shared
+from .shared_text_preview import _CONTROL, _document, _preview_shared
 from .utils import OCFError
 
 _TEMPLATE = "OCF-TPL-SESSION-HPLUS-LOCKED-007"
@@ -26,6 +26,58 @@ _SHARED = {
     "relaxation-short-001.yaml": None,
     "optional-preparation-003.yaml": None,
 }
+
+
+_ENERGY_BALL_RETURN = frozenset(
+    "hplus.function.ocf-exp-007." + suffix
+    for suffix in (
+        "waking-descent",
+        "waking-ten",
+        "waking-count-to-one",
+        "waking-alert",
+        "waking-reorient",
+    )
+)
+
+
+def _supplemental_keys(function_id):
+    return _ENERGY_BALL_RETURN if function_id == "OCF-EXP-007" else frozenset()
+
+
+def _supplemental_text(locale, filename, function_id, selected):
+    """Review the function-owned return only for a validated plan's exact keys."""
+    locales = REPO_ROOT / "locales"
+    _, original = _document(locales / "en-US" / filename, root=locales)
+    _, draft = _document(locales / locale / filename, root=locales)
+    if not selected <= _supplemental_keys(function_id):
+        raise OCFError("unexpected supplemental function resource")
+    if (
+        original.get("function_id") != function_id
+        or draft.get("function_id") != function_id
+        or original.get("locale") != "en-US"
+        or draft.get("locale") != locale
+        or original.get("domain") != "function"
+        or draft.get("domain") != "function"
+    ):
+        raise OCFError("supplemental function owner changed")
+    result = {}
+    for key in selected:
+        source = original["entries"][key]
+        candidate = draft["entries"].get(key, {})
+        text = candidate.get("text")
+        if (
+            source.get("status") != "reviewed"
+            or candidate != source | {"status": "draft", "text": text}
+            or not isinstance(text, str)
+            or not text.strip()
+            or _CONTROL.search(text)
+            or text == source["text"]
+            or source.get("cue_template") is not None
+            or source.get("variables")
+        ):
+            raise OCFError(f"{key}: invalid exact function supplement")
+        result[key] = {"key": key, "text": text}
+    return result
 
 
 def _canonical_events(plan, template, function_id, function_file, own):
@@ -63,7 +115,7 @@ def _canonical_events(plan, template, function_id, function_file, own):
                 raise OCFError(f"{event_id}: unavailable or noncanonical selected narration")
             used.add(event_id)
             filename = source.get("resource_file")
-            is_own = filename == function_file and key in own
+            is_own = filename == function_file and key in (own.keys() | _supplemental_keys(function_id))
             if event.get("slot_ref") and not is_own:
                 raise OCFError(f"{event_id}: wrong function narration owner")
             if is_own:
@@ -159,6 +211,11 @@ def _preview_complete_plan(locale, function_id, function, plan, template):
     ordered, selected = _canonical_events(
         plan, template, function_id, function["source"]["file"], own
     )
+    supplemental = {key for _, _, key, _, is_own in ordered if is_own and key not in own}
+    if supplemental:
+        own.update(
+            _supplemental_text(locale, function["source"]["file"], function_id, supplemental)
+        )
     sources = {"function": function["source"]}
     shared_text = {}
     for filename, keys in selected.items():
