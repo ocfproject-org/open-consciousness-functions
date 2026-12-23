@@ -1,0 +1,239 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: es
+domain: function
+function_id: OCF-BOD-016
+title:
+  text: Brotar
+  status: draft
+description:
+  text: Un ejercicio guiado de intención centrado en el crecimiento del pelo en una zona elegida del cuerpo.
+  status: draft
+metadata_entries:
+  functions.ocf-bod-016.procedure.choose-area: &sprout-choose-area
+    text: Trae a tu conciencia la zona donde quieres que crezca el pelo.
+    status: draft
+  functions.ocf-bod-016.procedure.mental-cue: &sprout-mental-cue
+    text: Piensa o di el comando en tu mente.
+    status: draft
+  functions.ocf-bod-016.procedure.hold-result: &sprout-hold-result
+    text: Mantén en tu conciencia el resultado que deseas. Puedes visualizarlo, imaginar cómo se sentiría al tacto o simplemente conocerlo.
+    status: draft
+activation:
+  command_id: OCF-CMD-BOD-016-PRIMARY
+  display_cue:
+    text: ACTIVA EL CRECIMIENTO DEL PELO
+    status: draft
+  spoken_cue:
+    text: Activa el crecimiento del pelo
+    status: draft
+  label:
+    text: Establece una intención de crecimiento del pelo para una zona elegida
+    status: draft
+  explanation:
+    text: Dirige tu intención a tu ser total para la zona que elijas.
+    status: draft
+  usage:
+    text: Elige la zona, piensa o di el comando en tu mente y mantén en tu conciencia el resultado que deseas.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: choose-area
+        operation: select-target-area
+        localization_key: functions.ocf-bod-016.procedure.choose-area
+      - id: mental-cue
+        operation: think-or-say-command
+        localization_key: functions.ocf-bod-016.procedure.mental-cue
+      - id: hold-result
+        operation: represent-result
+        localization_key: functions.ocf-bod-016.procedure.hold-result
+  procedure_steps:
+  - id: choose-area
+    operation: select-target-area
+    instruction: *sprout-choose-area
+  - id: mental-cue
+    operation: think-or-say-command
+    instruction: *sprout-mental-cue
+  - id: hold-result
+    operation: represent-result
+    instruction: *sprout-hold-result
+secondary_commands: []
+tags:
+- text: intención
+  status: draft
+  semantic_id: intention
+- text: crecimiento del pelo
+  status: draft
+  semantic_id: hair-growth
+- text: conciencia corporal
+  status: draft
+  semantic_id: body-awareness
+common_uses:
+- text: Explora una intención relacionada con una zona elegida del cuero cabelludo, la línea de nacimiento del pelo o el cuerpo.
+  status: draft
+- text: Explora el resultado deseado mediante el tacto imaginado o la simple conciencia, en lugar de una imagen mental.
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 0.1.0
+  change: Añade la traducción de la narración aprobada en inglés de Brotar y de las instrucciones del comando.
+entries:
+  hplus.function.ocf-bod-016.opener:
+    status: draft
+    version: 0.1.0
+    text: |-
+      Este ejercicio de OCF te enseñará a trabajar con tu ser total para dirigir el crecimiento del pelo hacia las zonas de tu cuerpo que elijas.
+  hplus.function.ocf-bod-016.function-body:
+    status: draft
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      A partir de este momento, deja que tu mente consciente, tu mente subconsciente, tu cuerpo físico y tu yo superior trabajen juntos para el crecimiento del pelo que deseas.
+
+      Tú eliges dónde quieres que crezca el pelo, y tu intención transmite esa dirección a tu ser total.
+
+      Deja que tu ser total guíe el crecimiento natural del pelo de tu cuerpo hacia el resultado que deseas.
+
+      Cada vez que desees usar esta capacidad, trae a tu conciencia la zona que hayas elegido.
+
+      Puedes elegir tu cuero cabelludo, una sección de la línea de nacimiento de tu pelo, tus cejas, tu barba u otra zona de tu cuerpo.
+
+      Simplemente identifica dónde quieres que crezca el pelo.
+
+      Luego piensa o di en tu mente:
+
+      «{{ cue.primary }}».
+
+      Mantén en tu conciencia el resultado que deseas.
+
+      Puedes imaginar cómo crece el pelo allí, imaginar cómo se sentiría al tacto o simplemente saber cuál es la zona y cuál es el resultado que deseas.
+
+      Cada vez que uses «{{ cue.primary }}», elige la zona donde quieres que crezca el pelo y deja que estas palabras expresen esa intención.
+
+      Puedes volver a la misma zona o elegir otra siempre que lo desees.
+
+      Esta capacidad de comunicarte con tu ser total sigue estando a tu disposición siempre que decidas usarla.
+  hplus.function.ocf-bod-016.closer:
+    status: draft
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      Recuerda: cada vez que desees dirigir el crecimiento del pelo hacia una zona específica de tu cuerpo, trae esa zona a tu conciencia.
+
+      Piensa o di en tu mente:
+
+      «{{ cue.primary }}».
+
+      Mantén en tu conciencia el resultado que deseas y permite que tu ser total trabaje hacia el crecimiento del pelo en esa zona.
+
+      Aquí termina tu ejercicio de OCF Brotar.
+slug: sprout
+classification:
+  primary_domain: body
+  secondary_domains: []
+category_labels:
+  body:
+    text: cuerpo
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    required: false
+    command: null
+  trigger_conditions: []
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Práctica de intención; no se afirma que existan pruebas de regeneración del pelo ni de eficacia médica.
+function_version:
+  current: 0.1.0
+  created: '2026-12-11'
+  updated: '2026-12-11'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-016.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-016.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-016.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+    rationale: Comando original de OCF; sin predecesor ni alias de compatibilidad.
+  status:
+    maturity: experimental
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Practica dirigir una intención de crecimiento del pelo hacia una zona elegida.
+    prohibited_claims:
+    - Regeneración demostrada del pelo o un efecto médico comprobado.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-bod-016.title
+    purpose_key: functions.ocf-bod-016.purpose
+    short_description_key: functions.ocf-bod-016.purpose
+  commands:
+  - id: OCF-CMD-BOD-016-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-bod-016-primary.spoken-cue
+      label_key: commands.ocf-cmd-bod-016-primary.label
+      usage_key: commands.ocf-cmd-bod-016-primary.usage
+      explanation_key: commands.ocf-cmd-bod-016-primary.explanation
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    voice_sources:
+    - tts

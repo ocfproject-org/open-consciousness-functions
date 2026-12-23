@@ -1,0 +1,239 @@
+# Unreviewed localization preview. No translated audio is published.
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-BOD-016
+title:
+  text: Brotar
+  status: draft
+description:
+  text: Um exercício guiado de intenção voltado ao crescimento dos cabelos e pelos em uma área escolhida do corpo.
+  status: draft
+metadata_entries:
+  functions.ocf-bod-016.procedure.choose-area: &sprout-choose-area
+    text: Traga à sua consciência a área onde quer que cabelos ou pelos cresçam.
+    status: draft
+  functions.ocf-bod-016.procedure.mental-cue: &sprout-mental-cue
+    text: Pense ou diga o comando em sua mente.
+    status: draft
+  functions.ocf-bod-016.procedure.hold-result: &sprout-hold-result
+    text: Mantenha em sua consciência o resultado desejado. Você pode visualizá-lo, imaginar como seria ao toque ou simplesmente conhecê-lo.
+    status: draft
+activation:
+  command_id: OCF-CMD-BOD-016-PRIMARY
+  display_cue:
+    text: ATIVE O CRESCIMENTO DOS CABELOS E PELOS
+    status: draft
+  spoken_cue:
+    text: Ative o crescimento dos cabelos e pelos
+    status: draft
+  label:
+    text: Estabeleça uma intenção de crescimento dos cabelos e pelos para uma área escolhida
+    status: draft
+  explanation:
+    text: Direcione sua intenção ao seu ser total para a área que escolher.
+    status: draft
+  usage:
+    text: Escolha a área, pense ou diga o comando em sua mente e mantenha em sua consciência o resultado desejado.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: choose-area
+        operation: select-target-area
+        localization_key: functions.ocf-bod-016.procedure.choose-area
+      - id: mental-cue
+        operation: think-or-say-command
+        localization_key: functions.ocf-bod-016.procedure.mental-cue
+      - id: hold-result
+        operation: represent-result
+        localization_key: functions.ocf-bod-016.procedure.hold-result
+  procedure_steps:
+  - id: choose-area
+    operation: select-target-area
+    instruction: *sprout-choose-area
+  - id: mental-cue
+    operation: think-or-say-command
+    instruction: *sprout-mental-cue
+  - id: hold-result
+    operation: represent-result
+    instruction: *sprout-hold-result
+secondary_commands: []
+tags:
+- text: intenção
+  status: draft
+  semantic_id: intention
+- text: crescimento dos cabelos e pelos
+  status: draft
+  semantic_id: hair-growth
+- text: consciência corporal
+  status: draft
+  semantic_id: body-awareness
+common_uses:
+- text: Explore uma intenção relacionada a uma área escolhida do couro cabeludo, da linha de nascimento dos cabelos ou do corpo.
+  status: draft
+- text: Explore o resultado desejado por meio do toque imaginado ou da simples consciência, em vez de uma imagem mental.
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 0.1.0
+  change: Adiciona a tradução da narração aprovada em inglês de Brotar e das instruções do comando.
+entries:
+  hplus.function.ocf-bod-016.opener:
+    status: draft
+    version: 0.1.0
+    text: |-
+      Este exercício de OCF vai ensinar você a trabalhar com seu ser total para direcionar o crescimento dos cabelos e pelos para as áreas do seu corpo que você escolher.
+  hplus.function.ocf-bod-016.function-body:
+    status: draft
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      A partir deste momento, permita que sua mente consciente, sua mente subconsciente, seu corpo físico e seu eu superior trabalhem juntos para o crescimento dos cabelos e pelos que você deseja.
+
+      Você escolhe onde quer que cabelos ou pelos cresçam, e sua intenção transmite essa direção ao seu ser total.
+
+      Permita que seu ser total oriente o crescimento natural dos cabelos e pelos do seu corpo para o resultado que você deseja.
+
+      Sempre que quiser usar essa capacidade, traga a área escolhida à sua consciência.
+
+      Você pode escolher seu couro cabeludo, uma parte da linha de nascimento dos cabelos, suas sobrancelhas, sua barba ou outra área do seu corpo.
+
+      Simplesmente identifique onde você quer que cabelos ou pelos cresçam.
+
+      Em seguida, pense ou diga em sua mente:
+
+      “{{ cue.primary }}.”
+
+      Mantenha em sua consciência o resultado que você deseja.
+
+      Você pode imaginar os fios crescendo ali, imaginar como seriam ao toque ou simplesmente saber qual é a área e qual é o resultado que você deseja.
+
+      Sempre que usar “{{ cue.primary }}”, escolha a área onde quer que cabelos ou pelos cresçam e permita que essas palavras expressem essa intenção.
+
+      Você pode voltar à mesma área ou escolher outra sempre que quiser.
+
+      Essa capacidade de se comunicar com seu ser total continua disponível sempre que você escolher usá-la.
+  hplus.function.ocf-bod-016.closer:
+    status: draft
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      Lembre-se: sempre que quiser direcionar o crescimento dos cabelos e pelos para uma área específica do seu corpo, traga essa área à sua consciência.
+
+      Pense ou diga em sua mente:
+
+      “{{ cue.primary }}.”
+
+      Mantenha em sua consciência o resultado que você deseja e permita que seu ser total trabalhe em direção ao crescimento de cabelos ou pelos nessa área.
+
+      Isso conclui seu exercício de OCF Brotar.
+slug: sprout
+classification:
+  primary_domain: body
+  secondary_domains: []
+category_labels:
+  body:
+    text: corpo
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    required: false
+    command: null
+  trigger_conditions: []
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Prática de intenção; não se afirma haver evidência de regeneração de cabelos ou pelos nem de eficácia médica.
+function_version:
+  current: 0.1.0
+  created: '2026-12-11'
+  updated: '2026-12-11'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-016.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-016.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-016.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+    rationale: Comando original de OCF; sem predecessor nem alias de compatibilidade.
+  status:
+    maturity: experimental
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Pratique direcionar uma intenção de crescimento dos cabelos e pelos para uma área escolhida.
+    prohibited_claims:
+    - Regeneração demonstrada de cabelos ou pelos ou um efeito médico comprovado.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-bod-016.title
+    purpose_key: functions.ocf-bod-016.purpose
+    short_description_key: functions.ocf-bod-016.purpose
+  commands:
+  - id: OCF-CMD-BOD-016-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-bod-016-primary.spoken-cue
+      label_key: commands.ocf-cmd-bod-016-primary.label
+      usage_key: commands.ocf-cmd-bod-016-primary.usage
+      explanation_key: commands.ocf-cmd-bod-016-primary.explanation
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    voice_sources:
+    - tts

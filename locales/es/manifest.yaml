@@ -106,6 +106,10 @@ resources:
   domain: function
   description: Provisional Spanish guide, cues and script; no official translated
     audio.
+- file: OCF-BOD-016-Sprout.yaml
+  domain: function
+  description: Provisional Spanish guide, cues and script; no official translated
+    audio.
 - file: OCF-COG-001-Information-Access.yaml
   domain: function
   description: Provisional Spanish guide, cues and script; no official translated

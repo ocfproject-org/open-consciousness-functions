@@ -1,0 +1,123 @@
+{
+  "schema": "ocf-sprout-locale-source-review/v1",
+  "status": "draft-not-enabled",
+  "englishSourceCommit": "37eb62cd6504b7af74d15b02570e52c59e7f9441",
+  "englishSourceBlob": "43abb576b20d386387b24b44d440795253b72bda",
+  "currentMainBaseline": "41f1e94d38213611b7560c2428cc5433c40ffda1",
+  "functionId": "OCF-BOD-016",
+  "commandId": "OCF-CMD-BOD-016-PRIMARY",
+  "locales": {
+    "en-US": {
+      "fileSha256": "ab1a8c363a67b645a45867c2b54d45975bc6c3ce19ea46726fc0d61fccdb8e2b",
+      "displayCue": "PLUS-SPROUT",
+      "spokenCue": "Plus Sprout",
+      "sections": [
+        {
+          "role": "opener",
+          "sha256": "f8c5af08c96b0c3bbcaa01a8c65c1c90b81bb035e9b822defd39e1639b89aae9",
+          "paragraphs": 1,
+          "placeholders": 0
+        },
+        {
+          "role": "function-body",
+          "sha256": "b90a593e8a881b24187435b881ca8fc4f4dfccf20f710d5a6743e574d39cb987",
+          "paragraphs": 13,
+          "placeholders": 2
+        },
+        {
+          "role": "closer",
+          "sha256": "a6af69302cfee768fd2189c34feba9cb29986b479d4455bd5431f4783354c815",
+          "paragraphs": 5,
+          "placeholders": 1
+        }
+      ],
+      "joinedSha256": "c8002322a1d12bad53a6794277a1baa91c84db84ab7306e298013cd07a27679b"
+    },
+    "es": {
+      "fileSha256": "c13b402728a3ae63bd2ddb0c4abb29966c5107ddc36e9be4171acf3624c09ae4",
+      "displayCue": "ACTIVA EL CRECIMIENTO DEL PELO",
+      "spokenCue": "Activa el crecimiento del pelo",
+      "sections": [
+        {
+          "role": "opener",
+          "sha256": "5bd0be486642d0147858582d4c6a9bd90c24b24d91243aeb1bf11c717256ea60",
+          "paragraphs": 1,
+          "placeholders": 0
+        },
+        {
+          "role": "function-body",
+          "sha256": "6bf60dc6c583611dcae2f9446d961f86758761d62c4426a7bbfc9b5263d2c11e",
+          "paragraphs": 13,
+          "placeholders": 2
+        },
+        {
+          "role": "closer",
+          "sha256": "5c857e582e9ba20d129574f4bc9c9d86bcfc78310bd0d18703b0c33b747752c7",
+          "paragraphs": 5,
+          "placeholders": 1
+        }
+      ],
+      "joinedSha256": "ec24830992b8c8175912c3a2f64c7392767f5ba0b65cfad2dfd3e0ff05acbff0"
+    },
+    "pt-BR": {
+      "fileSha256": "fbdc3f0a9a573d2f90ebde4c716482fe3a55071104bf5b9024b7aee00d8c2d00",
+      "displayCue": "ATIVE O CRESCIMENTO DOS CABELOS E PELOS",
+      "spokenCue": "Ative o crescimento dos cabelos e pelos",
+      "sections": [
+        {
+          "role": "opener",
+          "sha256": "3168015d479815e09d05b1f9e26945db761ee0553b3aa9b265636cf9b39b875a",
+          "paragraphs": 1,
+          "placeholders": 0
+        },
+        {
+          "role": "function-body",
+          "sha256": "878e16e91d34a4b04be2e24e2d99eff44b326ca76efe17745791f8ba2cb71ca1",
+          "paragraphs": 13,
+          "placeholders": 2
+        },
+        {
+          "role": "closer",
+          "sha256": "98466e31ac09d7367fa9beaccc097a4f5219f74e1dedcadbbdb1892b386dae28",
+          "paragraphs": 5,
+          "placeholders": 1
+        }
+      ],
+      "joinedSha256": "4a3095382a72855c4597b0182dc169dd2bc4b6da2a4719fec2c8a603021ab12b"
+    }
+  },
+  "cueConvention": {
+    "es": {
+      "prefix": "Activa",
+      "pronunciation": "ac-TI-va",
+      "decision": "Brotar title. Pelo covers scalp and body hair; avoid an ambiguous literal brote."
+    },
+    "pt-BR": {
+      "prefix": "Ative",
+      "pronunciation": "a-TI-ve",
+      "decision": "Brotar title. Cabelos e pelos covers scalp and body hair explicitly."
+    }
+  },
+  "verifiedBySourceAudit": [
+    "Exact approved English resource copied without changes.",
+    "Stable structural IDs, command/procedure order, and 1/4/1 narration schedule are identical.",
+    "All three manifests list same 60 function identities; existing 59 are unchanged.",
+    "Each section has the same paragraph count 1/13/5 and cue-template occurrence count 0/2/1.",
+    "No translated audio or timing claims. No new training narration or disclaimers added to the script. Translated existing non-narration metadata only."
+  ],
+  "unverified": [
+    "Native speaker review and localized audio.",
+    "Actual project schema validation, exact locale preview resolution and integration test execution.",
+    "Generated indexes and current release artifacts intentionally not regenerated in this source-only branch."
+  ],
+  "integrationAfterPrivateAudition": [
+    "Keep #79 English audition source and narration bytes unchanged; owner listening acceptance first.",
+    "Forward-port #79's documentation/generated-index and regression differences over then-current Core main, including these exact two localized YAML resources and the three manifest entries.",
+    "Update existing all-locale catalog expectations from 59 to 60; do not remove prior identity or fallback assertions. Add existing source-only test to the complete suite.",
+    "Regenerate all indexes, guide exports, authoring inventory and English session plans using canonical project tools; verify all preexisting 59 en-US resource bytes and existing outputs unchanged aside from the additive Sprout entry.",
+    "Run schema validation, locale cue/structure checks, complete text export for all supported locales, all mandatory Linux/macOS/Windows CI, and original 89.5% statement/84.0% branch gates before normal integration.",
+    "Localized guidance/transcript availability is separate from actual approved English/private audio and translated recording eligibility. No release before intended review and normal gates."
+  ],
+  "productionAuthorized": false,
+  "officialAudioAvailable": false
+}
