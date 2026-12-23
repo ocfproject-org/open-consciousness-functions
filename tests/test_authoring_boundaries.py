@@ -4,6 +4,7 @@ import json
 import shutil
 
 import pytest
+import yaml
 from ocf_tools import authoring
 from ocf_tools.authoring import AuthoringService, Document, Span, schema_at
 from ocf_tools.paths import REPO_ROOT
@@ -247,3 +248,29 @@ def test_local_schema_refs_resolve_for_completion_without_remote_retrieval():
     }
     assert schema_at(schema, ("items", 0, "name"))["type"] == "string"
     assert schema_at({"$ref": "https://example.invalid/unregistered.json"}, ()) == {}
+
+
+@pytest.mark.parametrize(
+    ("suffix", "text"),
+    [
+        (".yaml", 'title: "Ação 🎧"\r\nentries:\r\n  guía: ["ñ", "ó"]\r\n'),
+        (".json", '{"title": "Ação 🎧", "entries": {"guía": "ó"}}'),
+        (".yaml", "base: &base {id: foo}\nentry: {<<: *base, key: bar}\n"),
+        (".yaml", "id: one\nid: two\n"),
+        (".yaml", "value: &cycle [*cycle]"),
+        (".yaml", 'title: "Ação 🎧"\nentries: ['),
+        (".json", '{"title": "Ação 🎧", "entries": }'),
+    ],
+)
+def test_accelerated_authoring_composer_preserves_marks_and_errors(
+    tmp_path, monkeypatch, suffix, text
+):
+    if not hasattr(yaml, "CSafeLoader"):
+        pytest.skip("optional LibYAML is not installed")
+    path = tmp_path / ("fixture" + suffix)
+    accelerated = Document(path, text)
+    monkeypatch.delattr(yaml, "CSafeLoader")
+    portable = Document(path, text)
+    assert accelerated.data == portable.data
+    assert accelerated.spans == portable.spans
+    assert accelerated.diagnostics == portable.diagnostics
