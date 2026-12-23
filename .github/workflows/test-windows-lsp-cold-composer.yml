@@ -1,0 +1,60 @@
+# Isolated diagnostic and regression rehearsal.
+name: Windows cold authoring composer comparison
+on:
+  push:
+    branches: [test/windows-lsp-cold-composer-20261223]
+    paths: [".github/workflows/test-windows-lsp-cold-composer.yml"]
+permissions:
+  contents: read
+jobs:
+  windows-cold:
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/windows-lsp-cold-composer-20261223'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "3ac6420a81e9bee6df15fff2b3886bcda7457cd8"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install -r requirements-dev.txt -e ".[lsp,python-lsp]"
+      - name: Cold composer baseline and exact amended candidate
+        shell: pwsh
+        env:
+          PYTHONPATH: scripts
+          OCF_REQUIRE_PYTHON_LSP: "1"
+        run: |
+          if ((git rev-parse HEAD) -ne '3ac6420a81e9bee6df15fff2b3886bcda7457cd8') { throw 'Wrong source' }
+          python -c "import yaml; assert hasattr(yaml, 'CSafeLoader')"
+          if ($LASTEXITCODE -ne 0) { throw 'Missing LibYAML' }
+          $file = 'scripts/ocf_tools/authoring.py'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $probe = 'from pathlib import Path; from ocf_tools.authoring import AuthoringService; s=AuthoringService(Path.cwd()); s.refresh(); print(f"cold={s.last_index_seconds:.3f}s documents={len(s.documents)} definitions={len(s.definitions)}")'
+          try {
+            git restore --source='120d7cf7e383f09004e77d5fc1f0916a5bc65ac4' --worktree -- $file
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot restore baseline' }
+            python -c $probe
+            if ($LASTEXITCODE -ne 0) { throw 'Baseline index probe failed' }
+            python -m pytest -q --durations=1 tests/test_ocf_lsp_launcher.py::test_launcher_symbols_cross_file_definition_unsaved_error_and_clean_shutdown
+            Write-Host ('BASELINE_LSP_EXIT=' + $LASTEXITCODE)
+          } finally {
+            git restore --source=HEAD --worktree -- $file
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot restore candidate' }
+          }
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate drift' }
+          python -c $probe
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate index probe failed' }
+          python -m pytest -q --durations=5 tests/test_ocf_launch.py tests/test_python_lsp.py tests/test_ocf_lsp_launcher.py tests/test_lsp_protocol.py tests/test_authoring_boundaries.py::test_accelerated_authoring_composer_preserves_marks_and_errors
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate LSP regression' }
+          python -m ruff check scripts/ocf_tools/authoring.py tests/test_authoring_boundaries.py
+          if ($LASTEXITCODE -ne 0) { throw 'Lint failure' }
+          python -m ruff format --check scripts/ocf_tools/authoring.py tests/test_authoring_boundaries.py
+          if ($LASTEXITCODE -ne 0) { throw 'Format failure' }
