@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 from tools import benchmark_yaml_cache as benchmark
 
+
 def rows():
     return [
         {
