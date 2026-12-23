@@ -56,7 +56,17 @@ void main() {
             ? row['source']
             : row['source']['function'];
         expect(provenance['file'], startsWith('${function.id}-'));
-        expect(provenance['sha256'], matches(RegExp(r'^[a-f0-9]{64}
+        expect(provenance['sha256'], matches(RegExp(r'^[a-f0-9]{64}$')));
+        if (tag == 'en-US') {
+          // Canonical guide values carry their independent review status.
+          expect(guideTitle, isA<Map<String, dynamic>>());
+          expect(guideTitle['status'], isIn(['canonical', 'reviewed']));
+          expect(function.title, guideTitle['text']);
+        } else {
+          // Provisional guide title is text; exact source receipt still applies.
+          expect(guideTitle, isA<String>());
+          expect(function.title, guideTitle);
+        }
         expect(
           function.transcript.map((event) => event.text),
           (row['orderedEvents'] as List<dynamic>).map((event) => event['text']),
@@ -102,58 +112,6 @@ void main() {
         expect(actual[id]!.transcript, original[id]!.transcript);
         expect(actual[id]!.audio, isEmpty);
       }
-    }
-  });
-}
-)));
-        if (tag == 'en-US') {
-          // Canonical guide values carry their independent review status.
-          expect(guideTitle, isA<Map<String, dynamic>>());
-          expect(guideTitle['status'], isIn(['canonical', 'reviewed']));
-          expect(function.title, guideTitle['text']);
-        } else {
-          // The provisional function preview returns only the localized text
-          // here; its exact source receipt above is still required.
-          expect(guideTitle, isA<String>());
-          expect(function.title, guideTitle);
-        }
-        expect(
-          function.transcript.map((event) => event.text),
-          (row['orderedEvents'] as List<dynamic>).map((event) => event['text']),
-        );
-        for (final command in function.commands) {
-          expect(initial.cue(tag, function.id, command.id)!.command, command);
-        }
-      }
-    }
-    LocaleSnapshotInput next(int sequence, {bool rewriteEnglish = false}) {
-      final changed = <String, ({String sha256, Uint8List bytes})>{};
-      for (final tag in tags) {
-        final data = jsonDecode(utf8.decode(input[tag]!.bytes));
-        data['sequence'] = sequence;
-        if (rewriteEnglish && tag == 'en-US') {
-          data['functions'][0]['title'] = 'Unexpected English rewrite';
-        }
-        final raw = Uint8List.fromList(utf8.encode(jsonEncode(data)));
-        changed[tag] = (sha256: sha256.convert(raw).toString(), bytes: raw);
-      }
-      return LocaleSnapshotInput(
-        sequence: sequence,
-        coreRevision: baseline.coreRevision,
-        audioRevision: baseline.audioRevision,
-        packs: changed,
-      );
-    }
-    final updated = await open().admit(next(2));
-    expect(updated.sequence, 2);
-    await expectLater(
-      open().admit(next(3, rewriteEnglish: true)),
-      throwsFormatException,
-    );
-    final cold = await open().read();
-    expect(cold.sequence, 2);
-    for (final tag in tags) {
-      expect(cold.forLocale(tag).functions.keys, initial.forLocale(tag).functions.keys);
     }
   });
 }
