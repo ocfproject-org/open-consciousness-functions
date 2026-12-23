@@ -38,3 +38,51 @@ jobs:
         run: |
           ruff check tests/test_historical_locale_residue.py tests/test_command_docs.py
           ruff format --diff tests/test_historical_locale_residue.py tests/test_command_docs.py
+
+  companion:
+    name: Exact App locale companion CLI
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "2edd158f4049270f7ea9f7574e1c4d729663acf2"
+          persist-credentials: false
+      - name: Read exact public Git inputs and run the companion verifier once
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2edd158f4049270f7ea9f7574e1c4d729663acf2
+          work="$(mktemp -d "$RUNNER_TEMP/ocf-companion.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          fetch_public() {
+            local folder="$1" repository="$2"
+            shift 2
+            git init -q "$folder"
+            git -C "$folder" remote add origin "https://github.com/ocfproject-org/$repository.git"
+            git -C "$folder" config remote.origin.promisor true
+            git -C "$folder" config remote.origin.partialCloneFilter blob:none
+            GIT_TERMINAL_PROMPT=0 git -C "$folder" -c credential.helper= fetch --quiet --depth=1 --filter=blob:none origin "$@"
+          }
+          fetch_public "$work/app" ocf-app f8fcb0094df035f2cf549ede07af5b3a7fbcf86d
+          fetch_public "$work/audio" open-consciousness-functions-audio \
+            ce595bfba06d16eb0e97ccfc4c93dfa56280d5fe \
+            3219583e2a97afa4fb512fe8765fc4770e24dedd \
+            384bf002b7ad2be3205119bfa473e61401039a1b
+          fetch_public "$work/site" ocf-website-staging 9f8b49b5f4956c7c29074784d00100f50dbc7719
+          GIT_TERMINAL_PROMPT=0 node scripts/app_locale_companion_review.mjs \
+            "$work/app" "$work/audio" "$work/site" | tee "$work/receipt.json"
+          node - "$work/receipt.json" <<'NODE'
+          const assert = require('node:assert/strict');
+          const receipt = JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
+          assert.equal(receipt.negativeCasesPassed,4);
+          assert.equal(receipt.generatedAffirmationAssetsVerified,true);
+          assert.equal(receipt.productionAuthorized,false);
+          assert.equal(receipt.recordingReceiptVerified,false);
+          assert.equal(receipt.authoredTimingVerified,false);
+          assert.deepEqual(Object.keys(receipt.coverage),['es','pt-BR']);
+          for (const coverage of Object.values(receipt.coverage)) {
+            assert.deepEqual(coverage,{affirmations:783,guideFields:264,historicalReadings:65,preparationTranscriptExact:true});
+          }
+          NODE
