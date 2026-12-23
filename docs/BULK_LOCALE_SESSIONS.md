@@ -87,7 +87,7 @@ transcript timing is carried over to a newly recorded local-language mix.
 
 The Spanish catalog draft includes all 59 function identities. Validator
 `locale-partial` counts only keys in the effective spoken manifest, not drafts
-on disk. On the full-function Spanish baseline, all 106 reported keys are
+on disk. At the earlier full-function Spanish checkpoint, all 106 reported keys were
 already authored as draft Spanish in unregistered shared narration files;
 none is a missing translation. They cover Preparation Learning, settling and
 relaxation, Focus 10/11/20 cues and counts, waking/return, and optional
@@ -98,7 +98,8 @@ or missing function cues.
 reads the ordinary 66-line Preparation Learning RC1 text in source order.
 The same preview reads the unregistered body comfort, Focus 10/11/20,
 relaxation, shared session 002, Transmutation Box, and waking return drafts.
-It does not admit symbolic ordered/optional preparation or revisioned shared
+The ordinary shared-text preview does not admit symbolic ordered/optional
+preparation or revisioned shared
 session 003, its Preparation Learning addendum, or the long relaxation
 selection. Those require reviewed revision-aware selection; do not add their
 drafts to the spoken manifest or reuse source-specific English affirmations

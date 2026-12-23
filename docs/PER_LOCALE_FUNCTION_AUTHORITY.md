@@ -61,10 +61,12 @@ plan change renders audio or grants listening/release approval.
 ## Locale completeness
 
 Completeness is explicit: complete, partial, missing or needs-review. Missing
-translations are reported rather than synthesized. Existing Spanish shared
-templates remain partial; absence of complete Spanish function definitions is
-not permission to copy English speech. Structural drift identifies affected
-locale resources without modifying translated text.
+translations are reported rather than synthesized. Spanish and Brazilian
+Portuguese each have authored provisional text for every current function ID.
+Shared-resource coverage, strict speech admission and language review are
+separate. Missing or unadmitted translations are not permission to copy
+English speech. Structural drift identifies affected locale resources without
+modifying translated text.
 
 ## Reader and audit editions
 
