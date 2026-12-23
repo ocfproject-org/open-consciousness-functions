@@ -4,7 +4,6 @@ import platform
 import re
 
 import pytest
-
 from ocf_tools import utils
 from ocf_tools.paths import REPO_ROOT
 from tools import benchmark_yaml_cache as benchmark

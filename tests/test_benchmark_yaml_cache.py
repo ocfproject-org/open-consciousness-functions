@@ -7,11 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
 from tools import benchmark_yaml_cache as benchmark
-
-pytestmark = pytest.mark.unit
-
 
 def rows():
     return [
@@ -39,6 +35,7 @@ def rows():
     ]
 
 
+@pytest.mark.unit
 def test_trial_order_rotates_capacities_and_checkouts():
     schedule = list(benchmark.trial_order())
     assert len(schedule) == len(set(schedule)) == 18
@@ -51,6 +48,7 @@ def test_trial_order_rotates_capacities_and_checkouts():
         )
 
 
+@pytest.mark.unit
 def test_summary_retains_medians_peak_and_independent_checkout_signatures():
     summary = benchmark.summarize(rows())
     assert len(summary) == 6
@@ -63,6 +61,7 @@ def test_summary_retains_medians_peak_and_independent_checkout_signatures():
 
 
 @pytest.mark.parametrize("change", ["missing", "duplicate", "phase", "catalog", "validation"])
+@pytest.mark.unit
 def test_summary_rejects_incomplete_or_semantically_changed_trials(change):
     data = rows()
     if change == "missing":
@@ -79,6 +78,7 @@ def test_summary_rejects_incomplete_or_semantically_changed_trials(change):
         benchmark.summarize(data)
 
 
+@pytest.mark.unit
 def test_checkout_receipt_rejects_wrong_revision_and_dirty_state(tmp_path, monkeypatch):
     def git(argv, **kwargs):
         if "--show-toplevel" in argv:
@@ -177,6 +177,7 @@ def mock_workers(monkeypatch, roots, *, failure=None, output=None):
     return calls
 
 
+@pytest.mark.integration
 def test_benchmark_report_has_exact_trials_receipts_and_refuses_overwrite(
     tmp_path, monkeypatch, checkouts
 ):
@@ -188,9 +189,7 @@ def test_benchmark_report_has_exact_trials_receipts_and_refuses_overwrite(
     original_bytes = output.read_bytes()
     report = json.loads(original_bytes)
     assert report["revisions"] == revisions
-    assert report["trials"] == [
-        {**row, "revision": revisions[row["label"]]} for row in rows()
-    ]
+    assert report["trials"] == [{**row, "revision": revisions[row["label"]]} for row in rows()]
     assert report["summary"] == benchmark.summarize(report["trials"])
     assert set(report["dependencies"]) == {"PyYAML", "jsonschema", "referencing"}
     with pytest.raises(ValueError, match="new output file"):
@@ -199,9 +198,8 @@ def test_benchmark_report_has_exact_trials_receipts_and_refuses_overwrite(
     assert len(calls) == 18
 
 
-def test_benchmark_refuses_nested_source_and_non_linux_before_workers(
-    monkeypatch, checkouts
-):
+@pytest.mark.integration
+def test_benchmark_refuses_nested_source_and_non_linux_before_workers(monkeypatch, checkouts):
     roots, revisions = checkouts
     calls = mock_workers(monkeypatch, roots)
     with pytest.raises(ValueError, match="outside both source checkouts"):
@@ -226,6 +224,7 @@ def test_benchmark_refuses_nested_source_and_non_linux_before_workers(
         ("dirty", ValueError, "working tree is dirty"),
     ],
 )
+@pytest.mark.integration
 def test_failed_worker_or_postflight_source_drift_never_creates_report(
     tmp_path, monkeypatch, checkouts, failure, error, message
 ):
@@ -238,6 +237,7 @@ def test_failed_worker_or_postflight_source_drift_never_creates_report(
     assert len(calls) == (18 if failure == "dirty" else 1)
 
 
+@pytest.mark.integration
 def test_benchmark_preserves_report_created_during_workers(tmp_path, monkeypatch, checkouts):
     roots, revisions = checkouts
     output = tmp_path / "report.json"
@@ -250,12 +250,14 @@ def test_benchmark_preserves_report_created_during_workers(tmp_path, monkeypatch
 
 
 @pytest.mark.parametrize(("system", "capacity"), [("Linux", 999), ("Windows", 256)])
+@pytest.mark.unit
 def test_worker_rejects_unsupported_capacity_or_platform(monkeypatch, system, capacity):
     monkeypatch.setattr(benchmark.platform, "system", lambda: system)
     with pytest.raises(ValueError, match="supported Linux cache trial"):
         benchmark.worker(capacity)
 
 
+@pytest.mark.unit
 def test_report_write_failure_leaves_neither_partial_result_nor_temp(tmp_path, monkeypatch):
     output = tmp_path / "report.json"
 
@@ -270,6 +272,7 @@ def test_report_write_failure_leaves_neither_partial_result_nor_temp(tmp_path, m
     assert not list(tmp_path.glob(".report.json.*.tmp"))
 
 
+@pytest.mark.unit
 def test_report_rejects_non_json_number_without_leaving_incomplete_file(tmp_path):
     output = tmp_path / "report.json"
     with pytest.raises(ValueError, match="Out of range float"):
