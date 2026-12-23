@@ -4,19 +4,22 @@ on:
   push:
     branches:
       - test/pypdf-handbook-toc-20261223
+    paths: [".github/workflows/test-pypdf-handbook-toc.yml"]
 
 permissions:
   contents: read
 
 jobs:
   comparative-guides:
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/pypdf-handbook-toc-20261223'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           ref: "9b2af2d40f6858a859d55cf0f7a1e440a00d1f06"
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
         with:
           python-version: "3.12"
       - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
