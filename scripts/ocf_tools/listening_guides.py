@@ -1067,8 +1067,7 @@ def validate_handbook(data, records, page_map, *, reference_titles=None):
             raise OCFError(f"Handbook page reference mismatch: {record.id}")
 
     first_section = outlines["General Listening Guide"] - 1
-    toc_text = "\n".join(texts[1:first_section])
-    toc_links = []
+    toc_links = {title: set() for title in outlines}
     for number, page in enumerate(reader.pages):
         rows = {}
         if 1 <= number < first_section:
@@ -1113,15 +1112,22 @@ def validate_handbook(data, records, page_map, *, reference_titles=None):
                     or outlines[title] != target + 1
                 ):
                     raise OCFError(f"Handbook TOC link/printed page/outline disagree: {title}")
-                toc_links.append(target + 1)
-    for title, page in outlines.items():
-        # ReportLab emits page numbers before titles in extracted TOC text.
-        pattern = rf"{page}\s+{re.escape(title)}(?:\s|$)"
-        if not re.search(pattern, toc_text) or page not in toc_links:
+                # Plain extraction can join the number and title without whitespace
+                # (pypdf 7.x). The positioned visitor above already independently
+                # identifies the visible row, its printed page and its destination.
+                # Require exactly two distinct link rectangles on that exact row.
+                location = (number, *(float(value) for value in rect))
+                if location in toc_links[title]:
+                    raise OCFError(f"Duplicate handbook TOC link: {title}")
+                toc_links[title].add(location)
+    for title, links in toc_links.items():
+        if len(links) != 2:
             raise OCFError(f"Handbook visible/clickable TOC mismatch: {title}")
-    if len(toc_links) != 2 * len(outlines):
-        raise OCFError("Handbook TOC link inventory mismatch")
-    return {"pages": len(texts), "toc_entries": len(outlines), "toc_links": len(toc_links)}
+    return {
+        "pages": len(texts),
+        "toc_entries": len(outlines),
+        "toc_links": sum(len(links) for links in toc_links.values()),
+    }
 
 
 def write_documents(documents, output, *, check=False, markdown_only=False):
