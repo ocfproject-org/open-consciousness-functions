@@ -63,7 +63,9 @@ def draft_tree(tmp_path):
     return tmp_path, path
 
 
-@pytest.mark.parametrize("change", ["omit", "extra", "order", "locale", "role", "english", "cue"])
+@pytest.mark.parametrize(
+    "change", ["omit", "extra", "order", "locale", "role", "english", "prefix", "cue"]
+)
 def test_exact_subset_rejects_other_structural_or_cue_changes(draft_tree, change):
     root, path = draft_tree
     draft = yaml.safe_load(path.read_bytes())
@@ -81,6 +83,8 @@ def test_exact_subset_rejects_other_structural_or_cue_changes(draft_tree, change
         entries[_KEYS[1]]["status"] = "reviewed"
     elif change == "english":
         entries["hplus.shared.state-cue.access-open"]["text"] = "Plus Eleven Access"
+    elif change == "prefix":
+        entries["hplus.shared.state-cue.access-close"]["text"] = "Cierra el acceso"
     elif change == "cue":
         entries[_KEYS[1]]["text"] = "Cierra. {{ state.access.open }}"
     path.write_text(yaml.safe_dump(draft, sort_keys=False, allow_unicode=True), encoding="utf-8")
@@ -93,3 +97,20 @@ def test_exact_revision_and_source_are_required():
         _preview_state_text("es", _NAME, "OCF-SHARED-SESSION-002", selected_keys=_KEYS)
     with pytest.raises(OCFError):
         _preview_state_text("es-MX", _NAME, _REVISION, selected_keys=_KEYS)
+
+
+@pytest.mark.parametrize(
+    ("filename", "message"),
+    [
+        ("../shared-session-003.yaml", "canonical shared narration filename"),
+        ("optional-preparation-003.yaml", "exact canonical resource"),
+    ],
+)
+def test_public_state_preview_refuses_noncanonical_or_unrelated_resource(filename, message):
+    with pytest.raises(OCFError, match=message):
+        preview_state_text("es", filename, _REVISION)
+
+
+def test_retained_spanish_state_draft_is_not_in_spoken_manifest():
+    manifest = yaml.safe_load((REPO_ROOT / "locales/es/manifest.yaml").read_bytes())
+    assert _NAME not in {row["file"] for row in manifest["resources"]}
