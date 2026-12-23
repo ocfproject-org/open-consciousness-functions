@@ -1,0 +1,60 @@
+# Isolated Core producer contract rehearsal; no publishing or deployment.
+name: Private locale source review
+on:
+  push:
+    branches: [test/locale-pack-source-review-20261223]
+    paths: [".github/workflows/test-locale-pack-source-review.yml"]
+permissions:
+  contents: read
+jobs:
+  source-review:
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "4b92fb3772f3bae6de3f27d974bbb729ef7c5b6b"
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Exact source and real localized preview compatibility
+        env:
+          PYTHONPATH: scripts
+        run: |
+          test "$(git rev-parse HEAD)" = "4b92fb3772f3bae6de3f27d974bbb729ef7c5b6b"
+          python -m pytest -q tests/test_locale_pack_source_review.py tests/test_complete_text_preview.py
+      - name: Project every actual canonical function without publishing
+        env:
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/ocf-locale-source-review.json"
+          trap 'rm -f "$output"' EXIT
+          python -m ocf_tools.locale_pack_source_review --source-commit "$(git rev-parse HEAD)" --audio-revision 42d4790bb9068e32a0c1fc47e4d0185babb92281 --sequence 1 --output "$output"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert not x["productionAuthorized"] and not x["audioInventoryVerified"]; assert all(not row["audio"] for p in x["candidatePacks"].values() for row in p["payload"]["functions"]); print([(tag, len(p["payload"]["functions"]), len(p["payload"]["sharedBlocks"]), p["bytes"], p["sha256"]) for tag,p in x["candidatePacks"].items()])' "$output"
+      - name: Lint and format
+        run: |
+          ruff check scripts/ocf_tools/complete_text_preview.py scripts/ocf_tools/locale_pack_source_review.py tests/test_locale_pack_source_review.py scripts/ocf_tools/shared_text_preview.py tests/test_complete_text_preview.py
+          ruff format --check scripts/ocf_tools/complete_text_preview.py scripts/ocf_tools/locale_pack_source_review.py tests/test_locale_pack_source_review.py scripts/ocf_tools/shared_text_preview.py tests/test_complete_text_preview.py
+  windows-validation:
+    if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "a6a7a1b0d7544334edff6990b0d18604bb9984ac"
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Existing canonical edit acceptance; original deadlines unchanged
+        run: |
+          git rev-parse HEAD
+          python -m pytest tests/test_canonical_yaml_edit_workflow.py -q --durations=5
