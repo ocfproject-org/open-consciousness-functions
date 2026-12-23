@@ -1,5 +1,7 @@
 """Unique historical locale regressions retained after consolidated source review."""
+
 import hashlib
+import io
 from pathlib import Path
 
 import pytest
@@ -8,7 +10,6 @@ from ocf_tools.complete_text_preview import preview_complete_text
 from ocf_tools.paths import REPO_ROOT
 from ocf_tools.shared_text_preview import _preview_shared, preview_shared
 from ocf_tools.utils import OCFError
-from test_artwork import unicode_font_fixture
 
 
 def test_same_revision_english_prose_edit_is_not_translation_provenance(tmp_path):
@@ -32,7 +33,9 @@ def test_same_revision_english_prose_edit_is_not_translation_provenance(tmp_path
     assert first["entries"] == second["entries"]
     assert first["source"]["sha256"] == second["source"]["sha256"]
     assert first["source"]["comparison_sha256"] != second["source"]["comparison_sha256"]
-    assert second["source"]["comparison_sha256"] == hashlib.sha256(original.read_bytes()).hexdigest()
+    assert (
+        second["source"]["comparison_sha256"] == hashlib.sha256(original.read_bytes()).hexdigest()
+    )
     assert first["source"]["revision"] == second["source"]["revision"] == revision
     assert first["source"]["translation_source_verified"] is False
     assert second["source"]["translation_source_verified"] is False
@@ -88,41 +91,49 @@ def test_private_plan_selection_never_resolves_unselected_external_cue(locale):
 
 
 def _spanish_font(path):
-    """Use real synthetic outlines for the additional Spanish ñ, not a tofu alias."""
+    """Temporary font with real outlines for the accents exercised by tests."""
     from fontTools.pens.ttGlyphPen import TTGlyphPen
     from fontTools.ttLib import TTFont
 
-    unicode_font_fixture(path)
-    font = TTFont(path)
-    name = font.getBestCmap()[ord("n")]
-    pen = TTGlyphPen(font.getGlyphSet())
-    font.getGlyphSet()[name].draw(pen)
+    raw, _ = artwork._font_assets("pillow-aileron")
+    font = TTFont(io.BytesIO(raw))
     units = font["head"].unitsPerEm
-    top = font["glyf"][name].yMax
-    mark = (
-        (0.10, 0.04),
-        (0.23, 0.14),
-        (0.38, 0.14),
-        (0.49, 0.08),
-        (0.56, 0.14),
-        (0.60, 0.10),
-        (0.50, 0.02),
-        (0.37, 0.02),
-        (0.23, 0.08),
-        (0.14, 0.01),
-    )
-    points = [(round(x * units), top + round(y * units)) for x, y in mark]
-    pen.moveTo(points[0])
-    for point in points[1:]:
-        pen.lineTo(point)
-    pen.closePath()
-    new_name = "fixtureNtilde"
-    font["glyf"][new_name] = pen.glyph()
-    font["hmtx"][new_name] = font["hmtx"][name]
-    font.setGlyphOrder([*font.getGlyphOrder(), new_name])
-    for table in font["cmap"].tables:
-        if table.isUnicode():
-            table.cmap[ord("ñ")] = new_name
+    for base, accent, mark in (
+        ("E", "É", ((0.30, 0.03), (0.45, 0.18), (0.55, 0.18), (0.38, 0.03))),
+        (
+            "n",
+            "ñ",
+            (
+                (0.10, 0.04),
+                (0.23, 0.14),
+                (0.38, 0.14),
+                (0.49, 0.08),
+                (0.56, 0.14),
+                (0.60, 0.10),
+                (0.50, 0.02),
+                (0.37, 0.02),
+                (0.23, 0.08),
+                (0.14, 0.01),
+            ),
+        ),
+    ):
+        name = font.getBestCmap()[ord(base)]
+        pen = TTGlyphPen(font.getGlyphSet())
+        font.getGlyphSet()[name].draw(pen)
+        top = font["glyf"][name].yMax
+        points = [(round(x * units), top + round(y * units)) for x, y in mark]
+        pen.moveTo(points[0])
+        for point in points[1:]:
+            pen.lineTo(point)
+        pen.closePath()
+        new_name = f"fixtureU{ord(accent):04X}"
+        font["glyf"][new_name] = pen.glyph()
+        font["hmtx"][new_name] = font["hmtx"][name]
+        order = font.getGlyphOrder()
+        font.setGlyphOrder(order if new_name in order else [*order, new_name])
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[ord(accent)] = new_name
     font.save(path)
     font.close()
     return str(path)
@@ -132,13 +143,21 @@ def test_spanish_draft_cover_with_real_glyphs_stays_unapproved(tmp_path, monkeyp
     pytest.importorskip("PIL")
     pytest.importorskip("fontTools")
     monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
-    report = artwork.generate_cover(
-        "OCF-SLP-005",
-        locale="es",
-        resolution=800,
-        strict_locale=False,
-        overrides={"font": _spanish_font(tmp_path / "spanish-font.ttf")},
-    )
+    font = _spanish_font(tmp_path / "spanish-font.ttf")
+    kwargs = {
+        "locale": "es",
+        "resolution": 800,
+        "strict_locale": False,
+        "overrides": {"font": font},
+    }
+    preview = artwork.generate_cover("OCF-SLP-005", **kwargs, dry_run=True)
+    assert preview["dry_run"] is True
+    assert preview["review_status"] == "candidate"
+    assert preview["human_approval"] is None
+    assert not Path(preview["path"]).exists()
+    report = artwork.generate_cover("OCF-SLP-005", **kwargs)
+    assert report["review_status"] == "candidate"
+    assert preview["fingerprint"] == report["fingerprint"]
     assert report["settings"]["title"] == "Dormir con facilidad"
     assert report["settings"]["function_content"]["locale"] == "es"
     assert (
