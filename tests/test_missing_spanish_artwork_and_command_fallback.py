@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-
 from ocf_tools import artwork
 from ocf_tools.command_docs import build_command_index, render_command_index
 from ocf_tools.locale import LocaleCatalog

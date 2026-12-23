@@ -4,7 +4,6 @@ from copy import deepcopy
 from dataclasses import replace
 
 import pytest
-
 from ocf_tools import shared_text_preview
 from ocf_tools.cue_templates import CueTemplateError, expand
 from ocf_tools.locale import LocaleCatalog, LocalizationError
