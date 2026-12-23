@@ -1,5 +1,4 @@
-# Isolated no-deploy proof for an exact public Staging display-only patch.
-name: Historical My Morning cross-locale backup rehearsal
+name: Generate exact documentation inventory
 on:
   push:
     branches: [test/locale-pack-source-review-20261223]
@@ -7,75 +6,47 @@ on:
 permissions:
   contents: read
 jobs:
-  historical-morning:
+  inventory:
     if: github.repository == 'ocfproject-org/open-consciousness-functions' && github.ref == 'refs/heads/test/locale-pack-source-review-20261223'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - name: Exact Staging CLI, four-path parity, and localized Chromium routes
-        shell: bash
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: "ff5032aefdb1aa02bc933ddcaa9482b0296947f5"
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install PyYAML jsonschema
+      - name: Generate canonical inventory and print only changed rows
         run: |
-          set -euo pipefail
-          work="$(mktemp -d "$RUNNER_TEMP/ocf-historical-site.XXXXXX")"
-          trap 'rm -rf -- "$work"' EXIT
-          export GIT_TERMINAL_PROMPT=0
-          base=9f8b49b5f4956c7c29074784d00100f50dbc7719
-          stage=b8e5bf6b3576f408b2ef78a32e0e9618c5ab2cfa
-          audio=5ff8ad42432fc34e6e66a46e217310b8638b7843
-          deps=42d4790bb9068e32a0c1fc47e4d0185babb92281
-          fetch_public() {
-            local folder="$1" repository="$2"
-            shift 2
-            git init -q "$folder"
-            git -C "$folder" remote add origin "https://github.com/ocfproject-org/$repository.git"
-            git -C "$folder" config remote.origin.promisor true
-            git -C "$folder" config remote.origin.partialCloneFilter blob:none
-            git -C "$folder" -c credential.helper= fetch --quiet --depth=1 --filter=blob:none origin "$@"
-          }
-          fetch_public "$work/site" ocf-website-staging "$base" "$stage"
-          fetch_public "$work/audio" open-consciousness-functions-audio "$audio" "$deps"
-          git -C "$work/site" --no-pager diff --name-only "$base" "$stage"
-          git -C "$work/site" checkout --quiet --detach "$base"
-          for f in historical-morning-reading-overlay.mjs test-historical-morning-reading-overlay.mjs; do
-            git -C "$work/site" show "$stage:tools/$f" > "$work/$f"
-          done
-          node "$work/test-historical-morning-reading-overlay.mjs" "$work/site" "$work/audio"
-          node "$work/historical-morning-reading-overlay.mjs" "$work/site" "$work/audio" "$work/overlay"
-          cp -R "$work/overlay/." "$work/site/"
-          cat > "$work/expected-paths" <<'PATHS'
-          es/my-morning/index.html
-          es/practice-assets/js/morning-es.js
-          pt-br/my-morning/index.html
-          pt-br/practice-assets/js/morning-pt-br.js
-          PATHS
-          git -C "$work/site" diff --name-only > "$work/changed-paths"
-          diff -u "$work/expected-paths" "$work/changed-paths"
-          test -z "$(git -C "$work/site" ls-files --others --exclude-standard)"
-          git -C "$work/audio" show "$audio:docs/localization/historical-human-plus-cues.json" > "$work/readings.json"
-          git -C "$work/audio" show "$deps:package.json" > "$work/package.json"
-          git -C "$work/audio" show "$deps:package-lock.json" > "$work/package-lock.json"
-          (cd "$work" && npm ci --ignore-scripts --no-audit --no-fund)
-          test -x /usr/bin/google-chrome
-          node - "$work" <<'NODE'
-          const fs=require('node:fs');
-          const path=require('node:path');
-          const root=process.argv[2];
-          let s=fs.readFileSync(path.join(root,'site/tools/test-localized-morning-routine.cjs'),'utf8');
-          function exact(old,next){
-            if(s.split(old).length!==2) throw Error('Historic browser anchor changed: '+old);
-            s=s.replace(old,()=>next);
-          }
-          exact("   const history=choice.locator('option').filter({hasText:/Attention.*Plus Focus/}).first();",
-            "   const pack=require('./readings.json');\n   const lang=locale==='es'?'es':'pt-BR';\n   const reading=pack.rows['hplus-attention-booklet'][lang];\n   const history=choice.locator('option').filter({hasText:reading.cue}).first();\n   await history.waitFor({state:'attached'});\n   await region.getByRole('searchbox',{name:x.search}).fill(reading.cue);\n   await history.waitFor({state:'attached'});");
-          exact("   await choice.selectOption({label:await history.textContent()});",
-            "   await choice.selectOption({label:await history.textContent()});\n   assert((await region.locator('.routine-choice-info').innerText()).includes(pack.conventions[lang].originalLabel+': Plus Focus'));");
-          exact("   assert.equal(original.text,'Plus Focus');",
-            "   assert.equal(original.text,'Plus Focus');\n   assert.equal(original.command,'hplus-attention-booklet');\n   assert((await region.locator('.routine-cue').allTextContents()).includes(reading.cue));");
-          exact("   assert.deepEqual((await store(p)).rows.filter(r=>r.kind!=='custom'),[original,initial]);",
-            "   assert.deepEqual((await store(p)).rows.filter(r=>r.kind!=='custom'),[original,initial]);\n   assert.equal(await region.locator('.routine-reading .routine-cue').first().innerText(),reading.cue);\n   const disclosure=region.locator('.routine-reading .routine-provenance').first();\n   await disclosure.locator('summary').click();\n   assert((await disclosure.innerText()).includes(pack.conventions[lang].originalLabel+': Plus Focus'));");
-          exact("   await ctx.addInitScript(theme=>localStorage.setItem('ocf-theme',theme),theme);","");
-          exact("   await p.goto(home+locale+'/');","   await p.goto(home+locale+'/');\n   await p.evaluate(theme=>localStorage.setItem('ocf-theme',theme),theme);\n   await p.reload();");
-          exact("   await open(p);\n   await region.getByRole('button',{name:/Editar comando personalizado 3/}).click();","\n   if(locale==='es'){\n    const preserved=(await store(p)).rows;\n    const localizedPt=pack.rows[original.command]['pt-BR'].cue;\n    const switchLocale=async (page,tag,target)=>{\n     const language=page.locator('#ocf-staging-language details');\n     if(!(await language.evaluate(d=>d.open))) await language.locator('summary').click();\n     const picker=language.locator('[data-ocf-language-picker]');\n     await picker.locator('select').selectOption(tag);\n     await Promise.all([page.waitForURL(home+target+'my-morning/'),picker.locator('button[type=submit]').click()]);\n     assert.equal(await page.locator('html').getAttribute('lang'),tag);\n     assert.equal(await page.locator('html').getAttribute('data-theme'),theme);\n    };\n    await p.locator('[data-preferences-open]').click();\n    const preferences=p.locator('#preferences');\n    const back=preferences.locator('.preferences-backup');\n    await back.locator('summary').click();\n    await back.getByRole('checkbox',{name:'Ajustes de Smart Play',exact:true}).uncheck();\n    const downloading=p.waitForEvent('download');\n    await back.getByRole('button',{name:'Exportar copia de seguridad del sitio',exact:true}).click();\n    const bytes=fs.readFileSync(await (await downloading).path());\n    const exported=JSON.parse(bytes);\n    assert.equal(exported.kind,'ocf-site-backup');\n    assert.equal(exported.sections.settings.theme,theme);\n    assert.equal(exported.sections.library.schema,5);\n    assert.deepEqual(exported.sections.library.routine,preserved);\n    assert(!bytes.includes(Buffer.from(reading.cue)));\n    await preferences.locator('[data-preferences-close]').click();\n    await switchLocale(p,'pt-BR','pt-br/');\n    assert.equal(await p.locator('.routine-reading .routine-cue').first().innerText(),localizedPt);\n    assert.deepEqual((await store(p)).rows,preserved);\n    await switchLocale(p,'en-US','');\n    assert.equal(await p.locator('.routine-reading .routine-cue').first().innerText(),'Plus Focus');\n    assert.deepEqual((await store(p)).rows,preserved);\n    await switchLocale(p,'es','es/');\n    assert.equal(await p.locator('.routine-reading .routine-cue').first().innerText(),reading.cue);\n    assert.deepEqual((await store(p)).rows,preserved);\n\n    const clean=await b.newContext({viewport:{width,height:900},locale:'pt-BR'});\n    try{\n     await clean.route('**/*',r=>r.request().url().startsWith(home)?r.continue():r.abort());\n     const guest=await clean.newPage();\n     await guest.goto(home+'pt-br/my-morning/');\n     await guest.evaluate(()=>localStorage.setItem('ocf-theme','dark'));\n     await guest.reload();\n     assert.equal(await guest.locator('html').getAttribute('data-theme'),'dark');\n     const guestRegion=getRegion(guest);\n     const pt=copy['pt-br'];\n     await guestRegion.getByText(pt.edit,{exact:true}).click();\n     await guestRegion.getByRole('button',{name:pt.custom,exact:true}).first().click();\n     const editor=guestRegion.locator('.routine-custom-editor');\n     await editor.locator('textarea').fill('Meu comando pessoal já salvo.');\n     await editor.getByRole('button',{name:pt.customNow,exact:true}).click();\n     await guest.waitForFunction(()=>window.ocfPrivateLibrary.store.readRoutine().rows.length===1);\n     const existing=(await store(guest)).rows[0];\n     await guestRegion.getByRole('button',{name:pt.done,exact:true}).click();\n     await guest.locator('[data-preferences-open]').click();\n     const guestPreferences=guest.locator('#preferences');\n     const guestBackup=guestPreferences.locator('.preferences-backup');\n     await guestBackup.locator('summary').click();\n     await guestBackup.locator('input[type=file]').setInputFiles({name:'site-backup.json',mimeType:'application/json',buffer:bytes});\n     const confirmImport=guestBackup.getByRole('button',{name:'Confirmar importação e mesclar',exact:true});\n     await confirmImport.waitFor();\n     assert.deepEqual((await store(guest)).rows,[existing]);\n     await confirmImport.click();\n     await guest.waitForFunction(()=>window.ocfPrivateLibrary.store.readRoutine().rows.length===4);\n     await guest.waitForFunction(expected=>document.documentElement.getAttribute('data-theme')===expected,theme);\n     assert.deepEqual((await store(guest)).rows,[existing,...preserved]);\n     await guestPreferences.locator('[data-preferences-close]').click();\n     await guest.reload();\n     assert.equal(await guest.locator('html').getAttribute('data-theme'),theme);\n     assert.deepEqual((await store(guest)).rows,[existing,...preserved]);\n     assert((await guest.locator('.routine-reading .routine-cue').allTextContents()).includes(localizedPt));\n    }finally{await clean.close();}\n    console.log('Cross-locale selector, portable backup restore, original bytes and theme passed at '+width+' px.');\n   }\n\n   await open(p);\n   await region.getByRole('button',{name:/Editar comando personalizado 3/}).click();");
-          fs.writeFileSync(path.join(root,'browser.cjs'),s);
-          NODE
-          CHROMIUM=/usr/bin/google-chrome node "$work/browser.cjs" "$work/site"
+          test "$(git rev-parse HEAD)" = "ff5032aefdb1aa02bc933ddcaa9482b0296947f5"
+          python - <<'PY'
+          from pathlib import Path
+          for name, pairs in [["docs/FUNCTIONAL_METADATA.md",[["cover all 58 functions.","cover all canonical function resources."]]],["docs/SYMBOLIC_CUES.md",[["Spanish remains explicitly partial; missing speech is never silently inherited.","Spanish and Brazilian Portuguese have authored provisional function text for\nall current function identities. Shared spoken-resource admission and language\nreview remain separate; missing speech is never silently inherited."]]],["docs/FUNCTION_GUIDES.md",[["(currently 58 functions, 180 files total).","(three files per function, plus the general guide and index in each format)."],["58-function PDF rebuild","full-catalog PDF rebuild"],["All 58 current guides","All current function guides"],["All 73 operational primary/secondary commands have documented procedures. The\n58 function guides show the 72 function controls; preparation-only Access Close","Operational primary/secondary commands have documented procedures. The\nfunction guides show their function controls; preparation-only Access Close"]]]]:
+              path = Path(name)
+              text = path.read_text(encoding="utf-8")
+              for old, new in pairs:
+                  assert text.count(old) == 1
+                  text = text.replace(old, new)
+              path.write_text(text, encoding="utf-8")
+          PY
+          python scripts/ocf.py docs-inventory
+          python scripts/ocf.py docs-inventory --check
+          python scripts/tools/check_markdown_links.py
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          path = Path("docs/documentation-index.json")
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:" + str(path)]))
+          new = json.loads(path.read_bytes())
+          previous = {row["path"]: row for row in old["documents"]}
+          print("INVENTORY_SHA256=" + hashlib.sha256(path.read_bytes()).hexdigest())
+          print("GENERATOR_METADATA=" + json.dumps({k:v for k,v in new.items() if k != "documents"}, ensure_ascii=False))
+          for row in new["documents"]:
+              if previous.pop(row["path"], None) != row:
+                  print("GENERATOR_ROW=" + json.dumps(row, ensure_ascii=False, sort_keys=True))
+          assert not previous
+          PY
