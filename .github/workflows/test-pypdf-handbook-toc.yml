@@ -1,0 +1,35 @@
+name: pypdf handbook compatibility rehearsal
+
+on:
+  push:
+    branches: [test/pypdf-handbook-toc-20261223]
+
+permissions:
+  contents: read
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b2af2d40f6858a859d55cf0f7a1e440a00d1f06
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --only-binary=:all: --upgrade pip==26.2.0"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Exact candidate and pinned 7.2.0 validation
+        run: |
+          test "$(git rev-parse HEAD)" = "9b2af2d40f6858a859d55cf0f7a1e440a00d1f06"
+          python -c "import pypdf; assert pypdf.__version__ == '7.2.0'"
+          python -m pytest -s -q tests/test_handbook_pypdf_compatibility.py tests/test_portable_guides.py
+          python -m ruff check scripts/ocf_tools/listening_guides.py tests/test_handbook_pypdf_compatibility.py
+          python -m ruff format --check scripts/ocf_tools/listening_guides.py tests/test_handbook_pypdf_compatibility.py
+      - name: Historical reader comparison only
+        run: python -m pip install --only-binary=:all: --force-reinstall pypdf==6.21.4
+      - name: Compare exact synthetic PDF and validate historical reader
+        run: |
+          python -c "import pypdf; assert pypdf.__version__ == '6.21.4'"
+          python -m pytest -s -q tests/test_handbook_pypdf_compatibility.py
