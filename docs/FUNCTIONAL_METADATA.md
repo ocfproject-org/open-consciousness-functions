@@ -41,7 +41,7 @@ canonical locale resources. Missing translations remain explicit; English speech
 is never inherited silently. Locale validation checks cue and scope descriptions
 against stable keys.
 
-Canonical schema and command/lifecycle validation cover all 58 functions.
+Canonical schema and command/lifecycle validation cover all canonical function resources.
 Narration schedules are checked structurally and current spoken text resolves
 from the locale YAML; no frozen wording-hash fixture is required. No audio was
 rendered; existing DSP, measured anchors, pacing, gains, and published recordings

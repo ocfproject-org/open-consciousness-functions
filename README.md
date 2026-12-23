@@ -141,6 +141,12 @@ procedures. A function, its activation phrase, its narration and its audio are
 separate identities. Current title/cue status is derived from canonical locale
 resources; see the [current title/cue view](docs/releases/OCF_TITLE_CUE_CURRENT.md).
 
+Spanish and Brazilian Portuguese each have provisional guide, cue and script
+text for all 59 function identities. Check the [localization status and authoring
+workflow](docs/LOCALIZATION.md) to distinguish authored text, spoken-resource
+admission, and language review. For actual listening and app availability, see
+the linked website, audio releases and app download page above.
+
 ## From intention to audio
 
 **Author → validate → plan → audition → review → explicitly package.**

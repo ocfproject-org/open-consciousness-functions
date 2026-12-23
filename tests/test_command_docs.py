@@ -29,8 +29,10 @@ def test_localized_command_data_preserves_canonical_phrases_and_fallback_provena
 
     sleep = next(item for item in index["functions"] if item["function_id"] == "OCF-SLP-005")
     activation = next(item for item in sleep["commands"] if item["designation"] == "primary")
+    assert activation["id"] == "OCF-CMD-SLP-005-PRIMARY"
     assert activation["phrase"] == "Activa el sueño sereno"
     assert activation["cue_presentation"]["display_locale"] == "es"
+    assert activation["cue_presentation"]["display_fallback"] is False
     assert activation["cue_presentation"]["spoken_cue"] is None
     assert activation["observed_phrase"]["text"] == "Plus Sleep Easy"
     assert activation["cue_presentation"]["binding_status"] == "requires-locale-review"

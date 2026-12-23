@@ -2,7 +2,7 @@
 
 The approved single-source migration is implemented. Each supported locale has
 at most one complete function YAML per stable function ID; the current en-US
-catalog has 58. Canonical resources are manifest-listed under
+catalog has 59. Canonical resources are manifest-listed under
 `locales/<tag>/OCF-*.yaml`.
 
 Each resource owns its localized function words, stable command identifiers,
@@ -22,8 +22,10 @@ templates remain separate only when they serve multiple functions.
 ## Completeness and speech
 
 Locale completeness is `complete`, `partial`, `missing` or `needs-review`.
-Missing translations are reported, never fabricated. Spanish remains partial;
-there is no English spoken-cue or narration inheritance. Cue-template raw and
+Missing translations are reported, never fabricated. Spanish and Brazilian
+Portuguese each have provisional text for all 59 function identities; their
+shared spoken-resource admission and language review remain separate.
+There is no English spoken-cue or narration inheritance. Cue-template raw and
 resolved text are computed by LocaleCatalog when needed for rendering and cache
 identity. Those fingerprints are derived metadata, not source checksums for
 editors to maintain.
@@ -32,7 +34,7 @@ editors to maintain.
 
 Command and function indexes link to the canonical en-US YAML resource. Detailed
 function sheets are available on demand through `ocf commands describe`; they
-are not tracked as 58 generated copies. Portable listener-guide editions are
+are not tracked as separate generated copies. Portable listener-guide editions are
 generated as self-contained release artifacts in new output paths and are not
 overwritten. Guide generation is not listening approval or release approval.
 

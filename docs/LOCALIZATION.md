@@ -54,20 +54,26 @@ existing same-language regional parent fallback remains available. Text is
 preserved as Unicode, with no generic word-count or English-token matching rule.
 
 See the [source-English terminology sheet](releases/OCF_EN_US_TERMINOLOGY.md).
-Spanish is still a partial fixture and requires terminology review against the
-changed source; no translations or historical Spanish versions were overwritten.
-Each future locale must decide its own complete title/cue pair and Plus-prefix
-treatment. Title, explicit cue and actual teaching must be reviewed together;
+Spanish (`es`) and Brazilian Portuguese (`pt-BR`) have provisional
+locale-native cue conventions: `Activa` (ac-TI-va) and `Ative` (a-TI-ve),
+respectively. Their [Spanish](locale-conventions/es.yaml) and
+[Brazilian Portuguese](locale-conventions/pt-BR.yaml) decision records govern
+the full phrases, not mechanical prefix substitution. Each future locale must
+decide its own complete title/cue pair and prefix treatment before translating. Title, explicit cue and actual teaching must be reviewed together;
 resource availability is not language/editorial approval.
 
 ## Canonical function locales
 
-The 58 English function resources are complete canonical locale resources under
-`locales/en-US/`. Each owns its localized presentation, command controls,
+The 59 English function resources are complete canonical locale resources under
+`locales/en-US/`. The Spanish and Brazilian Portuguese manifests list the same
+59 function identities with authored guide, cue and function script text marked
+provisional. Each resource owns its localized presentation, command controls,
 lifecycle, narration, and function-specific editorial/provenance metadata.
 Runtime loading does not consult a separate function registry or predecessor
-archive. The Spanish pack remains partial; missing function text is reported and
-never inherited from English. See the [per-locale authority contract](PER_LOCALE_FUNCTION_AUTHORITY.md).
+archive. Shared spoken-resource admission and language review are separate:
+not every authored shared draft is admitted to strict speech. Missing function
+text is reported and never inherited from English. Translated text is not a
+claim of translated official audio or release availability. See the [per-locale authority contract](PER_LOCALE_FUNCTION_AUTHORITY.md).
 
 Localization changes words and measured speech duration. **Explicit semantic
 anchors remain fixed**; declared speech-end/event-end dependencies follow the
@@ -121,7 +127,8 @@ ocf audio build OCF-ATT-001 --locale es
 ```
 
 `ocf locale` output and prompts are themselves localized from the pack, so a
-Spanish pack produces Spanish CLI output:
+Spanish pack produces Spanish CLI output. This is a historical example from
+the illustrative shared-resource fixture, not a current coverage measurement:
 
 ```console
 $ ocf locale coverage --locale es --domain narration
@@ -316,8 +323,11 @@ Translations follow the same rules as everything else in the repository:
   which fails the strict check and asks for a real translator.
 - Imported transcripts remain citation-only. Localization never rewrites source
   wording; it resolves keys into a target locale at render time.
-- `locales/es/` in this repository is an explicitly labelled **test fixture**,
-  not an authoritative translation.
+- The Spanish and Brazilian Portuguese function resources are provisional
+  authoring sources, not native-speaker-reviewed translations. The illustrative
+  Spanish UI and shared narration fixtures remain separately labeled in the
+  manifest. See [bulk session previews](BULK_LOCALE_SESSIONS.md) for the
+  distinction between translated drafts and effective spoken coverage.
 
 ## Demo
 
@@ -334,7 +344,7 @@ ocf locale resolve --file /tmp/focus-cycle.yaml --locale es    | head -20
 ocf session compose --template OCF-TPL-SESSION-FOCUS-CYCLE-001 \
   --locale es --output /tmp/focus-cycle-es.yaml
 
-# 3. Prove the strict spoken rule with the partial fixture.
+# 3. Prove the strict spoken rule with the shared-resource partial fixture.
 ocf locale resolve --file tests/fixtures/session-keyed-partial.yaml --locale es
 # error: required spoken narration is missing for es: ...
 
@@ -345,9 +355,10 @@ ocf transcript export /tmp/focus-cycle.yaml --format srt --locale es
 
 ## Not yet done
 
-- **Function records.** Complete per-locale function resources are shipped;
-  untranslated function resources remain explicitly missing/partial and never
-  inherit English speech.
+- **Language review and spoken-resource admission.** Authored function drafts
+  cover the complete Spanish and Brazilian Portuguese catalog identities;
+  a missing or unadmitted spoken resource still fails strict resolution.
+  Review and measured translated audio remain separate from text coverage.
 - **A real ICU runtime.** The subset covers what OCF messages need. Adopting
   PyICU or Babel is a dependency decision for a later proposal.
 - **Right-to-left layout.** `direction` is resolved, recorded, and exported in

@@ -13,8 +13,8 @@ For a private version using your own authorized voice reference, follow the
 <details>
 <summary>Catalog and engineering checkpoint</summary>
 
-The catalog contains 58 functions, preserves 55 historical mappings, and has
-102 structured command records, 58 generated en-US session plans and all 177
+The catalog contains 59 functions, preserves 55 historical mappings, and has
+103 structured command records, 59 generated en-US session plans and all 177
 protected narration entries.
 Historical source availability remains 39 available / 16 unavailable; it is not
 modern TTS eligibility or release approval. Canonical `PLUS-THINK`, `PLUS-FOCUS`
