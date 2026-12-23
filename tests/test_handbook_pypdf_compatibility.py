@@ -29,9 +29,10 @@ def test_positioned_handbook_toc_is_independent_of_plain_extraction():
     reader.pages[1].extract_text(visitor_text=collect)
     print(f"positioned TOC: {rows!r}")
     titles = {"Cue reference"}
-    assert listening_guides.validate_handbook(
-        data, [], page_map, reference_titles=titles
-    )["toc_links"] == 4
+    assert (
+        listening_guides.validate_handbook(data, [], page_map, reference_titles=titles)["toc_links"]
+        == 4
+    )
 
     # Replace the second link rectangle with a duplicate of the first; do not
     # allow a total count of four links to conceal a missing distinct link.
@@ -43,6 +44,4 @@ def test_positioned_handbook_toc_is_independent_of_plain_extraction():
     stream = BytesIO()
     writer.write(stream)
     with pytest.raises(OCFError, match="Duplicate handbook TOC link"):
-        listening_guides.validate_handbook(
-            stream.getvalue(), [], page_map, reference_titles=titles
-        )
+        listening_guides.validate_handbook(stream.getvalue(), [], page_map, reference_titles=titles)
