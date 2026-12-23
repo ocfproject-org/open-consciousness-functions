@@ -142,9 +142,13 @@ Resolution walks the BCP-47 chain: `es-MX` → `es` → `en-US`.
   pre-render error, because the alternative is a translated session with an
   English sentence in the middle of it.
 
-`es` in this repository is a deliberate **test fixture**: it is a machine draft
-covering most but not all keys, so the strict check and the missing-key report
-have something real to fail on. It is not an authoritative translation.
+The `es` and `pt-BR` manifests each contain the same 59 canonical function
+identities as `en-US`, with provisional guide, cue and function script text.
+The Spanish illustrative UI and shared narration fixtures remain separately
+labeled in its manifest. A full authored function inventory does not establish
+shared spoken-resource admission, native-speaker review or translated audio.
+See [bulk session previews](../docs/BULK_LOCALE_SESSIONS.md) for shared-resource
+coverage and draft inspection.
 
 ## Generated locales
 

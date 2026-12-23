@@ -14,7 +14,7 @@ PYTHONPATH=scripts python -m ocf_tools.listening_guides --output .ocf-work/guide
 
 The default produces `listening-guide.md` / `.pdf` / `.html`, the same three
 index formats, and one Markdown/PDF/HTML set per canonical locale function in `functions/`
-(currently 58 functions, 180 files total).
+(three files per function, plus the general guide and index in each format).
 `--markdown-only` needs no ReportLab installation. Relative outputs resolve from
 the repository root. Existing target files are never overwritten: use a new
 directory for a new snapshot. `--check` compares all expected bytes without
@@ -115,7 +115,7 @@ immutable; no reference-derived material is made eligible for public release.
 
 The optional `--guides` cache must contain the current selected general/function
 Markdown, PDF and HTML. Missing, corrupt or stale content fails explicitly; no
-58-function PDF rebuild is performed. Without a cache, only the selected guides
+full-catalog PDF rebuild is performed. Without a cache, only the selected guides
 and a small package-local navigation index are generated. English guides cannot
 silently stand in for a translated edition. PDFs require `.[guides]`.
 
@@ -127,14 +127,14 @@ to formal releases. Do not upload private bundles, source recordings or lyrics.
 
 ## Guide completeness and approved relationships
 
-All 58 current guides derive titles and primary/secondary cues from current
+All current function guides derive titles and primary/secondary cues from current
 canonical locale data. Current en-US titles match canonical titles. They expose
 review states, purpose, precautions, persistence and availability as metadata,
 not promises. Searchable PDF text, bookmarks and links do not establish PDF/UA
 compliance, visual clipping clearance or screen-reader usability.
 
-All 73 operational primary/secondary commands have documented procedures. The
-58 function guides show the 72 function controls; preparation-only Access Close
+Operational primary/secondary commands have documented procedures. The
+function guides show their function controls; preparation-only Access Close
 and its closure narration belong in Preparation Learning. They show the relevant steps and the existing command explanations; 14
 functions have additional scoped lifecycle metadata. Intuition's quiet-moment
 and discernment steps use specific approved instructions rather than generic

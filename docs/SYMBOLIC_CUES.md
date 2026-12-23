@@ -120,7 +120,9 @@ there is no frozen-current-text baseline. Audio defaults lock engineering
 profiles, not function wording. Existing recording/release manifests remain
 immutable; technical validation is not listening or release approval.
 
-Spanish remains explicitly partial; missing speech is never silently inherited.
+Spanish and Brazilian Portuguese have authored provisional function text for
+all current function identities. Shared spoken-resource admission and language
+review remain separate; missing speech is never silently inherited.
 Edit the owning locale resource and validate the locale rather than generating
 comment banners or copying another locale's narration.
 
