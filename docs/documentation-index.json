@@ -255,7 +255,7 @@
         "voice doctor"
       ],
       "related_schemas": [],
-      "sha256": "24d3773d371b1c188b406d2b36b7a6b2dbe7a9b32642a9860d1a101ea2c1562a",
+      "sha256": "3e1e97f3c7fbcd3167f63cfd0b23a6162f1f1b1cdbc07f84a757b2d3337f1a78",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -780,7 +780,7 @@
         "validate"
       ],
       "related_schemas": [],
-      "sha256": "07c1dc22d5755f63baa8538c16742f7adad25da6de8bc0fd296c19129964012b",
+      "sha256": "371609f33ab5a4892c7b056e0487dbe6681c814ca1a4de45943f3c502c49c5c0",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1241,7 +1241,7 @@
         "functions describe"
       ],
       "related_schemas": [],
-      "sha256": "86b1b16f0e12f9e26266c3f1a7a9e30da5c23dcf253f8330a491af41424ff8cc",
+      "sha256": "455be78ac85fa790c1e5de635ae7550f52e88a8260b7b244d2b1d9b583467fce",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1297,7 +1297,7 @@
       "purpose": "Generating listening and function guides",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "29c8d3941f1ff542ef993a5a662f7081efa4cca3d2e058f3ff0a2ec7f663a41a",
+      "sha256": "a8ed1216f81027b35d283811e05f1f0d39ac00f9ab3e40cdbd9d78009ad83dcd",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1499,7 +1499,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "f1400d0b15390f21b4334341d5e8397f1a22c11083ad1efe2bb27aee57050115",
+      "sha256": "f5f31572edda065e460765db0f6580f23a2f9411ee7c2643669a821ffdce97aa",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1519,7 +1519,7 @@
         "commands describe"
       ],
       "related_schemas": [],
-      "sha256": "8443049886991461530fe902ea20249d3fed29f6996c6fd6a11c6475b2ad2ae2",
+      "sha256": "27770ffab44fcaadff419b5bd6d2c8b8df496a50c93eeca6032f1a999b0f12b3",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1672,7 +1672,7 @@
       "purpose": "Per-locale function authority (Option A)",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "66a722b4062f7b764af50d3e5b148feb0a68e7a176ba9217aa04f1b2acb6c26f",
+      "sha256": "474e2f7dab7f8abbd418c4697ee4a6aba610781ba25ee56552eb5494b8366a39",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2234,7 +2234,7 @@
         "narration validate"
       ],
       "related_schemas": [],
-      "sha256": "bdeb40433235b7dd79d6ea2fb8bcfa204b773523824dc74d696abbbee802b8c5",
+      "sha256": "ae9f67f5db497a5dcc1451e034bca6797692a3ded10a07bec3c375c872fe4acb",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2411,7 +2411,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "fcaaed29893014cd58173a4d87bc0400fcf0ddc3fe70626565d4327ddcb0b623",
+      "sha256": "e51136db48c9fbfa5485989ea58885c61b75d690f3989e728b79ca315365847f",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3663,7 +3663,7 @@
         "locale validate"
       ],
       "related_schemas": [],
-      "sha256": "2a732a9252d2db0c052430521008cb8b65b7ea69a9ba64df657a0ecf965d0cf0",
+      "sha256": "1ab71137bf731e04908d9e92557464ded662e4c6a4fb64398938012674032d10",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {

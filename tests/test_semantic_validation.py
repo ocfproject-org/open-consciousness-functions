@@ -80,6 +80,48 @@ def test_command_owner_matches_and_canonical_identity_survives_localization():
     ).errors
 
 
+def test_explicit_legacy_key_only_cues_preserve_canonical_command_identity(monkeypatch):
+    from ocf_tools.commands import localized_cue
+    from ocf_tools.indexes import load_all_functions
+    from ocf_tools.locale import LocaleCatalog, LocalizationError, NarrationResource
+    from ocf_tools.localized_authority import metadata
+
+    catalog = LocaleCatalog()
+    owner = next(record for record in load_all_functions() if record.id == "OCF-FND-002")
+    command = next(row for row in owner.command_records if row.id == "OCF-CMD-FND-002-PRIMARY")
+    pack = catalog.require("es")
+    # Exercise the maintained legacy key-only adapter on an isolated
+    # synthetic catalog, not permission to admit incomplete real drafts.
+    monkeypatch.delitem(pack.localized_functions, owner.id)
+    assert metadata(owner, "es", catalog=catalog) is None
+    display_key = command.localization["display_cue_key"]
+    spoken_key = command.localization["spoken_cue_key"]
+    for key, domain, text in (
+        (display_key, "ui", "TEST-FOCUS-ES"),
+        (spoken_key, "narration", "TEST SPOKEN ES"),
+    ):
+        monkeypatch.setitem(
+            pack.entries, key, NarrationResource(key, "es", domain, text, status="reviewed")
+        )
+
+    cue = localized_cue(owner, command, "es", catalog=catalog, strict=True)
+    assert cue["command_id"] == "OCF-CMD-FND-002-PRIMARY"
+    assert cue["display_cue"] == "TEST-FOCUS-ES"
+    assert cue["spoken_cue"] == "TEST SPOKEN ES"
+    assert cue["display_locale"] == cue["spoken_locale"] == "es"
+    assert cue["display_fallback"] is cue["spoken_fallback"] is False
+    assert cue["binding_status"] == "resolved"
+    assert owner.canonical_command == "PLUS-FOCUS"
+
+    monkeypatch.delitem(pack.entries, spoken_key)
+    with pytest.raises(LocalizationError):
+        localized_cue(owner, command, "es", catalog=catalog, strict=True)
+    missing = localized_cue(owner, command, "es", catalog=catalog)
+    assert missing["spoken_cue"] is None
+    assert missing["binding_status"] == "requires-locale-review"
+    assert missing["command_id"] == cue["command_id"]
+
+
 def test_bad_command_blocks_tts_before_any_synthesis(tmp_path):
     seen = []
     with pytest.raises(OCFError, match="command.*owner|command.*belong"):
