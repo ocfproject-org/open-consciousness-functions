@@ -4,7 +4,6 @@ import copy
 import hashlib
 
 import pytest
-
 from ocf_tools.locale_generation_source_review import (
     COMPONENTS,
     LOCALES,

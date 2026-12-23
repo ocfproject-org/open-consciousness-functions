@@ -4,10 +4,9 @@ import copy
 import hashlib
 
 import pytest
-
 from ocf_tools import locale_pack_source_review as review
-from ocf_tools.locale_generation_source_review import _core_components, review_core_audio_generation
 from ocf_tools.locale import LocaleCatalog
+from ocf_tools.locale_generation_source_review import _core_components, review_core_audio_generation
 from ocf_tools.utils import OCFError
 
 
@@ -189,3 +188,24 @@ def _assert_coherent_private_join(projection):
         tampered["english_sha256"][kind] = "0" * 64
         with pytest.raises(OCFError, match="English pin differs"):
             review_core_audio_generation(source, **tampered)
+
+
+@pytest.mark.parametrize("value", ["", "x" * 257, "hidden\x00", "😀" * 129])
+def test_v1_text_reader_bounds_reject_invalid_values(value):
+    with pytest.raises(OCFError, match="reader constraints"):
+        review._text(value, 256)
+
+
+def test_projection_inventory_rejects_missing_plan(monkeypatch):
+    def missing(*args, **kwargs):
+        raise OCFError("unavailable canonical plan")
+
+    monkeypatch.setattr(review, "build_complete_session_plan", missing)
+    with pytest.raises(OCFError, match="unavailable canonical plan"):
+        review._plan_inventory(["OCF-BOD-010"])
+
+
+@pytest.mark.parametrize("revision", ["main", "a" * 39])
+def test_revision_requires_full_commit(revision):
+    with pytest.raises(OCFError, match="exact Core revision"):
+        review._require_revision(revision)
