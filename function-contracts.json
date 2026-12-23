@@ -1866,6 +1866,98 @@ GENERATED FILE — DO NOT EDIT DIRECTLY
       },
       "sha256": "d5522abbdd898ef64f61eddf2d8a56ff2f27546268eebf3e972d4aa3e79f7a05"
     },
+    "OCF-BOD-016": {
+      "contract": {
+        "approved_targets": {
+          "complementary_functions": [],
+          "related_functions": []
+        },
+        "classification": {
+          "primary_domain": "body",
+          "secondary_domains": []
+        },
+        "commands": [
+          {
+            "command_id": "OCF-CMD-BOD-016-PRIMARY",
+            "control": {
+              "designation": "primary",
+              "documentation": {
+                "order": 1,
+                "visible": true
+              },
+              "effect_scope_ref": "lifecycle.persistence",
+              "phrase_ref": {
+                "source": "canonical-primary"
+              },
+              "procedure": {
+                "override_steps": [
+                  {
+                    "id": "choose-area",
+                    "localization_key": "functions.ocf-bod-016.procedure.choose-area",
+                    "operation": "select-target-area"
+                  },
+                  {
+                    "id": "mental-cue",
+                    "localization_key": "functions.ocf-bod-016.procedure.mental-cue",
+                    "operation": "think-or-say-command"
+                  },
+                  {
+                    "id": "hold-result",
+                    "localization_key": "functions.ocf-bod-016.procedure.hold-result",
+                    "operation": "represent-result"
+                  }
+                ],
+                "status": "documented"
+              }
+            },
+            "role": "activation",
+            "steps": [
+              {
+                "id": "choose-area",
+                "operation": "select-target-area"
+              },
+              {
+                "id": "mental-cue",
+                "operation": "think-or-say-command"
+              },
+              {
+                "id": "hold-result",
+                "operation": "represent-result"
+              }
+            ]
+          }
+        ],
+        "function_id": "OCF-BOD-016",
+        "lifecycle": {
+          "activation": "manual",
+          "persistence": "permanent",
+          "release": {
+            "required": false
+          }
+        },
+        "narration": {
+          "sequence": [
+            {
+              "key": "hplus.function.ocf-bod-016.opener",
+              "repetitions": 1,
+              "role": "opener"
+            },
+            {
+              "key": "hplus.function.ocf-bod-016.function-body",
+              "repetitions": 4,
+              "role": "function-body"
+            },
+            {
+              "key": "hplus.function.ocf-bod-016.closer",
+              "repetitions": 1,
+              "role": "closer"
+            }
+          ]
+        },
+        "trigger_count": 0
+      },
+      "sha256": "e8107b50e877317b1342a0e4490b829e3ea4125db4e634f532fdbba770d288f4"
+    },
     "OCF-COG-001": {
       "contract": {
         "approved_targets": {

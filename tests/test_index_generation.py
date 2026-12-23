@@ -39,18 +39,18 @@ def test_function_index_markdown_has_rows():
     assert "PLUS-FOCUS" in text
 
 
-def test_function_index_csv_has_59_rows():
+def test_function_index_csv_has_60_rows():
     text = function_index_csv()
     assert text.startswith(GENERATED_HEADER)
     rows = _csv_rows(text)
-    assert len(rows) == 59
+    assert len(rows) == 60
     assert rows[0]["ocf_id"].startswith("OCF-")
 
 
-def test_function_index_json_has_59():
+def test_function_index_json_has_60():
     payload = json.loads(function_index_json().split("\n\n", 1)[1])
-    assert payload["count"] == 59
-    assert len(payload["functions"]) == 59
+    assert payload["count"] == 60
+    assert len(payload["functions"]) == 60
 
 
 def test_command_map_json_round_trips():

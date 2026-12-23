@@ -1,0 +1,234 @@
+schema_version: '2.0'
+locale: en-US
+domain: function
+function_id: OCF-BOD-016
+title:
+  text: Sprout
+  status: reviewed
+description:
+  text: A guided intention exercise centered on hair growth in a chosen area of the body.
+  status: reviewed
+metadata_entries:
+  functions.ocf-bod-016.procedure.choose-area: &sprout-choose-area
+    text: Bring the area where you want hair to grow into your awareness.
+    status: reviewed
+  functions.ocf-bod-016.procedure.mental-cue: &sprout-mental-cue
+    text: Think or say the cue in your mind.
+    status: reviewed
+  functions.ocf-bod-016.procedure.hold-result: &sprout-hold-result
+    text: Hold your desired result in awareness. You may picture it, imagine how it would feel, or simply know it.
+    status: reviewed
+activation:
+  command_id: OCF-CMD-BOD-016-PRIMARY
+  display_cue:
+    text: PLUS-SPROUT
+  spoken_cue:
+    text: Plus Sprout
+    status: reviewed
+  label:
+    text: Set a hair-growth intention for a chosen area
+    status: reviewed
+  explanation:
+    text: Direct your intention to the total self for the area you choose.
+    status: reviewed
+  usage:
+    text: Choose the area, think or say the cue in your mind, and hold the desired result in awareness.
+    status: reviewed
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: choose-area
+        operation: select-target-area
+        localization_key: functions.ocf-bod-016.procedure.choose-area
+      - id: mental-cue
+        operation: think-or-say-command
+        localization_key: functions.ocf-bod-016.procedure.mental-cue
+      - id: hold-result
+        operation: represent-result
+        localization_key: functions.ocf-bod-016.procedure.hold-result
+  procedure_steps:
+  - id: choose-area
+    operation: select-target-area
+    instruction: *sprout-choose-area
+  - id: mental-cue
+    operation: think-or-say-command
+    instruction: *sprout-mental-cue
+  - id: hold-result
+    operation: represent-result
+    instruction: *sprout-hold-result
+secondary_commands: []
+tags:
+- text: intention
+  status: draft
+- text: hair-growth
+  status: draft
+- text: body-awareness
+  status: draft
+common_uses:
+- text: Explore an intention related to a chosen area of the scalp, hairline, or body.
+  status: draft
+- text: Explore an intended result through imagined touch or simple awareness instead of a mental picture.
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 0.1.0
+  change: Add the approved English Sprout narration and command guidance.
+entries:
+  hplus.function.ocf-bod-016.opener:
+    status: reviewed
+    version: 0.1.0
+    text: |-
+      This OCF exercise will teach you to work with your total self to direct hair growth to the areas of your body you choose.
+  hplus.function.ocf-bod-016.function-body:
+    status: reviewed
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      From this moment forward, let your conscious mind, subconscious mind, physical body, and higher self work together toward the hair growth you desire.
+
+      You choose where you want hair to grow, and your intention carries that direction to your total self.
+
+      Let your total self guide your body’s natural hair growth toward the result you want.
+
+      Whenever you wish to use this ability, bring your chosen area into your awareness.
+
+      You may choose your scalp, a section of your hairline, your eyebrows, your beard, or another area of your body.
+
+      Simply identify where you want the hair to grow.
+
+      Then think or say in your mind:
+
+      “{{ cue.primary }}.”
+
+      Hold the result you desire in your awareness.
+
+      You may picture hair growing there, imagine how it would feel, or simply know the area and the result you want.
+
+      Whenever you use “{{ cue.primary }},” choose the area where you want hair to grow and let these words express that intention.
+
+      You can return to the same area or choose another area whenever you wish.
+
+      This ability to communicate with your total self remains available whenever you choose to use it.
+  hplus.function.ocf-bod-016.closer:
+    status: reviewed
+    version: 0.1.0
+    cue_template:
+      function_id: OCF-BOD-016
+      allowed: [cue.primary]
+    text: |-
+      Remember, whenever you wish to direct hair growth to a specific area of your body, bring that area into your awareness.
+
+      Think or say in your mind:
+
+      “{{ cue.primary }}.”
+
+      Hold the result you desire in your awareness and allow your total self to work toward hair growth in that area.
+
+      This concludes your OCF Sprout exercise.
+slug: sprout
+classification:
+  primary_domain: body
+  secondary_domains: []
+category_labels:
+  body:
+    text: body
+    status: canonical
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    required: false
+    command: null
+  trigger_conditions: []
+audio:
+  script_status: approved
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Intention practice; no evidence of hair regrowth or medical efficacy is claimed.
+function_version:
+  current: 0.1.0
+  created: '2026-12-11'
+  updated: '2026-12-11'
+narration:
+  sequence:
+  - key: hplus.function.ocf-bod-016.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-bod-016.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-bod-016.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: approved
+localization:
+  status: complete
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+    rationale: OCF-original cue; no predecessor or compatibility alias.
+  status:
+    maturity: experimental
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Practise directing an intention about hair growth to a chosen area.
+    prohibited_claims:
+    - Demonstrated hair regrowth or a proven medical effect.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-bod-016.title
+    purpose_key: functions.ocf-bod-016.purpose
+    short_description_key: functions.ocf-bod-016.purpose
+  commands:
+  - id: OCF-CMD-BOD-016-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-bod-016-primary.spoken-cue
+      label_key: commands.ocf-cmd-bod-016-primary.label
+      usage_key: commands.ocf-cmd-bod-016-primary.usage
+      explanation_key: commands.ocf-cmd-bod-016-primary.explanation
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    voice_sources:
+    - tts

@@ -1,7 +1,7 @@
 GENERATED FILE — DO NOT EDIT DIRECTLY
 
 {
-  "count": 59,
+  "count": 60,
   "functions": [
     {
       "audio_impl_count": 0,
@@ -8291,6 +8291,205 @@ GENERATED FILE — DO NOT EDIT DIRECTLY
       "source_availability": "unavailable",
       "source_file": "locales/en-US/OCF-BOD-015-Temporary-Numbing.yaml",
       "tags": "comfort (draft); body-awareness (draft); self-direction (draft)"
+    },
+    {
+      "audio_impl_count": 0,
+      "background_preset_count": 0,
+      "canonical_command": "PLUS-SPROUT",
+      "canonical_name": "Sprout",
+      "capabilities": {
+        "activation": {
+          "modes": [],
+          "primary": "PLUS-SPROUT"
+        },
+        "background": {
+          "engine": "farfield",
+          "preset": null,
+          "strategy": "optional"
+        },
+        "claim_review": "pending-source-review",
+        "commands": [
+          {
+            "cue_presentation": {
+              "binding_status": "resolved",
+              "command_id": "OCF-CMD-BOD-016-PRIMARY",
+              "display_cue": "PLUS-SPROUT",
+              "display_fallback": false,
+              "display_locale": "en-US",
+              "requested_locale": "en-US",
+              "resource_status": "reviewed",
+              "spoken_cue": "Plus Sprout",
+              "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+              "spoken_fallback": false,
+              "spoken_locale": "en-US",
+              "version": null
+            },
+            "designation": "primary",
+            "documentation": {
+              "order": 1,
+              "visible": true
+            },
+            "effect_scope": "permanent",
+            "effect_scope_ref": "lifecycle.persistence",
+            "function_id": "OCF-BOD-016",
+            "id": "OCF-CMD-BOD-016-PRIMARY",
+            "localization": {
+              "explanation_key": "commands.ocf-cmd-bod-016-primary.explanation",
+              "label_key": "commands.ocf-cmd-bod-016-primary.label",
+              "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+              "usage_key": "commands.ocf-cmd-bod-016-primary.usage"
+            },
+            "phrase": "PLUS-SPROUT",
+            "phrase_ref": {
+              "source": "canonical-primary"
+            },
+            "procedure": {
+              "override_steps": [
+                {
+                  "id": "choose-area",
+                  "localization_key": "functions.ocf-bod-016.procedure.choose-area",
+                  "operation": "select-target-area"
+                },
+                {
+                  "id": "mental-cue",
+                  "localization_key": "functions.ocf-bod-016.procedure.mental-cue",
+                  "operation": "think-or-say-command"
+                },
+                {
+                  "id": "hold-result",
+                  "localization_key": "functions.ocf-bod-016.procedure.hold-result",
+                  "operation": "represent-result"
+                }
+              ],
+              "status": "documented"
+            },
+            "resolved_procedure_steps": [
+              {
+                "id": "choose-area",
+                "localization_key": "functions.ocf-bod-016.procedure.choose-area",
+                "operation": "select-target-area"
+              },
+              {
+                "id": "mental-cue",
+                "localization_key": "functions.ocf-bod-016.procedure.mental-cue",
+                "operation": "think-or-say-command"
+              },
+              {
+                "id": "hold-result",
+                "localization_key": "functions.ocf-bod-016.procedure.hold-result",
+                "operation": "represent-result"
+              }
+            ],
+            "role": "activation",
+            "spoken": "Plus Sprout",
+            "spoken_review": "reviewed"
+          }
+        ],
+        "common_uses": [
+          {
+            "status": "draft",
+            "text": "Explore an intention related to a chosen area of the scalp, hairline, or body."
+          },
+          {
+            "status": "draft",
+            "text": "Explore an intended result through imagined touch or simple awareness instead of a mental picture."
+          }
+        ],
+        "companions": [],
+        "content_maturity": null,
+        "default_session_template": "OCF-TPL-SESSION-HPLUS-LOCKED-008",
+        "duration": null,
+        "evidence_classes": [],
+        "extraction_review": null,
+        "extraction_status": "unknown",
+        "function_id": "OCF-BOD-016",
+        "human_review": "unknown",
+        "layers": [
+          "bindings"
+        ],
+        "lifecycle": {
+          "activation": "manual",
+          "persistence": "permanent",
+          "release": {
+            "command": null,
+            "required": false
+          },
+          "trigger_conditions": []
+        },
+        "locales": [],
+        "localized_relationships": {
+          "complementary_functions": [],
+          "related_functions": []
+        },
+        "narration_plan": {
+          "sequence": [
+            {
+              "key": "hplus.function.ocf-bod-016.opener",
+              "repetitions": 1,
+              "role": "opener"
+            },
+            {
+              "key": "hplus.function.ocf-bod-016.function-body",
+              "repetitions": 4,
+              "role": "function-body"
+            },
+            {
+              "key": "hplus.function.ocf-bod-016.closer",
+              "repetitions": 1,
+              "role": "closer"
+            }
+          ]
+        },
+        "narration_resources": [],
+        "preparation": null,
+        "purpose": "A guided intention exercise centered on hair growth in a chosen area of the body.",
+        "safety": {
+          "level": "experimental",
+          "notes": [
+            "Intention practice; no evidence of hair regrowth or medical efficacy is claimed."
+          ]
+        },
+        "session_templates": [
+          "OCF-TPL-SESSION-HPLUS-LOCKED-008"
+        ],
+        "source_availability": "pending-source-review",
+        "states": null,
+        "status": {
+          "evidence": "unverified",
+          "implementation": "script-approved",
+          "maturity": "experimental"
+        },
+        "tags": [
+          {
+            "status": "draft",
+            "text": "intention"
+          },
+          {
+            "status": "draft",
+            "text": "hair-growth"
+          },
+          {
+            "status": "draft",
+            "text": "body-awareness"
+          }
+        ],
+        "title": "Sprout",
+        "voice_sources": [
+          "tts"
+        ]
+      },
+      "command_review": "approved",
+      "common_uses": "Explore an intention related to a chosen area of the scalp, hairline, or body. (draft); Explore an intended result through imagined touch or simple awareness instead of a mental picture. (draft)",
+      "compatibility": "none",
+      "domains": "body",
+      "legacy_command": "",
+      "legacy_name": "",
+      "ocf_id": "OCF-BOD-016",
+      "persistence": "permanent",
+      "reimplementation_status": "in-progress",
+      "source_availability": "pending-source-review",
+      "source_file": "locales/en-US/OCF-BOD-016-Sprout.yaml",
+      "tags": "intention (draft); hair-growth (draft); body-awareness (draft)"
     },
     {
       "audio_impl_count": 0,

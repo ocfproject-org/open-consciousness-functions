@@ -13,7 +13,7 @@ def test_all_source_plans_are_valid_and_fresh_without_audio_tools(monkeypatch):
 
     monkeypatch.setattr(narration_first, "_voice_profile", forbidden)
     result = generate_plans(check=True)
-    assert result["total"] == result["validated"] == 59
+    assert result["total"] == result["validated"] == 60
 
 
 def test_generation_determinism_manual_ownership_and_staleness(tmp_path):

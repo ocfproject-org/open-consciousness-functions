@@ -107,14 +107,14 @@
   "predecessor_commit": "b61ad1fcf3224d98c15ac6a589bdefe6151d6adb",
   "source_scope": "Current titles, commands, and narration resolve only from canonical locale resources; editorial approvals and historical lookup remain separate metadata.",
   "counts": {
-    "functions": 59,
-    "structured_command_identities": 103,
-    "active_records": 84,
+    "functions": 60,
+    "structured_command_identities": 104,
+    "active_records": 85,
     "historical_only_command_records": 19,
-    "stable_primary_identities": 59,
-    "resolved_active_spoken_cues": 74,
+    "stable_primary_identities": 60,
+    "resolved_active_spoken_cues": 75,
     "approved_candidate_narrations": 4,
-    "narration_entries": 428,
+    "narration_entries": 432,
     "remaining_metadata_teaching_differences": 0
   },
   "functions": [
@@ -1206,6 +1206,37 @@
           }
         }
       ]
+    },
+    {
+      "function_id": "OCF-BOD-016",
+      "current_title": "Sprout",
+      "display_cue": "PLUS-SPROUT",
+      "spoken_teaching": "Plus Sprout",
+      "cue_presentation": {
+        "command_id": "OCF-CMD-BOD-016-PRIMARY",
+        "display_cue": "PLUS-SPROUT",
+        "requested_locale": "en-US",
+        "spoken_cue": "Plus Sprout",
+        "binding_status": "resolved",
+        "display_locale": "en-US",
+        "display_fallback": false,
+        "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+        "spoken_locale": "en-US",
+        "spoken_fallback": false,
+        "version": null,
+        "resource_status": "reviewed"
+      },
+      "current_purpose": "A guided intention exercise centered on hair growth in a chosen area of the body.",
+      "decision_status": "CANONICAL YAML; review flags retained separately",
+      "metadata_teaching_consistent": true,
+      "title_status": "reviewed",
+      "pending_title": null,
+      "previous_values": null,
+      "unselected_proposal": null,
+      "historical_lookup": [],
+      "context": "OCF-original cue; no predecessor or compatibility alias.",
+      "teaching_source": "Canonical locale resource; missing speech is not inherited.",
+      "editorial_proposals": []
     },
     {
       "function_id": "OCF-COG-001",
@@ -5628,6 +5659,81 @@
         "display_locale": "en-US",
         "display_fallback": false,
         "spoken_cue_key": "commands.ocf-cmd-bod-015-legacy-02.spoken-cue",
+        "spoken_locale": "en-US",
+        "spoken_fallback": false,
+        "version": null,
+        "resource_status": "reviewed"
+      }
+    },
+    {
+      "designation": "primary",
+      "phrase_ref": {
+        "source": "canonical-primary"
+      },
+      "documentation": {
+        "visible": true,
+        "order": 1
+      },
+      "effect_scope_ref": "lifecycle.persistence",
+      "procedure": {
+        "status": "documented",
+        "override_steps": [
+          {
+            "id": "choose-area",
+            "operation": "select-target-area",
+            "localization_key": "functions.ocf-bod-016.procedure.choose-area"
+          },
+          {
+            "id": "mental-cue",
+            "operation": "think-or-say-command",
+            "localization_key": "functions.ocf-bod-016.procedure.mental-cue"
+          },
+          {
+            "id": "hold-result",
+            "operation": "represent-result",
+            "localization_key": "functions.ocf-bod-016.procedure.hold-result"
+          }
+        ]
+      },
+      "id": "OCF-CMD-BOD-016-PRIMARY",
+      "function_id": "OCF-BOD-016",
+      "role": "activation",
+      "localization": {
+        "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
+        "label_key": "commands.ocf-cmd-bod-016-primary.label",
+        "usage_key": "commands.ocf-cmd-bod-016-primary.usage",
+        "explanation_key": "commands.ocf-cmd-bod-016-primary.explanation"
+      },
+      "spoken": "Plus Sprout",
+      "spoken_review": "reviewed",
+      "phrase": "PLUS-SPROUT",
+      "effect_scope": "permanent",
+      "resolved_procedure_steps": [
+        {
+          "id": "choose-area",
+          "operation": "select-target-area",
+          "localization_key": "functions.ocf-bod-016.procedure.choose-area"
+        },
+        {
+          "id": "mental-cue",
+          "operation": "think-or-say-command",
+          "localization_key": "functions.ocf-bod-016.procedure.mental-cue"
+        },
+        {
+          "id": "hold-result",
+          "operation": "represent-result",
+          "localization_key": "functions.ocf-bod-016.procedure.hold-result"
+        }
+      ],
+      "cue_presentation": {
+        "command_id": "OCF-CMD-BOD-016-PRIMARY",
+        "display_cue": "PLUS-SPROUT",
+        "requested_locale": "en-US",
+        "spoken_cue": "Plus Sprout",
+        "binding_status": "resolved",
+        "display_locale": "en-US",
+        "display_fallback": false,
+        "spoken_cue_key": "commands.ocf-cmd-bod-016-primary.spoken-cue",
         "spoken_locale": "en-US",
         "spoken_fallback": false,
         "version": null,

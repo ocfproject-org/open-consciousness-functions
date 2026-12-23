@@ -22,6 +22,7 @@ Safety classification of every function. Health and emergency functions carry ex
 | `OCF-BOD-013` | TUNE-UP | health | yes | Self-directed wellness practice; not a substitute for professional medical evaluation or treatment. No guaranteed effects are claimed. |
 | `OCF-BOD-014` | REGENERATE | health | yes | Self-directed wellness practice; not a substitute for professional medical evaluation or treatment. No guaranteed effects are claimed. |
 | `OCF-BOD-015` | SHORT FIX | health | yes | Self-directed wellness practice; not a substitute for professional medical evaluation or treatment. No guaranteed effects are claimed. |
+| `OCF-BOD-016` |  | experimental |  | Intention practice; no evidence of hair regrowth or medical efficacy is claimed. |
 | `OCF-COG-001` | ACCESS TO INFORMATION | general |  |  |
 | `OCF-COG-002` | BUY THE NUMBERS | general |  |  |
 | `OCF-COG-003` | CONTEMPLATION | general |  |  |

@@ -113,7 +113,7 @@ require an explicit reviewed variant. External provenance records the target
 function and command (or title), actual source locale, canonical key, and
 source/resolved text fingerprints.
 
-All 59 canonical functions are validated from their current locale YAML for
+All 60 canonical functions are validated from their current locale YAML for
 schema, command/cue consistency, lifecycle structure, entry ownership, and
 narration schedule. Git history provides previous wording when a review needs it;
 there is no frozen-current-text baseline. Audio defaults lock engineering

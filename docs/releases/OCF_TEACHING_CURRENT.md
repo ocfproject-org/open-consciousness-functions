@@ -18,6 +18,7 @@ Canonical locale YAML owns current wording, commands, procedures, and lifecycle.
 - OCF-BOD-013: `PLUS-TUNE-UP` / Plus Tune Up; metadata match True; Canonical locale resource; missing speech is not inherited..
 - OCF-BOD-014: `PLUS-REGENERATE` / Plus Regenerate; metadata match True; Canonical locale resource; missing speech is not inherited..
 - OCF-BOD-015: `PLUS-NUMB` / Plus Numb; metadata match True; Canonical locale resource; missing speech is not inherited..
+- OCF-BOD-016: `PLUS-SPROUT` / Plus Sprout; metadata match True; Canonical locale resource; missing speech is not inherited..
 - OCF-COG-001: `PLUS-ACCESS INFO` / Plus Access Info; metadata match True; Canonical locale resource; missing speech is not inherited..
 - OCF-COG-002: `PLUS-CALCULATE` / Plus Calculate; metadata match True; Canonical locale resource; missing speech is not inherited..
 - OCF-COG-003: `PLUS-OPEN` / Plus Open; metadata match True; Canonical locale resource; missing speech is not inherited..

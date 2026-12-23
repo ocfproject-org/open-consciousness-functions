@@ -93,7 +93,7 @@ def test_localized_page_retains_records_at_exact_byte_cap_or_reports_too_large(m
 def test_pagination_schema_summary_and_workflow_commands():
     first = api.list_functions(limit=2)
     second = api.list_functions(offset=2, limit=2)
-    assert first["total"] == 59 and first["next_offset"] == 2
+    assert first["total"] == 60 and first["next_offset"] == 2
     assert not set(r["id"] for r in first["items"]) & set(r["id"] for r in second["items"])
     assert api.list_functions(limit=500)["status"] == "failed"
     assert "canonical" in api.get_schema("function.schema.json")["fields"]

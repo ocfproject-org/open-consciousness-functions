@@ -475,14 +475,13 @@ supervision, cleanup, UI/mobile work or the proposed function concepts below.
       using proposed spoken cue `Plus Inflate` to expand and `Plus Deflate` to
       withdraw, per Michael's November 12 direction. These names replace the
       earlier editorial placeholder `PLUS PROTECT`; they are not released cues.
-- [ ] Plus Hair Growth: draft an original exercise using proposed spoken cue
-      `Plus Sprout`, from a user suggestion confirmed by Michael on November 12.
-      Treat this as an experimental visualization/intention concept, not evidence
-      of hair regrowth or an established medical effect.
-- [ ] After the website fixes, prepare both exercise mockups for owner review.
-      Keep them as editorial drafts, separate from canonical function definitions,
-      activation instructions, narration and published audio. Do not promote them
-      to approved/released content or rerender audio without explicit review.
+- [~] Sprout (`OCF-BOD-016`): owner-approved English narration and
+      `PLUS-SPROUT` cue for the intention exercise first proposed on November 12.
+      Keep narration and activation in the canonical locale resource. A future
+      audio release still requires rendering, technical verification, listening
+      approval and publication authorization.
+- [ ] Keep any remaining unapproved exercise mockups in the editorial backlog
+      until explicitly reviewed. Do not treat mockups as release approval.
 
 ## Post-v1.0 — Per-state narration intelligibility
 

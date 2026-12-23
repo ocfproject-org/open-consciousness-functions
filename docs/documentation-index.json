@@ -108,7 +108,7 @@
       "related_schemas": [
         "schemas/session-template.schema.json"
       ],
-      "sha256": "2748ba67b64ab599ee72c9f1b700a18dd355029c1294b3a7bb35dce09799efb4",
+      "sha256": "e4bb36ec082934fafc555ec5ae8a08e1a1dfdbbb86941b7036adb3b634610507",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -185,7 +185,7 @@
       "purpose": "Function Index",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "9691965a48e6b320e5e1fd5aae4b3668cd69815c8f5367e65f6f779c1079702b",
+      "sha256": "9c996c008d9631d30c294d37c11eeadc325e864b44d146e5811e2af39db42e8d",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -279,7 +279,7 @@
         "voice"
       ],
       "related_schemas": [],
-      "sha256": "8f5a3ccce7050a76e3a76303103da90662b4a60ea2494cc4f2209562cfab8510",
+      "sha256": "6cff155c42c107e4b04095b9c9951df9258a61db962d73e005d98ec49bbde9db",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -903,7 +903,7 @@
       "purpose": "OCF Function Command Index",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "ae6401ed51d1ac816c0d8e9a529419c73d35608f98bec1db0f3dbd094d5efc97",
+      "sha256": "aee142e083f470dc847d7e43eb9f2055d7bc3b1d6d1e560411eef509b4d96fb9",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -921,7 +921,7 @@
       "purpose": "OCF Function Commands — Quick Reference",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "caf0a618e7f55a5e8e9113db89057f84ccffc44375504409d07c1932c0f78d1a",
+      "sha256": "8ea55b43fa1de2b9ebf9d1b2c6e46b1696cc45f0ae532cca78e11206d02ce9f2",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -939,7 +939,7 @@
       "purpose": "Command Review Report",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "58c8913bd37d37a61fb6799e12415764a0bbdbd5001f30cfd542f7f11576a06c",
+      "sha256": "4b0e03e858aa26e34dfa5a490e476b7107798aaa284c69494c473be829f19f39",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1279,7 +1279,7 @@
       "purpose": "Functional extraction review matrix",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "05d8331f1ace132e9528897e8bcf734790e8d25d8b714f254ca0602e2f6be8f9",
+      "sha256": "77b444777a7b0a00557ffcac68c02ddb381a7921d80fa612fdacca1a8fd0023b",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2019,7 +2019,7 @@
       "purpose": "Safety Matrix",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "fabcf92ece78cbbcd4b01ddbc5407aba4cebb406e81f569d3bf63866d48fba39",
+      "sha256": "8fe4225e99e78695f1cbce2035d34deaef068cad104791a12c5e9252d20d78eb",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2234,7 +2234,7 @@
         "narration validate"
       ],
       "related_schemas": [],
-      "sha256": "bdeb40433235b7dd79d6ea2fb8bcfa204b773523824dc74d696abbbee802b8c5",
+      "sha256": "90a10a8d97dc05a4f0442224a3f455fc9cd4d2cd241891f29cfc4ff53210b4cf",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2845,7 +2845,7 @@
       "purpose": "Source-English terminology sheet",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "7e892d7cce746257b6180dc993cff92c9a4ba170f9904573ae00076b117dbe91",
+      "sha256": "564496a9a0292a0f9a85bb778af5d511ee3e85f2410a80e6fa316658ca63b49d",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3285,7 +3285,7 @@
       "purpose": "Current exact-teaching status",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "033e6e70698609d376966cd799a617d91ffa2d0487a05215aa62e44032660f09",
+      "sha256": "3d27e8cbd425a72236e90ad3877544e8e7cf675a5a76867a151de3c26e523cb4",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3305,7 +3305,7 @@
       "purpose": "Current title–cue decisions and implementation",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "1c269483d7a332077e33548650f7807e5f630c2434eee8a596d9a4a0d263f556",
+      "sha256": "c37d2ee21acb8065e5f71a46ad7b3fd7a7ff218443bc75847048d549533d042a",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
