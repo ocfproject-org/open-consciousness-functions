@@ -32,7 +32,7 @@ jobs:
           python -m ruff check scripts/ocf_tools/listening_guides.py tests/test_handbook_pypdf_compatibility.py
           python -m ruff format --check scripts/ocf_tools/listening_guides.py tests/test_handbook_pypdf_compatibility.py
       - name: Historical reader comparison only
-        run: python -m pip install --only-binary=:all: --force-reinstall pypdf==6.21.4
+        run: "python -m pip install --only-binary=:all: --force-reinstall pypdf==6.21.4"
       - name: Compare exact synthetic PDF and validate historical reader
         run: |
           python -c "import pypdf; assert pypdf.__version__ == '6.21.4'"
