@@ -204,7 +204,9 @@ def test_library_reports_unknown_records_and_bad_layers(monkeypatch, tmp_path):
 def test_layer_loader_and_library_report_invalid_content(monkeypatch, tmp_path):
     from ocf_tools import content, indexes
 
-    monkeypatch.setattr(content, "validate_layers", lambda *_args: ["invalid synthetic layer"])
+    monkeypatch.setattr(
+        content, "validate_layers", lambda *_args, **_kw: ["invalid synthetic layer"]
+    )
     monkeypatch.setattr(
         indexes, "load_function_by_id", lambda _identity: load_function_by_id("OCF-FND-004")
     )
@@ -363,7 +365,7 @@ def test_extract_driver_script_entrypoint_runs_main(monkeypatch, tmp_path, capsy
 
     monkeypatch.setattr(Path, "glob", no_committed_templates)
     monkeypatch.setattr(indexes, "load_all_functions", lambda: [record])
-    monkeypatch.setattr(content, "validate_layers", lambda *_args: [])
+    monkeypatch.setattr(content, "validate_layers", lambda *_args, **_kw: [])
     monkeypatch.setattr(
         sys,
         "argv",

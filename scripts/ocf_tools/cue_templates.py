@@ -431,6 +431,26 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                 )
         else:
             pack = catalog.get(entry.locale)
+            canonical = catalog.canonical
+            source = canonical.get(entry.key) if canonical else None
+            exact_shared_draft = (
+                draft_review
+                and external_locale is None
+                and entry.locale == locale
+                and entry.locale == "pt-BR"
+                and entry.key
+                in {
+                    "hplus.optional.energy-ball.v3.begin",
+                    "hplus.optional.energy-ball.v3.complete",
+                    "hplus.shared.settling.brief",
+                }
+                and pack is not None
+                and pack.get(entry.key) == entry
+                and source is not None
+                and source.file == entry.file
+                and source.status in {"reviewed", "canonical"}
+                and (source.cue_template or {}).get("shared_resource") == owner_id
+            )
             if (
                 owner_id != entry.key
                 or pack is None
@@ -439,7 +459,7 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                     for row in pack.manifest.get("resources", [])
                 )
                 or any(entry.key in authorized_keys(record) for record in records)
-                or entry.status not in {"reviewed", "canonical"}
+                or (entry.status not in {"reviewed", "canonical"} and not exact_shared_draft)
             ):
                 raise CueTemplateError(
                     "resource is not its declared reviewed shared narration owner"
@@ -496,6 +516,8 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                 provenance = _external_provenance(target, selector, text, provenance, catalog)
                 if owner_field == "shared_resource":
                     provenance["shared_resource"] = owner_id
+                    if exact_shared_draft:
+                        provenance["production_authorized"] = False
             result.append(text)
             references.append({**piece, "text": text, "provenance": provenance})
         resolved = "".join(result)

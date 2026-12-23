@@ -68,6 +68,28 @@ def test_function_pages_filter_canonical_categories_without_release_promotion():
     assert released["items"] == [] and released["total"] == 0
 
 
+@pytest.mark.integration
+def test_localized_page_retains_records_at_exact_byte_cap_or_reports_too_large(monkeypatch):
+    # The localized page may contain multibyte prose. Never silently skip the
+    # first record or emit a partial row just to fit the response budget.
+    full = api.list_functions(locale="es", limit=2)
+    assert len(full["items"]) == 2 and full["truncated"]
+    first = {
+        **full,
+        "items": full["items"][:1],
+        "limit": 1,
+        "next_offset": 1,
+    }
+    size = len(json.dumps(first, ensure_ascii=False).encode("utf-8"))
+    monkeypatch.setattr(api, "MAX_RESPONSE_BYTES", size)
+    assert api.list_functions(locale="es", limit=2) == first
+
+    monkeypatch.setattr(api, "MAX_RESPONSE_BYTES", size - 1)
+    result = api.list_functions(locale="es", limit=2)
+    assert result["status"] == "response-too-large" and result["truncated"]
+    assert "items" not in result and "next_offset" not in result
+
+
 def test_pagination_schema_summary_and_workflow_commands():
     first = api.list_functions(limit=2)
     second = api.list_functions(offset=2, limit=2)
@@ -216,9 +238,12 @@ def test_content_cache_invalidates_without_mtime_assumptions_and_is_bounded(tmp_
     assert _parsed_yaml.cache_info().hits == 1
     path.write_text("key: [two]\n")
     assert yaml_safe_load(path.read_text()) == {"key": ["two"]}
-    for i in range(140):
+    for i in range(270):
         yaml_safe_load(f"index: {i}")
-    assert _parsed_yaml.cache_info().currsize == 128
+    bounded = _parsed_yaml.cache_info()
+    assert bounded.maxsize == bounded.currsize == 256
+    assert yaml_safe_load(path.read_text()) == {"key": ["two"]}
+    assert _parsed_yaml.cache_info().misses == bounded.misses + 1
 
 
 @pytest.mark.unit

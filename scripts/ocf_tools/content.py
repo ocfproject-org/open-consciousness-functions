@@ -31,7 +31,7 @@ BLOCKS = (
 )
 
 
-def validate_layers(layers: dict, function_id: str) -> list[str]:
+def validate_layers(layers: dict, function_id: str, *, catalog=None) -> list[str]:
     from .validators import _load_schema, validate_against_schema
 
     errors = []
@@ -115,15 +115,15 @@ def validate_layers(layers: dict, function_id: str) -> list[str]:
     if binding.get("narration_resources"):
         from .locale import LocaleCatalog
 
-        catalog = LocaleCatalog()
+        resource_catalog = catalog or LocaleCatalog()
         for resource in binding["narration_resources"]:
-            pack = catalog.packs.get(resource["locale"])
+            pack = resource_catalog.packs.get(resource["locale"])
             if pack is None or pack.get(resource["key"]) is None:
                 errors.append("binding refers to an unavailable locale resource")
     if binding.get("narration_plan"):
         from .locale import LocaleCatalog
 
-        canonical = LocaleCatalog().canonical
+        canonical = (catalog or LocaleCatalog()).canonical
         for step in binding["narration_plan"].get("sequence", []):
             entry = canonical.get(step["key"]) if canonical else None
             if entry is None or entry.domain != "narration":
@@ -138,24 +138,32 @@ def load_layers(function_id: str) -> dict:
     owner = load_function_by_id(function_id)
     if owner is None:
         raise OCFError(f"function content: unavailable canonical function: {function_id}")
+    return _project_layers(owner, function_id)
+
+
+def _project_layers(owner, function_id: str, *, catalog=None) -> dict:
     layers = deepcopy(owner.data.get("content", {}))
     for data in layers.values():
         data.update(schema_version="1.0", function_id=function_id)
     if "bindings" in layers and "narration" in owner.data:
         layers["bindings"]["narration_plan"] = deepcopy(owner.data["narration"])
-    errors = validate_layers(layers, function_id)
+    errors = validate_layers(layers, function_id, catalog=catalog)
     if errors:
         raise OCFError("function content: " + " | ".join(errors))
     return layers
 
 
-def discover(record, *, catalog=None) -> dict:
+def discover(record, *, catalog=None, use_record=False) -> dict:
     from .commands import is_active
     from .locale import LocaleCatalog
     from .localized_authority import description, metadata, title
 
     catalog = catalog or LocaleCatalog()
-    layers = load_layers(record.id)
+    layers = (
+        _project_layers(record, record.id, catalog=catalog)
+        if use_record
+        else load_layers(record.id)
+    )
     spec = layers.get("specifications")
     bindings = layers.get("bindings", {})
     command = record.data["canonical"]["command"]
@@ -208,7 +216,12 @@ def discover(record, *, catalog=None) -> dict:
 
 def validate_library() -> list[str]:
     errors = []
-    known = {record.id for record in load_all_functions()}
+    from .locale import LocaleCatalog
+
+    known = {}
+    for record in load_all_functions():
+        known.setdefault(record.id, record)
+    catalog = LocaleCatalog()
     for layer in LAYERS:
         for path in (CONTENT_DIR / layer).glob("*.yaml"):
             if path.stem not in known:
@@ -217,7 +230,7 @@ def validate_library() -> list[str]:
                 errors.append(f"alternative function content layer: {path}")
     for function_id in sorted(known):
         try:
-            load_layers(function_id)
+            _project_layers(known[function_id], function_id, catalog=catalog)
         except OCFError as exc:
             errors.append(str(exc))
     return errors

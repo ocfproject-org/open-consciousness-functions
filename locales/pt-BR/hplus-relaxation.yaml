@@ -1,0 +1,281 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied ten-point relaxation opening.
+      The original text is preserved in the supplied review candidate; source provenance
+      was not provided. Establishes a gradual one-to-ten descent without beginning
+      the count in this introductory entry.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Agora você vai iniciar o sistema de dez pontos para relaxar por completo.
+
+      A cada número, seu corpo e sua mente vão relaxar mais profundamente.
+
+      Do um ao dez, o relaxamento vai se espalhar naturalmente por cada parte do corpo.
+
+      Quando eu chegar a dez, você estará completamente em repouso, em todas as partes
+      e de todas as formas.'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied facial and head relaxation passage.
+      Assigns count one explicitly; preserves the gradual progression through jaw,
+      eyelids, lips, forehead, cheeks, scalp, neck, and eyes, followed by relaxation
+      sinking inward toward the brain. Neck is revisited at count two as part of the
+      neck-and-shoulder transition. Repeated transcription fragments condensed for
+      natural speech.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Um.
+
+      Comece pelo rosto e pela cabeça.
+
+      Solte a mandíbula. Deixe os músculos da mandíbula bem relaxados.
+
+      Relaxe.
+
+      Deixe as pálpebras ficarem suaves, descansando com naturalidade e conforto.
+
+      Relaxe os lábios e os músculos ao redor da boca.
+
+      Relaxe e solte.
+
+      Deixe os músculos da testa ficarem lisos e tranquilos.
+
+      Relaxe as bochechas, uma de cada vez.
+
+      Sinta o relaxamento se espalhar pelo couro cabeludo, pelo alto e pela parte
+      de trás da cabeça.
+
+      Deixe os músculos ao redor dos olhos abandonarem todo esforço desnecessário.
+
+      Agora sinta o relaxamento avançar para dentro, da cabeça para o cérebro, com
+      suavidade.
+
+      Seu cérebro sente e reconhece esse relaxamento.
+
+      Deixe que ele se aprofunde com calma e facilidade.'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-two passage. Keeps the
+      original notion of relaxation flowing from the brain into the body and the repeated
+      release cadence. Introduces the neck and shoulders as the first major body area.
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Agora deixe esse relaxamento se espalhar do cérebro para todo o corpo.
+
+      Dois.
+
+      Seu cérebro envia o sinal para o pescoço e os ombros relaxarem.
+
+      Deixe os músculos do pescoço se soltarem.
+
+      Sinta os ombros baixarem e soltarem o peso.
+
+      Relaxe. Solte. Durma.'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-three passage. Preserves
+      arms, hands, individual fingers, and the relax-let-go-sleep pattern while removing
+      duplicate broken phrasing.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Três.
+
+      Seu cérebro indica aos braços que é hora de relaxar.
+
+      Sinta os músculos dos dois braços se soltarem, dos ombros aos cotovelos e aos
+      pulsos.
+
+      Suas mãos relaxam. Cada dedo relaxa.
+
+      Cada mão e cada dedo ficam completamente à vontade.
+
+      Relaxe. Solte. Durma.'
+  hplus.shared.relaxation.torso:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied back, chest, and lower-body passage.
+      Assigns previously missing counts four and five to the upper and lower back,
+      retaining the supplied six for the chest and breathing structures and seven
+      for the abdomen and internal organs. Organ references express relaxation as
+      guided imagery rather than literal voluntary control.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Quatro.
+
+      Seu cérebro indica à parte superior das costas que é hora de relaxar.
+
+      Sinta os músculos entre os ombros se soltarem e liberarem a tensão na parte
+      superior das costas.
+
+      Relaxe. Solte. Durma.
+
+
+      Cinco.
+
+      Relaxe o meio e a parte de baixo das costas.
+
+      Cada músculo e cada nervo das costas podem repousar mais profundamente.
+
+      Suas costas inteiras descansam com conforto.
+
+      Relaxe. Solte. Durma.
+
+
+      Seis.
+
+      Seu cérebro leva esse relaxamento pelo peito, ao redor do coração e dos pulmões,
+      até o diafragma.
+
+      Sua respiração continua fluida, fácil e natural.
+
+      A parte superior do corpo fica quieta e profundamente relaxada.
+
+      Relaxe. Solte. Durma.
+
+
+      Sete.
+
+      Relaxe o abdômen e toda a parte inferior do tronco.
+
+      Sinta essa calma se espalhar pelo estômago, pelo fígado, pelos rins, pelos intestinos
+      e pelos órgãos da região inferior do corpo.
+
+      Cada parte encontra um equilíbrio confortável.
+
+      Relaxe. Solte. Durma.'
+  hplus.shared.relaxation.legs:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied hips, legs, feet, and toes passage.
+      Completes the missing count sequence with eight for hips, nine for legs, and
+      ten for feet and toes, then explicitly integrates full-body relaxation. Preserves
+      the repeated relaxation cadence.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - instruction
+      - instruction
+      - instruction
+    text: 'Oito.
+
+      Seu cérebro indica aos quadris que é hora de relaxar.
+
+      Cada quadril e os músculos ao redor se soltam e descansam.
+
+      Relaxe. Solte. Durma.
+
+
+      Nove.
+
+      Relaxe as duas pernas, dos quadris às coxas, aos joelhos, às panturrilhas e
+      aos tornozelos.
+
+      Cada músculo de cada perna fica quieto e à vontade.
+
+      Relaxe. Solte. Durma.
+
+
+      Dez.
+
+      Deixe os pés relaxarem por completo.
+
+      Sinta os músculos de cada pé se soltarem e deixe que cada dedo libere o último
+      esforço desnecessário.
+
+      Relaxe. Solte. Durma.
+
+
+      Agora seu corpo inteiro está profundamente em repouso, do alto da cabeça até
+      as pontas dos dedos dos pés.
+
+      Cada parte está tranquila, confortável e à vontade.
+
+      Descanse nesse relaxamento completo.'

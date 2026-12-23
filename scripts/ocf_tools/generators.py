@@ -175,7 +175,10 @@ def function_index_json() -> str:
 
     catalog = LocaleCatalog()
     rows = [
-        {**row_for(record, catalog=catalog), "capabilities": discover(record, catalog=catalog)}
+        {
+            **row_for(record, catalog=catalog),
+            "capabilities": discover(record, catalog=catalog, use_record=True),
+        }
         for record in load_all_functions()
     ]
     payload = {
@@ -589,7 +592,8 @@ def generate_all_content() -> list[tuple[str, str]]:
 
 
 def extraction_review_markdown() -> str:
-    from .content import load_layers
+    from .content import _project_layers
+    from .locale import LocaleCatalog
 
     headers = [
         "ID",
@@ -606,8 +610,9 @@ def extraction_review_markdown() -> str:
         "Claims / design review",
     ]
     rows = []
+    catalog = LocaleCatalog()
     for record in load_all_functions():
-        layers = load_layers(record.id)
+        layers = _project_layers(record, record.id, catalog=catalog)
         spec = layers.get("specifications", {})
         review = spec.get("analysis_review", {})
         sources = {item["sha256"]: item for item in layers.get("evidence", {}).get("sources", [])}

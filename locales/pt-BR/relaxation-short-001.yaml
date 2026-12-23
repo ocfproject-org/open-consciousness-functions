@@ -1,0 +1,49 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.relaxation.short.begin:
+    status: draft
+    version: 1.0.0
+    text: Deixe seu corpo se acomodar sobre o apoio. Respire com conforto. Enquanto
+      conto devagar de um a dez, permita-se relaxar um pouco mais a cada número.
+  hplus.shared.relaxation.short.one:
+    status: draft
+    version: 1.0.0
+    text: Um.
+  hplus.shared.relaxation.short.two:
+    status: draft
+    version: 1.0.0
+    text: Dois.
+  hplus.shared.relaxation.short.three:
+    status: draft
+    version: 1.0.0
+    text: Três.
+  hplus.shared.relaxation.short.four:
+    status: draft
+    version: 1.0.0
+    text: Quatro.
+  hplus.shared.relaxation.short.five:
+    status: draft
+    version: 1.0.0
+    text: Cinco.
+  hplus.shared.relaxation.short.six:
+    status: draft
+    version: 1.0.0
+    text: Seis.
+  hplus.shared.relaxation.short.seven:
+    status: draft
+    version: 1.0.0
+    text: Sete.
+  hplus.shared.relaxation.short.eight:
+    status: draft
+    version: 1.0.0
+    text: Oito.
+  hplus.shared.relaxation.short.nine:
+    status: draft
+    version: 1.0.0
+    text: Nove.
+  hplus.shared.relaxation.short.ten:
+    status: draft
+    version: 1.0.0
+    text: Dez.

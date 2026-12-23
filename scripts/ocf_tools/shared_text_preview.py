@@ -12,7 +12,7 @@ import yaml
 
 from .locale import CANONICAL_LOCALE, message_variables, normalize_tag
 from .paths import REPO_ROOT
-from .utils import OCFError
+from .utils import OCFError, yaml_safe_load
 
 _NAME = re.compile(r"[a-z][a-z0-9-]{0,95}\.yaml")
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
@@ -25,21 +25,29 @@ def _document(path, *, root):
         raw = source.read(256 * 1024 + 1)
     if len(raw) > 256 * 1024:
         raise OCFError(f"{path.name}: preview source is too large")
-    data = yaml.safe_load(raw)
+    try:
+        data = yaml_safe_load(raw.decode("utf-8"))
+    except (UnicodeError, yaml.YAMLError) as exc:
+        raise OCFError(f"{path.name}: unsafe preview source document") from exc
     if not isinstance(data, dict):
         raise OCFError(f"{path.name}: invalid preview source document")
     return raw, data
 
 
-def preview_shared(locale, filename, *, root=REPO_ROOT):
+def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
     """Verify a complete shared resource against the canonical structure.
 
     Drafts may be absent from the localized spoken manifest. This reader
     does not register them, render them, or resolve external symbolic cues.
     """
+    return _preview_shared(locale, filename, revision=revision, root=root)
+
+
+def _preview_shared(locale, filename, *, revision=None, selected_keys=None, root=REPO_ROOT):
+    """Internal selection from a validated complete-session plan; full file remains strict."""
     if not locale or locale == CANONICAL_LOCALE or locale != normalize_tag(locale):
         raise OCFError("an exact non-English locale tag is required")
-    if not _NAME.fullmatch(filename):
+    if not isinstance(filename, str) or not _NAME.fullmatch(filename):
         raise OCFError("a canonical shared narration filename is required")
     locales = Path(root).resolve() / "locales"
     canonical = locales / CANONICAL_LOCALE
@@ -47,14 +55,22 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
     matches = [
         row
         for row in manifest["resources"]
-        if row["file"] == filename and row["domain"] == "narration" and not row.get("revision")
+        if row["file"] == filename
+        and row["domain"] == "narration"
+        and row.get("revision") == revision
     ]
     if len(matches) != 1:
-        raise OCFError("select a non-revisioned canonical shared narration resource")
-    _, original = _document(canonical / filename, root=locales)
+        if revision is None:
+            raise OCFError("select a non-revisioned canonical shared narration resource")
+        raise OCFError(
+            "select the exact primary revision of the canonical shared narration resource"
+        )
+    original_raw, original = _document(canonical / filename, root=locales)
     raw, draft = _document(locales / locale / filename, root=locales)
     if (
-        draft.get("locale") != locale
+        original.get("locale") != CANONICAL_LOCALE
+        or original.get("domain") != "narration"
+        or draft.get("locale") != locale
         or draft.get("domain") != "narration"
         or draft.get("schema_version") != original.get("schema_version")
         or not isinstance(draft.get("entries"), dict)
@@ -62,6 +78,14 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
         or not draft["entries"]
     ):
         raise OCFError("a complete exact-locale draft in source order is required")
+    if selected_keys is not None:
+        selected = set(selected_keys)
+        if (
+            not selected_keys
+            or len(selected) != len(selected_keys)
+            or not selected <= draft["entries"].keys()
+        ):
+            raise OCFError("selected narration keys must belong to the exact source")
     entries = []
     for key, entry in draft["entries"].items():
         source = original["entries"][key]
@@ -70,6 +94,8 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
         for field in ("version", "timing", "variables", "cue_template"):
             if entry.get(field) != source.get(field):
                 raise OCFError(f"{key}: draft changed source {field}")
+        if selected_keys is not None and key not in selected_keys:
+            continue
         if source.get("cue_template") is not None:
             raise OCFError(f"{key}: symbolic cues are not available in shared text preview")
         text = entry.get("text")
@@ -83,13 +109,28 @@ def preview_shared(locale, filename, *, root=REPO_ROOT):
         ):
             raise OCFError(f"{key}: unchanged source wording is not a translated draft")
         entries.append({"key": key, "text": text, "variables": variables})
+    source = {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()}
+    if revision is not None:
+        source |= {
+            "revision": revision,
+            "comparison_sha256": hashlib.sha256(original_raw).hexdigest(),
+            "translation_source_verified": False,
+        }
+    if selected_keys is not None:
+        by_key = {row["key"]: row for row in entries}
+        entries = [by_key[key] for key in selected_keys]
+        source["selected_keys"] = list(selected_keys)
     return {
-        "schema": "ocf-shared-text-preview/v1",
+        "schema": (
+            "ocf-shared-text-preview/v1"
+            if revision is None and selected_keys is None
+            else "ocf-shared-text-preview/v2"
+        ),
         "status": "provisional",
         "production_authorized": False,
         "official_audio_available": False,
         "locale": locale,
-        "source": {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()},
+        "source": source,
         "entries": entries,
     }
 
@@ -98,9 +139,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("locale")
     parser.add_argument("filename")
+    parser.add_argument("--revision", help="exact primary narration revision (never an alias)")
     args = parser.parse_args(argv)
     try:
-        result = preview_shared(args.locale, args.filename)
+        result = preview_shared(args.locale, args.filename, revision=args.revision)
     except (OCFError, OSError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))

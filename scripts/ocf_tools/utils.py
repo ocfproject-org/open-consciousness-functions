@@ -96,7 +96,9 @@ def yaml_safe_load(data: str) -> Any:
     return yaml.load(data, Loader=loader)
 
 
-@lru_cache(maxsize=128)
+# Keep the current three-locale catalog warm on repeated reads (225 distinct
+# YAML inputs in the measured #85 workload) without an unbounded cache.
+@lru_cache(maxsize=256)
 def _parsed_yaml(data: str, loader) -> Any:
     return yaml.load(data, Loader=loader)
 

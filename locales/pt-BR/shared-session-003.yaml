@@ -1,0 +1,309 @@
+schema_version: '1.0'
+locale: pt-BR
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Antes de começarmos, organize o que for preciso para reservar este tempo
+      para você. Escolha uma posição em que seu corpo esteja bem apoiado. Afrouxe
+      qualquer roupa apertada e faça os ajustes que ajudem você a descansar. Deixe
+      sua respiração encontrar um ritmo confortável. Tire alguns instantes tranquilos
+      para se acomodar. Vou esperar enquanto você faz isso.
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Volte agora sua atenção para a Caixa de Transmutação. Pode ser qualquer
+      tipo de caixa que você escolher. Você pode imaginá-la, sentir sua presença ou
+      simplesmente saber que ela está ali. Sua aparência não importa. Ela já é grande
+      e resistente o bastante para guardar tudo o que você quiser colocar dentro.
+      Levante a tampa ou simplesmente saiba que a caixa está aberta e pronta.
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Coloque na caixa todas as preocupações, ansiedades, inquietações, tensões
+      e distrações que carrega neste momento. Você pode colocar cada uma como imagem,
+      palavra, sensação, símbolo ou apenas intenção. Não é preciso resolver nem examinar
+      nada disso agora. Deixe de lado o que puder esperar, liberando sua atenção para
+      esta experiência. Faça isso agora. Vou esperar enquanto você faz isso.
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Agora feche bem a Caixa de Transmutação. Saiba que tudo o que colocou ali
+      pode descansar e que o que for útil continuará disponível quando você quiser
+      voltar. Afaste a atenção da caixa e deixe-a em segundo plano. Outras distrações
+      que possam esperar irão para a caixa naturalmente, sem interromper a experiência.
+      Respire devagar e profundamente. Relaxe e prossiga com a mente calma, clara
+      e aberta.
+  hplus.optional.affirmation.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: Agora afirme sua intenção. Deixe que estas palavras expressem o que você
+      escolhe trazer para esta experiência.
+  hplus.optional.affirmation.ocf:
+    status: draft
+    version: 3.0.0
+    notes: Approved OCF editorial addition; words and internal selection only, not
+      listening/publication approval.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Sou mais do que meu corpo físico. Minha vida física é uma expressão sagrada
+      do meu ser mais amplo. Abro meu coração e minha mente para explorar, vivenciar,
+      conhecer e compreender melhor quem sou. Minha mente consciente, minha mente
+      subconsciente e meu eu superior trabalham juntos em harmonia. Tenho conexão
+      com a fonte de todo o bem e com o conjunto maior da vida. Acolho mais consciência,
+      sabedoria, amor e energia. Direciono tudo isso para meu bem maior e para o bem
+      de todos. Acolho a orientação, a ajuda e a proteção de quem, com sabedoria e
+      boas intenções, apoia meu crescimento. Mantenho os pés no chão e me apoio na
+      minha própria consciência para escolher o que acolho na experiência. Agradeço
+      pela ajuda e pela compreensão que recebo. Lembro o que é útil e levo para o
+      meu dia a dia as percepções e os benefícios desta experiência, para o meu bem
+      maior e o bem de todos os seres.
+  hplus.optional.affirmation.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: Leve esta intenção com você. Deixe que as palavras descansem enquanto continua.
+  hplus.optional.resonant-tuning.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Agora preste atenção à respiração e ao som que ela pode produzir. Inspire
+      com facilidade. Ao expirar, deixe surgir um som suave de boca fechada, em um
+      tom confortável. Note a vibração onde a sentir com mais clareza. Deixe que cada
+      som expresse sua intenção de encontrar calma, equilíbrio e abertura. Deixe a
+      próxima respiração vir naturalmente. Continue no seu ritmo, fazendo um som ou
+      apenas escutando.
+  hplus.optional.resonant-tuning.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: Deixe o som que estiver fazendo terminar naturalmente. Continue respirando
+      em silêncio. Descanse por um momento com a calma que começou a estabelecer.
+  hplus.optional.energy-ball.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Preste atenção ao espaço ao redor do seu corpo. Imagine, sinta ou simplesmente
+      saiba que uma esfera suave de energia está ao seu redor. Deixe-a ampla o suficiente
+      para que você descanse confortavelmente dentro dela. A forma e a aparência podem
+      ser o que lhe parecer natural. Deixe que a esfera expresse sua intenção de manter
+      o equilíbrio, a firmeza e a abertura ao que apoia seu crescimento. Reserve um
+      momento para se familiarizar com a presença dela.
+  hplus.optional.energy-ball.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: Deixe que essa sensação de energia centrada e equilibrada permaneça em segundo
+      plano. Continue com a atenção tranquila e o corpo à vontade.
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Você está agora no Foco Dez. Seu corpo está profundamente relaxado e sua
+      mente permanece tranquila e consciente. Deixe que a respiração entre e saia
+      naturalmente. Descanse nesse equilíbrio confortável.
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Mantenha a tranquilidade do Foco Dez ao voltar a atenção para todo o seu
+      ser. Escolha abrir seu Canal de Acesso, uma ligação entre sua mente consciente,
+      sua percepção subconsciente, suas emoções, seu corpo e seu eu superior. Pense
+      ou diga mentalmente: «{{ state.access.open }}». Deixe a abertura acontecer enquanto
+      seu corpo continua confortavelmente relaxado.'
+  hplus.shared.focus11.open:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - count
+    text: Onze.
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Seu Canal de Acesso está aberto. Seu corpo continua à vontade e sua consciência
+      está clara e receptiva. Permita que todas as partes do seu ser participem do
+      aprendizado que você escolheu. Enquanto você escuta, as palavras ganham sentido
+      e se conectam com sua compreensão e com as mudanças que deseja fazer. Escute
+      agora.
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: Deixe o que aprendeu se integrar à sua compreensão. O significado e os sinais
+      que você praticou continuam disponíveis. Guarde o aprendizado enquanto esse
+      período de trabalho termina.
+  hplus.shared.focus11.close:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.close
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+    text: 'Agora escolha fechar seu Canal de Acesso. Pense ou diga mentalmente: «{{
+      state.access.close }}». Dez. Dez. Deixe a atenção voltar ao repouso tranquilo
+      do Foco Dez. Dez. Deixe que a atividade deste período de trabalho se aquiete,
+      trazendo calma e conforto. Dez.'
+  hplus.shared.focus11.closed:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: Seu Canal de Acesso agora está fechado. Ele continuará fechado até que você
+      decida abri-lo novamente.
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: Você voltou ao Foco Dez. Deixe a atenção repousar no conforto do corpo e
+      no ritmo tranquilo da respiração. Por enquanto, não há nada a fazer. Apenas
+      descanse, com calma e consciência.
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: Deixe o aprendizado repousar em você. Não há mais nada a fazer agora. Enquanto
+      eu conto de dez a vinte, deixe a atenção se aquietar e permita-se adormecer
+      de forma tranquila e natural. Minha voz vai guiar você de volta à vigília no
+      fim deste exercício. Dez. Onze. Doze. Treze. Quatorze. Quinze. Dezesseis. Dezessete.
+      Dezoito. Dezenove. Vinte. Vinte.
+  hplus.shared.state-cue.access-open:
+    status: draft
+    version: 1.0.0
+    text: Ative a abertura do canal do Foco Onze
+  hplus.shared.state-cue.access-close:
+    status: draft
+    version: 1.0.0
+    text: Ative o fechamento do canal do Foco Onze

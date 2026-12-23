@@ -221,7 +221,7 @@ def test_library_validation_strips_slot_controls_on_copy_and_retains_failures(
     monkeypatch.setattr(transcript, "resolve_timeline", lambda data: ([], ["timeline problem"]))
     monkeypatch.setattr(semantics, "bind_document_cues", lambda data: [])
     monkeypatch.setattr(v, "LocaleCatalog", lambda: object())
-    monkeypatch.setattr(v, "validate_narration_usage", lambda *a: finding("usage"))
+    monkeypatch.setattr(v, "validate_narration_usage", lambda *a, **kw: finding("usage"))
 
     def hygiene(*a):
         result = finding("narration-required")

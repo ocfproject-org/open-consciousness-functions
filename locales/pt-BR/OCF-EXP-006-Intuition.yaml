@@ -1,0 +1,344 @@
+schema_version: '2.0'
+locale: pt-BR
+domain: function
+function_id: OCF-EXP-006
+title:
+  text: Intuição
+  status: draft
+description:
+  text: Acesse a orientação intuitiva por meio do seu ser integral, do seu eu superior
+    e de uma consciência mais ampla.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-006.procedure.consider-and-choose-response:
+    text: Considere o que isso significa e escolha uma resposta com cuidado e discernimento.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.allow-quiet-moment:
+    text: Dedique um momento de calma para notar o que surge.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.think-or-say-in-mind:
+    text: Pense ou diga o comando selecionado mentalmente.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.select-question-or-situation:
+    text: Traga à mente uma pergunta ou situação.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.artwork-description:
+    text: Fortaleça a percepção e a compreensão intuitivas
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-006-PRIMARY
+  display_cue:
+    text: Ative a intuição
+    status: draft
+  spoken_cue:
+    text: Ative a intuição
+    status: draft
+  label:
+    text: Reforço intuitivo deliberado
+    status: draft
+  explanation:
+    text: Discernimento tranquilo e resposta construtiva e intencional. Impressões
+      não são provas incontestáveis de fatos externos.
+    status: draft
+  usage:
+    text: Traga à mente uma pergunta ou situação; pense ou diga mentalmente «Ative
+      a intuição»; faça uma pausa em silêncio; considere o que surgiu e escolha uma
+      resposta.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-question-or-situation
+        operation: select-question
+        localization_key: functions.ocf-exp-006.procedure.select-question-or-situation
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-006.procedure.think-or-say-in-mind
+      - id: allow-quiet-moment
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.allow-quiet-moment
+      - id: consider-and-choose-response
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.consider-and-choose-response
+  procedure_steps:
+  - id: select-question-or-situation
+    operation: select-question
+    instruction:
+      text: Traga à mente uma pergunta ou situação.
+      status: draft
+      version: 0.0.1
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pense ou diga o comando selecionado mentalmente.
+      status: draft
+      version: 0.0.1
+  - id: allow-quiet-moment
+    operation: other
+    instruction:
+      text: Dedique um momento de calma para notar o que surge.
+      status: draft
+      version: 0.0.1
+  - id: consider-and-choose-response
+    operation: other
+    instruction:
+      text: Considere o que isso significa e escolha uma resposta com cuidado e discernimento.
+      status: draft
+      version: 0.0.1
+secondary_commands: []
+tags:
+- text: percepção interior
+  status: draft
+  semantic_id: inner-awareness
+- text: reflexão
+  status: draft
+  semantic_id: reflection
+- text: discernimento
+  status: draft
+  semantic_id: discernment
+common_uses:
+- text: Considerar uma pergunta com abertura para impressões sutis.
+  status: draft
+- text: Refletir sobre possíveis orientações, conferindo os fatos e mantendo a responsabilidade
+    pelas decisões.
+  status: draft
+- semantic_id: intuition-journal
+  text: Ao notar um palpite forte, registre-o e verifique depois se correspondeu a
+    informações verificáveis.
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: sleep-insight-comparison
+  text: Compare uma impressão intuitiva em vigília com uma pergunta distinta feita
+    no exercício de compreensão durante o sono e registre o que ocorreu depois.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WAKE'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migração estrutural; a narração e os comandos permanecem inalterados.
+entries:
+  hplus.function.ocf-exp-006.opener:
+    status: draft
+    version: 1.0.0
+    text: Este exercício da OCF fortalecerá a sua intuição, ampliando sua percepção
+      da sabedoria e da orientação a que você tem acesso por meio do seu ser integral,
+      do seu eu superior e de uma consciência mais ampla.
+    notes: Exact previously proposed opener supplied in the authoring brief; unreviewed.
+  hplus.function.ocf-exp-006.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'A partir de agora, a percepção intuitiva se torna uma parte natural e cada
+      vez mais acessível da sua vida cotidiana.
+
+
+      Sua mente consciente, sua mente subconsciente, seu ser físico, seu eu superior
+      e seu ser integral atuam em conjunto, abrindo canais mais profundos de percepção
+      e compreensão.
+
+
+      Por meio dessa conexão, você se abre mais à sabedoria, ao conhecimento e à orientação
+      que estão além da percepção consciente habitual.
+
+
+      Sua intuição se apoia nas suas experiências, na compreensão subconsciente, na
+      consciência superior e na percepção mais ampla com a qual seu ser integral se
+      conecta.
+
+
+      Sempre que quiser receber orientação intuitiva, traga à mente uma pergunta ou
+      situação.
+
+
+      Diga silenciosamente a si:
+
+      "{{ cue.primary }}."
+
+
+      Deixe que a compreensão surja naturalmente.
+
+
+      A orientação pode vir como um pensamento, uma impressão, um sentimento, uma
+      lembrança, um reconhecimento súbito ou uma compreensão intuitiva direta.
+
+
+      Seu ser integral traz à tona informações e entendimentos relevantes para a pergunta,
+      estabelecendo conexões que talvez não estivessem claras para sua mente consciente.
+
+
+      Seu eu superior e sua consciência mais ampla contribuem com outras perspectivas,
+      ajudando você a reconhecer possibilidades, significados e caminhos.
+
+
+      À medida que a compreensão intuitiva se desenvolve, você consegue reconhecer
+      melhor seu significado e aplicá-la às suas experiências e decisões.
+
+
+      Você pode considerar a orientação que recebe e deixar que ela contribua para
+      a sua compreensão enquanto decide como responder.
+
+
+      A conexão com seu ser integral e sua consciência superior continua a se desenvolver
+      naturalmente, sem exigir atenção consciente constante.
+
+
+      Essa capacidade intuitiva permanece disponível de forma permanente e fica mais
+      clara e acessível com a experiência.
+
+
+      A cada vez que usa "{{ cue.primary }}", fica mais fácil e natural acessar e
+      compreender a orientação intuitiva.'
+    notes: Newly AI-authored original candidate. Ongoing intuitive development is
+      the intended baseline; deliberate command use reinforces deeper understanding.
+      The proposed procedure has no prescribed breath pattern or eye closure. Consciousness-oriented
+      language describes the practice, not verified access to external facts or another
+      person's private thoughts. Editorial, procedure, rights and listening review
+      remain pending. One body is proposed for four composed passes; shared preparation
+      and return remain separate.
+  hplus.function.ocf-exp-006.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'Lembre-se: sempre que quiser receber orientação intuitiva, traga à mente
+      sua pergunta ou situação.
+
+
+      Diga silenciosamente a si:
+
+      "{{ cue.primary }}."
+
+
+      Deixe que a compreensão surja e considere o que ela significa.
+
+
+      Assim termina seu exercício de Intuição da OCF.'
+    notes: Newly AI-authored closer and procedure reminder; unreviewed proposal.
+slug: intuition
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: experimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - A condição pretendida é o desenvolvimento intuitivo contínuo e benéfico.
+  - O uso deliberado do comando reforça a compreensão mais profunda, sem exigir que
+    surjam impressões.
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Não se alega acesso a pensamentos privados nem se garante conhecimento sobre fatos
+    externos.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-006.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-006.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-006.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Ongoing intuitive development and deliberate deeper understanding.
+    prohibited_claims:
+    - Intuitive impressions are not proof of external facts.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-006.title
+    purpose_key: functions.ocf-exp-006.purpose
+    short_description_key: functions.ocf-exp-006.purpose
+  commands:
+  - id: OCF-CMD-EXP-006-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-006-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-006-primary.label
+      usage_key: commands.ocf-cmd-exp-006-primary.usage
+      explanation_key: commands.ocf-cmd-exp-006-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
