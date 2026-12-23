@@ -60,7 +60,10 @@ def _text(value, limit):
 def _commands(metadata, locale, guide):
     rows = []
     for row in [metadata["activation"], *metadata.get("secondary_commands", [])]:
-        if row["role"] == "legacy-alias" or row["control"].get("availability", "active") != "active":
+        if (
+            row["role"] == "legacy-alias"
+            or row["control"].get("availability", "active") != "active"
+        ):
             continue
         identity = row["command_id"]
         _require(COMMAND.fullmatch(identity), f"{identity}: not a v1 command identity")
@@ -219,7 +222,9 @@ def _preparation_inventory():
     for locale in LOCALES:
         entries = []
         for filename in PREPARATION_FILES:
-            raw, doc = _document(REPO_ROOT / "locales" / locale / filename, root=REPO_ROOT / "locales")
+            raw, doc = _document(
+                REPO_ROOT / "locales" / locale / filename, root=REPO_ROOT / "locales"
+            )
             _require(doc["locale"] == locale, "preparation resource locale differs")
             entries.append(
                 {
@@ -240,9 +245,16 @@ def _preparation_inventory():
                 }
             )
         result[locale] = entries
+
     def structure(rows):
         return [
-            (row["key"], row["version"], row["variables"], row["declaredTiming"], row["cueTemplate"])
+            (
+                row["key"],
+                row["version"],
+                row["variables"],
+                row["declaredTiming"],
+                row["cueTemplate"],
+            )
             for row in rows
         ]
 
@@ -322,7 +334,9 @@ def build_source_review(source_commit, audio_revision, sequence):
     ids = sorted(catalog.require("en-US").localized_functions)
     _require(0 < len(ids) <= 400, "invalid function inventory")
     for locale in LOCALES[1:]:
-        _require(set(catalog.require(locale).localized_functions) == set(ids), "locale inventory differs")
+        _require(
+            set(catalog.require(locale).localized_functions) == set(ids), "locale inventory differs"
+        )
     guide = export_data(source_commit=source_commit)
     en = {row["function_id"]: row for row in guide["functions"]}
     _require(set(en) == set(ids), "English guide inventory differs")

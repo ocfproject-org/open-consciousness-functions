@@ -35,8 +35,7 @@ def test_real_nutricia_source_projection():
             item["id"] for item in canonical["commands"]
         ]
         text = [
-            projected["blocks"][item["sharedBlock"]][2]
-            if item["sharedBlock"] else item["text"]
+            projected["blocks"][item["sharedBlock"]][2] if item["sharedBlock"] else item["text"]
             for item in row["transcript"]
         ]
         assert text == [event["text"] for event in projected["evidence"]["orderedEvents"]]
@@ -54,14 +53,6 @@ def test_preparation_resource_inventory_exact_locale_structure():
         assert [row["file"] for row in files] == list(review.PREPARATION_FILES)
         assert all(len(row["sha256"]) == 64 for row in files)
         assert all(row["entries"] for row in files)
-        assert any(
-            entry["variables"]
-            for row in files
-            for entry in row["entries"]
-        )
+        assert any(entry["variables"] for row in files for entry in row["entries"])
         if locale != "en-US":
-            assert all(
-                entry["status"] == "draft"
-                for row in files
-                for entry in row["entries"]
-            )
+            assert all(entry["status"] == "draft" for row in files for entry in row["entries"])

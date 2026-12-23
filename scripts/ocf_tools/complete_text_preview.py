@@ -115,7 +115,9 @@ def _canonical_events(plan, template, function_id, function_file, own):
                 raise OCFError(f"{event_id}: unavailable or noncanonical selected narration")
             used.add(event_id)
             filename = source.get("resource_file")
-            is_own = filename == function_file and key in (own.keys() | _supplemental_keys(function_id))
+            is_own = filename == function_file and key in (
+                own.keys() | _supplemental_keys(function_id)
+            )
             if event.get("slot_ref") and not is_own:
                 raise OCFError(f"{event_id}: wrong function narration owner")
             if is_own:
