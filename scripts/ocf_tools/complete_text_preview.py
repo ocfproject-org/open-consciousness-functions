@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 
 from .complete_session import build_complete_session_plan
+from .cue_templates import scan, validate_contract
 from .function_text_preview import preview_function
 from .paths import REPO_ROOT
 from .shared_state_text_preview import _STATE_FILE, _WITHHELD, _preview_state_text
@@ -22,6 +24,7 @@ _SHARED = {
     "hplus-waking-return.yaml": None,
     "ordered-preparation-001.yaml": None,
     "relaxation-short-001.yaml": None,
+    "optional-preparation-003.yaml": None,
 }
 
 
@@ -116,6 +119,36 @@ def preview_complete_text(locale, function_id, *, template=_TEMPLATE):
     return _preview_complete_plan(locale, function_id, function, plan, template)
 
 
+def _optional_symbols(locale, key, source, draft):
+    """Resolve only the canonical optional preparation's external command identities."""
+    contract = source["cue_template"]
+    owner, identity = validate_contract(contract)
+    if owner != "shared_resource" or identity != key or not contract.get("external_commands"):
+        raise OCFError(f"{key}: invalid optional preparation cue authority")
+    pieces = scan(draft["text"])
+    symbols = Counter(row["symbol"] for row in pieces if "symbol" in row)
+    canonical = Counter(row["symbol"] for row in scan(source["text"]) if "symbol" in row)
+    if symbols != canonical or set(symbols) != set(contract["allowed"]):
+        raise OCFError(f"{key}: changed optional preparation cue identities")
+    output, references = [], []
+    for piece in pieces:
+        if "text" in piece:
+            output.append(piece["text"])
+            continue
+        symbol = piece["symbol"]
+        command_id = symbol.removeprefix("cue.id.")
+        function_id = contract["external_commands"].get(command_id)
+        if not symbol.startswith("cue.id.") or not function_id:
+            raise OCFError(f"{key}: undeclared optional preparation command")
+        function = preview_function(locale, function_id)
+        matches = [row for row in function["guide"]["commands"] if row["id"] == command_id]
+        if len(matches) != 1 or any(c in matches[0]["spoken_cue"] for c in "{}"):
+            raise OCFError(f"{key}: ambiguous or unresolved optional preparation command")
+        output.append(matches[0]["spoken_cue"])
+        references.append({"symbol": symbol, "id": command_id})
+    return "".join(output), references
+
+
 def _preview_complete_plan(locale, function_id, function, plan, template):
     """Project a single validated canonical plan without rebuilding it per locale."""
     if template not in {_TEMPLATE, _NATIVE_TEMPLATE}:
@@ -132,6 +165,16 @@ def _preview_complete_plan(locale, function_id, function, plan, template):
         revision = _SHARED[filename]
         if filename == _STATE_FILE:
             preview = _preview_state_text(locale, filename, revision, selected_keys=tuple(keys))
+        elif filename == "optional-preparation-003.yaml":
+            preview = _preview_shared(
+                locale,
+                filename,
+                revision=revision,
+                selected_keys=tuple(keys),
+                symbolic_resolver=lambda key, source, draft: _optional_symbols(
+                    locale, key, source, draft
+                ),
+            )
         else:
             preview = _preview_shared(
                 locale, filename, revision=revision, selected_keys=tuple(keys)

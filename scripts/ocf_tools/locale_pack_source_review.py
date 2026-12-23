@@ -287,7 +287,10 @@ def build_source_review(source_commit, audio_revision, sequence):
     packs = {locale: {"functions": [], "shared": {}} for locale in LOCALES}
     evidence = {locale: [] for locale in LOCALES}
     for identity in ids:
-        projected = _project_function(identity, catalog, en[identity])
+        try:
+            projected = _project_function(identity, catalog, en[identity])
+        except OCFError as exc:
+            raise OCFError(f"{identity}: {exc}") from exc
         for locale in LOCALES:
             value = projected[locale]
             packs[locale]["functions"].append(value["function"])

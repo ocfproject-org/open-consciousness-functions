@@ -43,8 +43,14 @@ def preview_shared(locale, filename, *, revision=None, root=REPO_ROOT):
     return _preview_shared(locale, filename, revision=revision, root=root)
 
 
-def _preview_shared(locale, filename, *, revision=None, selected_keys=None, root=REPO_ROOT):
+def _preview_shared(
+    locale, filename, *, revision=None, selected_keys=None, root=REPO_ROOT, symbolic_resolver=None
+):
     """Internal selection from a validated complete-session plan; full file remains strict."""
+    if symbolic_resolver is not None and (
+        filename != "optional-preparation-003.yaml" or selected_keys is None or revision is not None
+    ):
+        raise OCFError("symbolic preview requires exact selected optional preparation")
     if not locale or locale == CANONICAL_LOCALE or locale != normalize_tag(locale):
         raise OCFError("an exact non-English locale tag is required")
     if not isinstance(filename, str) or not _NAME.fullmatch(filename):
@@ -96,19 +102,25 @@ def _preview_shared(locale, filename, *, revision=None, selected_keys=None, root
                 raise OCFError(f"{key}: draft changed source {field}")
         if selected_keys is not None and key not in selected_keys:
             continue
-        if source.get("cue_template") is not None:
+        if source.get("cue_template") is not None and symbolic_resolver is None:
             raise OCFError(f"{key}: symbolic cues are not available in shared text preview")
         text = entry.get("text")
         if not isinstance(text, str) or not text.strip() or _CONTROL.search(text):
             raise OCFError(f"{key}: invalid draft text")
         variables = source.get("variables", [])
-        if set(message_variables(text)) != set(variables):
+        if source.get("cue_template") is None and set(message_variables(text)) != set(variables):
             raise OCFError(f"{key}: draft changed source variables")
         if text == source.get("text") and not any(
             text == "{" + variable + "}" for variable in variables
         ):
             raise OCFError(f"{key}: unchanged source wording is not a translated draft")
-        entries.append({"key": key, "text": text, "variables": variables})
+        if source.get("cue_template") is not None:
+            text, references = symbolic_resolver(key, source, entry)
+            entries.append(
+                {"key": key, "text": text, "variables": variables, "references": references}
+            )
+        else:
+            entries.append({"key": key, "text": text, "variables": variables})
     source = {"file": filename, "sha256": hashlib.sha256(raw).hexdigest()}
     if revision is not None:
         source |= {
