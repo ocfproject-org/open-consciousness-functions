@@ -118,14 +118,27 @@ and site must opt in separately; this command does not ship either.
 
 Shared narration drafts live in their canonical locale YAML files, even
 when deliberately kept out of the spoken locale manifest. Inspect one
-complete, non-revisioned source resource at a time:
+complete source resource at a time:
 
 ```bash
 PYTHONPATH=scripts python -m ocf_tools.shared_text_preview es hplus-waking-return.yaml
 ```
 
 The separate `ocf-shared-text-preview/v1` format identifies the exact source
-file and byte hash. Each text entry has its original key and any declared
+file and byte hash. For a named revision, pass its exact primary ID.
+The v2 output adds that revision and the byte hash of the English
+comparison file read during export. The comparison hash is not proof
+that the draft was translated from those exact bytes;
+`translation_source_verified` is false. Report wording against the
+pinned repository commit and draft file, and do not assert translation
+provenance without an independently verified authoring record.
+
+```bash
+PYTHONPATH=scripts python -m ocf_tools.shared_text_preview es relaxation-long-002.yaml --revision OCF-SHARED-SESSION-003
+```
+
+A missing locale, omitted revision or alias never substitutes a
+different resource. Each text entry has its original key and any declared
 unresolved variables. Treat placeholders as guidance, not words to speak.
 Missing entries, English substitutions, mismatched structure, and shared
 symbolic cues that need external resolution are not exported. The preview
