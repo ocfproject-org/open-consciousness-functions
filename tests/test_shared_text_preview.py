@@ -123,6 +123,7 @@ def test_revision_preview_never_guesses_an_alias(revision):
         preview_shared("es", "relaxation-long-002.yaml", revision=revision)
 
 
-def test_public_shared_reader_never_resolves_external_symbols():
+@pytest.mark.parametrize("name", ["ordered-preparation-001.yaml", "optional-preparation-003.yaml"])
+def test_public_shared_reader_never_resolves_external_symbols(name):
     with pytest.raises(OCFError, match="symbolic cues are not available"):
-        preview_shared("es", "ordered-preparation-001.yaml")
+        preview_shared("es", name)
