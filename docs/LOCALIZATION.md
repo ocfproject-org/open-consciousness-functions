@@ -6,6 +6,9 @@ compose --locale`, `ocf transcript export --locale`, `ocf voice render
 [`proposals/draft/ocfp-0001-semantic-narration-keys-and-locale-packs.md`](../proposals/draft/ocfp-0001-semantic-narration-keys-and-locale-packs.md);
 `locales/README.md` is the authoring reference.
 
+To suggest a word fix without coding or edit locale sources, start with
+[Help translate OCF](TRANSLATION_CONTRIBUTING.md).
+
 For work-in-progress text and recording your own session, see the
 [translation preview workflow](LOCALE_PREVIEW_WORKFLOW.md).
 

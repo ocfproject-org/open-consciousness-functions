@@ -1,5 +1,8 @@
 # Locale packs
 
+New translator? Start with [Help translate OCF](../docs/TRANSLATION_CONTRIBUTING.md)
+for the no-code correction form, file map, complete workflow and AI prompt.
+
 Each locale is one directory holding a manifest and one or more resource files:
 
 ```text

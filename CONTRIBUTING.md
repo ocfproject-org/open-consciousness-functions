@@ -4,6 +4,10 @@ Thanks for considering a contribution to **Open Consciousness Functions
 (OCF)**. Two paths exist — one for non-programmers, one for advanced
 contributors.
 
+**Helping translate?** [The translation contribution guide](docs/TRANSLATION_CONTRIBUTING.md)
+explains how to submit a suggested word or phrase without coding, find the
+authoritative language files, and prepare a translation-only PR.
+
 Start with the [documentation map](docs/README.md). For existing reviewed
 narration, [complete-session planning](docs/BULK_SESSIONS.md) uses compact
 generated declarations and the `new session-plan` wizard. Coding agents can use

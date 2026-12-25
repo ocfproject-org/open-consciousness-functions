@@ -167,7 +167,7 @@
         "voice"
       ],
       "related_schemas": [],
-      "sha256": "0f07702d6feca84753b9d5455bc6c4bd60b867c3c93e64011fc35c3e4f0cf777",
+      "sha256": "b3b2a48b0b55aa8500bfa06335733dd7b00a205a0a4b71192a92fbef265b1c71",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -255,7 +255,7 @@
         "voice doctor"
       ],
       "related_schemas": [],
-      "sha256": "3e1e97f3c7fbcd3167f63cfd0b23a6162f1f1b1cdbc07f84a757b2d3337f1a78",
+      "sha256": "b89fbda345400dcb1db25f8eb5a3c2bc0914b555884bc3832baae8bb2b0445c2",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1517,7 +1517,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "f5f31572edda065e460765db0f6580f23a2f9411ee7c2643669a821ffdce97aa",
+      "sha256": "f366b1d17ff38dae2112d1448bd81a6b01b3a990e43a0abd7ec5ac83ac0ff327",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1953,7 +1953,7 @@
       "purpose": "Documentation map",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "324fb5cb98426a34cbf18a178dc5f2539e55507cbfee720289168b46f378a9b1",
+      "sha256": "19b23b0a2ec68f01efee77622fb8b3439454140a5debfcc9f4d1a15d3b402f52",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2349,6 +2349,31 @@
         "schemas/voice-profile.schema.json"
       ],
       "sha256": "73f76c677606671884fd980d667ade736e264f7c0886f67afed8158f71bc0fa6",
+      "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
+    },
+    {
+      "audience": "contributors and agents",
+      "broken_references": [],
+      "canonical_source": "schemas and scripts/ocf_tools; CLI capabilities is the live command index",
+      "duplicate_or_contradictory_information": [],
+      "historical": false,
+      "implementation_baseline": "351985e8362879d8a2ddac74c36327641d9a6402",
+      "last_verified_implementation_checkpoint": null,
+      "maintenance": "manual",
+      "missing_information": [],
+      "path": "docs/TRANSLATION_CONTRIBUTING.md",
+      "proposed_correction": "use docs/README.md for authoritative navigation",
+      "purpose": "Help translate OCF",
+      "related_commands": [
+        "audio plan",
+        "build-index",
+        "locale coverage",
+        "locale list",
+        "locale validate",
+        "validate"
+      ],
+      "related_schemas": [],
+      "sha256": "0f7c6e6efde3a7cb5de4d7eb481b4a1e614a0dd8e02dff46e1b8dfbaeec6444c",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3681,7 +3706,7 @@
         "locale validate"
       ],
       "related_schemas": [],
-      "sha256": "1ab71137bf731e04908d9e92557464ded662e4c6a4fb64398938012674032d10",
+      "sha256": "337d9b401faf2817c4009cf5df250ee685408ca1cc932f0124ee035b8a7a2983",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -4942,5 +4967,5 @@
   ],
   "generator": "ocf.doc_inventory/1",
   "schema_version": "1.0",
-  "total": 230
+  "total": 231
 }

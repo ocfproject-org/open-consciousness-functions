@@ -147,6 +147,10 @@ workflow](docs/LOCALIZATION.md) to distinguish authored text, spoken-resource
 admission, and language review. For actual listening and app availability, see
 the linked website, audio releases and app download page above.
 
+**Speak another language?** [Help translate OCF](docs/TRANSLATION_CONTRIBUTING.md).
+Send a suggested word or phrase without writing code, find the source files,
+or use the complete translation workflow and copyable AI correction prompt.
+
 ## From intention to audio
 
 **Author → validate → plan → audition → review → explicitly package.**

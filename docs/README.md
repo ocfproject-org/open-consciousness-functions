@@ -17,7 +17,8 @@ loading the entire documentation tree:
 - Inspect the twelve confirmed cue/artwork decisions: [command simplification](COMMAND_SIMPLIFICATION.md).
 - Review functional purpose, persistence and triggers: [functional metadata](FUNCTIONAL_METADATA.md).
 - Author symbolic narration and preview resolved speech: [strict cue references](SYMBOLIC_CUES.md).
-- Translate: [localization](LOCALIZATION.md) and [locale packs](../locales/README.md).
+- Translate: [Help translate OCF](TRANSLATION_CONTRIBUTING.md),
+  [localization](LOCALIZATION.md) and [locale packs](../locales/README.md).
 - Migrate localized metadata: [staged authority migration](LOCALIZED_AUTHORITY.md).
 - Plan and audition: [bulk sessions](BULK_SESSIONS.md), then
   [audio pipeline](AUDIO_PIPELINE.md).
