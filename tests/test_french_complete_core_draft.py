@@ -90,7 +90,9 @@ def test_french_shared_cue_drafts_cannot_cross_owner_or_production(key):
         expand(entry, "fr", catalog, draft_review=True, external_locale="en-US")
 
 
-@pytest.mark.parametrize("template", ["OCF-TPL-SESSION-HPLUS-LOCKED-007", "OCF-TPL-SESSION-HPLUS-LOCKED-008"])
+@pytest.mark.parametrize(
+    "template", ["OCF-TPL-SESSION-HPLUS-LOCKED-007", "OCF-TPL-SESSION-HPLUS-LOCKED-008"]
+)
 def test_french_complete_session_preview_is_exact_and_nonproduction(template):
     from ocf_tools.complete_text_preview import preview_complete_text
 
@@ -104,13 +106,19 @@ def test_french_complete_session_preview_is_exact_and_nonproduction(template):
     assert events["return.descent"]["source"] == "function"
     assert all("{{" not in row["text"] for row in value["events"])
 
-@pytest.mark.parametrize(("filename", "key", "expected"), [
-    ("relaxation-short-001.yaml", "hplus.shared.relaxation.short.six", "Six."),
-    ("preparation-learning.yaml", "focus.count.six", "Six."),
-    ("hplus-focus10.yaml", "hplus.shared.focus10.enter", "10"),
-    ("hplus-focus11-open.yaml", "hplus.shared.focus11.open", "11"),
-])
-def test_french_exact_spelling_and_numeric_markers_remain_nonnarrating_drafts(filename, key, expected):
+
+@pytest.mark.parametrize(
+    ("filename", "key", "expected"),
+    [
+        ("relaxation-short-001.yaml", "hplus.shared.relaxation.short.six", "Six."),
+        ("preparation-learning.yaml", "focus.count.six", "Six."),
+        ("hplus-focus10.yaml", "hplus.shared.focus10.enter", "10"),
+        ("hplus-focus11-open.yaml", "hplus.shared.focus11.open", "11"),
+    ],
+)
+def test_french_exact_spelling_and_numeric_markers_remain_nonnarrating_drafts(
+    filename, key, expected
+):
     from ocf_tools.shared_text_preview import preview_shared
 
     result = preview_shared("fr", filename)
@@ -118,10 +126,13 @@ def test_french_exact_spelling_and_numeric_markers_remain_nonnarrating_drafts(fi
     assert next(row["text"] for row in result["entries"] if row["key"] == key) == expected
 
 
-@pytest.mark.parametrize(("locale", "key"), [
-    ("fr", "hplus.shared.relaxation.short.seven"),
-    ("pt-BR", "hplus.shared.relaxation.short.six"),
-])
+@pytest.mark.parametrize(
+    ("locale", "key"),
+    [
+        ("fr", "hplus.shared.relaxation.short.seven"),
+        ("pt-BR", "hplus.shared.relaxation.short.six"),
+    ],
+)
 def test_unchanged_source_guard_still_rejects_other_words_and_locales(monkeypatch, locale, key):
     from copy import deepcopy
 

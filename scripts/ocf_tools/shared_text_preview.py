@@ -21,12 +21,14 @@ _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-
 # English; the older numeric-only source markers must also stay digits.
 # Keep this exception bound to the four canonical text identities, never
 # accept arbitrary unchanged source text or a different locale.
-_EXACT_UNCHANGED_DRAFT_NUMBERS = frozenset({
-    ("fr", "relaxation-short-001.yaml", "hplus.shared.relaxation.short.six", "Six."),
-    ("fr", "preparation-learning.yaml", "focus.count.six", "Six."),
-    ("fr", "hplus-focus10.yaml", "hplus.shared.focus10.enter", "10"),
-    ("fr", "hplus-focus11-open.yaml", "hplus.shared.focus11.open", "11"),
-})
+_EXACT_UNCHANGED_DRAFT_NUMBERS = frozenset(
+    {
+        ("fr", "relaxation-short-001.yaml", "hplus.shared.relaxation.short.six", "Six."),
+        ("fr", "preparation-learning.yaml", "focus.count.six", "Six."),
+        ("fr", "hplus-focus10.yaml", "hplus.shared.focus10.enter", "10"),
+        ("fr", "hplus-focus11-open.yaml", "hplus.shared.focus11.open", "11"),
+    }
+)
 
 
 def _document(path, *, root):
