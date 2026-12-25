@@ -30,6 +30,30 @@ def test_unsaved_timeline_uses_existing_schema_locale_and_command_rules(workspac
     assert service.analyze(path.as_uri()) == []
 
 
+@pytest.mark.integration
+def test_analysis_reuses_one_catalog_without_staling_next_request(workspace, monkeypatch):
+    service, path = workspace
+    original_catalog = service.catalog
+    calls = 0
+
+    def counted_catalog():
+        nonlocal calls
+        calls += 1
+        return original_catalog()
+
+    monkeypatch.setattr(service, "catalog", counted_catalog)
+    assert service.analyze(path.as_uri()) == []
+    assert calls == 1
+    service.update(
+        path.as_uri(), path.read_text(encoding="utf-8").replace("test.guidance", "test.missing")
+    )
+    assert any(item.code == "narration-unknown-key" for item in service.analyze(path.as_uri()))
+    assert calls == 2
+    service.close(path.as_uri())
+    assert service.analyze(path.as_uri()) == []
+    assert calls == 3
+
+
 @pytest.mark.parametrize(
     "text",
     ["id: [", '{"id":', "value: .nan", "value: &cycle [*cycle]", "value: 2026-10-15", "1: value"],
