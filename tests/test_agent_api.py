@@ -238,10 +238,10 @@ def test_content_cache_invalidates_without_mtime_assumptions_and_is_bounded(tmp_
     assert _parsed_yaml.cache_info().hits == 1
     path.write_text("key: [two]\n")
     assert yaml_safe_load(path.read_text()) == {"key": ["two"]}
-    for i in range(270):
+    for i in range(526):
         yaml_safe_load(f"index: {i}")
     bounded = _parsed_yaml.cache_info()
-    assert bounded.maxsize == bounded.currsize == 256
+    assert bounded.maxsize == bounded.currsize == 512
     assert yaml_safe_load(path.read_text()) == {"key": ["two"]}
     assert _parsed_yaml.cache_info().misses == bounded.misses + 1
 
