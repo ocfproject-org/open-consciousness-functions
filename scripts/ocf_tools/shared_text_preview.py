@@ -17,6 +17,17 @@ from .utils import OCFError, yaml_safe_load
 _NAME = re.compile(r"[a-z][a-z0-9-]{0,95}\.yaml")
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
 
+# Exact French localization can legitimately spell the count "Six." like
+# English; the older numeric-only source markers must also stay digits.
+# Keep this exception bound to the four canonical text identities, never
+# accept arbitrary unchanged source text or a different locale.
+_EXACT_UNCHANGED_DRAFT_NUMBERS = frozenset({
+    ("fr", "relaxation-short-001.yaml", "hplus.shared.relaxation.short.six", "Six."),
+    ("fr", "preparation-learning.yaml", "focus.count.six", "Six."),
+    ("fr", "hplus-focus10.yaml", "hplus.shared.focus10.enter", "10"),
+    ("fr", "hplus-focus11-open.yaml", "hplus.shared.focus11.open", "11"),
+})
+
 
 def _document(path, *, root):
     if not path.is_file() or path.resolve() != path or not path.is_relative_to(root):
@@ -110,8 +121,10 @@ def _preview_shared(
         variables = source.get("variables", [])
         if source.get("cue_template") is None and set(message_variables(text)) != set(variables):
             raise OCFError(f"{key}: draft changed source variables")
-        if text == source.get("text") and not any(
-            text == "{" + variable + "}" for variable in variables
+        if (
+            text == source.get("text")
+            and not any(text == "{" + variable + "}" for variable in variables)
+            and (locale, filename, key, text) not in _EXACT_UNCHANGED_DRAFT_NUMBERS
         ):
             raise OCFError(f"{key}: unchanged source wording is not a translated draft")
         if source.get("cue_template") is not None:

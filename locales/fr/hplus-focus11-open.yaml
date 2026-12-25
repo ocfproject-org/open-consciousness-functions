@@ -1,0 +1,30 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 1.0.0
+    text: Vous allez maintenant ouvrir votre canal d’accès Active tandis que je vous
+      guide.
+  hplus.shared.focus11.open:
+    status: draft
+    version: 1.0.0
+    text: '11'
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Toutes les parties de votre être, de votre esprit conscient à l’état de
+      veille jusqu’à chaque partie vivante de vous-même,
+
+      sont ouvertes pour comprendre l’instruction que vous allez recevoir et agir
+      en conséquence,
+
+      afin qu’elle devienne la connaissance, le savoir, de tout votre système vivant.
+
+
+      Voici l’instruction qui s’adresse à vous tout entier.'

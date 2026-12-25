@@ -78,7 +78,9 @@ def test_materializes_only_complete_draft_narration_without_changing_source(span
 
 @pytest.mark.unit
 def test_inventory_without_locale_terminology_cannot_accept_translations():
-    inventory = worklist(REPO_ROOT, "fr")
+    # ISO 639-3 private-use test tag: keep this negative check independent
+    # of real languages gaining a terminology convention.
+    inventory = worklist(REPO_ROOT, "qaa")
     translated = deepcopy(inventory)
     translated["batches"][0]["units"][0]["translation"] = "Texto de prueba"
     assert verify(inventory, deepcopy(inventory))["filled"] == 0

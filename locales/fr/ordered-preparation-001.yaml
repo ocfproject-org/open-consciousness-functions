@@ -1,0 +1,335 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.settling.begin:
+    status: draft
+    version: 1.0.0
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: 'Installez-vous confortablement et prenez un instant pour vous poser.
+
+      Si un petit ajustement peut vous aider, faites-le maintenant.
+
+      Puis laissez votre respiration devenir aisée et sans précipitation.
+
+      Vous pouvez fermer les yeux ou laisser votre regard se poser doucement.
+
+
+      Pour cette partie de l’exercice, vous n’avez rien à résoudre.
+
+      Vous pouvez simplement écouter.
+
+      Accordez-vous un peu de temps pour vous poser tout en gardant votre conscience
+      claire.'
+  hplus.shared.settling.support:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Sentez l’appui stable sous vous.
+
+      Remarquez les points où votre corps repose déjà,
+
+      et laissez cet appui porter votre poids.
+
+      À votre prochaine expiration, installez-vous encore un peu plus confortablement.
+
+      Il n’est pas nécessaire de vous précipiter vers la détente.
+
+      Laissez-la se développer, respiration après respiration,
+
+      tandis que vous vous accordez ce temps de repos.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.face:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: 'Portez votre attention sur votre visage.
+
+      Laissez votre front se lisser tandis que votre expression se détend.
+
+      Relâchez les muscles autour de vos yeux,
+
+      et laissez vos yeux se reposer aisément.
+
+      Laissez vos joues se détendre et relâchez les petites tensions autour de votre
+      bouche.
+
+      À mesure que votre visage se détend, laissez cette aisance commencer à se propager.
+
+      Un peu moins d’effort. Un peu plus de confort.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.jaw-neck:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Laissez votre mâchoire se relâcher.
+
+      Laissez votre langue reposer naturellement,
+
+      et relâchez toute tension sous votre mâchoire.
+
+      Laissez cette détente se poursuivre sur les côtés et à l’arrière de votre cou.
+
+      Votre tête repose confortablement sur son appui.
+
+      Laissez votre cou se détendre aussi pleinement que votre visage.
+
+      Laissez ces muscles se relâcher en expirant,
+
+      et appréciez la sensation de vous poser un peu plus profondément.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.shoulders:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Laissez vos épaules se détendre.
+
+      À votre prochaine expiration, laissez-les s’abaisser naturellement.
+
+      Laissez cette aisance se propager dans le haut de votre dos
+
+      et entre vos omoplates.
+
+      Relâchez la tension que vous portiez à cet endroit.
+
+      Laissez le repos devenir un peu plus facile.
+
+      Vos épaules sont détendues et le haut de votre dos est relâché.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.hands:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Suivez cette détente le long de vos deux bras.
+
+      Du haut des bras jusqu’aux coudes,
+
+      puis dans vos avant-bras et vos poignets, laissez les muscles se relâcher.
+
+      Laissez vos mains reposer confortablement.
+
+      Vos doigts se relâchent, et le moindre effort pour serrer quelque chose s’estompe.
+
+      Rien à atteindre. Rien à tenir.
+
+      Seulement la sensation agréable de vos bras et de vos mains au repos.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.chest-breathing:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'Remarquez le mouvement doux de votre poitrine quand vous respirez.
+
+      Laissez chaque respiration venir et repartir à son rythme naturel et confortable.
+
+      Il n’est pas nécessaire de la rendre plus profonde ou plus lente.
+
+      Laissez simplement votre corps se détendre autour de ce rythme familier.
+
+      Inspirez, expirez.
+
+      Calmement et avec aisance.
+
+      Et à chaque expiration, installez-vous plus profondément dans le confort.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.abdomen-lower-back:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Laissez votre abdomen se relâcher.
+
+      Laissez-le bouger naturellement au rythme de votre respiration,
+
+      sans le rentrer ni le contracter.
+
+      Laissez aussi les muscles autour de votre taille et du bas de votre dos se détendre.
+
+      Laissez votre dos reposer confortablement tandis que votre abdomen se relâche.
+
+      À chaque respiration aisée, vous avez moins de tension à porter
+
+      et davantage de confort dans lequel vous reposer.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.hips-thighs:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Portez votre attention sur vos hanches et vos cuisses.
+
+      Laissez les muscles de cette région relâcher tout effort inutile.
+
+      Laissez vos deux jambes reposer confortablement,
+
+      chacune dans sa position naturelle.
+
+      Sentez leur poids se déposer sur l’appui qui se trouve sous elles.
+
+      Vous pouvez les laisser là, détendues et à l’aise,
+
+      tandis que votre attention poursuit son chemin vers le bas de votre corps.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.lower-legs-feet:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Laissez la détente se poursuivre à travers vos genoux,
+
+      dans vos mollets et autour de vos chevilles.
+
+      Relâchez vos pieds et laissez vos orteils se détendre.
+
+      Laissez les petits muscles de chaque pied se reposer.
+
+      De vos hanches jusqu’au bout de vos orteils,
+
+      le bas de votre corps est maintenant confortablement installé.
+
+      Restez un instant dans cette aisance.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.whole-body-awareness:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'Reposez-vous maintenant, le corps tout entier détendu.
+
+      Laissez la détente s’installer plus profondément, de votre tête jusqu’à vos
+      pieds.
+
+      Votre visage est détendu. Vos épaules sont relâchées.
+
+      Vos bras, votre dos et vos jambes reposent confortablement sur leur appui.
+
+      Votre respiration se poursuit naturellement.
+
+      Votre esprit est calme, clair et conscient.
+
+
+      Si une pensée vous traverse, laissez-la passer.
+
+      Revenez doucement au son de ma voix
+
+      et au confort de votre corps au repos.
+
+      Laissez cette détente s’approfondir sans avoir besoin de provoquer quoi que
+      ce soit.
+
+      Restez ici, le corps détendu et la conscience claire,
+
+      tandis que nous passons à la partie suivante de l’exercice.'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains
+      intact in its original revision.
+  hplus.shared.settling.brief:
+    status: draft
+    version: 2.0.0
+    text: 'Si vous avez appris la fonction {{ function.title.OCF-FND-004 }}, inspirez
+      confortablement, retenez doucement votre souffle, et pensez ou dites mentalement
+      : « {{ cue.id.OCF-CMD-FND-004-PRIMARY }}. » Puis expirez et laissez votre corps
+      se relâcher. Si vous ne l’avez pas encore apprise, respirez simplement avec
+      aisance et accordez-vous un instant pour vous poser.'
+    cue_template:
+      shared_resource: hplus.shared.settling.brief
+      allowed:
+      - cue.id.OCF-CMD-FND-004-PRIMARY
+      - function.title.OCF-FND-004
+      external_commands:
+        OCF-CMD-FND-004-PRIMARY: OCF-FND-004
+      external_titles:
+      - OCF-FND-004
+  hplus.shared.focus10.approach:
+    status: draft
+    version: 1.0.0
+    text: Passez maintenant à Focus Dix. Tandis que je compte de Un à Dix, restez
+      confortablement détendu et gardez votre conscience claire.

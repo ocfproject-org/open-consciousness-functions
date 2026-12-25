@@ -1,0 +1,17 @@
+schema_version: 1
+locale: fr
+status: provisional
+prefix: Active
+boundary: word
+pronunciation: "French active, /ak.tiv/, two syllables (ahk-teev), final e silent."
+decision: >-
+  French second-person singular imperative of activer, suited to a short
+  self-directed cue. Use it as a separate word in the complete phrase, not as
+  an English fallback or a concatenated command. Distinguish action meanings
+  explicitly. Convention probes, not translated canonical commands: Active la
+  détente (activation); Active l’augmentation du niveau (increase); Active la
+  diminution du niveau (decrease); Active la libération de cet accès (release);
+  Active le rappel de cet état (recall); Active la fermeture de cet accès (close);
+  Active l’annulation de la commande (cancel). These are provisional examples,
+  not clinical claims, a native-speaker approval or a rendering gate.
+exceptions: {}

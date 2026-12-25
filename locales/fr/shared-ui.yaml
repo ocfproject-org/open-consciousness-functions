@@ -1,0 +1,114 @@
+schema_version: '1.0'
+locale: fr
+domain: ui
+entries:
+  locale.list.header:
+    text: Packs linguistiques
+    status: draft
+  locale.validate.header:
+    text: Validation des langues
+    status: draft
+  locale.validate.ok:
+    text: Tous les packs linguistiques sont valides.
+    status: draft
+  locale.validate.failed:
+    text: Échec de la validation des langues.
+    status: draft
+  locale.resolve.header:
+    text: Narration résolue
+    status: draft
+  locale.resolve.wrote:
+    text: Fichier {path} écrit pour la langue {locale} ({keys} clés résolues).
+    variables:
+    - path
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.coverage.line:
+    text: '{locale} : {covered} sur {total} clés canoniques ({percent} %)'
+    variables:
+    - locale
+    - covered
+    - total
+    - percent
+    version: 1.0.0
+    status: draft
+  locale.coverage.narration:
+    text: 'Narration {locale} : {covered} sur {total} clés parlées canoniques'
+    variables:
+    - locale
+    - covered
+    - total
+    version: 1.0.0
+    status: draft
+  locale.missing.keys:
+    text: '{locale} ne comporte pas {count, plural, one {# clé canonique} other {#
+      clés canoniques}} : {keys}'
+    variables:
+    - locale
+    - count
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.unknown.keys:
+    text: '{locale} définit des clés absentes du pack canonique : {keys}'
+    variables:
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.stale.translation:
+    text: '{locale} a été traduit à partir de {source}@{version} ; la version canonique
+      est maintenant {canonical}'
+    variables:
+    - locale
+    - source
+    - version
+    - canonical
+    version: 1.0.0
+    status: draft
+  locale.pseudo.built:
+    text: Pseudo-langue {locale} créée à partir de {source}@{version} ({count} clés).
+    variables:
+    - locale
+    - source
+    - version
+    - count
+    version: 1.0.0
+    status: draft
+  locale.unavailable:
+    text: 'Aucun pack linguistique pour {locale}. Disponibles : {available}'
+    variables:
+    - locale
+    - available
+    version: 1.0.0
+    status: draft
+  voice.locale.mismatch:
+    text: Le profil vocal {profile} est défini sur {profile_language} ; rendu en {locale}.
+    variables:
+    - profile
+    - profile_language
+    - locale
+    version: 1.0.0
+    status: draft
+  voice.locale.phonemes:
+    text: '{count, plural, one {# indication de prononciation appliquée} other {#
+      indications de prononciation appliquées}} à la narration {locale}.'
+    variables:
+    - count
+    - locale
+    version: 1.0.0
+    status: draft
+  export.locale.measured:
+    text: Temps des sous-titres issus de la parole rendue par {backend} ({cues} repères).
+    variables:
+    - backend
+    - cues
+    version: 1.0.0
+    status: draft
+  export.locale.semantic:
+    text: Temps des sous-titres issus de la chronologie sémantique ; la parole localisée
+      peut durer plus longtemps.
+    version: 1.0.0
+    status: draft

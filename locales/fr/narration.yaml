@@ -1,0 +1,89 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  session.focus-cycle.opener:
+    text: Bienvenue dans la fonction Attention d’Open Consciousness.
+    version: 1.0.0
+    timing:
+      preferred_duration: 5.0
+    status: draft
+  session.focus-cycle.settle:
+    text: Laissez votre corps trouver sa position la plus confortable et laissez vos
+      épaules s’abaisser.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.tenth-state.enter:
+    text: Passez maintenant au dixième état de relaxation profonde.
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.tenth-state.hold:
+    text: Restez ici pendant que le décompte commence. Rien de plus ne vous est demandé.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.eleventh-state.enter:
+    text: Élevez votre niveau de concentration jusqu’au onzième état.
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.instruction:
+    text: Maintenez cet état et gardez votre attention sur un seul objet choisi.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.return:
+    text: Revenez maintenant au dixième état, puis remontez.
+    version: 1.0.0
+    timing:
+      preferred_duration: 7.0
+    status: draft
+  session.focus-cycle.close:
+    text: Cette fonction reste à vous jusqu’à ce que vous la libériez. La séance se
+      termine.
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  preparation.settle.body:
+    text: Ajustez la position de votre corps jusqu’à ce que vous n’ayez plus besoin
+      de retenir quoi que ce soit.
+    version: 1.0.0
+    status: draft
+  preparation.interruption.check:
+    text: Assurez-vous que vous ne serez pas interrompu pendant ce temps.
+    version: 1.0.0
+    status: draft
+  preparation.breathe.slowly:
+    text: Respirez lentement et régulièrement, sans forcer la profondeur des respirations.
+    version: 1.0.0
+    status: draft
+  preparation.release.tension:
+    text: Relâchez la tension que vous portez.
+    version: 1.0.0
+    status: draft
+  preparation.ready:
+    text: La préparation est terminée. Le canal est ouvert.
+    version: 1.0.0
+    status: draft
+  focus.eleven.hold:
+    text: Le onzième état se maintient tandis que votre attention reste fixée sur
+      un seul objet.
+    version: 1.0.0
+    notes: 'Focus-state hold wording. Deliberately not the Focus 11 function material,
+
+      which remains unmigrated.
+
+      '
+    status: draft
+  focus.eleven.release:
+    text: Relâchez le onzième état quand vous êtes prêt.
+    version: 1.0.0
+    status: draft
