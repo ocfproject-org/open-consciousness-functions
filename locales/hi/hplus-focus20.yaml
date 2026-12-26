@@ -1,0 +1,49 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 1.0.0
+    notes: Preserve the approved "Fifteen. Sixty." wording; do not silently repair counts.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: 'अब मेरे मार्गदर्शन के साथ आप सहज, सामान्य और आरामदायक नींद में जाएँगे।
+
+      जब मैं बीस तक पहुँचूँगा, आप सामान्य, स्वाभाविक और आरामदायक नींद में होंगे। याद रखें, जैसे-जैसे संख्या
+      बढ़ेगी, आप उतना गहरा विश्राम महसूस करेंगे और धीरे-धीरे सहज व शांत ढंग से स्वाभाविक, पूरी नींद में
+      उतरेंगे। अब मैं गिनने जा रहा हूँ। दस। ग्यारह।
+
+      बारह। तेरह।
+
+      चौदह।
+
+      पंद्रह।
+
+      सोलह।
+
+      सत्रह।
+
+      अठारह।
+
+      उन्नीस।
+
+      बीस।
+
+      बीस।'

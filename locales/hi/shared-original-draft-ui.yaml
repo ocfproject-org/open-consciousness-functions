@@ -1,0 +1,7 @@
+schema_version: '1.0'
+locale: hi
+domain: ui
+entries:
+  command.scope.conditional:
+    text: सशर्त प्रयोग
+    status: draft

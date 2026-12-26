@@ -1,0 +1,455 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  preparation.learning.orientation.begin:
+    text: ओपन कॉन्शसनेस फ़ंक्शन्स, यानी OCF, के तैयारी सीखने के अभ्यास में आपका स्वागत है। आज आप शरीर
+      को स्थिर करने, कार्य की अवधि खोलने और उससे वापस लौटने का अभ्यास करेंगे। ऐसी स्थिति चुनें जिसमें
+      विश्राम करने के लिए पर्याप्त सहारा हो। आँखें बंद या खुली रह सकती हैं। ध्यान दें कि आपका वज़न पहले
+      से कहाँ टिका है, और एक-एक साधारण साँस के साथ अपने आपको यहाँ आने दें।
+    status: draft
+    version: 1.1.0
+    notes: Learning-only orientation. OCF is a proper name. Invite exploration, not an outcome test.
+  preparation.learning.orientation.control:
+    text: नियंत्रण आपके हाथ में है। अपनी स्थिति बदलें, ज़रूरत के अनुसार हिलें, आँखें खोलें, कुछ देर रुकें
+      या अभ्यास रोकें। इन चुनावों को अभ्यास में सहायक बनने दें। जब शुरू करने के लिए पर्याप्त आराम महसूस
+      हो, यह समय अपने लिए रख दें, बार-बार यह जाँचे बिना कि आगे क्या आने वाला है।
+    status: draft
+    version: 1.1.0
+    notes: Establish autonomy early; do not turn this into repeated disclaimers later.
+  preparation.learning.orientation.method:
+    text: 'जब कोई निर्देश कल्पना करने को कहे, तो अपने जानने के तरीके का उपयोग करें। वह चित्र, ध्वनि, कोई
+      अनुभूत गुण, स्थान का अनुभव, या बस अपने आशय को समझना हो सकता है। किसी चित्र की आवश्यकता नहीं है।
+      पूरे अभ्यास में यह बात लागू रहने दें: OCF ढाँचा और संकेत देता है; आप वह अनुभव लाते हैं जिससे वे
+      आपके अपने बन जाते हैं।'
+    status: draft
+    version: 1.1.0
+    notes: Aphantasia inclusion is essential. Do not translate knowing into an instruction to visualize.
+  preparation.learning.setting-aside.begin:
+    text: अभ्यास के दौरान जिन बातों को इंतज़ार कराया जा सकता है, उनके लिए अस्थायी जगह बनाएँ। हम उसे आपका
+      फ़ोकस कंटेनर कहेंगे, यानी ध्यान को जगह देने का पात्र। उसे कोई आकार, स्थान, सीमा का अनुभव या बस ऐसा
+      अर्थ दें जिसे आप पहचान सकें। उसे ऐसी विश्वसनीय जगह बनने दें जहाँ रखी बातें बाद में उपलब्ध रहें।
+      उसके बारे में अपना अनुभव पाने के लिए कुछ क्षण लें।
+    status: draft
+    version: 1.1.0
+    notes: Focus Container is replaceable display terminology for preparation.setting-aside. Not a function
+      command.
+  preparation.learning.setting-aside.place:
+    text: ऐसी कोई योजना, चिंता, अधूरी बातचीत या बार-बार जाँचने की बेचैनी पहचानें जो इंतज़ार कर सकती है।
+      उसे स्वीकार करें और फ़िलहाल अपने पात्र में रहने दें। फिर कोई और बात मन में आए तो उसके साथ भी ऐसा
+      करें। कुछ भी मिटाया या जबरन हटाया नहीं जाता। जब आपका ध्यान कहीं और जाना है, तब आप इन बातों को एक
+      अस्थायी जगह दे रहे हैं। जो आराम से इंतज़ार कर सकता है, उसे एक ओर रखने में कुछ शांत समय बिताएँ। जब
+      किसी विचार को इंतज़ार करने की जगह मिलती है, तो महसूस करें कि यहाँ आपका कितना ध्यान उपलब्ध हो जाता
+      है।
+    status: draft
+    version: 1.1.0
+    notes: Temporary attentional setting-aside, never suppression or a claim that a concern is permanently
+      resolved.
+  preparation.learning.setting-aside.complete:
+    text: फ़िलहाल पात्र को उसी ढंग से पूरा और बंद होने दें जो आपके लिए अर्थपूर्ण हो। बाद में सब कुछ उपलब्ध
+      रहेगा। यदि कोई विचार वापस आए, तो उसे स्वीकार कर फिर एक ओर रख सकते हैं। अपना ध्यान नीचे के सहारे
+      और अपने लिए निकाले गए समय की ओर ले जाएँ।
+    status: draft
+    version: 1.1.0
+    notes: Reusable completion intent; this learning explanation is not automatically routine wording.
+  preparation.affirmation.learning.begin:
+    text: एक पुष्टि-वाक्य वैकल्पिक कथन है, जिसे अपने अभ्यास के तरीके का समर्थन करने के लिए आप चुनते हैं।
+      यदि आपने एक चुना है, तो अभी उसे सुनें या उसका आशय याद करें। कुछ साँसों तक उस दिशा के साथ रहें और
+      जो उचित लगे वही रखें। यदि शब्द नहीं चुने हैं, तो इसके बजाय शांत समय का आनंद लें।
+    status: draft
+    version: 1.1.0
+    notes: Optional introduction only. No default affirmation is selected; configured wording may follow
+      at the practice event.
+  preparation.affirmation.words:
+    text: '{affirmation}'
+    variables:
+    - affirmation
+    status: draft
+    version: 1.0.0
+    notes: Configured OCF/user text, with no default value. Custom supplied words are outside RC1 wording
+      approval; caller must declare appropriate locale and provenance. Not used by the unconfigured preview.
+  preparation.affirmation.complete:
+    text: इस क्षण को पूरा होने दें। कोई उपयोगी दिशा अपने साथ रखें और जब आप आगे बढ़ें, शब्दों को शांति
+      से ठहरने दें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional affirmation conclusion; does not guarantee belief or an effect.
+  preparation.tuning.learning.begin:
+    text: 'अनुनादी स्वर-अभ्यास भी वैकल्पिक है: साँस, सुनने और एक आरामदायक ध्वनि के साथ कुछ समय। यदि कोई
+      स्वर सुनाया जाए, तो पहले सुनें। यदि आरामदायक हो, तो साँस बाहर छोड़ने के किसी हिस्से में अपने चुने
+      हुए स्वर की हल्की गुनगुनाहट से जुड़ें। अगली साँस को बिना रोक-टोक आने दें। शांति से सुनना भी भाग
+      लेना है। एक सरल लय को विकसित होने दें।'
+    status: draft
+    version: 1.1.0
+    notes: Introduction, not an oHm audio implementation. No pitch/frequency or physiological effect is
+      prescribed.
+  preparation.tuning.complete:
+    text: आप जो ध्वनि बना रहे थे, उसे समाप्त होने दें। सामान्य साँस चलती रहती है। आसपास की शांति पर ध्यान
+      दें और शरीर के नीचे के सहारे की ओर लौटें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional tuning conclusion. Do not imply that a particular sound must have been generated.
+  preparation.relaxation.begin:
+    text: शरीर को बिना जल्दबाज़ी के कुछ ध्यान दें। ऐसी एक जगह ढूँढ़ें जहाँ सहारा स्पष्ट महसूस होता है,
+      और उसे शुरुआत बनने दें। जो आपको पहले से संभाले हुए है, उसे पहचानने से विश्राम बढ़ सकता है।
+    status: draft
+    version: 1.1.0
+    notes: Progressive relaxation introduction; no forced breathing or required imagery.
+  preparation.relaxation.breath:
+    text: एक साधारण साँस को आते और जाते हुए महसूस करें। अगली साँस को थोड़े कम नियंत्रण के साथ अपने आप
+      चलने दें। महसूस करें कि बाकी शरीर के पास कम काम होते हुए भी साँस कैसे चल सकती है। दो और साँसों को
+      इस तरह महसूस करें। अपने नीचे संपर्क की जगहों को भी अनुभव का हिस्सा रहने दें।
+    status: draft
+    version: 1.1.0
+    notes: Experience ordinary breathing. Do not imply required breath-holding or a physiological mechanism.
+  preparation.relaxation.face:
+    text: चेहरे के भावों को विराम दें। माथे को ढीला होने की जगह दें, आँखों को अपने चुने ढंग से विश्राम
+      करने दें और जबड़े व जीभ के लिए अधिक सहज स्थिति पाएँ।
+    status: draft
+    version: 1.1.0
+    notes: Concrete bodily noticing; eyes may remain open.
+  preparation.relaxation.shoulders:
+    text: गर्दन और कंधों पर ध्यान दें। यदि मदद मिले, तो थोड़ा बदलाव करें। फिर सहारे को कुछ भार संभालने
+      दें, ताकि कंधों को आराम करने की सहज जगह मिले।
+    status: draft
+    version: 1.1.0
+    notes: Comfortable adjustment is permitted; do not translate into enforced immobility.
+  preparation.relaxation.hands:
+    text: बाँहों के वज़न को हाथों तक महसूस करें। उँगलियों को आराम की मुद्रा पाने दें। उनके नीचे के संपर्क
+      को पहचानें और कुछ देर उन्हें किसी काम से मुक्त रखें।
+    status: draft
+    version: 1.1.0
+    notes: Sensory options, not sensations every listener must experience.
+  preparation.relaxation.torso:
+    text: पीठ को उसके सहारे से मिलने दें। छाती और पेट में साँस की छोटी गतियों को महसूस करें। थोड़े कम
+      कसाव के साथ गति और विश्राम को एक साथ रहने दें।
+    status: draft
+    version: 1.1.0
+    notes: See whether means explore, not visualize. Breathing remains free.
+  preparation.relaxation.legs:
+    text: नितंबों और पैरों से होते हुए पंजों तक ध्यान ले जाएँ। उनके वज़न को सहारे पर टिकने दें। जहाँ आराम
+      पहले से है, उसके साथ विश्राम करें; जहाँ बदलाव मददगार हो, वहाँ खुद को वह बदलाव करने दें।
+    status: draft
+    version: 1.1.0
+    notes: Utilize uneven comfort; no requirement of total relaxation.
+  preparation.relaxation.whole:
+    text: अब पूरे शरीर को एक साथ अपने ध्यान में शामिल करें। सहारे, साँस की गति और दोनों को जान सकने वाली
+      जागरूकता को महसूस करें। उन्हें साथ रहने दें। अपने लिए कुछ शांत समय रखें जिसमें थोड़ा कम करने का
+      आनंद मिले। जहाँ आराम सबसे स्पष्ट हो, थोड़ा वहाँ ठहरें और फिर पास के शरीर के हिस्सों को उसी शांत
+      ध्यान में शामिल करें।
+    status: draft
+    version: 1.1.0
+    notes: Deepening through experience, not an assertion that a state has been achieved.
+  focus.ten.learning.introduction:
+    text: OCF में शारीरिक गहरे विश्राम के साथ सहज जागरूकता को हम Focus 10 कहते हैं। गिनती को उस विश्राम
+      को एक-एक शारीरिक भाग के ज़रिए समेटने देंगे जिसकी शुरुआत आपने की है। हर संख्या के साथ थोड़ी सहजता
+      आने दें, जबकि जागरूकता आपके साथ बनी रहे। जब आप किसी OCF अभ्यास में इनका उपयोग चुनेंगे, तब दस और
+      उसका अवस्था-संकेत आपको इस अभ्यास की याद दिलाएँगे।
+    status: draft
+    version: 1.1.0
+    notes: Learning explanation only; Ten is an intentional state association, not a function activation
+      command.
+  focus.ten.learning.count.one:
+    text: एक। अपने नीचे की सतह को अपना थोड़ा और वज़न लेने दें। उस सहारे पर स्थिर हों।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: support and settling. Bare number resources remain separate.'
+  focus.ten.learning.count.two:
+    text: दो। आँखों के आसपास के भाव ढीले करें और जबड़े को अधिक सहज आराम की जगह पाने दें।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: face and jaw; no required mental image.'
+  focus.ten.learning.count.three:
+    text: तीन। गर्दन को जगह दें, और कंधों को किसी मुद्रा में कसे रखे बिना विश्राम करने दें।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: neck and shoulders; voluntary movement remains available.'
+  focus.ten.learning.count.four:
+    text: चार। बाँहों को उनके सहारे पर टिकने दें, हाथ शांत और उँगलियाँ सहज रहें।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: arms and hands.'
+  focus.ten.learning.count.five:
+    text: पाँच। एक सहज साँस को महसूस करें। उसे अपनी आरामदायक लय में आने, चलने और जाने दें।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: ordinary comfortable breathing, not prescribed depth or breath holding.'
+  focus.ten.learning.count.six:
+    text: छह। पीठ को विश्राम करने दें और शरीर के बीच के हिस्से को साँस की गति के आसपास ढीला होने दें।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: torso/center, an experiential reference rather than an energy or
+      neurological claim.'
+  focus.ten.learning.count.seven:
+    text: सात। नितंबों और पैरों को उन जगहों पर आराम से टिकने दें जहाँ उनका वज़न थमा हुआ है।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: hips and legs.'
+  focus.ten.learning.count.eight:
+    text: आठ। पैरों को विश्राम करने दें। अभी ऐसा कोई स्थान नहीं है जहाँ उन्हें आपको ले जाना हो।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: feet at rest, not inability to move.'
+  focus.ten.learning.count.nine:
+    text: नौ। शरीर को सहारे पर विश्राम के एक अनुभव में समेटें, जबकि जागरूकता सहजता से यहाँ बनी है।
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: whole-body resting; knowing or sensing is sufficient.'
+  focus.ten.learning.count.ten:
+    text: दस। शारीरिक विश्राम और सहज जागरूकता, दोनों साथ। इस मेल के साथ विश्राम करें। Focus 10।
+    status: draft
+    version: 1.0.0
+    requires_events:
+    - focus.ten.enter
+    notes: Learning-specific count culmination. State/cue/DSP identity remains separate; closing still
+      uses the plain Ten resource.
+  focus.count.one:
+    text: एक।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count; state transitions remain separate semantic events.
+  focus.count.two:
+    text: दो।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count, localizable independently of semantic ordering.
+  focus.count.three:
+    text: तीन।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.four:
+    text: चार।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.five:
+    text: पाँच।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.six:
+    text: छह।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.seven:
+    text: सात।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.eight:
+    text: आठ।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.nine:
+    text: नौ।
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.anchor.ten:
+    text: दस।
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at a separately defined Focus-10 entry/return event. Not an activation
+      command; no change is inferred from the word itself.
+  focus.ten.learning.ready:
+    text: गिनती को शांत होने दें। शरीर के विश्राम और उसे पहचानने वाली जागरूकता को साथ रखें। कुछ समय यहाँ
+      बिताएँ और अधिक शब्दों का अनुसरण किए बिना अनुभव को परिचित होने दें।
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.ten.ready
+    notes: Ready-state recognition after the semantic transition, not a guaranteed internal result.
+  focus.ten.learning.recognize:
+    text: 'इस तरह विश्राम को पहचानने में मदद करने वाली एक बात पर ध्यान दें: नीचे के संपर्क का अनुभव, सहज
+      साँस, या कम कार्य वाली जागरूकता। जो स्वाभाविक रूप से उभरे, उसे चुनें। उस बात के साथ विश्राम करें
+      और जानबूझकर किए जाने वाले OCF अभ्यास में उसे दस से जोड़ने दें। अभ्यास में लौटने के लिए यह आपका व्यक्तिगत
+      संदर्भ है। साँस चलती रहे और वह बात कोमलता से पृष्ठभूमि में बनी रहे। अगले कुछ क्षणों में विश्राम
+      को सहजता से जारी रहने दें।'
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement of a personally chosen detail; no imposed universal sensation.
+  focus.eleven.learning.introduction:
+    text: Focus 11, सीखने, पूर्वाभ्यास और निर्देशित ध्यान के लिए OCF की कार्यशील अवस्था है। हम इसे आपका
+      प्रवेश चैनल भी कहते हैं। जब ध्यान चुने हुए काम के लिए उपलब्ध हो जाता है, तब शरीर विश्राम करते रह
+      सकता है।
+    status: draft
+    version: 1.1.1
+    notes: Access Channel is replaceable display terminology. Focus Eleven is an operational/experiential
+      label, not a neurological assertion.
+  focus.eleven.learning.prime:
+    text: ग्यारह के साथ आने वाला खोलने का संकेत आपके जानबूझकर किए गए परिवर्तन की शुरुआत करता है। एक अलग
+      तैयार होने का संकेत बताता है कि कार्य-अवधि तैयार है। उनके बीच आपको बदलाव में स्थिर होने का समय मिलेगा।
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.open
+    - focus.eleven.ready
+    notes: Prime opening versus readiness associations. Describe signal roles, never an unapproved sound's
+      timbre, pitch or frequency.
+  focus.eleven.learning.open.prepare:
+    text: शरीर के विश्राम को अपने साथ रखें। अगला संकेत खोलने का है। ग्यारह को शुरू करने के अपने चुनाव
+      का चिह्न बनने दें।
+    status: draft
+    version: 1.1.0
+    notes: Precedes the separately bound opening cue and Eleven.
+  focus.anchor.eleven:
+    text: ग्यारह।
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at an intentional opening event. No state change is inferred by
+      parsing this word.
+  focus.eleven.learning.transition:
+    text: जब शरीर को सहारा मिल रहा हो, तब ध्यान को एकत्र होने दें। विश्राम की कोई एक बात अपने साथ रखें
+      और शांति को परिवर्तन के लिए जगह देने दें।
+    status: draft
+    version: 1.1.0
+    notes: Spoken during the independently defined opening transition, followed by an experiential pause.
+  focus.eleven.learning.ready:
+    text: Focus 11। आपका प्रवेश चैनल कार्यशील ध्यान के लिए तैयार है। शरीर के विश्राम को पृष्ठभूमि में
+      रहने दें और अपना ध्यान एक साधारण साँस पर लाएँ।
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.ready
+    notes: Ready describes the session's coordination point, not proof of a particular mental state.
+  focus.eleven.learning.recognize:
+    text: उस साँस को शुरू से अंत तक महसूस करें। अगली साँस को भी अपना चुना हुआ ध्यान-बिंदु बनाएँ। यदि ध्यान
+      भटकता है, तो उसे पहचानना आपको चुने हुए बिंदु पर लौटा देता है। शरीर विश्राम में और ध्यान लगा हुआ
+      रखते हुए कुछ साँसों तक इस ढंग को जानें। पहचानें कि इस कार्यशील मेल को समझने में कौन-सी बात मदद करती
+      है।
+    status: draft
+    version: 1.1.0
+    notes: Experiential attentional practice, not a particular function installation.
+  focus.eleven.learning.practice:
+    text: ध्यान का दायरा बढ़ाएँ ताकि सहारा और आसपास की ध्वनियाँ भी शामिल हों। फिर एक साँस पर लौटें। एक
+      बिंदु और व्यापक क्षेत्र के बीच अपनी गति से आते-जाते रहें। दोनों में शरीर का विश्राम उपलब्ध रखें।
+      अपने आपको चुनने, पहचानने और फिर चुनने के कुछ शांत चक्र दें। जब दायरा बढ़ता है, ध्यान दें कि कैसे
+      कई संवेदनाएँ उसमें साथ रह सकती हैं। एक साँस के साथ महसूस करें कि क्या अधिक प्रमुख हो जाता है।
+    status: draft
+    version: 1.1.0
+    notes: Longer practice space follows. Narrowing/broadening is voluntary and accommodates absent imagery.
+  focus.eleven.learning.practice.complete:
+    text: कुछ क्षणों के लिए ध्यान को स्थिर होने दें। इस तरह काम करने की कोई पहचानी जा सकने वाली बात महसूस
+      करें और उसे Focus 11 से जोड़ने दें। आपने जो संबंध बनाना शुरू किया है, उसके साथ विश्राम करें।
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement without a guaranteed repeatable state.
+  preparation.learning.function.concept:
+    text: 'OCF फ़ंक्शन एक मानसिक प्रक्रिया है जिसे आप किसी चुने उपयोग के लिए सीखते और उसका पूर्वाभ्यास
+      करते हैं। भविष्य में किसी चुनौतीपूर्ण काम से पहले स्थिर होने वाले अभ्यास पर विचार करें। उसका उद्देश्य
+      आपको अधिक स्थिर ढंग से शुरुआत करने में मदद देना होगा। प्रक्रिया सरल हो सकती है: अपने सहारे को पहचानें,
+      एक सहज साँस लें, और एक ऐसा पहला कदम चुनें जिसे करना संभव हो। अभी इन बातों को आज़माएँ। सहारे, साँस
+      और शुरू करने के इरादे को साथ आने दें और उस अनुभव की कोई उपयोगी बात पहचानें।'
+    status: draft
+    version: 1.1.0
+    notes: Neutral hypothetical future process, not a registered function or a promised performance effect.
+      Experience follows purpose; no command is assigned.
+  preparation.learning.command.explain:
+    text: 'हर फ़ंक्शन का अपना सक्रिय करने वाला संकेत हो सकता है: एक छोटा, जानबूझकर चुना संकेत जो आपको
+      अभ्यास की गई प्रक्रिया की याद दिलाता है। आप कदमों के साथ संकेत का पूर्वाभ्यास करते हैं, ताकि उसे
+      याद करने लायक परिचित अनुभव मिले। यहाँ हम वह संकेत अभी तय नहीं करते। Focus अवस्था के संकेत कार्य-अवधि
+      को खोलते हैं, तैयार बताते हैं और बंद करते हैं; फ़ंक्शन का संकेत उसकी ख़ास प्रक्रिया को याद दिलाता
+      है। आप चुनते हैं कि वह प्रक्रिया कब उपयोगी है।'
+    status: draft
+    version: 1.1.1
+    notes: Teach the command concept, not PLUS THINK or any other activation command. Canonical commands
+      remain function metadata and are not translated.
+  preparation.learning.command.rehearse:
+    text: 'संक्षिप्त क्रम को फिर दोहराएँ: सहारा, एक सहज साँस और एक ऐसा पहला कदम जिसे करना संभव हो। दोहराते
+      हुए ध्यान दें कि कौन-सी बात परिचित हो जाती है। अब ऐसे किसी काम पर विचार करें जिसे बाद में शुरू करेंगे।
+      उस परिचित क्रम को उसकी शुरुआत में लाने का पूर्वाभ्यास करें। ऐसा पहला कदम चुनें जो आसानी से शुरू
+      किया जा सके। महसूस करें कि पूरे काम में जल्दी से कूद पड़ने के बजाय उस इरादे से शुरुआत करने का अनुभव
+      कैसा है। भविष्य के किसी फ़ंक्शन अभ्यास में आप उसका संकेत भी सीखेंगे और जानबूझकर इस अभ्यास की गई
+      प्रक्रिया के साथ जोड़ेंगे। फिर उपयुक्त काम से पहले संकेत याद करने और कदमों का इस्तेमाल करने का चुनाव
+      करेंगे। फ़िलहाल संकेत तय न करें। कदमों और पहचानी गई उपयोगी बात को साथ आने दें, फिर उन्हें उपयोग
+      करने का क्षण चुनने का पूर्वाभ्यास करें। उस पूर्वाभ्यास को कुछ शांत समय दें।'
+    status: draft
+    version: 1.1.0
+    notes: Concrete rehearsal of a neutral hypothetical sequence. Command remains unassigned; the five-part
+      model is reusable, not an activation phrase.
+  focus.eleven.learning.close.prepare:
+    text: अभी इस अभ्यास को एक ओर रख दें, ताकि बाद में उपलब्ध रहे। अगला बंद करने का संकेत दस के साथ आएगा।
+      उसे कार्यशील ध्यान से सहज जागरूकता के साथ शारीरिक विश्राम में लौटने का चिह्न बनने दें। स्थिर होने
+      को अपना समय लेने दें।
+    status: draft
+    version: 1.1.0
+    notes: Prime the closing cue, then Ten, then the separate F11-to-F10 DSP transition.
+  focus.ten.learning.return.transition:
+    text: काम को पीछे जाने दें। नीचे का सहारा, सामान्य साँस और कम कार्य वाली जागरूकता पहचानें। इस शांत
+      वापसी के दौरान शरीर को विश्राम करने दें।
+    status: draft
+    version: 1.1.0
+    notes: Accompanies the independently defined closing transition.
+  focus.ten.learning.return.ready:
+    text: Focus 10। आपका प्रवेश चैनल अब बंद है। शरीर को सहारा देकर और जागरूकता को सहजता से यहाँ रखते हुए
+      विश्राम करें।
+    status: draft
+    version: 1.1.1
+    requires_events:
+    - focus.ten.ready
+    notes: Closing is not the end of the session and does not leave the listener permanently in Focus
+      Ten.
+  focus.ten.learning.return.recognize:
+    text: इस तरह विश्राम की कोई परिचित बात पहचानें। उसे इस वापसी को पहले अनुभव किए गए Focus 10 से जोड़ने
+      दें। आपने एक कार्य-अवधि खोलने और फिर बंद करने का अभ्यास किया है। इस वापसी को पहचानने में कुछ समय
+      बिताएँ और क्रम को अधिक परिचित होने दें।
+    status: draft
+    version: 1.1.0
+    notes: Learning-specific return recognition, distinct from the initial recognition resource.
+  preparation.learning.cues.review:
+    text: 'इन संबंधों को आगे अपने साथ रखें: दस, सहज जागरूकता वाले शारीरिक विश्राम के लिए; ग्यारह के साथ
+      खोलने का संकेत, जानबूझकर परिवर्तन के लिए; तैयार होने का संकेत, कार्य-अवधि के लिए; और दस के साथ बंद
+      करना, वापसी के लिए। फ़ंक्शन सक्रिय करने वाले संकेत अलग हैं और उनकी अपनी सीखी हुई प्रक्रियाओं से
+      जुड़े हैं। किसी दूसरे संदर्भ में कोई संख्या सुनने से कुछ बदलना आवश्यक नहीं है। संदर्भ और जानबूझकर
+      उपयोग करना महत्वपूर्ण है। आगे के अभ्यासों में परिचित संकेत संक्षिप्त रूप से उपयोग किए जा सकते हैं;
+      जब चाहें उन्हें ताज़ा करने के लिए यहाँ लौट सकते हैं।'
+    status: draft
+    version: 1.1.0
+    notes: Review/future pacing, not another firing of auditory cues. Intentional context is essential.
+  session.return.learning.begin:
+    text: अब Focus 10 के विश्राम अभ्यास से बाहर आएँ और सामान्य जाग्रत जागरूकता की ओर लौटें। कमरे और अपने
+      दिन के शेष समय को फिर अधिक उपलब्ध होने दें। जो बातें एक ओर रखी थीं, वे आपके पास ही हैं और जब चाहें
+      उन्हें फिर उठा सकते हैं।
+    status: draft
+    version: 1.1.0
+    notes: Explicit waking return. Setting-aside is temporary; no instruction to remain in Focus Ten.
+  session.return.breath:
+    text: कमरे में यहाँ उपस्थित होने के एक हिस्से के रूप में अपनी साँस को पहचानें। उसकी गति को वर्तमान
+      क्षण और निकट लाने दें। सहज लगे तो थोड़ी भरी साँस लें, या जो साँस ले रहे हैं उसे ही जारी रखें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable waking-return step, no required depth.
+  session.return.body:
+    text: अपने हाथों, पैरों और सहारे से मिलती जगहों को महसूस करें। जिस स्थिति में हैं, उसे पहचानें, और
+      शरीर को गति करने के लिए अधिक उपलब्ध होने दें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable body orientation; a conceptual sense of position is sufficient.
+  session.return.surroundings:
+    text: अपने आसपास की ध्वनियों और स्थान को ध्यान में शामिल करें। याद करें कि आप कहाँ हैं और यह आपके
+      दिन का कौन-सा हिस्सा है। व्यापक परिवेश को फिर महत्वपूर्ण होने दें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable ordinary orientation, not a visualization request.
+  session.return.movement:
+    text: हाथ या पैर की उँगलियों को सहजता से हिलाने से शुरू करें, या स्थिति बदलें। जब आप आराम से फिर सक्रिय
+      होने लगें, तो एक और गति को होने दें।
+    status: draft
+    version: 1.1.0
+    notes: Reusable gradual movement, no claim of prior inability to move.
+  session.return.eyes:
+    text: यदि आँखें बंद थीं, तैयार होने पर खोलें। नहीं तो थोड़ी और दिलचस्पी से आसपास देखें। परिचित चीज़ों
+      की मदद से अपनी स्थिति फिर पहचानें।
+    status: draft
+    version: 1.1.0
+    notes: Accommodate both open- and closed-eye participation.
+  session.return.learning.complete:
+    text: आगे बढ़ने से पहले यहाँ कुछ क्षण उपस्थित रहें। आज के अभ्यास की कोई एक उपयोगी बात मन में रखें।
+      ये संबंध बाद के OCF अभ्यासों में आपके जानबूझकर उपयोग के लिए उपलब्ध हैं। अभी सीखने का सत्र पूरा हुआ।
+      सहज गति से अपने दिन की ओर लौटें।
+    status: draft
+    version: 1.1.0
+    notes: Last spoken block; the session-complete semantic cue follows. No final cue sound is selected.

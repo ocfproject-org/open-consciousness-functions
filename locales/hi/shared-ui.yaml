@@ -1,0 +1,111 @@
+schema_version: '1.0'
+locale: hi
+domain: ui
+entries:
+  locale.list.header:
+    text: भाषा पैक
+    status: draft
+  locale.validate.header:
+    text: भाषा पैक की जाँच
+    status: draft
+  locale.validate.ok:
+    text: सभी भाषा पैक मान्य हैं।
+    status: draft
+  locale.validate.failed:
+    text: भाषा पैक की जाँच असफल रही।
+    status: draft
+  locale.resolve.header:
+    text: निर्धारित कथन
+    status: draft
+  locale.resolve.wrote:
+    text: भाषा {locale} के लिए {path} लिखा गया ({keys} कुंजियाँ निर्धारित की गईं)।
+    variables:
+    - path
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.coverage.line:
+    text: '{locale}: {total} मानक कुंजियों में से {covered} ({percent}%)'
+    variables:
+    - locale
+    - covered
+    - total
+    - percent
+    version: 1.0.0
+    status: draft
+  locale.coverage.narration:
+    text: '{locale} का कथन: {total} मानक वाचन कुंजियों में से {covered}'
+    variables:
+    - locale
+    - covered
+    - total
+    version: 1.0.0
+    status: draft
+  locale.missing.keys:
+    text: '{locale} में {count, plural, one {# मानक कुंजी} other {# मानक कुंजियाँ}} अनुपलब्ध हैं: {keys}'
+    variables:
+    - locale
+    - count
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.unknown.keys:
+    text: '{locale} में ऐसी कुंजियाँ परिभाषित हैं जो मानक पैक में नहीं हैं: {keys}'
+    variables:
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.stale.translation:
+    text: '{locale} का अनुवाद {source}@{version} से किया गया था; मानक अब {canonical} है'
+    variables:
+    - locale
+    - source
+    - version
+    - canonical
+    version: 1.0.0
+    status: draft
+  locale.pseudo.built:
+    text: '{source}@{version} से परीक्षण भाषा पैक {locale} बनाया गया ({count} कुंजियाँ)।'
+    variables:
+    - locale
+    - source
+    - version
+    - count
+    version: 1.0.0
+    status: draft
+  locale.unavailable:
+    text: '{locale} का भाषा पैक उपलब्ध नहीं है। उपलब्ध: {available}'
+    variables:
+    - locale
+    - available
+    version: 1.0.0
+    status: draft
+  voice.locale.mismatch:
+    text: स्वर प्रोफ़ाइल {profile} की भाषा {profile_language} है; {locale} में वाचन बनाया जा रहा है।
+    variables:
+    - profile
+    - profile_language
+    - locale
+    version: 1.0.0
+    status: draft
+  voice.locale.phonemes:
+    text: '{locale} के वाचन में {count, plural, one {# उच्चारण संकेत} other {# उच्चारण संकेत}} लागू किए
+      गए।'
+    variables:
+    - count
+    - locale
+    version: 1.0.0
+    status: draft
+  export.locale.measured:
+    text: उपशीर्षकों का समय {backend} द्वारा बनाए गए वास्तविक वाचन से लिया गया ({cues} उपशीर्षक संकेत)।
+    variables:
+    - backend
+    - cues
+    version: 1.0.0
+    status: draft
+  export.locale.semantic:
+    text: उपशीर्षकों का समय अर्थ-आधारित समयरेखा से लिया गया; स्थानीय भाषा का वाचन लंबा हो सकता है।
+    version: 1.0.0
+    status: draft

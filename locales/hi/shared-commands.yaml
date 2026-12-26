@@ -1,0 +1,329 @@
+schema_version: '1.0'
+locale: hi
+domain: ui
+entries:
+  command.guide.canonical-note:
+    text: मानक संकेत-वाक्य ठीक वैसे दिखाए जाते हैं जैसे पंजीकृत हैं; उनका अनुवाद नहीं किया जाता। कथन और
+      पुराने संकेत-वाक्यों के अंतर अलग दिखाए जाते हैं।
+    status: draft
+    version: 1.0.0
+  command.guide.command-review:
+    text: संकेत की समीक्षा स्थिति
+    status: draft
+    version: 1.0.0
+  command.guide.effects:
+    text: अभिप्रेत प्रभाव (स्थापित परिणाम नहीं)
+    status: draft
+    version: 1.0.0
+  command.guide.fallback-note:
+    text: कुछ व्याख्यात्मक पाठ मशीन-पठनीय निर्यात में दर्ज वैकल्पिक भाषा का उपयोग करते हैं।
+    status: draft
+    version: 1.0.0
+  command.guide.function:
+    text: फ़ंक्शन
+    status: draft
+    version: 1.0.0
+  command.guide.function-count:
+    text: फ़ंक्शन
+    status: draft
+    version: 1.0.0
+  command.guide.command-count:
+    text: संरचित संकेत अभिलेख
+    status: draft
+    version: 1.0.0
+  command.guide.index-title:
+    text: OCF फ़ंक्शन संकेत अनुक्रमणिका
+    status: draft
+    version: 1.0.0
+  command.guide.no-procedure:
+    text: इस संकेत के लिए प्रक्रिया के कदम संरचित नहीं हैं; इसके दर्ज स्रोत और समीक्षा स्थिति को देखें।
+    status: draft
+    version: 1.0.0
+  command.guide.observed:
+    text: रिकॉर्डिंग का स्रोत-वाक्य (मानक वाक्य नहीं)
+    status: draft
+    version: 1.0.0
+  command.guide.other-commands:
+    text: विधियाँ और विशेष संकेत
+    status: draft
+    version: 1.0.0
+  command.guide.phrase:
+    text: संकेत-वाक्य
+    status: draft
+    version: 1.0.0
+  command.guide.procedure:
+    text: प्रक्रिया के कदम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.activation:
+    text: सक्रिय करने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.mode:
+    text: विधि का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.increase:
+    text: बढ़ाने वाली विधि का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.decrease:
+    text: घटाने वाली विधि का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.retrieval:
+    text: याद की गई जानकारी पाने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.close:
+    text: बंद करने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.cancel:
+    text: रद्द करने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.release:
+    text: समाप्त करने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.access-close:
+    text: प्रवेश चैनल बंद करने का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.legacy-alias:
+    text: पुराने वैकल्पिक संकेत का क्रम
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.auxiliary:
+    text: सहायक संकेत का क्रम
+    status: draft
+    version: 1.0.0
+  command.guide.purpose:
+    text: उद्देश्य
+    status: draft
+    version: 1.0.0
+  command.guide.quick-title:
+    text: OCF फ़ंक्शन संकेत — त्वरित संदर्भ
+    status: draft
+    version: 1.0.0
+  command.guide.relationships:
+    text: संबंधित संकेत
+    status: draft
+    version: 1.0.0
+  command.guide.role:
+    text: भूमिका
+    status: draft
+    version: 1.0.0
+  command.guide.source-status:
+    text: पुराने स्रोत की उपलब्धता
+    status: draft
+    version: 1.0.0
+  command.guide.source-auth-note:
+    text: स्रोत उपलब्ध होने से उसकी ऐतिहासिक प्रामाणिकता या उद्गम प्रमाणित नहीं होते।
+    status: draft
+    version: 1.0.0
+  command.guide.scope:
+    text: फ़ंक्शन के बने रहने की अवधि
+    status: draft
+    version: 1.0.0
+  command.scope.temporary:
+    text: अस्थायी
+    status: draft
+    version: 1.0.0
+  command.scope.permanent:
+    text: स्थायी
+    status: draft
+    version: 1.0.0
+  command.scope.persistent:
+    text: जानबूझकर बदले जाने तक जारी
+    status: draft
+    version: 1.0.0
+  command.scope.access-channel-close:
+    text: प्रवेश चैनल (फ़ंक्शन की अवधि से अलग)
+    status: draft
+    version: 1.0.0
+  command.guide.summary:
+    text: संक्षिप्त विवरण
+    status: draft
+    version: 1.0.0
+  command.guide.usage:
+    text: उपयोग
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-normally:
+    text: सामान्य रूप से साँस लेते रहें।
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-slowly-deeply:
+    text: धीरे-धीरे गहरी साँस लें।
+    status: draft
+    version: 1.0.0
+  command.procedure.close-eyes:
+    text: आँखें बंद करें।
+    status: draft
+    version: 1.0.0
+  command.procedure.exhale:
+    text: साँस बाहर छोड़ें।
+    status: draft
+    version: 1.0.0
+  command.procedure.focus-target:
+    text: चुने हुए लक्ष्य पर ध्यान केंद्रित करें।
+    status: draft
+    version: 1.0.0
+  command.procedure.hold-breath:
+    text: साँस रोकें।
+    status: draft
+    version: 1.0.0
+  command.procedure.inhale:
+    text: साँस भीतर लें।
+    status: draft
+    version: 1.0.0
+  command.procedure.open-eyes:
+    text: आँखें खोलें।
+    status: draft
+    version: 1.0.0
+  command.procedure.other:
+    text: इस कदम के लिए दर्ज फ़ंक्शन-विशिष्ट निर्देश अपनाएँ।
+    status: draft
+    version: 1.0.0
+  command.procedure.represent-result:
+    text: अभिप्रेत परिणाम को अपने तरीके से मन में व्यक्त करें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-memory:
+    text: याद रखने के लिए कोई जानकारी या अनुभव चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-activity:
+    text: कोई गतिविधि चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-intention:
+    text: कोई इरादा चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-target-area:
+    text: लक्षित क्षेत्र चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-dream-theme:
+    text: सपने का विषय चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-purpose:
+    text: इस फ़ंक्शन के उपयोग का उद्देश्य चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.select-question:
+    text: खोजने के लिए कोई सवाल चुनें।
+    status: draft
+    version: 1.0.0
+  command.procedure.think-command-during-exhale:
+    text: साँस बाहर छोड़ते समय मन में संकेत सोचें।
+    status: draft
+    version: 1.0.0
+  command.procedure.think-or-say-command:
+    text: संकेत मन में सोचें या कहें।
+    status: draft
+    version: 1.0.0
+  command.relationship.cancels:
+    text: रद्द करता है
+    status: draft
+    version: 1.0.0
+  command.relationship.closes:
+    text: बंद करता है
+    status: draft
+    version: 1.0.0
+  command.relationship.modifies:
+    text: बदलता है
+    status: draft
+    version: 1.0.0
+  command.relationship.pairs-with:
+    text: के साथ जुड़ा है
+    status: draft
+    version: 1.0.0
+  command.relationship.releases:
+    text: समाप्त करता है
+    status: draft
+    version: 1.0.0
+  command.relationship.retrieves:
+    text: से याद की गई जानकारी प्राप्त करता है
+    status: draft
+    version: 1.0.0
+  command.review.approved:
+    text: स्वीकृत
+    status: draft
+    version: 1.0.0
+  command.review.needs-review:
+    text: समीक्षा की आवश्यकता
+    status: draft
+    version: 1.0.0
+  command.review.pending:
+    text: समीक्षा लंबित
+    status: draft
+    version: 1.0.0
+  command.review.review-required:
+    text: समीक्षा अनिवार्य
+    status: draft
+    version: 1.0.0
+  command.review.superseded:
+    text: प्रतिस्थापित
+    status: draft
+    version: 1.0.0
+  command.source.available:
+    text: स्रोत सामग्री उपलब्ध है; ऐतिहासिक प्रामाणिकता अलग दर्ज है।
+    status: draft
+    version: 1.0.0
+  command.source.pending-source-review:
+    text: स्रोत उपलब्धता की समीक्षा लंबित है।
+    status: draft
+    version: 1.0.0
+  command.source.unavailable:
+    text: ऐतिहासिक स्रोत उपलब्ध नहीं है।
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.explanation:
+    text: 'यह बदला गया संकेत पहले मुख्य सक्रिय करने वाला संकेत था; इसके बजाय सक्रिय करें: स्पष्ट दृष्टि
+      का उपयोग करें।'
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.label:
+    text: प्रतिस्थापित मुख्य संकेत
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.usage:
+    text: 'यह संकेत प्रतिस्थापित हो चुका है; सक्रिय करें: स्पष्ट दृष्टि का उपयोग करें।'
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.explanation:
+    text: यह बदला गया संकेत पहले घटाने वाली विधि थी; फ़ंक्शन अब अधिक/कम वाली दिशात्मक विधियों का उपयोग
+      नहीं करता।
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.label:
+    text: प्रतिस्थापित घटाने वाली विधि
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.usage:
+    text: यह संकेत प्रतिस्थापित हो चुका है; फ़ंक्शन अब दिशात्मक विधियों का उपयोग नहीं करता।
+    status: draft
+    version: 1.0.0
+  command.guide.lifecycle-scopes:
+    text: जीवनचक्र के दायरे
+    status: draft
+  command.guide.invocation-scope:
+    text: संकेत का प्रयोग
+    status: draft
+  command.scope-kind.capability:
+    text: सीखी हुई क्षमता / तैयारी
+    status: draft
+  command.scope-kind.baseline:
+    text: स्थायी आधार अवस्था / बना हुआ प्रभाव
+    status: draft
+  command.scope-kind.application:
+    text: एकल प्रयोग / अनुप्रयोग
+    status: draft
+  command.scope-kind.episode:
+    text: सशर्त प्रतिक्रिया अवधि
+    status: draft

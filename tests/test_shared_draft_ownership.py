@@ -21,7 +21,7 @@ def catalog():
     return LocaleCatalog()
 
 
-@pytest.mark.parametrize("locale", ["es", "pt-BR", "zh-Hans"])
+@pytest.mark.parametrize("locale", ["es", "pt-BR", "zh-Hans", "hi"])
 @pytest.mark.parametrize(("filename", "key"), _SHARED)
 def test_private_shared_selection_cannot_override_symbolic_ownership(
     locale, filename, key, monkeypatch
@@ -46,7 +46,7 @@ def test_private_shared_selection_cannot_override_symbolic_ownership(
         shared_text_preview._preview_shared(locale, filename, selected_keys=(key,))
 
 
-@pytest.mark.parametrize("locale", ["pt-BR", "fr", "zh-Hans"])
+@pytest.mark.parametrize("locale", ["pt-BR", "fr", "zh-Hans", "hi"])
 @pytest.mark.parametrize(("filename", "key"), _SHARED)
 def test_exact_draft_reports_local_provenance_without_speech(catalog, filename, key, locale):
     pack = catalog.require(locale)

@@ -1,0 +1,73 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.waking.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial adaptation of the supplied shared waking countdown. Historical source provenance
+      was not supplied, so the wording is not presented as an authenticated transcript. Preserves a full
+      twenty-to-one return, increasing waking awareness, restored physical and mental energy, clear sensory
+      perception, and explicit eye-opening at one. Removes the repeated seven and redundant midway instruction,
+      retaining a single uninterrupted count in the existing shared entry. Intended for session endings
+      that explicitly return the listener to waking awareness.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - phrase
+      - phrase
+      - instruction
+      - instruction
+    text: 'अब मैं बीस से एक तक उलटी गिनती करूँगा।
+
+      हर अंक के साथ आप और पूरी तरह जागेंगे, तरोताज़ा होंगे, और अपने शरीर व आसपास के प्रति अधिक जागरूक
+      होंगे।
+
+
+      जब मैं एक पर पहुँचूँगा, आप पूरी तरह जाग्रत होंगे, शारीरिक और मानसिक दोनों रूप से आराम पाए और नई
+      ताज़गी से भरे होंगे।
+
+      आपकी इंद्रियाँ स्पष्ट, सजग और पूरी तरह आपके उपयोग के लिए उपलब्ध होंगी।
+
+
+      बीस। उन्नीस। अठारह। सत्रह।
+
+      सोलह। पंद्रह। चौदह। तेरह। बारह। ग्यारह।
+
+      दस। नौ। आठ। सात। छह।
+
+      पाँच। चार। तीन। दो।
+
+
+      एक। जागिए। जागिए।
+
+      आँखें खोलें।
+
+      अब आप पूरी तरह जागे हुए हैं, मन स्पष्ट और सजग है,
+
+      तरोताज़ा और नई ऊर्जा से भरे हैं,
+
+      अपना दिन जारी रखने के लिए तैयार हैं।'

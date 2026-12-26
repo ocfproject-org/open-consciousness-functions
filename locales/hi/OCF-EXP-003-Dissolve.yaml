@@ -1,0 +1,398 @@
+schema_version: '2.0'
+locale: hi
+domain: function
+function_id: OCF-EXP-003
+title:
+  text: अवांछित ढंग मिटाना
+  status: draft
+description:
+  text: अनचाही मान्यताओं, अपेक्षाओं, भावनात्मक प्रतिक्रियाओं और दोहराए जाने वाले ढंगों को मिटाएँ।
+  status: draft
+metadata_entries:
+  functions.ocf-exp-003.capability:
+    text: सीखी हुई क्षमता जानबूझकर उपयोग के लिए उपलब्ध रहने का संकल्प है।
+    status: draft
+  functions.ocf-exp-003.application:
+    text: हर सक्रियण में एक अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या दोहराया जाने वाला ढंग चुना
+      जाता है; उपयोगी सीख बनी रहती है।
+    status: draft
+  functions.ocf-exp-003.artwork-description:
+    text: अनचाही मान्यताएँ और दोहराए जाने वाले ढंग छोड़ें
+    status: draft
+    version: 1.1.0
+  functions.ocf-exp-003.procedure.select-unwanted-pattern:
+    text: वह अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या दोहराया जाने वाला ढंग चुनें जिसे मिटाना
+      चाहते हैं।
+    status: draft
+    version: 1.0.0
+activation:
+  command_id: OCF-CMD-EXP-003-PRIMARY
+  display_cue:
+    text: 'सक्रिय करें: अवांछित ढंग मिटाना'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: अवांछित ढंग मिटाना'
+    status: draft
+  label:
+    text: प्राथमिक
+    status: draft
+  explanation:
+    text: उपयोगी सीख बनाए रखते हुए चुनी हुई अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या दोहराए जाने
+      वाले जीवन के ढंग को सचेत रूप से मिटाएँ।
+    status: draft
+  usage:
+    text: जानबूझकर निर्धारित क्रम का पालन करें; ये प्रस्तावित अभ्यास निर्देश हैं, सॉफ़्टवेयर का क्रियान्वयन
+      नहीं।
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-pattern
+        operation: select-intention
+      - id: inhale-deeply
+        operation: inhale
+      - id: hold-gently
+        operation: hold-breath
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      - id: exhale-slowly-easily
+        operation: exhale
+      evidence_keys:
+      - hplus.function.ocf-exp-003.function-body
+  procedure_steps:
+  - id: select-pattern
+    operation: select-intention
+    instruction:
+      text: वह अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या दोहराया जाने वाला ढंग चुनें जिसे मिटाना
+        चाहते हैं।
+      status: draft
+      version: 1.0.0
+  - id: inhale-deeply
+    operation: inhale
+    instruction:
+      text: साँस भीतर लें।
+      status: draft
+      version: 1.0.0
+  - id: hold-gently
+    operation: hold-breath
+    instruction:
+      text: साँस रोकें।
+      status: draft
+      version: 1.0.0
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+  - id: exhale-slowly-easily
+    operation: exhale
+    instruction:
+      text: साँस बाहर छोड़ें।
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: छोड़ना
+  status: draft
+  semantic_id: letting-go
+- text: भावनात्मक संतुलन
+  status: draft
+  semantic_id: emotional-balance
+- text: स्व-निर्देशन
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: चुनी हुई अनचाही मान्यता या अपेक्षा पर विचार करना।
+  status: draft
+- text: उपयोगी सीख सुरक्षित रखते हुए दोहराए जाने वाले ढंग को छोड़ना खोजना।
+  status: draft
+- semantic_id: chosen-belief
+  text: एक ख़ास सीमित करने वाली मान्यता पहचानें और अधिक यथार्थवादी विकल्प पर विचार करें जो आपकी सीख को
+    बनाए रखे।
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-BELIEFS'
+- semantic_id: recurring-reaction
+  text: अनिश्चितता पर दोहराई जा रही प्रतिक्रिया पहचानने के बाद उसे ढीला करने की खोज करें, यह दावा किए
+    बिना कि इससे जोखिम समाप्त होगा।
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRADERS'
+- semantic_id: choose-specific-target
+  text: स्पष्ट रूप से चुनी मान्यता या प्रतिक्रिया के लिए अवांछित ढंग मिटाना प्रयोग करें, और लक्ष्य बार-बार
+    मानसिक हस्तक्षेप हो तो इसके बजाय मानसिक बोझ उतारना चुनें।
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-exp003-exp006.description
+    description:
+      text: चुने हुए अनचाहे ढंग को छोड़ने और अंतःप्रज्ञात्मक समझ खोजने के बीच अंतर समझें। दोनों अभ्यास
+        स्वतंत्र रूप से चुने जा सकते हैं; कोई दूसरे की पूर्वशर्त नहीं है।
+      status: draft
+      version: 0.0.1
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: संरचनात्मक स्थानांतरण; कथन और संकेत अपरिवर्तित।
+entries:
+  hplus.function.ocf-exp-003.opener:
+    status: draft
+    version: 1.0.0
+    text: यह OCF अभ्यास आपको अनचाही मान्यताओं, अपेक्षाओं, भावनात्मक प्रतिक्रियाओं और बार-बार दोहराए जाने
+      वाले ढंगों को मिटाना सिखाएगा, ताकि आपका ध्यान और ऊर्जा उस रचना के लिए मुक्त हो जाए जिसे आप चुनते
+      हैं।
+    notes: New OCF-authored narration proposal informed by the user-supplied Plus Dis-Create excerpt.
+      Introduces conscious dissolution of selected beliefs, emotional responses, and recurring life patterns.
+      No historical transcript identity or prior editorial approval is claimed. Proposed identity OCF-EXP-003
+      remains subject to registration and review.
+  hplus.function.ocf-exp-003.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'इस क्षण से आप जब चाहें अनचाही मान्यताओं, अपेक्षाओं, भावनात्मक प्रतिक्रियाओं और बार-बार दोहराए
+      जाने वाले ढंगों को मिटा सकते हैं।
+
+
+      आपका चेतन मन, अवचेतन मन, भौतिक अस्तित्व, उच्चतर स्व और समग्र स्व अब आपके लिए अनुपयोगी ढंगों को छोड़ने
+      के लिए मिलकर काम करते हैं।
+
+
+      जब भी किसी विशेष ढंग को मिटाना चाहें, पहचानें कि क्या छोड़ना चाहते हैं।
+
+
+      वह अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या आपके जीवन में दोहराया जाने वाला ढंग हो सकता
+      है।
+
+
+      उसे बनाने वाले हर अनुभव या परिस्थिति की जाँच किए बिना चुने हुए ढंग को पहचानें।
+
+
+      गहरी साँस लें और धीरे से रोकें।
+
+
+      साँस रोकते हुए मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      फिर धीरे-धीरे मुँह से साँस छोड़ें।
+
+
+      आपका समग्र स्व संकल्प पर प्रतिक्रिया देता है और आपकी सचेत व अवचेतन जागरूकता में चुने हुए ढंग को
+      मिटाना शुरू करता है।
+
+
+      अनचाहे ढंग को बनाए रखने वाली मान्यताएँ, अपेक्षाएँ और भावनात्मक संबंध अपना प्रभाव खोने लगते हैं।
+
+
+      यह ढंग आपके विचारों, भावनाओं, विकल्पों और प्रतिक्रियाओं पर अपनी पकड़ छोड़ता है।
+
+
+      आपका उच्चतर स्व और व्यापक जागरूकता इस मुक्ति में सहयोग करते हैं, पुराने ढंग को पूरी तरह मिटने देते
+      हैं।
+
+
+      उपयोगी स्मृतियाँ, ज्ञान और समझ उपलब्ध रहती हैं, अनचाहे ढंग को लगातार मज़बूत किए बिना।
+
+
+      पहले इस ढंग में लगी भावनात्मक ऊर्जा और ध्यान नए अनुभवों, रचनात्मकता और उद्देश्यपूर्ण कार्रवाई के
+      लिए उपलब्ध होते हैं।
+
+
+      यह मिटने की प्रक्रिया लगातार सचेत ध्यान या बार-बार संकेत दिए बिना स्वाभाविक रूप से जारी रहती है।
+
+
+      चुने हुए ढंग के मिटने पर आपका समग्र स्व उसके अनचाहे प्रभाव से स्थायी स्वतंत्रता स्थापित करता है।
+
+
+      अनचाहे ढंगों को मिटाने की सीखी हुई क्षमता जब भी आप चुनें, स्थायी रूप से उपलब्ध रहती है।
+
+
+      हर बार "{{ cue.primary }}" का उपयोग करना अनचाहे ढंगों को छोड़ना अधिक आसान और स्वाभाविक बनाता है।'
+    notes: New OCF-authored programming passage, not a transcription or synonym-only rewrite of the supplied
+      comparison. Preserves deliberate selection, inhale-hold-command-exhale, total-self cooperation,
+      dissolution rather than temporary concealment, and energy available for constructive use. Adds representation-neutral
+      intention, useful learning retained without repeating an old pattern, self-directed choice, and
+      patient integration without requiring distress or a fixed completion time. The ability is intended
+      to remain available; activation targets a consciously selected pattern rather than every passing
+      thought. No clinical or external outcome is established by these suggestions. The supplied meditation
+      prerequisites and Focus-state sequence are not imported. One passage is intended for four scheduled
+      body repetitions; composition remains separate. The proposed primary command is Plus Dissolve, supplied
+      through cue.primary after registration and review. Manifest remains independent. Editorial, rights/provenance,
+      integration, and audio review are pending.
+  hplus.function.ocf-exp-003.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'याद रखें, जब भी अनचाही मान्यता, अपेक्षा, भावनात्मक प्रतिक्रिया या दोहराए जाने वाले ढंग को मिटाना
+      चाहें, पहचानें कि क्या छोड़ना चाहते हैं।
+
+
+      गहरी साँस लें और धीरे से रोकें।
+
+
+      मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      फिर धीरे-धीरे मुँह से साँस छोड़ें।
+
+
+      यह आपका OCF अवांछित ढंग मिटाना अभ्यास समाप्त करता है।'
+    notes: New OCF-authored closer with one purpose reminder, deliberate pattern selection, the proposed
+      primary cue, and the inhale-hold-command-exhale sequence. No repeated reinforcement, second function
+      command, or session-state transition is included. Cue resolution requires the proposed function
+      and its reviewed locale cue to be registered. Editorial approval and finished-session review remain
+      pending.
+slug: dissolve
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: प्रयोगात्मक
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - अनचाहा ढंग जानबूझकर चुनना और फिर संकेत की प्रक्रिया।
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-003.capability
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-003.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - अभ्यास के संकल्प नैदानिक या बाहरी परिणाम स्थापित नहीं करते।
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New OCF draft informed by a user-supplied comparison; no historical lineage or inherited
+      rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Deliberate release of a selected unwanted pattern with useful learning retained.
+    prohibited_claims:
+    - No guaranteed psychological
+    - physiological
+    - medical or external result is claimed.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-003.title
+    purpose_key: functions.ocf-exp-003.purpose
+    short_description_key: functions.ocf-exp-003.purpose
+  commands:
+  - id: OCF-CMD-EXP-003-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-003-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-003-primary.label
+      usage_key: commands.ocf-cmd-exp-003-primary.usage
+      explanation_key: commands.ocf-cmd-exp-003-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+  editorial_decisions:
+  - id: REL-EXP003-EXP006
+    kind: approved-relationship
+    source_commit: 2b26883148ee1c218a917cd7ff4119943d2eb03f
+    scope: Optional approved function relationship; discovery guidance only, never a runtime prerequisite.
+    decision_source: Explicit user-approved guide relationship review.
+    status: accepted
+    review_note: Approved optional relationship remains embedded in the canonical locale resource. Evidence
+      provenance and reciprocal approval are retained as metadata.
+    approval_response: '1'
+    relationship_id: REL-EXP003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

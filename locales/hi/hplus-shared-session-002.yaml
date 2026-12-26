@@ -1,0 +1,8 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.focus20.close.ready:
+    status: draft
+    version: 1.0.0
+    text: बीसवीं अवस्था में विश्राम करें और शांत व सहज महसूस करें।

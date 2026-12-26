@@ -1,0 +1,267 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied ten-point relaxation opening. The original text is
+      preserved in the supplied review candidate; source provenance was not provided. Establishes a gradual
+      one-to-ten descent without beginning the count in this introductory entry.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब आप पूर्ण विश्राम की दस-बिंदु प्रणाली शुरू करेंगे।
+
+      हर संख्या के साथ शरीर और मन अधिक गहरे विश्राम में होंगे।
+
+      एक से दस तक जाते हुए विश्राम शरीर के हर भाग में स्वाभाविक रूप से फैलेगा।
+
+      दस पर आप पूरी तरह, हर भाग और हर तरह से विश्राम में होंगे।'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied facial and head relaxation passage. Assigns count
+      one explicitly; preserves the gradual progression through jaw, eyelids, lips, forehead, cheeks,
+      scalp, neck, and eyes, followed by relaxation sinking inward toward the brain. Neck is revisited
+      at count two as part of the neck-and-shoulder transition. Repeated transcription fragments condensed
+      for natural speech.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'एक।
+
+      चेहरे और सिर से शुरू करें।
+
+      जबड़े को ढीला होने दें। जबड़े की मांसपेशियों को बिलकुल ढीला छोड़ दें।
+
+      विश्राम करें।
+
+      पलकों को ढीला होने दें, वे सहज और स्वाभाविक ढंग से आराम कर रही हैं।
+
+      होंठों और मुँह के आसपास की मांसपेशियों को ढीला होने दें।
+
+      विश्राम करें और छोड़ दें।
+
+      माथे की मांसपेशियों को सहज और शांत होने दें।
+
+      गालों को ढीला होने दें, पहले एक गाल और फिर दूसरा।
+
+      सिर की त्वचा, सिर के ऊपर और पीछे विश्राम फैलते हुए महसूस करें।
+
+      आँखों के आसपास की मांसपेशियों को सभी अनावश्यक प्रयास छोड़ने दें।
+
+      अब महसूस करें कि यह विश्राम सिर के भीतर, मस्तिष्क तक कोमलता से जा रहा है।
+
+      मस्तिष्क इस विश्राम को महसूस और समझ रहा है।
+
+      उसे सहजता और शांति से गहरा होने दें।'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-two passage. Keeps the original notion of relaxation
+      flowing from the brain into the body and the repeated release cadence. Introduces the neck and shoulders
+      as the first major body area.
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'अब इस विश्राम को मस्तिष्क से बाहर और शरीर के हर भाग में नीचे की ओर फैलने दें।
+
+      दो।
+
+      मस्तिष्क गर्दन और कंधों को ढीला होने का संकेत भेजता है।
+
+      गर्दन की मांसपेशियों को ढीला होने दें।
+
+      कंधों के आराम से टिकने और उनका वज़न छूटने को महसूस करें।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-three passage. Preserves arms, hands, individual
+      fingers, and the relax-let-go-sleep pattern while removing duplicate broken phrasing.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'तीन।
+
+      मस्तिष्क भुजाओं को विश्राम करने का संकेत देता है।
+
+      कंधों से कोहनियों और कलाइयों तक दोनों भुजाओं की मांसपेशियों को ढीला होते महसूस करें।
+
+      हाथ विश्राम में हैं। हर उँगली विश्राम में है।
+
+      हर हाथ और हर उँगली पूरी तरह सहज है।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।'
+  hplus.shared.relaxation.torso:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied back, chest, and lower-body passage. Assigns previously
+      missing counts four and five to the upper and lower back, retaining the supplied six for the chest
+      and breathing structures and seven for the abdomen and internal organs. Organ references express
+      relaxation as guided imagery rather than literal voluntary control.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'चार।
+
+      मस्तिष्क पीठ के ऊपरी भाग को विश्राम करने का संकेत देता है।
+
+      दोनों कंधों के बीच की मांसपेशियाँ ढीली पड़ती और ऊपरी पीठ का तनाव छोड़ती महसूस करें।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      पाँच।
+
+      पीठ के मध्य और निचले भाग को ढीला करें।
+
+      पीठ के साथ की हर मांसपेशी और नस अधिक गहराई से स्थिर हो सकती है।
+
+      पूरी पीठ आराम से टिकी है।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      छह।
+
+      मस्तिष्क इस विश्राम को छाती, हृदय और फेफड़ों के आसपास और डायाफ़्राम तक भेजता है।
+
+      साँस सुचारु, सहज और स्वाभाविक रहती है।
+
+      ऊपरी शरीर शांत और गहरे विश्राम में होता है।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      सात।
+
+      पेट और धड़ के पूरे निचले भाग को ढीला करें।
+
+      महसूस करें कि शांति आमाशय, यकृत, गुर्दों, आँतों और निचले शरीर के अंगों तक फैल रही है।
+
+      हर भाग आरामदायक संतुलन में ठहरता है।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।'
+  hplus.shared.relaxation.legs:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied hips, legs, feet, and toes passage. Completes the
+      missing count sequence with eight for hips, nine for legs, and ten for feet and toes, then explicitly
+      integrates full-body relaxation. Preserves the repeated relaxation cadence.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - instruction
+      - instruction
+      - instruction
+    text: 'आठ।
+
+      मस्तिष्क नितंबों को विश्राम करने का संकेत देता है।
+
+      हर नितंब और उसके आसपास की मांसपेशियाँ ढीली होती हैं, प्रयास छोड़ देती हैं।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      नौ।
+
+      दोनों पैरों को नितंबों से जाँघों, घुटनों, पिंडलियों और टखनों तक ढीला करें।
+
+      हर पैर की हर मांसपेशी शांत और सहज होती है।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      दस।
+
+      पैरों को पूरी तरह विश्राम करने दें।
+
+      हर पैर की मांसपेशियों को ढीला होते महसूस करें और पैर की हर उँगली को आख़िरी अनावश्यक प्रयास छोड़ने
+      दें।
+
+      विश्राम करें। छोड़ दें। सो जाएँ।
+
+
+      अब सिर के ऊपर से पैर की उँगलियों के सिरों तक पूरा शरीर गहरे विश्राम में है।
+
+      हर भाग शांत, आरामदायक और सहज है।
+
+      इस पूर्ण विश्राम में आराम करें।'

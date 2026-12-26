@@ -1,0 +1,435 @@
+schema_version: '2.0'
+locale: hi
+domain: function
+function_id: OCF-EXP-005
+title:
+  text: खुला व्यक्तिगत क्षेत्र
+  status: draft
+description:
+  text: एक खुला व्यक्तिगत क्षेत्र बनाए रखें जो स्वाभाविक रूप से कीटों के अनचाहे संपर्क को हतोत्साहित करता
+    है।
+  status: draft
+metadata_entries:
+  functions.ocf-exp-005.capability:
+    text: हर अवस्था में सीखी हुई क्षमता उपलब्ध रहने का संकल्प है।
+    status: draft
+  functions.ocf-exp-005.baseline:
+    text: कीटों को हानि पहुँचाए बिना स्वतः हतोत्साहित करने और शांत जागरूकता का संकल्प।
+    status: draft
+  functions.ocf-exp-005.application:
+    text: परस्पर अपवर्जी निरीक्षण और विराम की अवस्थाएँ पिछली अवस्था की जगह लेती हैं और सामान्य नींद की
+      शुरुआत, चेतना खोने या जानबूझकर प्राथमिक संकेत देने पर समाप्त होती हैं।
+    status: draft
+  functions.ocf-exp-005.artwork-description:
+    text: अनचाहे कीटों को हतोत्साहित करने का संकल्प लें
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-005-PRIMARY
+  display_cue:
+    text: 'सक्रिय करें: खुला व्यक्तिगत क्षेत्र'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: खुला व्यक्तिगत क्षेत्र'
+    status: draft
+  label:
+    text: प्राथमिक
+    status: draft
+  explanation:
+    text: शांत जागरूकता बनाए रखते हुए कीटों के अनचाहे संपर्क को हतोत्साहित करने का लगातार संकल्प स्थापित
+      करें।
+    status: draft
+  usage:
+    text: जानबूझकर निर्धारित क्रम का पालन करें; ये प्रस्तावित अभ्यास निर्देश हैं, सॉफ़्टवेयर का क्रियान्वयन
+      नहीं।
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-EXP-005-OBSERVE
+  display_cue:
+    text: 'सक्रिय करें: खुले क्षेत्र में कीटों का निरीक्षण'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: खुले क्षेत्र में कीटों का निरीक्षण'
+    status: draft
+  label:
+    text: निरीक्षण
+    status: draft
+  explanation:
+    text: बाहर की ओर कीटों को हतोत्साहित करने के संकल्प को विराम दें, जबकि शांत जागरूकता बनी रहे।
+    status: draft
+  usage:
+    text: जानबूझकर निर्धारित क्रम का पालन करें; ये प्रस्तावित अभ्यास निर्देश हैं, सॉफ़्टवेयर का क्रियान्वयन
+      नहीं।
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-OBSERVE
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+- command_id: OCF-CMD-EXP-005-SUSPEND
+  display_cue:
+    text: 'सक्रिय करें: पूरे खुले क्षेत्र को विराम देना'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: पूरे खुले क्षेत्र को विराम देना'
+    status: draft
+  label:
+    text: विराम
+    status: draft
+  explanation:
+    text: पूरे उपयोग को विराम दें, जबकि सामान्य जागरूकता और स्वाभाविक शारीरिक प्रतिक्रियाएँ बनी रहें।
+    status: draft
+  usage:
+    text: जानबूझकर निर्धारित क्रम का पालन करें; ये प्रस्तावित अभ्यास निर्देश हैं, सॉफ़्टवेयर का क्रियान्वयन
+      नहीं।
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-SUSPEND
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+tags:
+- text: इरादा
+  status: draft
+  semantic_id: intention
+- text: शांति
+  status: draft
+  semantic_id: calm
+- text: परिवेश
+  status: draft
+  semantic_id: surroundings
+common_uses:
+- text: कीटों के अनचाहे संपर्क के दौरान शांत व्यक्तिगत जगह की कल्पना करना।
+  status: draft
+- text: व्यावहारिक कीट सुरक्षा को बदले बिना संपर्क हतोत्साहित करने और जानबूझकर निरीक्षण करने का अंतर समझना।
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: संरचनात्मक स्थानांतरण; कथन और संकेत अपरिवर्तित।
+entries:
+  hplus.function.ocf-exp-005.opener:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+    text: यह OCF अभ्यास आपको {{ function.title }} स्थापित करना सिखाएगा, एक स्थायी सुरक्षात्मक संकल्प जो
+      आपके शरीर के चारों ओर शांत और आरामदायक जगह बनाए रखता है और अनचाहे कीटों को दूरी रखने व शांतिपूर्वक
+      अन्यत्र जाने के लिए प्रेरित करता है।
+    notes: New OCF-authored adaptation of the supplied Clear Zone exercise. Introduces an ongoing, consciously
+      chosen intention to discourage unwanted insect contact while maintaining calm awareness. No independently
+      authenticated source, source checksum, or historical lineage is claimed. Proposed identity remains
+      subject to registry allocation and explicit editorial review.
+  hplus.function.ocf-exp-005.function-body:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: 'इस क्षण से {{ function.title }} आपके समग्र स्व में स्थायी रूप से स्थापित है और आपके पूरे शरीर
+      के चारों ओर खुली, आरामदायक जगह बनाए रखता है।
+
+
+      आपका चेतन मन, अवचेतन मन, भौतिक अस्तित्व और उच्चतर स्व मिलकर काम करते हैं, स्वाभाविक रूप से कीटों
+      के अनचाहे संपर्क को हतोत्साहित करते हुए।
+
+
+      जब भी कीट पास आएँ, आपका समग्र स्व एक स्पष्ट संकल्प बनाए रखता है: दूर रहें, दूर जाएँ और शांतिपूर्वक
+      कहीं और चलते रहें।
+
+
+      यह ढंग अन्य जीवों को हानि पहुँचाए बिना काम करता है, आपका आराम और आसपास के प्रति स्वाभाविक जागरूकता
+      बनाए रखता है; {{ function.title }} सचेत ध्यान या बार-बार संकेत दिए बिना स्वतः काम करता रहता है।
+
+
+      जब भी इस ढंग को मज़बूत करना या बहाल करना चाहें, बस मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      आपका समग्र स्व स्थापित संकल्प मज़बूत करता है और आपके चारों ओर खुली व्यक्तिगत जगह बनाए रखता है।
+
+
+      आपके पास दो वैकल्पिक संकेत भी हैं।
+
+
+      जब कीटों के पास आने को हतोत्साहित किए बिना उनका निरीक्षण या उनसे संपर्क करना चाहें, मन ही मन कहें,
+
+      "{{ cue.id.OCF-CMD-EXP-005-OBSERVE }}।"
+
+
+      बाहर की ओर कीटों को हतोत्साहित करने का संकल्प रुक जाता है, जबकि आपकी शांत जागरूकता उपलब्ध रहती है।
+
+
+      जब भी पूरे {{ function.title }} के उपयोग को विराम देना चाहें, मन ही मन कहें,
+
+      "{{ cue.id.OCF-CMD-EXP-005-SUSPEND }}।"
+
+
+      उपयोग को विराम मिलता है, जबकि आपकी सामान्य जागरूकता और स्वाभाविक प्रतिक्रियाएँ जारी रहती हैं।
+
+
+      हर चुनी अवस्था पिछली अवस्था की जगह लेती है।
+
+
+      निरीक्षण और विराम अस्थायी हैं। ये सामान्य नींद में जाने, चेतना खोने या जानबूझकर फिर से "{{ cue.primary
+      }}" का संकेत देने पर स्वतः समाप्त हो जाते हैं।
+
+
+      तब आपका मूल सुरक्षात्मक ढंग फिर शुरू हो जाता है।
+
+
+      आपकी सीखी हुई क्षमता स्थायी रूप से उपलब्ध रहती है, चाहे आप कोई भी अवस्था चुनें।
+
+
+      जितना आप इन संकेतों का उपयोग करते हैं, {{ function.title }} को स्थापित और समायोजित करना उतना ही
+      आसान और स्वाभाविक हो जाता है।'
+    notes: New OCF wording based on the maintainer-supplied Clear Zone draft. Preserves permanent automatic
+      operation as the intended baseline, whole-self participation, non-destructive insect discouragement,
+      primary reinforcement and restoration, and distinct Observe and Suspend overrides. Observe pauses
+      the outward-directed intention while Clear Zone's calm awareness remains; Suspend pauses the whole
+      application without removing learning or ordinary bodily responses. Only one mode is selected at
+      a time; a new selection replaces the previous mode. Normal sleep onset, loss of consciousness, or
+      deliberate primary invocation restores automatic mode. Meditation or hearing a command during instruction
+      does not itself select an override. All three commands are breath-independent and require no eye
+      closure. Quantum terminology is replaced with total-self and intention language rather than a claimed
+      physical mechanism. Primary and mode cues require separate stable command records; the two mode
+      references use explicit same-owner command IDs. One reusable body is intended for four scheduled
+      passes. Shared state transitions and practice pauses remain outside this body. Intended effects
+      and automatic operation are exercise suggestions, not verified insect repellency. Editorial and
+      integration review remain pending.
+  hplus.function.ocf-exp-005.closer:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: 'याद रखें, जब भी अपने खुले व्यक्तिगत क्षेत्र को मज़बूत या बहाल करना चाहें, मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      जानबूझकर कीटों के संपर्क को अस्थायी रूप से अनुमति देने के लिए "{{ cue.id.OCF-CMD-EXP-005-OBSERVE
+      }}" का उपयोग करें, या पूरे उपयोग को विराम देने के लिए "{{ cue.id.OCF-CMD-EXP-005-SUSPEND }}" का
+      उपयोग करें।
+
+
+      जब आप प्राथमिक संकेत देते हैं या अस्थायी बदलाव समाप्त होता है, आपका सामान्य {{ function.title }}
+      ढंग फिर शुरू होता है।
+
+
+      यह आपका OCF {{ function.title }} अभ्यास समाप्त करता है।'
+    notes: New OCF-authored reminder, not historical transcript wording. Includes the primary reinforcement/restoration
+      cue and both distinct overrides. The body teaches automatic reset conditions; the closer does not
+      repeat reinforcement or install a new control command. All three commands are breath-independent.
+      Requires registered function and reviewed locale cues. Editorial approval and finished-session review
+      remain pending.
+slug: clear-zone
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: प्रयोगात्मक
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - स्वतः चलना अभिप्रेत सामान्य अवस्था है; जानबूझकर प्राथमिक संकेत इसे मज़बूत या बहाल करता है।
+  - निरीक्षण बाहर की ओर कीटों को हतोत्साहित करने के संकल्प को रोकता है, जबकि शांत जागरूकता बनी रहती है।
+  - विराम पूरे खुले व्यक्तिगत क्षेत्र के उपयोग को रोकता है, सामान्य जागरूकता और शरीर की स्वाभाविक प्रतिक्रियाएँ
+    बनाए रखते हुए।
+  - अवस्थाएँ परस्पर अपवर्जी हैं; जानबूझकर किया हर चुनाव पिछली अवस्था की जगह लेता है।
+  - दोनों में से कोई भी अस्थायी बदलाव सामान्य नींद की शुरुआत, चेतना खोने या जानबूझकर प्राथमिक संकेत देने
+    पर समाप्त हो जाता है।
+  - विश्राम, Focus अवस्था के नाम और कथन के दौरान संकेत सुनना रीसेट या चयन के कारण नहीं हैं।
+  - ये अभ्यास के निर्देश हैं, क्रियान्वयन योग्य पहचान या शरीर क्रिया का नियंत्रण नहीं।
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-005.capability
+    baseline:
+      persistence: permanent
+      activation: automatic
+      description_key: functions.ocf-exp-005.baseline
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-005.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - कीटों को वास्तव में दूर भगाना या काटने, डंक या कीट-जनित बीमारी से सुरक्षा स्थापित नहीं है।
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-005.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-005.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-005.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New adaptation of the supplied draft; no authenticated historical lineage or inherited
+      rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Calm awareness and non-destructive intention to discourage unwanted insect contact.
+    prohibited_claims:
+    - No verified physical repellency or protection against insect-borne disease.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-005.title
+    purpose_key: functions.ocf-exp-005.purpose
+    short_description_key: functions.ocf-exp-005.purpose
+  commands:
+  - id: OCF-CMD-EXP-005-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-primary.label
+      usage_key: commands.ocf-cmd-exp-005-primary.usage
+      explanation_key: commands.ocf-cmd-exp-005-primary.explanation
+  - id: OCF-CMD-EXP-005-OBSERVE
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-observe.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-observe.label
+      usage_key: commands.ocf-cmd-exp-005-observe.usage
+      explanation_key: commands.ocf-cmd-exp-005-observe.explanation
+  - id: OCF-CMD-EXP-005-SUSPEND
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-suspend.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-suspend.label
+      usage_key: commands.ocf-cmd-exp-005-suspend.usage
+      explanation_key: commands.ocf-cmd-exp-005-suspend.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

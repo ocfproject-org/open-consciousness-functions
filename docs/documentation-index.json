@@ -1517,7 +1517,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "e4cb6c20194b819f2d763c8d1da5fcb1ea6553b76e251b67d7478b95db6a83a6",
+      "sha256": "e41a362f39d53fa7f98f08ddffeaac28a3276a26916ecb83112498d44dea0e83",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2373,7 +2373,7 @@
         "validate"
       ],
       "related_schemas": [],
-      "sha256": "80068e996f4d8156b74befdf8ddf08633f52adafb657aa59888fc373d31f0792",
+      "sha256": "34890eae2ac27bfce8792670bc9f2ebcc830141f8590339639028a8c69f17861",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2669,6 +2669,24 @@
       "related_commands": [],
       "related_schemas": [],
       "sha256": "06a518cbafc0ce4294f1641e1e865273f43572d94d0209f8f2a03fc494611df4",
+      "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
+    },
+    {
+      "audience": "contributors and agents",
+      "broken_references": [],
+      "canonical_source": "schemas and scripts/ocf_tools; CLI capabilities is the live command index",
+      "duplicate_or_contradictory_information": [],
+      "historical": false,
+      "implementation_baseline": "351985e8362879d8a2ddac74c36327641d9a6402",
+      "last_verified_implementation_checkpoint": null,
+      "maintenance": "manual",
+      "missing_information": [],
+      "path": "docs/locale-conventions/hi-review.md",
+      "proposed_correction": "use docs/README.md for authoritative navigation",
+      "purpose": "Hindi provisional source review",
+      "related_commands": [],
+      "related_schemas": [],
+      "sha256": "1e0102e584c152d80aed55459b62b5b3f83c2e05339758ecb3514639d87ad363",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -4985,5 +5003,5 @@
   ],
   "generator": "ocf.doc_inventory/1",
   "schema_version": "1.0",
-  "total": 232
+  "total": 233
 }
