@@ -1,0 +1,8 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 1.0.0
+    text: 为这次 OCF 功能练习做好准备，现在动一动身体，找到最适合自己的舒适姿势。你已经安排好在这段学习时间里不受打扰，现在让身体处于最放松的姿势。松开紧绷的衣物。伸展手臂和双腿，然后让它们自然垂下，松软而放松。慢慢地把头转向一侧，再转向另一侧。轻松地深呼吸。我会等你做完这些。

@@ -1,0 +1,68 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.optional.resonant-tuning.v3.begin:
+    status: draft
+    version: 1.0.0
+    text: '让呼吸安顿在轻松的节奏中。
+
+
+      让下巴松下来，双肩休息。
+
+
+      舒适地吸一口气。
+
+
+      呼气时，让轻柔的哼声自然响起。
+
+
+      选择一个容易发出的音高，让声音在舒适的一段呼气中持续。
+
+
+      让下一次吸气自然到来。
+
+
+      你可能会在嘴唇、喉咙或胸部周围感到轻微的振动。让注意力停留在呼吸和声音上。
+
+
+      如果你愿意，也可以安静地呼吸和倾听。
+
+
+      按自己的节奏继续。我会告诉你什么时候结束。
+
+
+      现在开始。'
+  hplus.optional.resonant-tuning.v3.complete:
+    status: draft
+    version: 1.0.0
+    text: '让哼声自然结束。
+
+
+      恢复安静、平常的呼吸。
+
+
+      在继续之前，在这里休息片刻。'
+  hplus.optional.energy-ball.v3.begin:
+    status: draft
+    version: 2.0.0
+    text: 要建立或更新你的能量球，请在心中默念或想到："{{ cue.id.OCF-CMD-EXP-007-PRIMARY }}。"
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.begin
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-PRIMARY
+      external_commands:
+        OCF-CMD-EXP-007-PRIMARY: OCF-EXP-007
+  hplus.optional.energy-ball.v3.complete:
+    status: draft
+    version: 2.0.0
+    text: '在我们继续时，让它以你选择的大小和特质环绕在你周围。
+
+
+      每当你选择将整个球收回体内时，请在心中默念或想到："{{ cue.id.OCF-CMD-EXP-007-DEFLATE }}。"'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.complete
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+      external_commands:
+        OCF-CMD-EXP-007-DEFLATE: OCF-EXP-007

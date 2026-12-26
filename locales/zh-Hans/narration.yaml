@@ -1,0 +1,85 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  session.focus-cycle.opener:
+    text: 欢迎进行开放意识的注意力功能练习。
+    version: 1.0.0
+    timing:
+      preferred_duration: 5.0
+    status: draft
+  session.focus-cycle.settle:
+    text: 让身体找到最舒服的姿势，让肩膀自然下沉。
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.tenth-state.enter:
+    text: 现在进入深度放松的第十状态。
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.tenth-state.hold:
+    text: 在开始数数时保持在这里。不需要再做其他事情。
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.eleventh-state.enter:
+    text: 将专注状态提升到第十一状态。
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.instruction:
+    text: 保持这一状态，将注意力集中在你选择的一个对象上。
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.return:
+    text: 现在回到第十状态，然后逐渐恢复清醒。
+    version: 1.0.0
+    timing:
+      preferred_duration: 7.0
+    status: draft
+  session.focus-cycle.close:
+    text: 在你选择解除之前，这项功能会保持属于你。练习结束。
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  preparation.settle.body:
+    text: 调整身体姿势，让身体不再需要刻意维持任何动作。
+    version: 1.0.0
+    status: draft
+  preparation.interruption.check:
+    text: 确认这段时间不会受到打扰。
+    version: 1.0.0
+    status: draft
+  preparation.breathe.slowly:
+    text: 缓慢而均匀地呼吸，无须强迫自己呼吸得更深。
+    version: 1.0.0
+    status: draft
+  preparation.release.tension:
+    text: 放下此刻承受的紧张。
+    version: 1.0.0
+    status: draft
+  preparation.ready:
+    text: 准备完成。通道已经打开。
+    version: 1.0.0
+    status: draft
+  focus.eleven.hold:
+    text: 当注意力保持在一个对象上时，第十一状态继续维持。
+    version: 1.0.0
+    notes: 'Focus-state hold wording. Deliberately not the Focus 11 function material,
+
+      which remains unmigrated.
+
+      '
+    status: draft
+  focus.eleven.release:
+    text: 准备好以后，解除第十一状态。
+    version: 1.0.0
+    status: draft

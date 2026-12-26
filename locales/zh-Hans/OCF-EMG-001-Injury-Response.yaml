@@ -1,0 +1,956 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-EMG-001
+title:
+  text: 受伤应对
+  status: draft
+  version: 1.0.0
+description:
+  text: 增强身体受伤后的自动保护、疗愈和恢复。
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-emg-001.lifecycle.scopes.capability.description:
+    text: 旁白所述的受伤应对准备仍可使用，包括无法有意识调用的情况。
+    status: draft
+  functions.ocf-emg-001.lifecycle.scopes.application.description:
+    text: 当意识清醒并能够做到时，可选择手动强化。
+    status: draft
+  functions.ocf-emg-001.lifecycle.scopes.episode.description:
+    text: 旁白所述的适应性反应在受伤事件中持续，并随着伤情稳定而调整。
+    status: draft
+activation:
+  command_id: OCF-CMD-EMG-001-PRIMARY
+  display_cue:
+    text: 启动受伤应对
+    status: draft
+    version: 1.1.0
+  spoken_cue:
+    text: 启动受伤应对
+    status: draft
+    version: 1.1.0
+  label:
+    text: 主要激活指令
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是该功能的主要指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 仅在你选择激活所记载的功能时使用。
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.episode.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-emg-001.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 吸气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 呼气。
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: 平静
+  status: draft
+  semantic_id: calm
+- text: 身体觉察
+  status: draft
+  semantic_id: body-awareness
+- text: 安全
+  status: draft
+  semantic_id: safety
+common_uses:
+- text: 在适当急救之外，回顾练习中面对受伤时保持平静的意图。
+  status: draft
+- text: 反思支持性的觉察，不延误紧急救援服务或专业护理。
+  status: draft
+- semantic_id: contact-help
+  text: 在联系紧急救援服务或开始对损伤进行适当急救后，只有不妨碍护理时，才把受伤应对作为可选的冷静提示。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: emergency-plan-review
+  text: 在非紧急情境的预演中，回顾哪些实际急救行动必须优先于任何可选的自我调节练习。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-LAB89'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-emg-001.opener:
+    status: draft
+    version: 1.2.0
+    text: 这项 OCF 练习将加强身体对受伤的自动反应，将自然能力导向保护、平衡、疗愈和恢复。
+  hplus.function.ocf-emg-001.function-body:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-EMG-001
+      allowed:
+      - cue.primary
+    text: '从这一刻起，每当身体发生损伤时，整个生命系统都会立即开始自然的保护、平衡、疗愈和恢复过程。
+
+
+      身体会辨认损伤，并根据需要自动协调反应。
+
+
+      神经系统、循环系统、免疫防御和疗愈过程将准确、协调地共同工作。
+
+
+      身体会保护受伤区域，在必要时控制出血，维持适当循环，并保留恢复所需的力量和资源。
+
+
+      自然的炎症和免疫反应将在适当的平衡中运作，保护受损组织，为该区域的修复做好准备。
+
+
+      细胞和组织将开始疗愈、重建与再生过程，使受损结构朝健康的形态和功能恢复。
+
+
+      身体系统的每个部分都会共同工作，支持尽可能好的恢复。
+
+
+      这一自动反应现在在你内在持久地建立起来，每当身体发生损伤时都做好准备。
+
+
+      无论清醒、睡眠还是暂时失去意识，身体的保护与恢复过程都会自动启动，无须有意识的引导。
+
+
+      当你意识清醒且能够做到时，可以通过一条简单的指令加强这种反应。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      在心中默念或想到：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      身体自然的保护、平衡与疗愈过程将变得更强、更协调。
+
+
+      心智会尽可能地保持平静、清晰和能够回应，帮助你辨认需要什么并采取适当行动。
+
+
+      随着伤情稳定，身体会自然调整反应，将更多能量导向修复、恢复和完全康复。
+
+
+      越多使用这项功能，有意识地加强它就会越容易、越有效。
+
+
+      身体自然的智慧将在必要时继续把资源导向保护、平衡与恢复。'
+  hplus.function.ocf-emg-001.closer:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-EMG-001
+      allowed:
+      - cue.primary
+    text: '记住，每当身体发生损伤而你意识清醒且能够做到时，可以加强身体自然的保护和疗愈反应。
+
+
+      深吸一口气并屏住呼吸。
+
+
+      在心中默念或想到：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      你的 OCF 受伤应对练习到此结束。'
+slug: emergency-injury
+classification:
+  primary_domain: emergency
+  secondary_domains:
+  - foundation
+category_labels:
+  emergency:
+    text: 紧急情况
+    status: draft
+  foundation:
+    text: 基础
+    status: draft
+lifecycle:
+  activation: conditional
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions:
+  - 发生身体损伤
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-emg-001.lifecycle.scopes.capability.description
+    application:
+      persistence: temporary
+      description_key: functions.ocf-emg-001.lifecycle.scopes.application.description
+      activation: manual
+    episode:
+      persistence: temporary
+      activation: conditional
+      trigger_conditions_ref: lifecycle.trigger_conditions
+      description_key: functions.ocf-emg-001.lifecycle.scopes.episode.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: emergency
+  medical_relevance: true
+  notes:
+  - 绝不能替代紧急救援服务、急救、中毒咨询或医学评估。
+  - 如果你认为发生紧急情况或中毒，应首先拨打当地紧急救援电话号码。
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-emg-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-emg-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-emg-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-EMG-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RESOLVE PURPOSE OR MODES BEFORE NAMING
+    recommended_title: Injury Response
+    recommended_primary_cue: PLUS-CONTROL, BALANCE, RESTORE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Conscious inhale/hold/complete ordered cue/exhale reinforces injury response. Narrated
+      automatic injury-triggered operation even asleep/unconscious is absent from manual/empty-trigger
+      registry metadata. Resolve that scope separately; three verbs are not three modes.
+    pair_reason: The three verbs express a purposeful sequence rather than gratuitous length. Decide retained
+      injury-response and conditional automatic-operation intent; RESTORE alone would collide with Restorative
+      Sleep and lose scope.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. The three verbs express
+      a purposeful sequence rather than gratuitous length. Decide retained injury-response and conditional
+      automatic-operation intent; RESTORE alone would collide with Restorative Sleep and lose scope.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Brochure claims healing/balancing support after injury, including automatic operation
+      specifically when unconscious due to injury; conscious cue intensifies it.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-EMG-001-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-CONTROL, BALANCE, RESTORE
+    name: 'EMERGENCY: INJURY'
+    source_availability: unavailable
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - 'Emergency: Injury'
+  compatibility:
+    state: historical-lookup
+    rationale: Approved presentation successor OCF-COMMAND-SIMPLIFICATION-001; superseded wording remains
+      historical lookup.
+  historical_lookup:
+  - text: 'Emergency: Injury'
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  - text: PLUS-CONTROL, BALANCE, RESTORE
+    kind: former-primary
+    decision: OCF-COMMAND-SIMPLIFICATION-001
+    command_id: OCF-CMD-EMG-001-PRIMARY
+  - text: Plus Control Balance Restore
+    kind: former-teaching
+    decision: OCF-COMMAND-SIMPLIFICATION-001
+    command_id: OCF-CMD-EMG-001-PRIMARY
+  status:
+    evidence: unverified
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-emg-001.title
+    short_description_key: functions.ocf-emg-001.short-description
+    purpose_key: functions.ocf-emg-001.purpose
+  commands:
+  - id: OCF-CMD-EMG-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-emg-001-primary.label
+      usage_key: commands.ocf-cmd-emg-001-primary.usage
+      purpose_key: functions.ocf-emg-001.purpose
+      explanation_key: commands.ocf-cmd-emg-001-primary.explanation
+      display_cue_key: commands.ocf-cmd-emg-001-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-emg-001-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup. Preserve
+      procedures, controls, semantics, provenance and separately flagged metadata questions. Later user
+      instruction releases the draft-pilot freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-emg-001.closer
+    review_note: 'Change title from Emergency: Injury to Injury Response and update exercise sign-off.
+      Keep display and spoken cue unchanged. Preserve inhale/hold/complete cue/slow mouth exhale and surrounding
+      protection, balance, healing and restoration suggestions. Retain Emergency: Injury as historical
+      lookup. Control Balance Restore remains one ordered cue, not three modes.'
+    approval_response: '1'
+    review_position: 15
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-ACTIVATION-TRIGGERS
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-EMG-001:activation-triggers
+    decision_source: Please do
+    status: accepted
+    review_note: 'Injury Response: 1'
+    approval_response: approve
+  - id: OCF-COMMAND-SIMPLIFICATION-001
+    kind: approved-command-simplification
+    source_commit: 8ec5b0395c7a5c05fa629d64297d3bf048b097f9
+    scope: Explicitly approved command title/display/spoken substitutions only; commands, lifecycle, procedure
+      and audio settings are unchanged.
+    decision_source: 'Explicit user confirmation: Confirm implementation'
+    status: accepted
+    changed_narration_keys: []
+    review_note: Narration fingerprints and synthesis cache identity follow the approved canonical wording;
+      listening and release approval remain false.
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2:main
+      kind: structural-inference
+      line_candidates:
+      - 37
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: preparation
+      confidence: low
+      id: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2:preparation
+      kind: structural-inference
+      line_candidates:
+      - 31
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: command_association
+      confidence: low
+      id: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2:command_association
+      kind: structural-inference
+      line_candidates:
+      - 65
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: opener
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:opener
+      kind: structural-inference
+      line_candidates:
+      - 50
+      - 229
+      - 336
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: main
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:main
+      kind: structural-inference
+      line_candidates:
+      - 143
+      - 147
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: closer
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:closer
+      kind: structural-inference
+      line_candidates:
+      - 214
+      - 336
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: preparation
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:preparation
+      kind: structural-inference
+      line_candidates:
+      - 29
+      - 30
+      - 51
+      - 68
+      - 82
+      - 92
+      - 128
+      - 218
+      - 231
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: command_association
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:command_association
+      kind: structural-inference
+      line_candidates:
+      - 168
+      - 209
+      - 324
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: future_use
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:future_use
+      kind: structural-inference
+      line_candidates:
+      - 211
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: return
+      confidence: low
+      id: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276:return
+      kind: structural-inference
+      line_candidates:
+      - 237
+      - 296
+      - 319
+      scope: document
+      source_sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - category: purpose
+      confidence: medium
+      id: review:OCF-EMG-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 27
+      - 28
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: opener
+      confidence: medium
+      id: review:OCF-EMG-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 128
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: main
+      confidence: medium
+      id: review:OCF-EMG-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 36
+      - 95
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: association
+      confidence: medium
+      id: review:OCF-EMG-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 60
+      - 91
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-EMG-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 128
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: future_use
+      confidence: medium
+      id: review:OCF-EMG-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 85
+      - 107
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-EMG-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 119
+      - 128
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: closer
+      confidence: medium
+      id: review:OCF-EMG-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 109
+      - 113
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-EMG-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 109
+      - 113
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: handoff
+      confidence: medium
+      id: review:OCF-EMG-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 109
+      - 113
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-EMG-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 128
+      scope: document
+      source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+      related_sha256: []
+      sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Injury/Emergency_Injury_88R1040_README.md'
+      related_sha256: []
+      sha256: 6043b8dc04e263a7210e38646c9847005bfa30d1e9315ac32c25fb19d0a05dca
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+      path: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+      related_sha256: []
+      sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 0952a33d80ef91f11c9ba733cf85b7debb172aca171bd7ea1731aa2bbc3ceca9
+      path: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_clean.txt'
+      related_sha256: []
+      sha256: e3ff345f97c903b01f8b1a90d777147c2c24e19687d1a1fefd9d739500b72276
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Injury/Emergency_Injury_88R1040_reconstruction_notes.md'
+      related_sha256: []
+      sha256: fa8a256470d110fc3eced0b79ce2edb9dd5db03f4f7630e26d237f561eb9f3ea
+  specifications:
+    analysis_review:
+      claim_categories:
+      - autonomic-healing-enhancement
+      - unconscious-injury-triggered-activation
+      - medical-defense-potentiation
+      family: conditional-injury-response-claims
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 91
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 60
+          status: inferred
+          summary: Known command/purpose metadata is paired in the mockup with a proposed internal cue/breath
+            procedure; the exact historical association wording/method is unknown.
+        closer:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 113
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 109
+          status: inferred
+          summary: Historical closer unknown; annotated mockup borrows remember/use, access close and
+            return shell from related transcripts.
+        consolidation:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 113
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 109
+          status: inferred
+          summary: Historical target consolidation unknown; proposed sleep/ambient segment is related-function
+            inference, never measured target timing.
+        conversion:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          status: inferred
+          summary: Original OCF design is still required; do not convert mockup expression by synonyms
+            or adopt unsupported mechanisms. Any safer/material reframing needs explicit human review,
+            not historical promotion.
+        future_use:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 107
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 85
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: inferred
+          summary: Injury-specific condition and conscious/unconscious distinction are catalogue assertions.
+            Exact breath/selection/control instruction and outcome remain unknown/inferred.
+        handoff:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 113
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 109
+          status: inferred
+          summary: Historical handoff unknown; mockup's waking return/reminder is inferred, not recovered.
+        identity:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 91
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 60
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 95
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 36
+          status: inferred
+          summary: injury-condition-recognition; proposed-control-balance-restoration-association; conscious-cue-intensification;
+            injury-caused-unconsciousness-autoactivation-claim
+        opener:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          status: inferred
+          summary: Historical opener unknown; mockup supplies purpose orientation and related-function
+            learning shell as structural inference.
+        preparation:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: supported
+          summary: Brochure gives prior Preparation Exercise or prior H-PLUS learning, a quiet supported
+            position, soft stereo/headphone listening and next-day target exercise. Exact lost narration
+            procedure is unknown; mockup shell is related-function inference.
+        provenance:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: inferred
+          summary: Complete available reconstructed_mockup text inspected; shared representations are
+            not independent corroboration. Source accuracy/authentication remains unresolved. Do not generalize
+            automatic activation to all emergencies or invent bleeding/shock/survival outcomes. Brochure
+            says not a substitute for treatment; mockup adds modern safety wording. Both brochure pages
+            inspected separately; catalogue assertions are documentary evidence, not recovered audio instructions.
+        purpose:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 28
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 27
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: supported
+          summary: Brochure claims healing/balancing support after injury, including automatic operation
+            specifically when unconscious due to injury; conscious cue intensifies it.
+        rehearsal:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Do not generalize
+            automatic activation to all emergencies or invent bleeding/shock/survival outcomes. Brochure
+            says not a substitute for treatment; mockup adds modern safety wording.
+        safety_claims:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 1
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          - file: 'Emergency: Injury/Emergency-Injury.ocr.pdf'
+            page: 2
+            source_sha256: 7de6393c13f73e159efe56faf547a87b594c7e37527aaed0f84290aeecc0f447
+          status: inferred
+          summary: autonomic-healing-enhancement; unconscious-injury-triggered-activation; medical-defense-potentiation.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 1
+          status: inferred
+          summary: Historical target recording's exact state sequence remains unknown. Mockup imports
+            ten/eleven/ten/sleep/waking grammar from surviving Hearing/Seeing, not recovered target audio.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+            end_line: 128
+            file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+            source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+            start_line: 119
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Do not generalize
+            automatic activation to all emergencies or invent bleeding/shock/survival outcomes. Brochure
+            says not a substitute for treatment; mockup adds modern safety wording.
+      source_extent:
+        content_group_sha256: 73ed45c74eb982acc0718166d236be83f240e712d7953c9ebaa796657c1662e0
+        end_line: 128
+        file: 'Emergency: Injury/Emergency_Injury_88R1040_reconstructed_annotated.txt'
+        source_sha256: affe05f7efce4d04ee0ed6e166af1f1861c8a128bb529697c39e72a01b8148e2
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-EMG-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-EMG-001:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-EMG-001:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-EMG-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-EMG-001:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-EMG-001:main
+        operations:
+        - injury-condition-recognition
+        - proposed-control-balance-restoration-association
+        - conscious-cue-intensification
+        - injury-caused-unconsciousness-autoactivation-claim
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-EMG-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-EMG-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-EMG-001:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-EMG-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-EMG-001:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Do not generalize automatic activation to all emergencies or invent bleeding/shock/survival outcomes.
+      Brochure says not a substitute for treatment; mockup adds modern safety wording.
+    - Original OCF design is still required; do not convert mockup expression by synonyms or adopt unsupported
+      mechanisms. Any safer/material reframing needs explicit human review, not historical promotion.
+    states:
+      preferred: []
+      required: []
+      status: unknown

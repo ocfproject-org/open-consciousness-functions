@@ -1,0 +1,49 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 1.0.0
+    notes: Preserve the approved "Fifteen. Sixty." wording; do not silently repair counts.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: '现在跟随我的引导，轻松进入正常而安稳的睡眠。当我数到二十时，你将处于正常、自然且安稳的睡眠之中。
+
+      记住，数字越大，你就放松得越深，也越能轻松平静地进入自然、完整的睡眠。
+
+      现在开始数数。十。十一。
+
+      十二。十三。
+
+      十四。
+
+      十五。
+
+      十六。
+
+      十七。
+
+      十八。
+
+      十九。
+
+      二十。
+
+      二十。'

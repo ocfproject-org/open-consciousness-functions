@@ -1,0 +1,266 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied ten-point relaxation opening. The original text is
+      preserved in the supplied review candidate; source provenance was not provided. Establishes a gradual
+      one-to-ten descent without beginning the count in this introductory entry.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '现在开始十步完全放松法。
+
+      随着每一个数字，身心都会更加深度地放松。
+
+      从一数到十时，放松将自然地扩展到身体的每个部位。
+
+      数到十时，你将在各个部位、各个方面都彻底放松下来。'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied facial and head relaxation passage. Assigns count
+      one explicitly; preserves the gradual progression through jaw, eyelids, lips, forehead, cheeks,
+      scalp, neck, and eyes, followed by relaxation sinking inward toward the brain. Neck is revisited
+      at count two as part of the neck-and-shoulder transition. Repeated transcription fragments condensed
+      for natural speech.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '一。
+
+      从面部和头部开始。
+
+      让下巴松下来，让下巴的肌肉变得松软。
+
+      放松。
+
+      让眼皮松下来，轻松自然地休息。
+
+      让嘴唇和嘴巴周围的肌肉放松。
+
+      放松，放下。
+
+      让额头的肌肉变得平坦、平静。
+
+      让脸颊放松，先放松一侧，再放松另一侧。
+
+      感受放松遍布头皮，经过头顶和后脑。
+
+      让双眼周围的肌肉释放一切不必要的用力。
+
+      现在感受这份放松逐渐深入，从头部轻柔地流向大脑。
+
+      你的大脑感受到并理解这份放松。
+
+      让它轻松平静地加深。'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-two passage. Keeps the original notion of relaxation
+      flowing from the brain into the body and the repeated release cadence. Introduces the neck and shoulders
+      as the first major body area.
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: '现在让这份放松从大脑向外流动，向下传遍身体的每一个部位。
+
+      二。
+
+      大脑向颈部和双肩发出放松信号。
+
+      让颈部的肌肉变得松软。
+
+      感受双肩自然下沉，放下它们的重量。
+
+      放松，放下，入睡。'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-three passage. Preserves arms, hands, individual
+      fingers, and the relax-let-go-sleep pattern while removing duplicate broken phrasing.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: '三。
+
+      大脑让双臂放松。
+
+      感受双臂的肌肉从肩部一路经过肘部和手腕逐渐松下来。
+
+      双手放松，每根手指放松。
+
+      每只手、每根手指都完全舒适自在。
+
+      放松，放下，入睡。'
+  hplus.shared.relaxation.torso:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied back, chest, and lower-body passage. Assigns previously
+      missing counts four and five to the upper and lower back, retaining the supplied six for the chest
+      and breathing structures and seven for the abdomen and internal organs. Organ references express
+      relaxation as guided imagery rather than literal voluntary control.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: '四。
+
+      大脑让上背部放松。
+
+      感受肩膀之间的肌肉变得松软，释放整个上背部的紧张。
+
+      放松，放下，入睡。
+
+
+      五。
+
+      放松背部的中段和下段。
+
+      沿着背部的每条肌肉、每条神经都可以更深地安顿下来。
+
+      整个背部舒适地休息。
+
+      放松，放下，入睡。
+
+
+      六。
+
+      大脑将这份放松传遍胸部、心脏和肺部周围，并延伸到膈肌。
+
+      呼吸保持顺畅、轻松而自然。
+
+      上半身变得安静且深度放松。
+
+      放松，放下，入睡。
+
+
+      七。
+
+      放松腹部和整个躯干下部。
+
+      感受这份平静扩散到胃、肝脏、肾脏、肠道和身体下部的各个器官。
+
+      每个部位都安顿在舒适的平衡中。
+
+      放松，放下，入睡。'
+  hplus.shared.relaxation.legs:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied hips, legs, feet, and toes passage. Completes the
+      missing count sequence with eight for hips, nine for legs, and ten for feet and toes, then explicitly
+      integrates full-body relaxation. Preserves the repeated relaxation cadence.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - instruction
+      - instruction
+      - instruction
+    text: '八。
+
+      大脑让臀部放松。
+
+      两侧臀部及周围的肌肉都松弛下来，放下用力。
+
+      放松，放下，入睡。
+
+
+      九。
+
+      放松双腿，从臀部往下经过大腿、膝盖、小腿、脚踝。
+
+      每条腿的每块肌肉都变得安静而舒适。
+
+      放松，放下，入睡。
+
+
+      十。
+
+      让双脚完全放松。
+
+      感受每只脚的肌肉变得松软，让每根脚趾放下最后一点不必要的用力。
+
+      放松，放下，入睡。
+
+
+      现在，从头顶到脚趾尖，整个身体已经深度放松。
+
+      每个部位都平静、舒适而自在。
+
+      在这份完全的放松中休息。'

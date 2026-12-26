@@ -1,0 +1,364 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  preparation.learning.orientation.begin:
+    text: 欢迎来到开放意识功能（OCF）的准备学习。今天你将练习如何让身体安顿下来、开启一个工作阶段，以及如何从中返回。找到一个能获得充分支撑、可以休息的姿势。眼睛可以闭上，也可以睁开。留意身体的重量已经在哪里得到了承托，让自己随着每一次平常的呼吸，逐渐来到此时此地。
+    status: draft
+    version: 1.1.0
+    notes: Learning-only orientation. OCF is a proper name. Invite exploration, not an outcome test.
+  preparation.learning.orientation.control:
+    text: 你始终可以自主决定。需要时调整姿势、活动身体、睁开眼睛、暂停或停止。让这些选择有助于练习。当你感到足够舒适，可以开始时，就把这段时间留给自己，不必时时查看接下来会发生什么。
+    status: draft
+    version: 1.1.0
+    notes: Establish autonomy early; do not turn this into repeated disclaimers later.
+  preparation.learning.orientation.method:
+    text: 当指引邀请你想象时，使用自己感知和认识事物的方式。那可以是一幅画面、一种声音、一种感受、一种空间感，或只是理解自己所指的意思。不必非要出现画面。在整个练习中都可以这样做：OCF 提供结构和提示语，你带来的体验让它们真正成为自己的。
+    status: draft
+    version: 1.1.0
+    notes: Aphantasia inclusion is essential. Do not translate knowing into an instruction to visualize.
+  preparation.learning.setting-aside.begin:
+    text: 为那些在练习期间可以等待的事情安排一个暂时的地方，我们称之为专注容器。你可以赋予它一个形状、位置、边界感，或者仅仅赋予它自己能够辨认的含义。让它成为一个你信任的地方，知道里面的事情稍后仍可取用。花一点时间感受你自己的容器。
+    status: draft
+    version: 1.1.0
+    notes: Focus Container is replaceable display terminology for preparation.setting-aside. Not a function
+      command.
+  preparation.learning.setting-aside.place:
+    text: 留意一个可以等待的计划、担忧、还没完成的谈话，或焦躁的反复查看欲望。承认它们的存在，暂时放进容器里。如果还想到其他事情，也可以这样做。没有什么会被抹去或强行赶走。只是在注意力另有去处的这段时间，把事情暂时安放在那里。用一点安静的时间把可以从容等待的事情放在一旁。每个念头有了可以等待的地方时，留意自己此刻可以运用的注意力。
+    status: draft
+    version: 1.1.0
+    notes: Temporary attentional setting-aside, never suppression or a claim that a concern is permanently
+      resolved.
+  preparation.learning.setting-aside.complete:
+    text: 现在以你觉得合适的方式关好容器。之后里面的一切仍然可以取用。如果有念头回来，你可以承认它，再次把它放在一旁。将注意力转向身体下方的支撑，以及你为自己留出的这段时间。
+    status: draft
+    version: 1.1.0
+    notes: Reusable completion intent; this learning explanation is not automatically routine wording.
+  preparation.affirmation.learning.begin:
+    text: 肯定语是一句由你选择、用于支持自己练习方式的可选陈述。如果已经选好了肯定语，现在就倾听它或回想它的含义。在几次呼吸间体会这个方向，保留适合自己的部分。如果没有选择任何话语，就享受这段安静的空间。
+    status: draft
+    version: 1.1.0
+    notes: Optional introduction only. No default affirmation is selected; configured wording may follow
+      at the practice event.
+  preparation.affirmation.words:
+    text: '{affirmation}'
+    variables:
+    - affirmation
+    status: draft
+    version: 1.0.0
+    notes: Configured OCF/user text, with no default value. Custom supplied words are outside RC1 wording
+      approval; caller must declare appropriate locale and provenance. Not used by the unconfigured preview.
+  preparation.affirmation.complete:
+    text: 让这个时刻结束。保留有用的方向，让这些话安静地停留，然后继续。
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional affirmation conclusion; does not guarantee belief or an effect.
+  preparation.tuning.learning.begin:
+    text: 共振调谐也是可选的：花一点时间关注呼吸、倾听，并发出舒适的声音。如果有音调示范，就先听一听。如果觉得舒服，在呼气的一部分时间里，选择自己的音高，轻柔地一起哼唱。让下一次吸气自由到来。安静地倾听也是参与的方式。让简单的节奏自然形成。
+    status: draft
+    version: 1.1.0
+    notes: Introduction, not an oHm audio implementation. No pitch/frequency or physiological effect is
+      prescribed.
+  preparation.tuning.complete:
+    text: 让你正在发出的声音结束。继续平常的呼吸。留意周围的安静，再将注意力带回身体下方的支撑。
+    status: draft
+    version: 1.1.0
+    notes: Reusable optional tuning conclusion. Do not imply that a particular sound must have been generated.
+  preparation.relaxation.begin:
+    text: 从容地给身体一些注意。找一个明显感受到支撑的地方，并以此为起点。觉察到已经承托着你的事物，休息就可以由此展开。
+    status: draft
+    version: 1.1.0
+    notes: Progressive relaxation introduction; no forced breathing or required imagery.
+  preparation.relaxation.breath:
+    text: 跟随一次平常的呼吸，感受它进来又出去。让下一次呼吸在稍少控制的情况下自然发生。感受呼吸持续进行时，身体其他部分所需要做的事情可以更少。再这样跟随两次呼吸。也留意身体下方的接触点。
+    status: draft
+    version: 1.1.0
+    notes: Experience ordinary breathing. Do not imply required breath-holding or a physiological mechanism.
+  preparation.relaxation.face:
+    text: 让面部表情休息一下。让额头舒展，双眼以自己选择的方式休息，为下巴和舌头找到更轻松的姿势。
+    status: draft
+    version: 1.1.0
+    notes: Concrete bodily noticing; eyes may remain open.
+  preparation.relaxation.shoulders:
+    text: 留意颈部和肩膀。如果有帮助，就稍微调整一下。然后让支撑面承担一部分原本需要自己维持的力量，给肩膀一个舒适的休息位置。
+    status: draft
+    version: 1.1.0
+    notes: Comfortable adjustment is permitted; do not translate into enforced immobility.
+  preparation.relaxation.hands:
+    text: 沿着手臂的重量感，逐渐将注意力带到双手。让手指自然形成休息的姿势。留意手部下方的接触感，暂时不安排任何任务给它们。
+    status: draft
+    version: 1.1.0
+    notes: Sensory options, not sensations every listener must experience.
+  preparation.relaxation.torso:
+    text: 让背部与支撑面接触。留意呼吸经过胸部和腹部时细小的运动。在稍少绷紧和支撑用力的情况下，让运动和休息共存。
+    status: draft
+    version: 1.1.0
+    notes: See whether means explore, not visualize. Breathing remains free.
+  preparation.relaxation.legs:
+    text: 沿臀部和双腿将注意力带到双脚，让它们的重量得到承托。哪里已经舒适，就在那里享受休息；哪里需要调整，就为自己做出适当调整。
+    status: draft
+    version: 1.1.0
+    notes: Utilize uneven comfort; no requirement of total relaxation.
+  preparation.relaxation.whole:
+    text: 现在把整个身体都纳入觉察。留意支撑、呼吸运动，以及能够同时觉察两者的意识。让这些感受自然地结合在一起。给自己一段安静的时间，享受少做一点事情的感觉。让觉察停留在休息感最明显的地方，再把附近的区域也纳入同样安静的注意之中。
+    status: draft
+    version: 1.1.0
+    notes: Deepening through experience, not an assertion that a state has been achieved.
+  focus.ten.learning.introduction:
+    text: 在 OCF 中，我们将身体深度放松并保持舒适觉察的状态称为Focus 10。我们将随着数字，一个身体部位接一个地聚合已经开始的休息。让每个数字都伴随一点放松，同时保持觉察。当你选择在
+      OCF 练习中运用它们时，十和相应的状态信号将提醒你这项练习。
+    status: draft
+    version: 1.1.0
+    notes: Learning explanation only; Ten is an intentional state association, not a function activation
+      command.
+  focus.ten.learning.count.one:
+    text: 一。让身体下方的支撑面再多承托一点重量，安稳地依靠它。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: support and settling. Bare number resources remain separate.'
+  focus.ten.learning.count.two:
+    text: 二。放松双眼周围的表情，让下巴找到更柔和的休息姿势。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: face and jaw; no required mental image.'
+  focus.ten.learning.count.three:
+    text: 三。给颈部留出空间，让肩膀休息，不必刻意维持固定姿势。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: neck and shoulders; voluntary movement remains available.'
+  focus.ten.learning.count.four:
+    text: 四。让支撑面承托双臂，让双手安静、手指舒适。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: arms and hands.'
+  focus.ten.learning.count.five:
+    text: 五。跟随一次轻松的呼吸，让它以自然舒适的节奏到来、流动并离开。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: ordinary comfortable breathing, not prescribed depth or breath holding.'
+  focus.ten.learning.count.six:
+    text: 六。让背部休息，同时让身体中部在呼吸运动周围松下来。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: torso/center, an experiential reference rather than an energy or
+      neurological claim.'
+  focus.ten.learning.count.seven:
+    text: 七。让臀部和双腿安稳地依靠承托它们重量的地方。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: hips and legs.'
+  focus.ten.learning.count.eight:
+    text: 八。让双脚休息。现在没有需要它们带你去的地方。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: feet at rest, not inability to move.'
+  focus.ten.learning.count.nine:
+    text: 九。将身体汇集到一种有支撑的休息感之中，觉察舒适地停留在此刻。
+    status: draft
+    version: 1.0.0
+    notes: 'Learning-specific count: whole-body resting; knowing or sensing is sufficient.'
+  focus.ten.learning.count.ten:
+    text: 十。身体放松与舒适觉察同时存在。在这种组合中休息。Focus 10。
+    status: draft
+    version: 1.0.0
+    requires_events:
+    - focus.ten.enter
+    notes: Learning-specific count culmination. State/cue/DSP identity remains separate; closing still
+      uses the plain Ten resource.
+  focus.count.one:
+    text: 一。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count; state transitions remain separate semantic events.
+  focus.count.two:
+    text: 二。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count, localizable independently of semantic ordering.
+  focus.count.three:
+    text: 三。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.four:
+    text: 四。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.five:
+    text: 五。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.six:
+    text: 六。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.seven:
+    text: 七。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.eight:
+    text: 八。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.count.nine:
+    text: 九。
+    status: draft
+    version: 1.0.0
+    notes: Spoken learning count.
+  focus.anchor.ten:
+    text: 十。
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at a separately defined Focus-10 entry/return event. Not an activation
+      command; no change is inferred from the word itself.
+  focus.ten.learning.ready:
+    text: 让数数声安静下来。让身体的休息和觉察到休息的意识保持在一起。在这里停留片刻，无须继续跟随更多话语，让体验变得熟悉。
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.ten.ready
+    notes: Ready-state recognition after the semantic transition, not a guaranteed internal result.
+  focus.ten.learning.recognize:
+    text: 留意一个能让你辨认这种休息方式的细节：身体下方的接触感、一次呼吸的轻松感，或是无须处理太多事情的觉察。选择自然突出的细节。与这个细节一起休息，让它与有意识进行 OCF 练习时的数字十建立联系。这就是你回到这项练习时的个人参照。在呼吸继续的同时，让这个细节轻轻地留在背景中。让休息在接下来的片刻自然延续。
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement of a personally chosen detail; no imposed universal sensation.
+  focus.eleven.learning.introduction:
+    text: Focus 11是 OCF 用于学习、预演和定向注意的工作状态。我们也称这个工作状态为接入通道。当注意力可用于选定的任务时，身体仍然可以继续休息。
+    status: draft
+    version: 1.1.1
+    notes: Access Channel is replaceable display terminology. Focus Eleven is an operational/experiential
+      label, not a neurological assertion.
+  focus.eleven.learning.prime:
+    text: 带有数字十一的开启信号标志着你有意识地开始转变。另一个独立的就绪信号表示工作阶段已经准备好。两个信号之间有时间让你逐渐适应变化。
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.open
+    - focus.eleven.ready
+    notes: Prime opening versus readiness associations. Describe signal roles, never an unapproved sound's
+      timbre, pitch or frequency.
+  focus.eleven.learning.open.prepare:
+    text: 保持身体的休息感。接下来是开启信号。让十一标志着你选择开始。
+    status: draft
+    version: 1.1.0
+    notes: Precedes the separately bound opening cue and Eleven.
+  focus.anchor.eleven:
+    text: 十一。
+    status: draft
+    version: 1.0.0
+    notes: Reusable spoken association at an intentional opening event. No state change is inferred by
+      parsing this word.
+  focus.eleven.learning.transition:
+    text: 在身体得到支撑的同时，让注意力逐渐汇聚。保留一个休息时的细节，让安静为这个转变留出空间。
+    status: draft
+    version: 1.1.0
+    notes: Spoken during the independently defined opening transition, followed by an experiential pause.
+  focus.eleven.learning.ready:
+    text: Focus 11。接入通道已就绪，可以开始运用工作注意力。让身体的休息感留在背景中，同时把注意力带到一次平常的呼吸上。
+    status: draft
+    version: 1.1.0
+    requires_events:
+    - focus.eleven.ready
+    notes: Ready describes the session's coordination point, not proof of a particular mental state.
+  focus.eleven.learning.recognize:
+    text: 从开始到结束跟随这一次呼吸。也让下一次呼吸成为你选择的注意点。如果注意力游移，觉察到这一点就能让你回到原先的选择。这样探索几次呼吸，让身体休息、注意力投入其中。留意什么能帮助你辨认这种工作状态的组合。
+    status: draft
+    version: 1.1.0
+    notes: Experiential attentional practice, not a particular function installation.
+  focus.eleven.learning.practice:
+    text: 扩大注意范围，将身体受到的支撑和周围声音也纳入其中。然后回到一次呼吸。以自己的节奏在单一注意点和更广的范围之间切换。无论哪种方式，都保持身体可以休息。给自己几次安静地选择、觉察和再次选择的机会。当注意范围扩大时，留意多种感受如何同时存在。回到一次呼吸时，留意什么变得突出。
+    status: draft
+    version: 1.1.0
+    notes: Longer practice space follows. Narrowing/broadening is voluntary and accommodates absent imagery.
+  focus.eleven.learning.practice.complete:
+    text: 让注意力安静片刻。留意这一工作方式中一个可辨认的部分，让这个细节与Focus 11建立联系。在已经开始建立的联系中休息。
+    status: draft
+    version: 1.1.0
+    notes: Recognition/reinforcement without a guaranteed repeatable state.
+  preparation.learning.function.concept:
+    text: OCF 功能是一种由你学习并预演、用于选定用途的心理过程。设想以后可以做一项练习，帮助自己在面对艰巨任务前安顿下来。它的用途是帮助你以更稳定的方式开始。这个过程可以很简单：留意身体的支撑、舒适地呼吸一次，然后选择一个可行的第一步。现在尝试这些部分。让支撑、呼吸和开始的意图结合起来，并留意这段体验中有用的细节。
+    status: draft
+    version: 1.1.0
+    notes: Neutral hypothetical future process, not a registered function or a promised performance effect.
+      Experience follows purpose; no command is assigned.
+  preparation.learning.command.explain:
+    text: 每个功能都可以有自己的激活指令：一句简短而有意使用的提示，提醒你已经练习过的过程。将指令与步骤一起预演，这样它就能唤起可辨认的内容。在这里我们不指定任何功能指令。专注状态信号用于开启工作阶段、表示就绪和关闭阶段；功能指令则让你回想其特定过程。你选择何时运用这个过程。
+    status: draft
+    version: 1.1.1
+    notes: Teach the command concept, not PLUS THINK or any other activation command. Canonical commands
+      remain function metadata and are not translated.
+  preparation.learning.command.rehearse:
+    text: 再次练习这一简短的顺序：感受支撑、舒适地呼吸一次，然后选择一个可行的第一步。重复时，留意什么变得熟悉。现在想一想稍后将开始的任务。预演如何在开始时运用这套熟悉的顺序。选择一个小到可以舒适开始的第一步。留意带着这个意图开始的感受，而不是匆忙投入整个任务。以后在功能练习中，你还会学到相应的指令，并有意识地把它与练习过的过程配对。此后，在适合的任务开始前，你会选择回想这个指令并运用步骤。现在，暂不指定指令。让这些步骤与你留意到的有用细节结合起来，然后预演怎样选择一个时刻去运用它们。给这次预演一些安静的时间。
+    status: draft
+    version: 1.1.0
+    notes: Concrete rehearsal of a neutral hypothetical sequence. Command remains unassigned; the five-part
+      model is reusable, not an activation phrase.
+  focus.eleven.learning.close.prepare:
+    text: 暂时放下练习，保留稍后运用的可能。接下来是带有数字十的关闭信号。让它标志着你从工作注意状态回到保持舒适觉察的身体休息状态。给安顿过程留出它自己的时间。
+    status: draft
+    version: 1.1.0
+    notes: Prime the closing cue, then Ten, then the separate F11-to-F10 DSP transition.
+  focus.ten.learning.return.transition:
+    text: 让任务渐渐淡去。留意身体下方的支撑、平常的呼吸，以及无须处理太多事情的觉察。让身体在这次安静的返回过程中休息。
+    status: draft
+    version: 1.1.0
+    notes: Accompanies the independently defined closing transition.
+  focus.ten.learning.return.ready:
+    text: Focus 10。你的接入通道现在已关闭。让身体得到支撑，觉察舒适地停留在此刻，一起休息。
+    status: draft
+    version: 1.1.1
+    requires_events:
+    - focus.ten.ready
+    notes: Closing is not the end of the session and does not leave the listener permanently in Focus
+      Ten.
+  focus.ten.learning.return.recognize:
+    text: 留意这种休息方式中熟悉的一个细节。让它将这次返回与先前探索过的Focus 10联系起来。你已经练习了开启工作阶段，再将它关闭。花一点时间辨认这种返回，让整个顺序变得更熟悉。
+    status: draft
+    version: 1.1.0
+    notes: Learning-specific return recognition, distinct from the initial recognition resource.
+  preparation.learning.cues.review:
+    text: 带着这些联系继续：十对应保持舒适觉察的身体休息；带有十一的开启信号对应有意的转变；就绪信号对应工作阶段；带有十的关闭信号对应返回。功能激活指令保持独立，属于各自学习过的过程。在其他情境中听见某个数字，并不需要发生改变。重要的是情境和有意使用。以后的练习可以更简短地使用熟悉的提示语，你也可以在想温习时随时回到这里。
+    status: draft
+    version: 1.1.0
+    notes: Review/future pacing, not another firing of auditory cues. Intentional context is essential.
+  session.return.learning.begin:
+    text: 现在离开Focus 10的休息练习，回到平常的清醒觉察状态。让房间以及今天接下来的事情变得更加清晰可感。你暂时放下的事情仍然属于你，想处理时可以随时拿回来。
+    status: draft
+    version: 1.1.0
+    notes: Explicit waking return. Setting-aside is temporary; no instruction to remain in Focus Ten.
+  session.return.breath:
+    text: 将呼吸作为此刻身处这个房间的一部分来觉察。让呼吸运动把当下带得更近。如果舒适，可以吸一口更充分的气，也可以继续现在的呼吸。
+    status: draft
+    version: 1.1.0
+    notes: Reusable waking-return step, no required depth.
+  session.return.body:
+    text: 感受双手、双脚以及与支撑面接触的部位。留意自己所在的姿势，让身体逐渐准备好活动。
+    status: draft
+    version: 1.1.0
+    notes: Reusable body orientation; a conceptual sense of position is sufficient.
+  session.return.surroundings:
+    text: 将周围的声音和空间纳入觉察。记起自己在哪里，现在是今天的什么时段。让更广阔的周围环境再次受到关注。
+    status: draft
+    version: 1.1.0
+    notes: Reusable ordinary orientation, not a visualization request.
+  session.return.movement:
+    text: 从轻松地活动手指或脚趾，或改变姿势开始。当自己逐渐舒适地恢复活动时，再继续一个动作。
+    status: draft
+    version: 1.1.0
+    notes: Reusable gradual movement, no claim of prior inability to move.
+  session.return.eyes:
+    text: 如果眼睛闭着，在准备好时睁开眼睛。否则，带着多一点兴趣看看周围。让熟悉的细节帮助自己确认所在的环境。
+    status: draft
+    version: 1.1.0
+    notes: Accommodate both open- and closed-eye participation.
+  session.return.learning.complete:
+    text: 继续之前，花一点时间感受自己就在这里。记住今天练习中一个有用的部分。以后进行 OCF 练习时，你可以有意识地运用这些联系。现在，学习练习已经结束。以舒适的节奏回到今天的生活。
+    status: draft
+    version: 1.1.0
+    notes: Last spoken block; the session-complete semantic cue follows. No final cue sound is selected.

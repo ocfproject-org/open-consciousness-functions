@@ -1,0 +1,7 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: ui
+entries:
+  command.scope.conditional:
+    text: 有条件的应用
+    status: draft

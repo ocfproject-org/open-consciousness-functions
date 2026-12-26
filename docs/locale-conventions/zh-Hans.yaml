@@ -1,0 +1,20 @@
+schema_version: 1
+locale: zh-Hans
+status: provisional
+prefix: 启动
+boundary: attached
+pronunciation: "Standard Mandarin qǐ dòng (qi3 dong4), two syllables; third tone followed by fourth."
+decision: >-
+  启动 is the simplified-script form of 啟動, meaning to start or set in motion
+  (Ministry of Education Revised Mandarin Chinese Dictionary,
+  https://dict.revised.moe.edu.tw/dictView.jsp?ID=99062). It is a brief
+  self-directed trigger, not a literal increase or a promise of an effect.
+  Chinese writes complete cue phrases without obligatory spaces between words.
+  Distinct role probes: 启动放松 (activation); 启动增强模式 (increase);
+  启动减弱模式 (decrease); 启动解除模式 (release); 启动回想模式 (recall);
+  启动关闭模式 (close); 启动取消指令 (cancel). For access cues distinguish
+  启动十一号通道开启 from 启动十一号通道关闭; do not treat closure as cancellation.
+  Use a clear object for the actual function and role, never blindly append a
+  translated title. These are convention probes, not approved canonical cue
+  phrases or claims of effect. Native-language review remains pending.
+exceptions: {}

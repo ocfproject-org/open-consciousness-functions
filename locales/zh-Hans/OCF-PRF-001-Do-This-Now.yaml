@@ -1,0 +1,787 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-PRF-001
+title:
+  text: 立即行动
+  status: draft
+  version: 1.0.0
+description:
+  text: 将意图转化为行动，克服犹豫，建立动力并坚持完成。
+  status: draft
+  version: 1.0.0
+metadata_entries:
+  functions.ocf-prf-001.lifecycle.scopes.capability.description:
+    text: 学会的能力将始终保留，可供以后有意识地使用。
+    status: draft
+activation:
+  command_id: OCF-CMD-PRF-001-PRIMARY
+  display_cue:
+    text: 启动立即行动
+    status: draft
+  spoken_cue:
+    text: 启动立即行动
+    status: draft
+  label:
+    text: 主要激活指令
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是该功能的主要指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 仅在你选择激活所记载的功能时使用。
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-prf-001.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: select-activity
+    operation: select-activity
+    instruction:
+      text: 选择你想进行的活动。
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 深吸一口气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 轻柔地屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 屏住呼吸时，在心中默念指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 然后慢慢地从嘴呼气。
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: 行动
+  status: draft
+  semantic_id: action
+- text: 意图
+  status: draft
+  semantic_id: intention
+- text: 动力
+  status: draft
+  semantic_id: motivation
+common_uses:
+- text: 通过明确的下一步行动，为开始选定任务做好准备。
+  status: draft
+- text: 重新确认继续或完成一项活动的意图。
+  status: draft
+- semantic_id: begin-task
+  text: 选择一个可以做到的下一步之后，用立即行动开始它，而不是继续规划。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: stop-procrastinating
+  text: 当发现自己反复推迟一项低风险任务时，选一个两分钟就能开始的行动，并实际去做。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: after-options
+  text: 探索过可供选择的方案后，选择一个实际行动，用立即行动作为进入执行的过渡。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WISH90'
+- semantic_id: homework-start
+  text: 在开始一段学习时间前，将材料放在面前，开始第一项练习，而不是反复预想全部工作量。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: daily-priority
+  text: 在工作开始时，确定一个优先事项并执行它的第一步。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions: []
+  complementary_functions:
+  - function_id: OCF-FND-002
+    description_key: relationships.rel-prf001-fnd002.description
+    description:
+      text: 开始或完成任务与持续注意力针对选定活动的不同方面；无须组合激活。
+      status: draft
+      version: 1.0.0
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-prf-001.opener:
+    status: draft
+    version: 1.2.0
+    text: 这项 OCF 练习将教你把意图转化为行动，为开始、继续和完成自己选择的活动带来能量、热情与动力。
+  hplus.function.ocf-prf-001.function-body:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-PRF-001
+      allowed:
+      - cue.primary
+    text: '从这一刻起，每当你选择时，都拥有将意图转化为行动的能力。
+
+
+      无论你想开始一件新事情、继续已经进行的活动，还是完成某件事，整个自我都已准备好向前迈进。
+
+
+      有意识心智、潜意识心智、身体和更高的自我共同协作，将各自的资源导向你选定的活动。
+
+
+      不必要的犹豫、拖延和抵触逐渐消失，让能量、意愿和热情自然出现。
+
+
+      你带着信心、清晰和目的感付诸行动。
+
+
+      每一步都为下一步创造动力，使你更容易保持进展，并完成自己选定的目标。
+
+
+      注意力和能量与活动保持一致，帮助你从开始一直坚持到完成。
+
+
+      每当你希望激活这种能力时，想一想想开始、继续或完成的活动。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      屏住呼吸时，在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      呼气时，让意图变成行动，带着信心和动力向前。
+
+
+      每当你需要时，这种开始、继续和完成选定活动的能力仍可使用。
+
+
+      越多使用这条指令，从意图走向行动就会越容易、越自然。'
+  hplus.function.ocf-prf-001.closer:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-PRF-001
+      allowed:
+      - cue.primary
+    text: '记住，每当你希望开始、继续或完成一项活动时，先想一想自己选定的活动。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      你的 OCF 立即行动练习到此结束。'
+slug: do-this-now
+classification:
+  primary_domain: performance
+  secondary_domains: []
+category_labels:
+  performance:
+    text: 表现
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-prf-001.lifecycle.scopes.capability.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-prf-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-prf-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-prf-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-PRF-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP — TITLE, CUE, AND TEACHING ALREADY CONSISTENT
+    recommended_title: Do This Now
+    recommended_primary_cue: PLUS-DO-THIS-NOW
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Select activity and next action, inhale/hold/cue/candle-like exhale. Beginning,
+      continuing and completing belong to one activity-directed operation, not three modes.
+    pair_reason: The phrase is natural and immediately actionable. Hyphens are a representation/spoken-tokenization
+      audit issue, not authorization to normalize an existing command.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. The phrase is natural
+      and immediately actionable. Hyphens are a representation/spoken-tokenization audit issue, not authorization
+      to normalize an existing command.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Begin, continue or complete a chosen activity with increased enthusiasm and readiness.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-PRF-001-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-DO-THIS-NOW
+    name: DO THIS NOW
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Do This Now
+  compatibility:
+    state: unchanged
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-prf-001.title
+    short_description_key: functions.ocf-prf-001.short-description
+    purpose_key: functions.ocf-prf-001.purpose
+  commands:
+  - id: OCF-CMD-PRF-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-prf-001-primary.label
+      usage_key: commands.ocf-cmd-prf-001-primary.usage
+      purpose_key: functions.ocf-prf-001.purpose
+      explanation_key: commands.ocf-cmd-prf-001-primary.explanation
+  editorial_decisions:
+  - id: REL-PRF001-FND002
+    kind: approved-relationship
+    source_commit: 0e7ca1199969f41f282b8cff5a5fb0ee459fdb46
+    scope: Optional listener-guide relationship only; no narration, cue, lifecycle or DSP change.
+    decision_source: Explicit owner approval to implement the existing relationship-map suggestions, 2026-11-10.
+    status: accepted
+    approval_response: Draft optional suggestions should all be implemented vs being suggestions in the
+      guides/relationship-map.html
+    review_note: 'Original proposal description retained verbatim. Directional optional relationship;
+      no reciprocal approval inferred. Original evidence: [{"field": "description", "function_id": "OCF-PRF-001",
+      "sha256": "b2fa2f63091e863dad0d7a819f82833cfef1a294ea68d6c36317dc76a7c7603e"}, {"field": "description",
+      "function_id": "OCF-FND-002", "sha256": "5589edf7e5fa4b3687d6ce74a83a0697d44ac80d155cee2f100481105c29d57d"}]'
+    relationship_id: REL-PRF001-FND002
+    related_function_id: OCF-FND-002
+    relationship_type: complementary
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: preparation
+      confidence: low
+      id: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2:preparation
+      kind: structural-inference
+      line_candidates:
+      - 6
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: future_use
+      confidence: low
+      id: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2:future_use
+      kind: structural-inference
+      line_candidates:
+      - 77
+      - 89
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: purpose
+      confidence: medium
+      id: review:OCF-PRF-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 5
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: opener
+      confidence: medium
+      id: review:OCF-PRF-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 35
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: main
+      confidence: medium
+      id: review:OCF-PRF-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 64
+      - 89
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: association
+      confidence: medium
+      id: review:OCF-PRF-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 66
+      - 77
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-PRF-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 64
+      - 89
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: future_use
+      confidence: medium
+      id: review:OCF-PRF-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 66
+      - 89
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-PRF-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 276
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: closer
+      confidence: medium
+      id: review:OCF-PRF-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 90
+      - 97
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-PRF-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 97
+      - 276
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-PRF-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 140
+      - 276
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-PRF-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 64
+      - 89
+      scope: document
+      source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+      path: +Transcripts From available tapes/Do This Now/Do This Now.lrc
+      related_sha256:
+      - 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+      - 2ca81bc8f759708d6a5267ff8ddd8090828657338ec5cfc142c12a60394fa646
+      sha256: cc67f9a04b676b74deb4e9e86b11c2df0118182adb73ffc03c8e262a16b80902
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+      path: +Transcripts From available tapes/Do This Now/Do This Now.srt
+      related_sha256:
+      - 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+      - cc67f9a04b676b74deb4e9e86b11c2df0118182adb73ffc03c8e262a16b80902
+      sha256: 2ca81bc8f759708d6a5267ff8ddd8090828657338ec5cfc142c12a60394fa646
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+      path: +Transcripts From available tapes/Do This Now/Do This Now.txt
+      related_sha256:
+      - 2ca81bc8f759708d6a5267ff8ddd8090828657338ec5cfc142c12a60394fa646
+      - cc67f9a04b676b74deb4e9e86b11c2df0118182adb73ffc03c8e262a16b80902
+      sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Do This Now/folder.jpg
+      related_sha256: []
+      sha256: 97ade0be6832b1472566c555d66fbb3f8c8e1fada0d050dcb7dc6b915a007abd
+  specifications:
+    analysis_review:
+      claim_categories:
+      - automatic-resistance-removal
+      - subconscious-self-programming
+      - guaranteed-momentum
+      - life-force-or-reality-creation
+      family: activity-initiation-and-completion
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 77
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 66
+          status: supported
+          summary: Deliberate legacy cue paired with selected goal and breathing; canonical variants/aliases
+            are separate identity metadata, not silently changed source speech.
+        closer:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 97
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 90
+          status: supported
+          summary: Future-use reinforcement and learning-context closure to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 276
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 97
+          status: supported
+          summary: Post-close ten-state enjoyment/rest of the asserted new pattern; sleep-to-twenty is
+            not established in this available text.
+        conversion:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 89
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 64
+          status: inferred
+          summary: Preserve deliberate agency/selection where useful, but guaranteed outcomes, breath
+            holding and automatic whole-system learning need review. Reframing a physical/metaphysical
+            goal is a material choice, not assumed equivalence.
+        future_use:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 89
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 66
+          status: supported
+          summary: Use the cue for beginning, continuing or completing a selected activity; voluntary
+            desire is a condition, not an accidental spoken trigger.
+        handoff:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 276
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 140
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Final ending/return
+            unavailable; numeric contamination before main instruction is not evidence of additional states.
+        identity:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 77
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 66
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 89
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 64
+          status: supported
+          summary: select-activity; inhale-and-hold; issue-do-this-now-cue; exhale; associate-action-with-readiness-and-momentum
+        opener:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 35
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 1
+          status: supported
+          summary: Explain self-programming, receptivity and intended future waking use; describe access
+            reaching remembered patterns/beliefs/habits/body.
+        preparation:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 22
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 6
+          status: supported
+          summary: Quiet comfortable environment and explicit benefit intention; counted relaxation. Repository-box
+            step is not established in this version.
+        provenance:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 276
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are not
+            independent corroboration. Source accuracy/authentication remains unresolved. Final ending/return
+            unavailable; numeric contamination before main instruction is not evidence of additional states.
+        purpose:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 5
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 1
+          status: supported
+          summary: Begin, continue or complete a chosen activity with increased enthusiasm and readiness.
+        rehearsal:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 89
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 64
+          status: supported
+          summary: Repeated teaching does not prove an explicit listener performance trial; no distinct
+            intelligible trial established in the available text.
+        safety_claims:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 89
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 64
+          status: supported
+          summary: automatic-resistance-removal; subconscious-self-programming; guaranteed-momentum; life-force-or-reality-creation.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 35
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 23
+          status: supported
+          summary: Reference learning shell uses ten preparation, eleven opening, ten close and sleep-to-twenty/waking
+            return where preserved; not runtime OCF state requirements.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+            end_line: 276
+            file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+            source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Final ending/return
+            unavailable; numeric contamination before main instruction is not evidence of additional states.
+      source_extent:
+        content_group_sha256: b872f5be9092cf379eb5c451c50b75249f9b22e30b7cf816c0a6e10060aaaece
+        end_line: 276
+        file: +Transcripts From available tapes/Do This Now/Do This Now.txt
+        source_sha256: 24b0ce36548cdaea9f3f70cb0266efe9ce025306c3d2bc2745176ef2fd39c5b2
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-PRF-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-PRF-001:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-PRF-001:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-PRF-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-PRF-001:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-PRF-001:main
+        operations:
+        - select-activity
+        - inhale-and-hold
+        - issue-do-this-now-cue
+        - exhale
+        - associate-action-with-readiness-and-momentum
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-PRF-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-PRF-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-PRF-001:rehearsal
+        operations:
+        - documented-rehearsal
+        status: inferred
+      safety_claims:
+        evidence_refs:
+        - review:OCF-PRF-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-PRF-001:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Final ending/return unavailable; numeric contamination before main instruction is not evidence of
+      additional states.
+    - Preserve deliberate agency/selection where useful, but guaranteed outcomes, breath holding and automatic
+      whole-system learning need review. Reframing a physical/metaphysical goal is a material choice,
+      not assumed equivalence.
+    states:
+      preferred: []
+      required: []
+      status: unknown

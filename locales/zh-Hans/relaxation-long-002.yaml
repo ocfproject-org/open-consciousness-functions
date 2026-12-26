@@ -1,0 +1,288 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 2.0.0
+    notes: Original OCF approved long-form introduction; no historical source authentication claimed.
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: '让自己感觉舒适，花一点时间安顿下来。
+
+      如果稍微调整姿势会更舒服，现在就调整一下。
+
+      然后让呼吸变得轻松而从容。
+
+      你可以闭上眼睛，也可以让视线柔和地停留。
+
+
+      在练习的这一部分，没有什么需要你解决。
+
+      你只需倾听。
+
+      我将引导你完成十个步骤，给身体一些时间放松，同时保持清晰的觉察。'
+  hplus.shared.relaxation.support:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '一。
+
+      感受身体下方稳稳的支撑。
+
+      留意身体已经安放在哪里，让支撑面承托你的重量。
+
+      下一次呼气时，让自己再舒适地安顿一点。
+
+      不必急着放松。
+
+      当你留出这段休息时间，让放松随着每一次呼吸自然展开。'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: '二。
+
+      把注意力带到脸部。
+
+      随着表情放松，让额头舒展开来。
+
+      放松眼睛周围的肌肉，让双眼轻松休息。
+
+      让脸颊变得柔和，释放嘴巴周围细小的紧张感。
+
+      随着面部放松，让这种轻松开始扩散。
+
+      少用一点力，多享受一点舒适。'
+  hplus.shared.relaxation.jaw-neck:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '三。
+
+      让下巴松下来。
+
+      让舌头自然安放，缓解下巴下方的任何紧张。
+
+      让放松继续延伸到颈部两侧和后面。
+
+      头部舒适地靠在支撑面上。
+
+      让颈部像脸部一样充分放松。
+
+      呼气时让这些肌肉松弛下来，享受更深一层安顿的感觉。'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '四。
+
+      让肩膀放松。
+
+      下一次呼气时，让双肩自然下沉。
+
+      让轻松感扩散到上背部和两块肩胛骨之间。
+
+      放下那里的紧张。
+
+      让休息变得更容易一点。
+
+      双肩感到舒适，上背部已经放松。'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: '五。
+
+      让这份放松传遍双臂。
+
+      从上臂到手肘，再经过前臂和手腕，让肌肉松弛下来。
+
+      让双手舒适地休息。
+
+      手指松开，连细微的握紧感也逐渐消失。
+
+      不需要伸手去拿什么，也不需要握住什么。
+
+      只有双臂和双手休息时的舒适感。'
+  hplus.shared.relaxation.chest-breathing:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: '六。
+
+      留意呼吸时胸部轻柔的起伏。
+
+      让每一次呼吸以自然舒适的节奏进出。
+
+      不必刻意呼吸得更深或更慢。
+
+      只需让身体随着熟悉的呼吸节奏放松。
+
+      吸气，呼气。
+
+      安静而轻松。
+
+      每次呼气时，都更深地安顿在舒适之中。'
+  hplus.shared.relaxation.abdomen-lower-back:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '七。
+
+      让腹部松弛下来。
+
+      让腹部随着呼吸自然起伏，不必收腹或刻意绷紧。
+
+      也让腰部和下背部周围的肌肉放松。
+
+      腹部松弛时，让背部舒适地休息。
+
+      随着每一次轻松的呼吸，需要承受的紧张越来越少，可以享受的舒适越来越多。'
+  hplus.shared.relaxation.hips-thighs:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '八。
+
+      把注意力带到臀部和大腿。
+
+      让那里的肌肉放下不必要的用力。
+
+      让双腿各自处于自然的姿势，舒适地休息。
+
+      感受腿部的重量安稳地落在下面的支撑面上。
+
+      随着注意力继续沿身体往下移动，你可以让双腿留在那里，放松而自在。'
+  hplus.shared.relaxation.lower-legs-feet:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '九。
+
+      让放松继续经过膝盖，延伸到小腿和脚踝周围。
+
+      让双脚松下来，放松脚趾。
+
+      让每只脚上的小肌肉都得到休息。
+
+      从臀部一直到脚趾尖，下半身现在都已舒适地安顿下来。
+
+      在这一刻感受这份轻松。'
+  hplus.shared.relaxation.whole-body-awareness:
+    status: draft
+    version: 2.0.0
+    timing:
+      pacing_units:
+      - count
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: '十。
+
+      现在让全身舒适地休息。
+
+      让放松从头到脚更深地安顿下来。
+
+      面部已经放松，双肩感到舒适。
+
+      双臂、背部和双腿都得到了舒适的支撑。
+
+      呼吸依然自然。
+
+      头脑安静、清晰，保持觉察。
+
+
+      如果有念头掠过，就让它过去。
+
+      轻柔地将注意力带回我的声音，以及身体休息时的舒适感。
+
+      让放松自然加深，无须刻意让任何事情发生。
+
+      在进入练习的下一部分时，保持身体放松、觉察清晰。'

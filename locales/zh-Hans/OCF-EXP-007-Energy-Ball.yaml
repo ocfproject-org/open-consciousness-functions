@@ -1,0 +1,804 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-EXP-007
+title:
+  text: 能量球
+  status: draft
+description:
+  text: 在自己或选定空间周围形成旋转的能量球，填充自己选择的特质，让它继续环绕周围或收回体内。
+  status: draft
+metadata_entries:
+  functions.ocf-exp-007.lifecycle.scopes.capability.description:
+    status: draft
+    version: 1.0.0
+    text: 当前的能量球收回体内后，学会的能力仍然可用。
+  functions.ocf-exp-007.lifecycle.scopes.application.description:
+    status: draft
+    version: 1.1.0
+    text: 一次临时的能量球应用可以在播放结束后继续环绕着你。只有有意识地将它收回体内才结束这一应用。
+  functions.ocf-exp-007.procedure.mentally-inflate:
+    status: draft
+    version: 1.1.0
+    text: 在心中默念或想到："启动能量球。"
+  functions.ocf-exp-007.procedure.mentally-deflate:
+    status: draft
+    version: 1.1.0
+    text: 在心中默念或想到："启动收回能量球。"
+activation:
+  command_id: OCF-CMD-EXP-007-PRIMARY
+  display_cue:
+    text: 启动能量球
+    status: draft
+  spoken_cue:
+    text: 启动能量球
+    status: draft
+  label:
+    text: 建立或重新确认能量球
+    status: draft
+  explanation:
+    text: 一次新的调用会建立熟悉的个人能量球。重复提示语将以选定范围和特质更新同一个已经激活的球体，而不会叠加或扩大它。它可以有任何颜色和外观，也可以没有心理图像。
+    status: draft
+  usage:
+    text: 在心中默念或想到："启动能量球。"不需要特别的呼吸、姿势、动作、闭眼、图像或感受。舒适的呼吸和想象的推动是可选的辅助手段。大小、速度、颜色或想象特质的任何变化由你自行选择。听见或读到提示语并不会调用它。
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      status: documented
+      override_steps:
+      - id: mentally-inflate
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-007.procedure.mentally-inflate
+  procedure_steps:
+  - id: mentally-inflate
+    operation: think-or-say-command
+    instruction:
+      status: draft
+      version: 1.1.0
+      text: 在心中默念或想到："启动能量球。"
+secondary_commands:
+- command_id: OCF-CMD-EXP-007-DEFLATE
+  display_cue:
+    text: 启动收回能量球
+    status: draft
+  spoken_cue:
+    text: 启动收回能量球
+    status: draft
+  label:
+    text: 将能量球收回体内
+    status: draft
+  explanation:
+    text: 将当前整个球体收回体内，即使它已经扩大。这只会结束本次应用；学会的能力以及其他功能都不受影响。
+    status: draft
+  usage:
+    text: 在心中默念或想到："启动收回能量球。"听见或读到提示语并不会调用它。关闭接入通道、睡眠强化、醒来和播放结束都不会将球收回体内。
+    status: draft
+  role: close
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-007-DEFLATE
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      status: documented
+      override_steps:
+      - id: mentally-deflate
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-007.procedure.mentally-deflate
+    relationships:
+      closes:
+      - OCF-CMD-EXP-007-PRIMARY
+  procedure_steps:
+  - id: mentally-deflate
+    operation: think-or-say-command
+    instruction:
+      status: draft
+      version: 1.1.0
+      text: 在心中默念或想到："启动收回能量球。"
+tags:
+- text: 心理练习
+  status: draft
+  semantic_id: mental-practice
+- text: 个人界限
+  status: draft
+  semantic_id: personal-boundaries
+- text: 有意使用的提示语
+  status: draft
+  semantic_id: deliberate-cues
+common_uses:
+- text: 带着选定的意图练习，并决定让球环绕自己还是收回体内。
+  status: draft
+- text: 在尝试可选的更大范围之前，练习使用熟悉的个人能量球。
+  status: draft
+- semantic_id: energy-ball-settle
+  text: 在冥想前设定意图，或者在开始时使用熟悉的图像安顿干扰。
+  status: draft
+  notes: Use-case review; Monroe Institute REBAL practice context; OCF visualization example
+- semantic_id: energy-ball-centering-pause
+  text: 在公开发言或难以进行的谈话之前，短暂地停下来稳定心绪。
+  status: draft
+  notes: Use-case review; Monroe Institute REBAL practice tips; OCF visualization example
+- semantic_id: energy-ball-chosen-quality
+  text: 作为视觉想象练习，选择平静或稳定等特质，并决定保留图像还是将它收回体内。
+  status: draft
+  notes: Use-case review; OCF visualization example; not a claim of physical protection
+relationships:
+  related_functions: []
+  complementary_functions:
+  - function_id: OCF-FND-001
+    description_key: relationships.rel-exp007-fnd001.description
+    description:
+      text: 用于可选的能量激发练习。
+      status: draft
+      version: 1.0.0
+changelog:
+- version: 0.1.0
+  change: 登记经所有者审查的 OCF 原创能量球教学和指令。
+- version: 0.2.0
+  change: 将两次引导循环安排在 Focus 10，保留后面的练习次数用于建立提示语联系。
+- version: 0.3.0
+  change: 教授疗愈和保护意图，包括可选收回、选择结束方式以及可选的获取能量建议。
+entries:
+  hplus.function.ocf-exp-007.opener:
+    status: draft
+    version: 2.0.0
+    notes: Exact English script approved by the owner on 2026-11-22. Listening and release approval remain
+      separate.
+    text: '现在你将学习在自己周围形成一个能量球，改变它的大小和特质，并在自己选择时随时将它收回体内。
+
+
+      只要你愿意，可以一直让它环绕着自己。'
+  hplus.function.ocf-exp-007.guided-first:
+    status: draft
+    version: 3.0.0
+    text: '将注意力带到胸部中央的心轮中心。
+
+
+      让一个小太阳代表你自身汇集的能量。
+
+
+      你可以想象它发出任何颜色的光，感受温暖或运动，或者只是知道能量球从这里开始。
+
+
+      并不要求有清楚的图像或身体感觉。
+
+
+      以任何对你来说自然的方式跟随这一练习。'
+  hplus.function.ocf-exp-007.guided-healing-2:
+    status: draft
+    version: 1.0.0
+    text: '现在让这股能量从心轮中心向外展开，穿过身体并扩展到周围。
+
+
+      让它延伸到身体的前面。
+
+
+      背后。
+
+
+      左边和右边。
+
+
+      超过头顶和脚下。
+
+
+      让它形成一个完整的球体环绕着你，给整个身体周围留出空间。
+
+
+      你安稳地休息在它的中心。'
+  hplus.function.ocf-exp-007.guided-healing-3:
+    status: draft
+    version: 1.0.0
+    text: '如果想让它扩展得更远，可以再舒适地深吸一口气。
+
+
+      呼气时，想象轻轻地把球吹大，就像呼出的气正在充满一个气泡一样。
+
+
+      让它向各个方向平稳地扩大。
+
+
+      每当这次呼吸对你有帮助时，都可以使用它，也可以只是选择让球扩展。'
+  hplus.function.ocf-exp-007.guided-healing-4:
+    status: draft
+    version: 1.0.0
+    text: '现在让能量球开始旋转。
+
+
+      你可以想象从球体内侧向旁边轻轻推动。
+
+
+      也可以只是选择让它开始转动。
+
+
+      你舒适而静止地保持在它的中心。
+
+
+      让它的运动变得平稳、持续。
+
+
+      你可以让它越来越快，也可以让它保持在适合自己的速度。'
+  hplus.function.ocf-exp-007.guided-healing-5:
+    status: draft
+    version: 1.0.0
+    text: '你的球可以在心中保持可见、变成透明，或者完全没有视觉外观。
+
+
+      它可以具有自己选择的任何颜色或颜色组合。
+
+
+      你可以想象温暖、流动的能量，或者静电带来的轻微刺麻感。
+
+
+      也可以跟随运动感或空间感，或者只是知道球已经建立。
+
+
+      它的外观并不能决定它是否仍然环绕着你。'
+  hplus.function.ocf-exp-007.guided-healing-6:
+    status: draft
+    version: 1.0.0
+    text: '你可以想象旋转场具有类似磁力的特性，吸引自己希望获得的事物，排斥自己不想要的事物。
+
+
+      让这些特质呈现任何对你有用的形式。
+
+
+      如果希望感到更加开放、容易接纳，可以想象这个场向外扩展，变得更轻、更稀疏。
+
+
+      如果希望感到更加稳定、有边界，可以想象它向内靠拢，变得更加集中。
+
+
+      使它靠近会改变它的大小，但它仍然可以完整地环绕着你。
+
+
+      为这次练习选择自己想要的空间和特质。'
+  hplus.function.ocf-exp-007.guided-healing-start:
+    status: draft
+    version: 1.0.0
+    text: '在这次初次练习中，选择疗愈和恢复作为意图。
+
+
+      想象将这种特质充满能量球。
+
+
+      它可以表现为一种颜色、温暖、柔和的流动、你与疗愈联想到的感受，或者仅仅是意图本身。
+
+
+      如果已经学过{{ function.title.OCF-FND-001 }}，并且希望在这里使用它，首先选择自己希望通过这次疗愈练习达到的目的或结果。
+
+
+      然后在心中默念或想到："{{ cue.id.OCF-CMD-FND-001-PRIMARY }}。"
+
+
+      将预期的结果保持在觉察中。
+
+
+      你也可以只是想象或意图在自己的球中存在疗愈与恢复，然后继续练习。
+
+
+      当你带着这一意图休息时，让球保持扩展和转动。
+
+
+      用接下来的一分钟熟悉这种体验。
+
+
+      你可能会留意到一种感受，或自己想象球体的方式发生了变化，也可以只是带着选定的意图休息。
+
+
+      我会告诉你什么时候继续。
+
+
+      现在开始。'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.id.OCF-CMD-FND-001-PRIMARY
+      - function.title.OCF-FND-001
+      external_commands:
+        OCF-CMD-FND-001-PRIMARY: OCF-FND-001
+      external_titles:
+      - OCF-FND-001
+  hplus.function.ocf-exp-007.guided-withdrawal:
+    status: draft
+    version: 1.0.0
+    text: '你可以让能量球环绕自己，或者练习将它收回体内。
+
+
+      如果现在希望练习收回它，让旋转安静下来，同时允许整个球向内收拢。
+
+      如果选择将它收回，就把已经扩展到任何距离的整个球的能量经由心轮中心收回，让它在全身安顿下来。
+
+
+      如果宁愿让它环绕着自己，就保持它已经建立的状态，只需知道每当你选择时可以怎样将它收回体内。'
+  hplus.function.ocf-exp-007.guided-second:
+    status: draft
+    version: 3.0.0
+    text: '现在转向保护和平衡的意图。
+
+
+      如果已经将球收回体内，就让心轮中心熟悉的能量重新扩展到身体周围。
+
+
+      如果它仍然环绕着你，就继续使用同一个球。
+
+
+      让它以自己选择的大小和速度平稳地旋转。
+
+
+      每当你觉得有帮助时，都可以再呼吸一次，或者想象轻轻推动它。'
+  hplus.function.ocf-exp-007.guided-protection-2:
+    status: draft
+    version: 1.0.0
+    text: '在这次练习中，想象将保护性能量充满球体。
+
+
+      选择一种能对你表达保护与平衡的颜色、感受或特质。
+
+
+      它可以和你为疗愈选择的特质不同，也可以相同。
+
+
+      你也可以只是保持这一意图，无须出现任何图像或感受。
+
+
+      如果已经学过{{ function.title.OCF-FND-001 }}，并且希望在这里使用它，首先选择自己希望通过这次保护练习达到的目的或结果。
+
+
+      然后在心中默念或想到："{{ cue.id.OCF-CMD-FND-001-PRIMARY }}。"
+
+
+      将预期的结果保持在觉察中。
+
+
+      你也可以仅通过想象或意图保持自己选择的保护性特质，然后继续。'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.id.OCF-CMD-FND-001-PRIMARY
+      - function.title.OCF-FND-001
+      external_commands:
+        OCF-CMD-FND-001-PRIMARY: OCF-FND-001
+      external_titles:
+      - OCF-FND-001
+  hplus.function.ocf-exp-007.guided-protection-3:
+    status: draft
+    version: 1.0.0
+    text: '你可以让球感觉更近、更加集中，以表达稳定的界限。
+
+
+      也可以给它更大的空间和开放、接纳的特质。
+
+
+      大小、颜色以及你所选择的特质可以分别调整。
+
+
+      更大的球仍可以代表保护；球体更近并不意味着要把一切隔绝在外。'
+  hplus.function.ocf-exp-007.guided-protection-4:
+    status: draft
+    version: 1.0.0
+    text: '如果希望球环绕的范围不只是自己的身体，请选择希望纳入的对象。
+
+
+      它可以包括你和自行车、你的车辆及其乘员、你的家，或者身边的亲爱之人。
+
+
+      想象球从这个空间向外扩展，超过它的前方、后方、两侧、上方和下方。
+
+
+      如果有帮助，可以再舒适地呼吸一次，呼气时想象气泡变得更大。
+
+
+      让自己选择的一切都在球内拥有足够空间。
+
+
+      如果将另一个人包括进来，让它表达你对他们福祉的祝愿，同时他们的感受和选择仍完全属于他们自己。
+
+
+      你也可以让球保持目前的大小，在自己周围。'
+  hplus.function.ocf-exp-007.guided-protection-start:
+    status: draft
+    version: 1.0.0
+    text: '让它保持旋转，并保留你所选择的保护性特质。
+
+
+      保留对你有用的颜色或外观，或者只是知道它在那里。
+
+
+      在球保持扩展时，用接下来的一分钟熟悉这种体验。
+
+
+      我会告诉你什么时候继续。
+
+
+      现在开始。'
+  hplus.function.ocf-exp-007.guided-continuation:
+    status: draft
+    version: 1.0.0
+    text: '如果你愿意，在我们继续时让能量球保持环绕着你。
+
+
+      你可以让它持续存在，而不必一直把注意力放在它上面。
+
+
+      每当你希望时，始终可以选择将它收回体内。'
+  hplus.function.ocf-exp-007.function-body:
+    status: draft
+    version: 3.0.0
+    notes: One association body used in two Focus Eleven passes and two quieter sleep passes.
+    text: '从现在起，每当你选择建立能量球时，在心中默念或想到"{{ cue.primary }}"。
+
+
+      如果球已经扩展，这将以你所选择的大小与特质更新同一个球。
+
+
+      可以通过意图改变它的大小、颜色或特质。
+
+
+      它保持建立的状态，直到你选择将它收回体内。
+
+
+      每当你选择这样做时，在心中默念或想到"{{ cue.id.OCF-CMD-EXP-007-DEFLATE }}"。
+
+
+      无论已经将它扩展到多远，这都会将整个球收回体内。
+
+
+      每当你选择时，可以重新形成它。
+
+
+      你可以在平常的呼吸情况下，无论睁眼或闭眼，都使用任一提示语。'
+    cue_template:
+      function_id: OCF-EXP-007
+      allowed:
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+  hplus.function.ocf-exp-007.access-close-prepare:
+    status: draft
+    version: 1.0.0
+    notes: Scoped preparation for closing Access without withdrawing the Energy Ball.
+    text: '让已经学到的内容沉淀在理解中。
+
+      学到的含义与提示语仍可使用。
+
+      保留这份学习，让这一工作阶段自然结束。
+
+
+      你关闭接入通道时，能量球仍然可以环绕着你。'
+  hplus.function.ocf-exp-007.waking-descent:
+    status: draft
+    version: 1.0.0
+    text: '现在我将从二十开始倒数。
+
+      每数一个较小的数字，就变得更清醒、更警觉一点，更加觉察自己的身体和周围环境。
+
+
+      二十。十九。十八。十七。十六。
+
+      十五。十四。十三。十二。十一。'
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+  hplus.function.ocf-exp-007.waking-ten:
+    status: draft
+    version: 1.0.0
+    text: 十。
+    timing:
+      pacing_units:
+      - countdown
+  hplus.function.ocf-exp-007.waking-count-to-one:
+    status: draft
+    version: 1.0.0
+    text: 九。八。七。六。五。四。三。二。一。
+    timing:
+      pacing_units:
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+  hplus.function.ocf-exp-007.waking-alert:
+    status: draft
+    version: 1.0.0
+    text: '醒来，睁开眼睛。留意周围的房间。
+
+      花一点时间感受精神焕发、头脑清晰且清醒，准备带着重新获得的精力继续。'
+  hplus.function.ocf-exp-007.waking-reorient:
+    status: draft
+    version: 1.1.0
+    notes: C one is the spoken form of C1; One is a thought, not a count or OCF command.
+    text: 要回到 C1，也就是正常的清醒意识，想一想数字一。
+  hplus.function.ocf-exp-007.closer:
+    status: draft
+    version: 2.0.0
+    notes: Chosen active or withdrawn state is retained.
+    text: '留意身体安稳地依靠在下方的支撑面上。
+
+
+      让注意力包括房间和周围的声音。
+
+
+      能量球可以以自己选择的大小和特质继续环绕着你。
+
+
+      每当希望形成、更新或将它收回体内时，已经学会的提示语仍可使用。
+
+
+      继续之前，花一点时间。'
+slug: energy-ball
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: 实验性
+    status: draft
+lifecycle:
+  persistence: temporary
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-007.lifecycle.scopes.capability.description
+    application:
+      persistence: temporary
+      activation: manual
+      description_key: functions.ocf-exp-007.lifecycle.scopes.application.description
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - 想象练习；不宣称真实的物理场、防护作用或有保证的效果。
+function_version:
+  current: 0.3.0
+  created: '2026-11-21'
+  updated: '2026-11-22'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-007.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-007.guided-first
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-2
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-3
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-4
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-5
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-6
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-healing-start
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-withdrawal
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-second
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-2
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-3
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-4
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-protection-start
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.guided-continuation
+    repetitions: 1
+    role: guided-practice
+  - key: hplus.function.ocf-exp-007.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-007.access-close-prepare
+    repetitions: 1
+    role: access-close-preparation
+  - key: hplus.function.ocf-exp-007.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+    rationale: OCF-original cues; no predecessor or compatibility alias.
+  status:
+    maturity: experimental
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Practise imagining and deliberately changing one Energy Ball.
+    prohibited_claims:
+    - A measurable physical field, physical protection or guaranteed changes to other people.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  editorial_decisions:
+  - id: REL-EXP007-FND001
+    kind: approved-relationship
+    source_commit: 92365b50b16b27eac85861855edab46f8e51c855
+    scope: Optional recommended learning for the energizing practice, never a prerequisite.
+    decision_source: Owner-approved Energy Ball implementation brief, 2026-11-22.
+    status: accepted
+    review_note: The reference resolves the canonical localized Access to Energy title. This decision
+      does not approve public audio or listening.
+    relationship_id: REL-EXP007-FND001
+    related_function_id: OCF-FND-001
+    relationship_type: complementary
+    presentation: recommended-learning
+    dependency: optional
+    reciprocal_approved: false
+  documentation:
+    title_key: functions.ocf-exp-007.title
+    purpose_key: functions.ocf-exp-007.purpose
+    short_description_key: functions.ocf-exp-007.purpose
+  commands:
+  - id: OCF-CMD-EXP-007-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-007-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-007-primary.label
+      usage_key: commands.ocf-cmd-exp-007-primary.usage
+      explanation_key: commands.ocf-cmd-exp-007-primary.explanation
+  - id: OCF-CMD-EXP-007-DEFLATE
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-007-deflate.spoken-cue
+      label_key: commands.ocf-cmd-exp-007-deflate.label
+      usage_key: commands.ocf-cmd-exp-007-deflate.usage
+      explanation_key: commands.ocf-cmd-exp-007-deflate.explanation
+content:
+  specifications:
+    metadata_ref: canonical-function-record
+    command_ref: canonical.command
+    extraction_status: unknown
+    maturity: reviewed
+    human_review: approved
+    states:
+      status: specified
+      required: []
+      preferred: []
+    preparation: []
+    blocks:
+      purpose:
+        status: specified
+        operations:
+        - practise-deliberate-establishment-enlargement-and-return
+        evidence_refs: []
+      opener:
+        status: specified
+        operations:
+        - introduce-familiar-personal-ball-and-return
+        evidence_refs: []
+      main:
+        status: specified
+        operations:
+        - imagine-expansion
+        - imagine-rotation
+        - optionally-enlarge
+        - optionally-use-energize-for-the-chosen-intention
+        - optionally-draw-entire-ball-back-within
+        evidence_refs: []
+      association:
+        status: specified
+        operations:
+        - associate-deliberate-mental-inflate
+        - associate-deliberate-mental-deflate
+        evidence_refs: []
+      rehearsal:
+        status: specified
+        operations:
+        - guided-healing-and-restoration-intention
+        - optional-withdrawal-or-continue-with-the-same-ball
+        - guided-protection-and-balance-intention
+        evidence_refs: []
+      future_use:
+        status: specified
+        operations:
+        - keep-one-current-ball
+        - retain-chosen-extent-and-qualities-on-reaffirmation
+        evidence_refs: []
+      suspend_cancel_reset:
+        status: specified
+        operations:
+        - deflate-current-application-only
+        evidence_refs: []
+      closer:
+        status: specified
+        operations:
+        - preserve-listener-chosen-ball-state
+        - retain-learned-availability
+        evidence_refs: []
+      consolidation:
+        status: not-applicable
+        operations: []
+        evidence_refs: []
+      handoff:
+        status: not-applicable
+        operations: []
+        evidence_refs: []
+      safety_claims:
+        status: specified
+        operations:
+        - imagination-not-a-physical-field-or-protection
+        evidence_refs: []
+    questions: []
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+    session_overrides:
+      enabled_stages:
+      - resonant-tuning
+      pacing_profile: OCF-PACING-ENERGY-BALL-LEARNING-003
+    focus_ten_practice_stage: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-LEARN-002
+    waking_return_stages:
+      full: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-WAKING-001
+      short: OCF-TPL-STAGE-HPLUS-ENERGY-BALL-WAKING-003
+    excluded_optional_stages:
+    - energy-ball

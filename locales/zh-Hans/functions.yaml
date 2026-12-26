@@ -1,0 +1,131 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  function.learning.attend:
+    text: 倾听对自己有用的内容，给自己一点理解它的空间。
+    version: 1.0.0
+    status: draft
+    notes: Replaces guaranteed reception in the OCF-owned historical learn shell; deliberate participation,
+      not unconscious reception.
+  function.learning.rehearse:
+    text: 把这当作一种可以练习的技能：有意识地试着完成这些步骤，留意自己能够辨认和重复哪些内容。
+    version: 1.0.0
+    status: draft
+    notes: Replaces automatic installation beneath conscious effort. This repairs the old shell, not final
+      Function Installation wording.
+  function.learning.reflect:
+    text: 暂时让练习告一段落。你可以稍后再回来，回想这些步骤，并决定自己想如何运用。
+    version: 1.0.0
+    status: draft
+    notes: Replaces automatic integration beneath awareness with rest, recall and intentional use.
+  function.intro.name:
+    text: 这次练习对应的是{function_name}功能。
+    variables:
+    - function_name
+    version: 1.0.0
+    status: draft
+  function.activation.command:
+    text: 激活指令是{command}。
+    variables:
+    - command
+    version: 1.0.0
+    pronunciation:
+      PLUS-FOCUS:
+        espeak-ng: '[[p l Q s f Q k]]'
+        notes: Compound command spoken letter by letter; hint only, never visible text.
+    status: draft
+  function.repetition.count:
+    text: 再重复该指令{count, plural, one {# 次} other {# 次}}。
+    variables:
+    - count
+    version: 1.0.0
+    status: draft
+  function.release.command:
+    text: 练习完成时，使用{command}解除。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  function.state.eleven.material:
+    text: 在第十一状态中，你可以阅读属于自己的{function_name}功能材料。
+    variables:
+    - function_name
+    version: 1.0.0
+    status: draft
+  pilot.relax.purpose:
+    text: 练习放下不再需要的用力。选择一个有支撑、可以暂停几分钟的舒适姿势。继续正常呼吸。
+    version: 1.0.0
+    status: draft
+  pilot.relax.practice:
+    text: 让身体下方的支撑面承托你的重量。找一处无须移动就能放松的地方。在两次呼吸期间减少那里的用力。留意绷紧和休息之间的差别。
+    version: 1.0.0
+    status: draft
+  pilot.relax.associate:
+    text: 把{command}作为一个有意识的提醒，检查是否有不必要的用力，并放下一点。这些话提示你采取自己选择的行动。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.relax.rehearse:
+    text: 在心中想一次{command}。找到一处可以放下的细微用力。让它松下来，继续以平常的节奏呼吸。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.relax.future:
+    text: 选择日常生活中一个适合短暂停歇的时刻。预演如何觉察这个时刻，使用你的指令，并放下一点不必要的用力。
+    version: 1.0.0
+    status: draft
+  pilot.hearing.purpose:
+    text: 练习选择对某个声音投入多少注意力。这改变的是你当下的任务，而不是音量或听觉能力。始终留意重要的信号。
+    version: 1.0.0
+    status: draft
+  pilot.hearing.practice:
+    text: 选择一个容易听见的声音。在三次呼吸期间留意它的变化。然后让它成为房间背景的一部分，同时留意另一个声音。比较这两种分配注意力的方式。
+    version: 1.0.0
+    status: draft
+  pilot.hearing.associate:
+    text: '{command}提醒你更仔细地辨听选定的声音。启动降低听觉关注提醒你降低对它的优先关注，再次扩大注意范围。两种指令都不改变音量。'
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.hearing.rehearse:
+    text: 在心中想到{command}，用一次呼吸的时间跟随一个声音。再想到启动降低听觉关注，将注意力扩大到整个房间。最后恢复正常的倾听，不再选择某一个声音。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.hearing.future:
+    text: 回想一种想要仔细倾听的情境，再回想一种可以减少对无害背景声音关注的情境。预演如何选择合适的提醒。每当某个声音需要在现实中作出回应时，就停止练习。
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.purpose:
+    text: 练习在陌生的地方为休息创造条件。只有当休息确实安全、没有人依赖你的注意力时才开始。这次简短的预演会以清醒状态结束；你可以在稍后选择入睡时使用这个方法。
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.practice:
+    text: 想象一个在家以外可以安全休息的地方。选择一项实际的调整：给头部增加支撑，改变光线，或者把一项任务留到明早。在预演中做这项调整。让身体在支撑面上休息三个呼吸的时间。
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.associate:
+    text: 将{command}与三个步骤联系起来：确认休息是否安全，做一项有用的调整，暂时放下现在就解决明天任务的努力。它只是跟随这些步骤的提醒，并不保证入睡。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.rehearse:
+    text: 在心中想到{command}。检查想象中的环境，做出你选择的调整。给自己三次呼吸的时间，不必设法入睡。然后把注意力带回这个房间。
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.future:
+    text: 在利用这套方法准备睡觉时，先处理任何需要留意的实际问题。确认可以安全休息后，进行练习过的步骤，不必预设结果。你可以随时按需要停止或调整这套方法。
+    version: 1.0.0
+    status: draft
+  pilot.function.complete:
+    text: 预演结束。留意房间和身体下方的支撑面。活动双手和双脚，看看周围，然后继续下一项活动。
+    version: 1.0.0
+    status: draft

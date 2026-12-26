@@ -1,0 +1,316 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-EXP-006
+title:
+  text: 直觉
+  status: draft
+description:
+  text: 通过整个自我、更高的自我和更广阔的意识获取直觉指引。
+  status: draft
+metadata_entries:
+  functions.ocf-exp-006.procedure.consider-and-choose-response:
+    text: 思考它的含义，以谨慎和辨别力作出选择。
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.allow-quiet-moment:
+    text: 留出一个安静的时刻，留意出现了什么。
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.think-or-say-in-mind:
+    text: 在心中默念或想到选定的指令。
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.select-question-or-situation:
+    text: 将一个问题或情境纳入觉察。
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.artwork-description:
+    text: 增强直觉觉察和理解
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-006-PRIMARY
+  display_cue:
+    text: 启动直觉
+    status: draft
+  spoken_cue:
+    text: 启动直觉
+    status: draft
+  label:
+    text: 有意识地加强直觉
+    status: draft
+  explanation:
+    text: 平静地辨别并采取有建设性、有目的的回应；印象并非无须质疑的外部事实证据。
+    status: draft
+  usage:
+    text: 将一个问题或情境纳入觉察；在心中默念或想到启动直觉；留出安静的时刻；思考并选择回应。
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-question-or-situation
+        operation: select-question
+        localization_key: functions.ocf-exp-006.procedure.select-question-or-situation
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-006.procedure.think-or-say-in-mind
+      - id: allow-quiet-moment
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.allow-quiet-moment
+      - id: consider-and-choose-response
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.consider-and-choose-response
+  procedure_steps:
+  - id: select-question-or-situation
+    operation: select-question
+    instruction:
+      text: 将一个问题或情境纳入觉察。
+      status: draft
+      version: 0.0.1
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或想到选定的指令。
+      status: draft
+      version: 0.0.1
+  - id: allow-quiet-moment
+    operation: other
+    instruction:
+      text: 留出一个安静的时刻，留意出现了什么。
+      status: draft
+      version: 0.0.1
+  - id: consider-and-choose-response
+    operation: other
+    instruction:
+      text: 思考它的含义，以谨慎和辨别力作出选择。
+      status: draft
+      version: 0.0.1
+secondary_commands: []
+tags:
+- text: 内在觉察
+  status: draft
+  semantic_id: inner-awareness
+- text: 反思
+  status: draft
+  semantic_id: reflection
+- text: 辨别力
+  status: draft
+  semantic_id: discernment
+common_uses:
+- text: 以开放的态度考虑一个问题，留心安静中浮现的印象。
+  status: draft
+- text: 反思可能的指引，同时核查事实，并保持对自身决定的责任。
+  status: draft
+- semantic_id: intuition-journal
+  text: 留意到一种强烈的预感时，将其记录下来，稍后检查是否与可核实的信息一致。
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: sleep-insight-comparison
+  text: 将清醒时的直觉印象与独立的睡眠洞察问题比较，并记录后来实际发生的事情。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WAKE'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-exp-006.opener:
+    status: draft
+    version: 1.0.0
+    text: 这项 OCF 练习将增强你的直觉，打开对通过整个自我、更高的自我和更广阔意识可以获得的智慧与指引的进一步觉察。
+    notes: Exact previously proposed opener supplied in the authoring brief; unreviewed.
+  hplus.function.ocf-exp-006.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: '从这一刻起，直觉觉察成为日常生活中自然、越来越容易获得的一部分。
+
+
+      有意识心智、潜意识心智、身体、更高的自我和整个自我共同协作，开启更深入的觉察和理解途径。
+
+
+      通过这一连接，你变得更能够接纳普通有意识觉察以外的智慧、知识和指引。
+
+
+      直觉借助你的经验、潜意识理解、更高意识以及整个自我所连接的更广阔觉察。
+
+
+      每当你希望获得直觉指引时，将一个问题或情境带入觉察。
+
+
+      在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      让理解自然浮现。
+
+
+      指引可能以一个念头、印象、感受、记忆、突然的认识或直接的直觉知晓出现。
+
+
+      整个自我将与问题相关的信息和理解带出来，建立可能没有呈现给有意识心智的联系。
+
+
+      更高的自我和更广阔的意识提供更全面的视角，帮助辨认可能性、含义和方向。
+
+
+      随着直觉理解的发展，你更能够辨认其意义，并将它应用于体验和决定中。
+
+
+      你可以考虑接收到的指引，让它帮助形成理解，同时选择自己如何回应。
+
+
+      与整个自我和更高意识的联系自然持续发展，无须不断有意识地关注。
+
+
+      这种直觉能力将始终可用，通过体验变得更清晰、更容易获得。
+
+
+      每次使用"{{ cue.primary }}"，获取和理解直觉指引都会变得更容易、更自然。'
+    notes: Newly AI-authored original candidate. Ongoing intuitive development is the intended baseline;
+      deliberate command use reinforces deeper understanding. The proposed procedure has no prescribed
+      breath pattern or eye closure. Consciousness-oriented language describes the practice, not verified
+      access to external facts or another person's private thoughts. Editorial, procedure, rights and
+      listening review remain pending. One body is proposed for four composed passes; shared preparation
+      and return remain separate.
+  hplus.function.ocf-exp-006.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: '记住，每当你希望获得直觉指引时，将你的问题或情境纳入觉察。
+
+
+      在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      让理解浮现，并思考它的含义。
+
+
+      你的 OCF 直觉练习到此结束。'
+    notes: Newly AI-authored closer and procedure reminder; unreviewed proposal.
+slug: intuition
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: 实验性
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - 预期基线是持续、有益的直觉发展。
+  - 有意识地使用指令加强更深层的理解，而不会强制产生印象。
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - 不宣称可以获取私密想法或保证获得外部知识。
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-006.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-006.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-006.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Ongoing intuitive development and deliberate deeper understanding.
+    prohibited_claims:
+    - Intuitive impressions are not proof of external facts.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-006.title
+    purpose_key: functions.ocf-exp-006.purpose
+    short_description_key: functions.ocf-exp-006.purpose
+  commands:
+  - id: OCF-CMD-EXP-006-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-006-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-006-primary.label
+      usage_key: commands.ocf-cmd-exp-006-primary.usage
+      explanation_key: commands.ocf-cmd-exp-006-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
