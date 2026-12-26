@@ -10,6 +10,13 @@ have a recording, begin with the [listening guide](LISTENING_GUIDE.md).
 For a private version using your own authorized voice reference, follow the
 [voice pack walkthrough](VOICE_PACKS.md).
 
+If you prefer not to install the Core tooling, use the
+[public listening library](https://ocfproject.org/functions/) or
+[app downloads](https://ocfproject.org/native-apps/). The
+[app README](https://github.com/ocfproject-org/ocf-app#readme) documents the
+current offline listening, session builder, recording, favorites and help
+entry points; those native app workflows are distinct from the Core CLI below.
+
 <details>
 <summary>Catalog and engineering checkpoint</summary>
 
@@ -262,7 +269,15 @@ oHm/resonant-tuning chant) is in
 [`docs/PREPARATION_MODULE.md`](PREPARATION_MODULE.md) and is deliberately not
 presented as usable commands yet.
 
-Localization *is* shipped:
+Core localization tooling is implemented. The source contains canonical
+English and provisional Spanish, Brazilian Portuguese, French, Simplified
+Chinese and Hindi function resources, each with the same 59 identities. A
+locale’s presence in Core does not enable it in an app or website release,
+prove strict spoken-resource coverage, or supply a translated recording.
+Use the [translation contribution guide](TRANSLATION_CONTRIBUTING.md) to report
+word fixes or locate the canonical locale files.
+
+Inspect the installed Core packs:
 
 ```bash
 ocf locale list                       # installed packs and their provenance
