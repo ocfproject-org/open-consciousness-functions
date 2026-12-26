@@ -1,0 +1,20 @@
+schema_version: 1
+locale: hi
+status: provisional
+prefix: सक्रिय करें
+boundary: word
+pronunciation: "Standard Hindi sakriy karẽ; approximately suh-kriy kuh-reh (final ē nasalized, not a separate n). Native pronunciation review pending."
+decision: >-
+  सक्रिय करें is a familiar Standard Hindi instruction meaning activate, using
+  the neutral instructional form of करना. Hindi normally places the object
+  before the verb, so use this as a fixed self-directed cue heading followed
+  by a short pause and a complete action label, not literal English word order.
+  Role probes only: सक्रिय करें: विश्राम का अभ्यास (activation); सक्रिय करें:
+  तीव्रता बढ़ाना (increase); सक्रिय करें: तीव्रता घटाना (decrease); सक्रिय करें:
+  अस्थायी प्रयोग समाप्त करना (release); सक्रिय करें: चुनी जानकारी याद करना
+  (recall); सक्रिय करें: प्रवेश चैनल बंद करना (close); सक्रिय करें: मौजूदा
+  समायोजन रद्द करना (cancel). Retain a space/punctuation boundary. Select
+  distinct natural full phrases by actual role; a release is not an erasure
+  of learned ability, and closing Access is not cancellation. No guarantee
+  of effect, TTS or native review is inferred.
+exceptions: {}

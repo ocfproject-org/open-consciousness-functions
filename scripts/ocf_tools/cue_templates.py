@@ -437,7 +437,7 @@ def expand(entry, locale, catalog, *, draft_review=False, external_locale=None):
                 draft_review
                 and external_locale is None
                 and entry.locale == locale
-                and entry.locale in {"pt-BR", "fr", "zh-Hans"}
+                and entry.locale in {"pt-BR", "fr", "zh-Hans", "hi"}
                 and entry.key
                 in {
                     "hplus.optional.energy-ball.v3.begin",

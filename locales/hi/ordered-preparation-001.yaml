@@ -1,0 +1,305 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.settling.begin:
+    status: draft
+    version: 1.0.0
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+    text: 'अपने आपको सहज स्थिति में रखें और ठहरने के लिए कुछ समय लें।
+
+      यदि थोड़ा-सा बदलाव मददगार हो, तो अभी कर लें।
+
+      फिर साँस को सहज और बिना जल्दबाज़ी के चलने दें।
+
+      आप आँखें बंद कर सकते हैं या आँखों की दृष्टि को आराम से ठहरने दे सकते हैं।
+
+
+      अभ्यास के इस भाग में आपको कुछ भी हल करने की ज़रूरत नहीं है।
+
+      आप बस सुन सकते हैं।
+
+      अपनी जागरूकता स्पष्ट रखते हुए अपने आपको स्थिर होने के लिए थोड़ा समय दें।'
+  hplus.shared.settling.support:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'अपने नीचे के स्थिर सहारे को महसूस करें।
+
+      ध्यान दें कि शरीर पहले से कहाँ टिका हुआ है,
+
+      और उस सहारे को अपना वज़न उठाने दें।
+
+      अगली साँस बाहर छोड़ते हुए अपने आपको थोड़ा और सहजता से टिकने दें।
+
+      विश्राम में जाने की जल्दी नहीं है।
+
+      जब आप अपने लिए आराम का यह समय निकाल रहे हैं, इसे हर साँस के साथ स्वाभाविक रूप से बढ़ने दें।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.face:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - landing
+    text: 'अपने चेहरे पर ध्यान लाएँ।
+
+      जब चेहरे के भाव ढीले पड़ें, माथे को सहज होने दें।
+
+      आँखों के आसपास की मांसपेशियों को ढीला करें और आँखों को आराम से विश्राम करने दें।
+
+      गालों को ढीला होने दें और मुँह के पास का छोटा-सा तनाव छोड़ दें।
+
+      जब चेहरा विश्राम में आए, इस सहजता को फैलने दें।
+
+      थोड़ा कम प्रयास। थोड़ा अधिक आराम।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.jaw-neck:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'जबड़े को ढीला होने दें।
+
+      जीभ को स्वाभाविक स्थिति में रहने दें और जबड़े के नीचे का तनाव कम होने दें।
+
+      इस विश्राम को गर्दन के दोनों ओर और पीछे फैलने दें।
+
+      सिर अपने सहारे पर आराम से टिका है।
+
+      गर्दन को भी चेहरे जितना विश्राम करने दें।
+
+      साँस बाहर छोड़ते समय इन मांसपेशियों को ढीला होने दें, और थोड़ा अधिक गहराई से स्थिर होने के अनुभव
+      का आनंद लें।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.shoulders:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'कंधों को विश्राम करने दें।
+
+      अगली साँस बाहर छोड़ते हुए उन्हें स्वाभाविक ढंग से टिकने दें।
+
+      इस सहजता को पीठ के ऊपरी हिस्से और कंधों की हड्डियों के बीच फैलने दें।
+
+      वहाँ जो तनाव आप लिए हुए थे, उसे छोड़ दें।
+
+      आराम करना थोड़ा और सरल होने दें।
+
+      कंधे सहज हैं और पीठ का ऊपरी हिस्सा ढीला है।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.hands:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'इस विश्राम को दोनों भुजाओं में फैलते महसूस करें।
+
+      बाँहों के ऊपरी हिस्से से कोहनियों तक, फिर निचली बाँहों और कलाइयों से होते हुए मांसपेशियों को ढीला
+      होने दें।
+
+      हाथों को आराम से टिकने दें।
+
+      उँगलियाँ ढीली होती हैं, और पकड़ बनाए रखने का छोटा-सा प्रयास भी छूट जाता है।
+
+      कुछ पाने के लिए हाथ बढ़ाने की ज़रूरत नहीं है। कुछ पकड़ने की ज़रूरत नहीं है।
+
+      बस विश्राम करती भुजाओं और हाथों का आरामदायक अनुभव है।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.chest-breathing:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - phrase
+      - phrase
+      - landing
+    text: 'साँस लेते हुए छाती की हल्की गति को महसूस करें।
+
+      हर साँस को अपनी सहज गति से आने और जाने दें।
+
+      उसे गहरा या धीमा करने की ज़रूरत नहीं है।
+
+      इस परिचित लय के साथ शरीर को बस विश्राम करने दें।
+
+      साँस भीतर, साँस बाहर।
+
+      शांति और सहजता से।
+
+      और हर बार साँस बाहर छोड़ते हुए आराम में थोड़ा अधिक गहराई से टिक जाएँ।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.abdomen-lower-back:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'पेट को ढीला होने दें।
+
+      उसे बिना अंदर खींचे या कसकर पकड़े, साँस के साथ स्वाभाविक रूप से हिलने दें।
+
+      कमर और पीठ के निचले हिस्से की मांसपेशियों को भी ढीला होने दें।
+
+      पेट के सहज होने के साथ पीठ को आराम से टिकने दें।
+
+      हर सहज साँस के साथ कम तनाव रहता है, और विश्राम के लिए अधिक आराम मिलता है।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.hips-thighs:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'अपने नितंबों और जाँघों पर ध्यान लाएँ।
+
+      वहाँ की मांसपेशियों को अनावश्यक प्रयास छोड़ने दें।
+
+      दोनों पैरों को उनकी अपनी स्वाभाविक स्थिति में आराम से टिकने दें।
+
+      उनका वज़न नीचे के सहारे पर टिकता हुआ महसूस करें।
+
+      जब आपका ध्यान शरीर में और नीचे जाता है, आप उन्हें वहाँ सहज और तनावमुक्त छोड़ सकते हैं।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.lower-legs-feet:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'विश्राम को घुटनों से होते हुए पिंडलियों और टखनों के आसपास फैलने दें।
+
+      पैरों को ढीला करें और पैर की उँगलियों को आराम दें।
+
+      हर पैर की छोटी मांसपेशियों को विश्राम करने दें।
+
+      नितंबों से पैर की उँगलियों के सिरों तक शरीर का निचला हिस्सा अब सहजता से टिका है।
+
+      कुछ क्षण उस सहजता के साथ रहें।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.whole-body-awareness:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - sentence
+      - sentence
+      - phrase
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - sentence
+      - landing
+    text: 'अब पूरे शरीर को सहज रखकर आराम करें।
+
+      सिर से लेकर पैर तक विश्राम को थोड़ा और गहराई से फैलने दें।
+
+      चेहरा तनावमुक्त है। कंधे सहज हैं।
+
+      भुजाएँ, पीठ और पैर आराम से सहारा पाए हुए हैं।
+
+      साँस स्वाभाविक रूप से चलती रहती है।
+
+      मन शांत, स्पष्ट और जागरूक है।
+
+
+      यदि कोई विचार आकर गुज़रता है, तो उसे गुज़रने दें।
+
+      धीरे से मेरी आवाज़ और विश्राम करते शरीर के आराम की ओर लौटें।
+
+      बिना किसी घटना को मजबूर करने की ज़रूरत के इस विश्राम को गहरा होने दें।
+
+      जब हम अभ्यास के अगले भाग में आगे बढ़ें, शरीर को तनावमुक्त और जागरूकता को स्पष्ट रखते हुए यहाँ बने
+      रहें।'
+    notes: Adapted for unnumbered preparation. The existing numbered induction remains intact in its original
+      revision.
+  hplus.shared.settling.brief:
+    status: draft
+    version: 2.0.0
+    text: यदि आपने {{ function.title.OCF-FND-004 }} फ़ंक्शन सीखा है, तो एक सहज साँस भीतर लें, उसे हल्के
+      से रोकें और मन में सोचें या कहें, “{{ cue.id.OCF-CMD-FND-004-PRIMARY }}।” फिर साँस छोड़ें और शरीर
+      को ढीला होने दें। यदि आपने अभी यह नहीं सीखा है, तो बस सहज साँस लें और अपने आपको स्थिर होने के लिए
+      कुछ समय दें।
+    cue_template:
+      shared_resource: hplus.shared.settling.brief
+      allowed:
+      - cue.id.OCF-CMD-FND-004-PRIMARY
+      - function.title.OCF-FND-004
+      external_commands:
+        OCF-CMD-FND-004-PRIMARY: OCF-FND-004
+      external_titles:
+      - OCF-FND-004
+  hplus.shared.focus10.approach:
+    status: draft
+    version: 1.0.0
+    text: अब Focus 10 में जाएँ। जब मैं एक से दस तक गिनूँ, आराम से तनावमुक्त रहें और अपनी जागरूकता स्पष्ट
+      रहने दें।

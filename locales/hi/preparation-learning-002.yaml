@@ -1,0 +1,196 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  preparation.learning.v3.orientation:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'इस तैयारी में आप Focus 10 और Focus 11 से परिचित होंगे।
+
+      Focus 10 में शरीर गहरे विश्राम में रहता है, जबकि जागरूकता स्पष्ट रहती है।
+
+      Focus 11, यानी आपके प्रवेश चैनल में, पूरे समग्र स्व में सीखने और संवाद के लिए जागरूकता खुलती है।
+
+      आप इस कार्य-अवधि को खोलने और बंद करने का अभ्यास करेंगे, फिर Focus 1 में अपनी सामान्य जाग्रत जागरूकता
+      में पूरी तरह लौटेंगे।'
+  preparation.learning.v3.intro:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'हम Focus 10 और Focus 11 के बीच कई बार आएँगे-जाएँगे।
+
+      हर बार उस अवस्था से परिचित हों जिसका आप अनुभव कर रहे हैं।
+
+      कुछ भी मजबूर करने या किसी ख़ास संवेदना की तलाश करने की ज़रूरत नहीं है।
+
+      अपने अनुभव को पहचाने जाने योग्य बनने दें।'
+  preparation.learning.v3.open-1:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'जब अपना ध्यान समग्र स्व की ओर ले जाएँ, तो Focus 10 की सहजता बनाए रखें।
+
+      अपना प्रवेश चैनल खोलने का चुनाव करें, जो चेतन मन, अवचेतन जागरूकता, भावनाओं, शरीर और उच्चतर स्व के
+      बीच एक जुड़ाव है।
+
+      मन में सोचें या कहें: “{{ state.access.open }}।”
+
+      शरीर को आराम से तनावमुक्त रखते हुए इस खुलने की प्रक्रिया को स्वाभाविक रूप से होने दें।'
+  preparation.learning.v3.ready-1:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपका प्रवेश चैनल अब खुला है।
+
+      अपने पूरे समग्र स्व में इस खुलेपन से परिचित हों।
+
+      कृतज्ञता को अपने मन, भावनाओं, शरीर और उच्चतर स्व को जोड़ने दें।
+
+      शांत और ग्रहणशील बने रहें, और ध्यान दें कि काम करने का यह तरीका आपको कैसा महसूस होता है।'
+  preparation.learning.v3.open-2:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब अपना प्रवेश चैनल फिर से खोलने का चुनाव करें।
+
+      मन में सोचें या कहें, “{{ state.access.open }}।”
+
+      शरीर को तनावमुक्त रखते हुए परिचित परिवर्तन को स्वाभाविक रूप से होने दें।'
+  preparation.learning.v3.ready-2:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपका प्रवेश चैनल खुला है।
+
+      काम करने की इस जागरूकता और समग्र स्व के भीतर जुड़े होने को पहचानें।
+
+      ध्यान दें कि किस बात से आप इसे Focus 10 में विश्राम करने से अलग पहचान पाते हैं।
+
+      यहाँ बने रहें और अनुभव को और परिचित होने दें।'
+  preparation.learning.v3.open-3:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'एक बार फिर अपना प्रवेश चैनल खोलने का चुनाव करें।
+
+      मन में सोचें या कहें, “{{ state.access.open }}।”
+
+      अपने आपको इस परिचित कार्यशील जागरूकता में लौटने दें।'
+  preparation.learning.v3.ready-3:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपका प्रवेश चैनल खुला है।
+
+      समग्र स्व में इस जुड़ाव के साथ विश्राम करें।
+
+      और निर्देश मानने की ज़रूरत के बिना अनुभव को ठहरने दें।'
+  preparation.learning.v3.integrate:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपने अपना प्रवेश चैनल खोलने और Focus 10 की शांत जागरूकता में लौटने का अभ्यास किया है।
+
+      हर अवस्था की पहचान अपने साथ रखें।
+
+      कब खोलना है और कब बंद करना है, यह आप चुनते हैं।
+
+      जब आप पूरी तरह जाग्रत होने की तैयारी करते हैं, तब भी सीखा हुआ आपके लिए उपलब्ध रहता है।'
+  preparation.learning.v3.return:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब हम Focus 10 से सामान्य जाग्रत जागरूकता में लौटेंगे।
+
+      जब मैं एक तक उलटी गिनती करूँ, अपना ध्यान शरीर और अपने आसपास की जगह की ओर वापस लाएँ।
+
+      सीखी हुई बातें और प्राप्त समझ अपने पास रखें।
+
+
+      दस। नौ। आठ। सात। छह।
+
+      पाँच। चार। तीन। दो।
+
+
+      एक।
+
+      आप पूरी तरह जाग्रत हैं।
+
+      आँखें खोलें, या दृष्टि को अधिक सजग होने दें।
+
+      अपने हाथ और पैर महसूस करें और सहज रूप से हिलना शुरू करें।
+
+      दिन को जारी रखने से पहले स्पष्ट, सामान्य जागरूकता में ठहरने का समय लें।'

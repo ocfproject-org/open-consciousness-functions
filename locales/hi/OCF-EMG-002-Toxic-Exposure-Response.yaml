@@ -1,0 +1,980 @@
+schema_version: '2.0'
+locale: hi
+domain: function
+function_id: OCF-EMG-002
+title:
+  text: विषैले पदार्थ के संपर्क की प्रतिक्रिया
+  status: draft
+  version: 1.0.0
+description:
+  text: सुरक्षा, विषहरण और निष्कासन के माध्यम से हानिकारक पदार्थों के प्रति शरीर की प्रतिक्रिया को बढ़ावा
+    दें।
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-emg-002.lifecycle.scopes.capability.description:
+    text: वर्णित हानिकारक संपर्क की प्रतिक्रिया की तैयारी तब भी उपलब्ध रहती है जब सचेत संकेत देना संभव
+      नहीं होता।
+    status: draft
+  functions.ocf-emg-002.lifecycle.scopes.application.description:
+    text: होश में और सक्षम होने पर वैकल्पिक सचेत मज़बूती।
+    status: draft
+  functions.ocf-emg-002.lifecycle.scopes.episode.description:
+    text: वर्णित संपर्क की प्रतिक्रिया वास्तविक पदार्थ और संपर्क की आवश्यकता के अनुसार ही उतनी प्रबल और
+      उतनी अवधि तक चलती है।
+    status: draft
+activation:
+  command_id: OCF-CMD-EMG-002-PRIMARY
+  display_cue:
+    text: 'सक्रिय करें: विषैले संपर्क की प्रतिक्रिया'
+    status: draft
+    version: 1.1.0
+  spoken_cue:
+    text: 'सक्रिय करें: विषैले संपर्क की प्रतिक्रिया'
+    status: draft
+    version: 1.1.0
+  label:
+    text: मुख्य सक्रिय करने वाला संकेत
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: यह फ़ंक्शन का मुख्य संकेत है।
+    status: draft
+    version: 1.0.0
+  usage:
+    text: दर्ज फ़ंक्शन को सक्रिय करने का चुनाव करने पर ही उपयोग करें।
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.episode.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-emg-002.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: साँस भीतर लें।
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: साँस रोकें।
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: साँस बाहर छोड़ें।
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: शांति
+  status: draft
+  semantic_id: calm
+- text: शरीर की जागरूकता
+  status: draft
+  semantic_id: body-awareness
+- text: सुरक्षा
+  status: draft
+  semantic_id: safety
+common_uses:
+- text: विषैले संपर्क के संदर्भ में शांति के संकल्प के रूप में अभ्यास की समीक्षा करना, विषनाशक के रूप
+    में नहीं।
+  status: draft
+- text: कल्याण के संकल्प को तुरंत विष नियंत्रण सेवा या आपातकालीन सलाह की आवश्यकता से अलग पहचानना।
+  status: draft
+- semantic_id: poison-help-first
+  text: संभावित विषैले संपर्क में पहले विष नियंत्रण सेवा या आपातकालीन सेवाओं से संपर्क करें; विषैले पदार्थ
+    के संपर्क की प्रतिक्रिया को केवल वैकल्पिक धैर्य अभ्यास के रूप में उपयोग करें जिससे सहायता में देरी
+    न हो।
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: follow-instructions
+  text: संपर्क के बारे में पेशेवर निर्देश मिलते समय उनका पालन प्राथमिकता से करें; स्वयं निर्देशित कोई
+    भी अभ्यास गौण रहना चाहिए।
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: distinguish-detox
+  text: आपातकालीन तैयारी की समीक्षा में विषैले पदार्थ के संपर्क की प्रतिक्रिया और असंबंधित गैर-चिकित्सकीय
+    विषहरण कल्पना फ़ंक्शन को अलग पहचानें।
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-LAB89'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: संरचनात्मक स्थानांतरण; कथन और संकेत अपरिवर्तित।
+entries:
+  hplus.function.ocf-emg-002.opener:
+    status: draft
+    version: 1.2.0
+    text: यह OCF अभ्यास हानिकारक बाहरी पदार्थों के प्रति आपके शरीर की सुरक्षात्मक प्रतिक्रिया को मज़बूत
+      करेगा और उसकी स्वाभाविक क्षमताओं को पहचान, सुरक्षा, विषहरण और सुरक्षित निष्कासन की ओर निर्देशित
+      करेगा।
+  hplus.function.ocf-emg-002.function-body:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-EMG-002
+      allowed:
+      - cue.primary
+    text: 'इस क्षण से, जब भी कोई हानिकारक बाहरी पदार्थ आपके शरीर में प्रवेश करेगा या संपर्क में आएगा,
+      आपके स्वाभाविक सुरक्षात्मक तंत्र तुरंत अधिक गति, समन्वय और प्रभावशीलता के साथ प्रतिक्रिया देना शुरू
+      करेंगे।
+
+
+      चाहे पदार्थ रसायन, ज़हर, कीटनाशक, खरपतवारनाशक, जीव-विष या काटने अथवा डंक के माध्यम से पहुँची चीज़
+      हो, आपका शरीर व्यवधान पहचानेगा और उचित प्रतिक्रिया देगा।
+
+
+      आपके सुरक्षात्मक तंत्र हानिकारक पदार्थ के प्रभावों को सीमित करने और सर्वोत्तम संभव संतुलन बनाए रखने
+      के लिए मिलकर काम करेंगे।
+
+
+      रक्तसंचार, प्रतिरक्षा सुरक्षा, यकृत, गुर्दे, फेफड़े और पाचन तंत्र आपके शरीर की आवश्यकता के अनुसार
+      अपने स्वाभाविक कार्यों का समन्वय करेंगे।
+
+
+      हानिकारक पदार्थों की पहचान होगी, उचित होने पर उन्हें सीमित किया जाएगा, संभव होने पर संसाधित और निष्प्रभावी
+      किया जाएगा और उचित मार्गों से सुरक्षित निष्कासन की ओर निर्देशित किया जाएगा।
+
+
+      शरीर की स्वाभाविक सुरक्षात्मक प्रतिक्रियाएँ विवेकपूर्ण संतुलन से काम करेंगी और केवल उतनी ही प्रबल
+      व उतनी ही अवधि के लिए रहेंगी जितनी आवश्यकता है।
+
+
+      प्रभावित हिस्सों को स्वस्थ कार्य की बहाली के लिए ज़रूरी सुरक्षा और सहायता मिलेगी।
+
+
+      इस क्षण से यह स्वतः सुरक्षात्मक प्रतिक्रिया आपके भीतर स्थायी रूप से स्थापित है।
+
+
+      चाहे जाग रहे हों, सो रहे हों या प्रतिक्रिया को सचेत रूप से निर्देशित करने में असमर्थ हों, हानिकारक
+      संपर्क पहचाने जाने पर शरीर के सुरक्षात्मक तंत्र सक्रिय होंगे।
+
+
+      जब भी आप होश में और सक्षम हों, सरल संकेत से इस प्रतिक्रिया को मज़बूत कर सकते हैं।
+
+
+      गहरी साँस लें और धीरे से रोकें।
+
+
+      मन ही मन सोचें या कहें,
+
+      "{{ cue.primary }}।"
+
+
+      फिर धीरे-धीरे मुँह से साँस छोड़ें।
+
+
+      आपके शरीर की सुरक्षा और निष्कासन प्रक्रियाएँ अधिक समन्वित होंगी और अपने प्रयास व्यवधान को नियंत्रित
+      करने और दूर करने की ओर निर्देशित करेंगी।
+
+
+      आपका मन यथासंभव शांत, स्पष्ट और प्रतिक्रियाशील रहेगा, जिससे आप ज़रूरत की पहचान कर उचित कार्रवाई
+      कर सकेंगे।
+
+
+      हानिकारक संपर्क का समाधान होने पर आपका शरीर संतुलन, पुनर्बहाली और सामान्य कार्य की बहाली की ओर काम
+      करता रहेगा।
+
+
+      हर बार {{ cue.primary }} का उपयोग करने से इस सुरक्षात्मक प्रतिक्रिया को सचेत रूप से मज़बूत करना
+      अधिक आसान और प्रभावी होता जाएगा।
+
+
+      आपके शरीर की स्वाभाविक बुद्धिमत्ता आवश्यकता होने पर आपके भौतिक तंत्र की रक्षा, संतुलन और बहाली के
+      लिए तैयार रहती है।'
+  hplus.function.ocf-emg-002.closer:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-EMG-002
+      allowed:
+      - cue.primary
+    text: 'याद रखें, जब भी हानिकारक बाहरी पदार्थ आपके शरीर में प्रवेश करें या संपर्क में आएँ, आप उसकी
+      स्वाभाविक सुरक्षात्मक प्रतिक्रिया को सचेत रूप से मज़बूत कर सकते हैं।
+
+
+      गहरी साँस लें और रोकें।
+
+
+      मन ही मन सोचें या कहें,
+
+      "{{ cue.primary }}।"
+
+
+      फिर धीरे-धीरे मुँह से साँस छोड़ें।
+
+
+      यह आपका OCF विषैले पदार्थ के संपर्क की प्रतिक्रिया अभ्यास समाप्त करता है।'
+slug: emergency-toxic
+classification:
+  primary_domain: emergency
+  secondary_domains: []
+category_labels:
+  emergency:
+    text: आपातकाल
+    status: draft
+lifecycle:
+  activation: conditional
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions:
+  - हानिकारक बाहरी पदार्थ शरीर में प्रवेश करता है या संपर्क में आता है
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-emg-002.lifecycle.scopes.capability.description
+    application:
+      persistence: temporary
+      description_key: functions.ocf-emg-002.lifecycle.scopes.application.description
+      activation: manual
+    episode:
+      persistence: temporary
+      activation: conditional
+      trigger_conditions_ref: lifecycle.trigger_conditions
+      description_key: functions.ocf-emg-002.lifecycle.scopes.episode.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: emergency
+  medical_relevance: true
+  notes:
+  - यह आपातकालीन सेवाओं, प्राथमिक उपचार, विष नियंत्रण सेवा या चिकित्सकीय मूल्यांकन का विकल्प बिल्कुल नहीं
+    है।
+  - यदि आपको लगता है कि आपातकाल या विषाक्तता हुई है, तो सबसे पहले स्थानीय आपातकालीन नंबर पर कॉल करें।
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-emg-002.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-emg-002.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-emg-002.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-EMG-002
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RESOLVE PURPOSE OR MODES BEFORE NAMING
+    recommended_title: Toxic Exposure Response
+    recommended_primary_cue: PLUS-CLEAR, REMOVE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Conscious inhale/hold/complete cue/exhale reinforces harmful-exposure response.
+      Narrated automatic operation and chemical/venom/bite/sting scope exceed manual/empty-trigger registry
+      metadata. Not emotional clearing; source-unavailable reconstruction is not authenticated history.
+    pair_reason: The two-word procedure is coherent, but the available brochure/reconstruction does not
+      authenticate a full historical recording. Decide the independent toxic-exposure intent; do not relabel
+      it as generic emotional clearing.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. The two-word procedure
+      is coherent, but the available brochure/reconstruction does not authenticate a full historical recording.
+      Decide the independent toxic-exposure intent; do not relabel it as generic emotional clearing.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Brochure claims control/removal of harmful foreign substances and immediate use
+      during toxic/chemical exposure, alongside appropriate treatment.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-EMG-002-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-CLEAR, REMOVE
+    name: 'EMERGENCY: TOXIC'
+    source_availability: unavailable
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - 'Emergency: Toxic'
+  compatibility:
+    state: historical-lookup
+    rationale: Approved presentation successor OCF-COMMAND-SIMPLIFICATION-001; superseded wording remains
+      historical lookup.
+  historical_lookup:
+  - text: 'Emergency: Toxic'
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  - text: PLUS-CLEAR, REMOVE
+    kind: former-primary
+    decision: OCF-COMMAND-SIMPLIFICATION-001
+    command_id: OCF-CMD-EMG-002-PRIMARY
+  - text: Plus Clear Remove
+    kind: former-teaching
+    decision: OCF-COMMAND-SIMPLIFICATION-001
+    command_id: OCF-CMD-EMG-002-PRIMARY
+  status:
+    evidence: unverified
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-emg-002.title
+    short_description_key: functions.ocf-emg-002.short-description
+    purpose_key: functions.ocf-emg-002.purpose
+  commands:
+  - id: OCF-CMD-EMG-002-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-emg-002-primary.label
+      usage_key: commands.ocf-cmd-emg-002-primary.usage
+      purpose_key: functions.ocf-emg-002.purpose
+      explanation_key: commands.ocf-cmd-emg-002-primary.explanation
+      display_cue_key: commands.ocf-cmd-emg-002-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-emg-002-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup. Preserve
+      procedures, controls, semantics, provenance and separately flagged metadata questions. Later user
+      instruction releases the draft-pilot freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-emg-002.closer
+    review_note: 'Change title from Emergency: Toxic to Toxic Exposure Response and update exercise sign-off.
+      Keep display and spoken cue unchanged. Preserve inhale/hold/complete cue/slow mouth exhale and surrounding
+      physical harmful-exposure response suggestions. Retain Emergency: Toxic as historical lookup. Clear
+      Remove remains one complete cue, not separate modes. Preserve historical source-unavailable reconstruction
+      status.'
+    approval_response: '1'
+    review_position: 16
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-ACTIVATION-TRIGGERS
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-EMG-002:activation-triggers
+    decision_source: Please do
+    status: accepted
+    review_note: 'Toxic Exposure Response: 1'
+    approval_response: approve
+  - id: OCF-COMMAND-SIMPLIFICATION-001
+    kind: approved-command-simplification
+    source_commit: 8ec5b0395c7a5c05fa629d64297d3bf048b097f9
+    scope: Explicitly approved command title/display/spoken substitutions only; commands, lifecycle, procedure
+      and audio settings are unchanged.
+    decision_source: 'Explicit user confirmation: Confirm implementation'
+    status: accepted
+    changed_narration_keys: []
+    review_note: Narration fingerprints and synthesis cache identity follow the approved canonical wording;
+      listening and release approval remain false.
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254:main
+      kind: structural-inference
+      line_candidates:
+      - 30
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: preparation
+      confidence: low
+      id: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254:preparation
+      kind: structural-inference
+      line_candidates:
+      - 25
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: command_association
+      confidence: low
+      id: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254:command_association
+      kind: structural-inference
+      line_candidates:
+      - 44
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: opener
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:opener
+      kind: structural-inference
+      line_candidates:
+      - 51
+      - 235
+      - 338
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: main
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:main
+      kind: structural-inference
+      line_candidates:
+      - 144
+      - 148
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: closer
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:closer
+      kind: structural-inference
+      line_candidates:
+      - 220
+      - 338
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: preparation
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:preparation
+      kind: structural-inference
+      line_candidates:
+      - 29
+      - 30
+      - 52
+      - 69
+      - 83
+      - 93
+      - 129
+      - 224
+      - 237
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: command_association
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:command_association
+      kind: structural-inference
+      line_candidates:
+      - 158
+      - 215
+      - 332
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: future_use
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:future_use
+      kind: structural-inference
+      line_candidates:
+      - 217
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: return
+      confidence: low
+      id: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510:return
+      kind: structural-inference
+      line_candidates:
+      - 243
+      - 302
+      - 325
+      scope: document
+      source_sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - category: purpose
+      confidence: medium
+      id: review:OCF-EMG-002:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 20
+      - 22
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: opener
+      confidence: medium
+      id: review:OCF-EMG-002:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: main
+      confidence: medium
+      id: review:OCF-EMG-002:main
+      kind: function-specification-inference
+      line_candidates:
+      - 29
+      - 78
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: association
+      confidence: medium
+      id: review:OCF-EMG-002:association
+      kind: function-specification-inference
+      line_candidates:
+      - 40
+      - 78
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-EMG-002:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: future_use
+      confidence: medium
+      id: review:OCF-EMG-002:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 80
+      - 108
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-EMG-002:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: closer
+      confidence: medium
+      id: review:OCF-EMG-002:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 110
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-EMG-002:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 110
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: handoff
+      confidence: medium
+      id: review:OCF-EMG-002:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 110
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-EMG-002:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 113
+      scope: document
+      source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+      related_sha256: []
+      sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Toxic/Emergency_Toxic_881041_README.md'
+      related_sha256: []
+      sha256: 27c47d571894c6c040dabe8ba165d10311d8a2527b4640d5e9b2ca4f76967d67
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+      path: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+      related_sha256: []
+      sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: d28d5a35f401c36a113437e940f5b235fb8373b2568a1a826305fb0d54e305c0
+      path: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_clean.txt'
+      related_sha256: []
+      sha256: 293b747802140186df761250a4bc7b8ea2b8d8a13b85d51a353d038e4e5aa510
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: 'Emergency: Toxic/Emergency_Toxic_881041_reconstruction_notes.md'
+      related_sha256: []
+      sha256: ef72dc8598738fdd21eedc580c344cf097498fd0454f9a4448946b1d565673ec
+  specifications:
+    analysis_review:
+      claim_categories:
+      - toxin-control-or-elimination
+      - venom-or-poison-response
+      - natural-defense-potentiation
+      family: toxic-exposure-response-claims
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 78
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 40
+          status: inferred
+          summary: Known command/purpose metadata is paired in the mockup with a proposed internal cue/breath
+            procedure; the exact historical association wording/method is unknown.
+        closer:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 110
+          status: inferred
+          summary: Historical closer unknown; annotated mockup borrows remember/use, access close and
+            return shell from related transcripts.
+        consolidation:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 110
+          status: inferred
+          summary: Historical target consolidation unknown; proposed sleep/ambient segment is related-function
+            inference, never measured target timing.
+        conversion:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          status: inferred
+          summary: Original OCF design is still required; do not convert mockup expression by synonyms
+            or adopt unsupported mechanisms. Any safer/material reframing needs explicit human review,
+            not historical promotion.
+        future_use:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 108
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 80
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: inferred
+          summary: Catalogue immediate/as-needed toxic-exposure use; repeat-command guidance is creative
+            reconstruction, not a recovered requirement.
+        handoff:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 110
+          status: inferred
+          summary: Historical handoff unknown; mockup's waking return/reminder is inferred, not recovered.
+        identity:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 78
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 40
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 78
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 29
+          status: inferred
+          summary: identify-toxic-exposure-condition; proposed-clear-remove-breath-cue; proposed-body-protection-and-discharge-association
+        opener:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          status: inferred
+          summary: Historical opener unknown; mockup supplies purpose orientation and related-function
+            learning shell as structural inference.
+        preparation:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: supported
+          summary: Brochure gives prior Preparation Exercise or prior H-PLUS learning, a quiet supported
+            position, soft stereo/headphone listening and next-day target exercise. Exact lost narration
+            procedure is unknown; mockup shell is related-function inference.
+        provenance:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: inferred
+          summary: Complete available reconstructed_mockup text inspected; shared representations are
+            not independent corroboration. Source accuracy/authentication remains unresolved. No target-specific
+            automatic activation, antidote mechanism, duration or release is established. Treatment limitations
+            must not become efficacy promises. Both brochure pages inspected separately; catalogue assertions
+            are documentary evidence, not recovered audio instructions.
+        purpose:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 22
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 20
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: supported
+          summary: Brochure claims control/removal of harmful foreign substances and immediate use during
+            toxic/chemical exposure, alongside appropriate treatment.
+        rehearsal:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. No target-specific
+            automatic activation, antidote mechanism, duration or release is established. Treatment limitations
+            must not become efficacy promises.
+        safety_claims:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 1
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          - file: 'Emergency: Toxic/Emergency-Toxin.ocr.pdf'
+            page: 2
+            source_sha256: 0e38c9db39edd4263b8bebd8e5cc6e783944bf4ddb87b6a0ecbb7142fec4be7d
+          status: inferred
+          summary: toxin-control-or-elimination; venom-or-poison-response; natural-defense-potentiation.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          status: inferred
+          summary: Historical target recording's exact state sequence remains unknown. Mockup imports
+            ten/eleven/ten/sleep/waking grammar from surviving Hearing/Seeing, not recovered target audio.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+            end_line: 113
+            file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+            source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. No target-specific
+            automatic activation, antidote mechanism, duration or release is established. Treatment limitations
+            must not become efficacy promises.
+      source_extent:
+        content_group_sha256: 2619a823215215193f991c6d9303ebd9680ee217d6f926ee9db1589420314ba0
+        end_line: 113
+        file: 'Emergency: Toxic/Emergency_Toxic_881041_reconstructed_annotated.txt'
+        source_sha256: 869192d77165c73e51ba0c3e7ac05769aca807b9fc80b93f722259632a749254
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-EMG-002:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-EMG-002:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-EMG-002:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-EMG-002:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-EMG-002:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-EMG-002:main
+        operations:
+        - identify-toxic-exposure-condition
+        - proposed-clear-remove-breath-cue
+        - proposed-body-protection-and-discharge-association
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-EMG-002:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-EMG-002:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-EMG-002:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-EMG-002:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-EMG-002:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - No target-specific automatic activation, antidote mechanism, duration or release is established.
+      Treatment limitations must not become efficacy promises.
+    - Original OCF design is still required; do not convert mockup expression by synonyms or adopt unsupported
+      mechanisms. Any safer/material reframing needs explicit human review, not historical promotion.
+    states:
+      preferred: []
+      required: []
+      status: unknown

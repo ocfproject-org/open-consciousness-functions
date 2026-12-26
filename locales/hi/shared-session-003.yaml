@@ -1,0 +1,431 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'शुरू करने से पहले ऐसी व्यवस्था करें कि यह समय आप अपने लिए रख सकें।
+
+      एक ऐसी स्थिति चुनें जिसमें शरीर को अच्छी तरह सहारा मिल रहा हो।
+
+      तंग कपड़े ढीले करें और ऐसी छोटी-बड़ी व्यवस्था कर लें जिससे आपको आराम मिले।
+
+      साँस को सहज लय में ठहरने दें।
+
+      अपने आपको स्थिर करने के लिए कुछ शांत क्षण लें।
+
+      आपके यह करने तक मैं प्रतीक्षा में हूँ।'
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब अपने रूपांतरण बक्से की ओर ध्यान दें।
+
+      आप जैसा चाहें, वह किसी भी प्रकार का बक्सा हो सकता है।
+
+      आप उसकी कल्पना कर सकते हैं, उसकी मौजूदगी महसूस कर सकते हैं, या बस जान सकते हैं कि वह वहाँ है।
+
+      उसका रूप महत्वपूर्ण नहीं है।
+
+      आप जो कुछ भी उसमें रखना चुनें, उसके लिए वह पहले से पर्याप्त बड़ा और मज़बूत है।
+
+      ढक्कन उठाएँ, या बस यह जान लें कि आपका बक्सा खुला और तैयार है।'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'इस समय जो भी चिंता, घबराहट, परेशानी, तनाव या ध्यान भटकाने वाली बातें आपके साथ हैं, उन्हें अपने
+      बक्से में रखें।
+
+      हर बात को वहाँ चित्र, शब्द, अनुभूति, प्रतीक या सिर्फ़ इरादे के रूप में रख सकते हैं।
+
+      अभी उसे हल करने या परखने की ज़रूरत नहीं है।
+
+      जिस बात को इंतज़ार कराया जा सकता है, उसे एक ओर रख दें, ताकि इस अनुभव के लिए आपका ध्यान उपलब्ध हो।
+
+      अब यह करें।
+
+      आपके यह करने तक मैं प्रतीक्षा में हूँ।'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब अपना रूपांतरण बक्सा अच्छी तरह बंद करें।
+
+      जान लें कि भीतर रखा हुआ सब कुछ वहीं आराम से रह सकता है, और जब आप लौटना चुनें तब उपयोगी बातें उपलब्ध
+      रहेंगी।
+
+      बक्से से अपना ध्यान हटाएँ और उसे शांति से पृष्ठभूमि में रहने दें।
+
+      आगे जो भी ध्यान भटकाने वाली बात इंतज़ार कर सकती है, वह अपने आप बक्से में ठहर जाएगी, आपके अनुभव को
+      बाधित किए बिना।
+
+      धीरे-धीरे गहरी साँस लें।
+
+      विश्राम करें और शांत, स्पष्ट, खुले मन से आगे बढ़ें।'
+  hplus.optional.affirmation.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'अब अपने इरादे की पुष्टि करें।
+
+      इन शब्दों को उस बात की अभिव्यक्ति बनने दें जिसे आप इस अनुभव में लाना चुनते हैं।'
+  hplus.optional.affirmation.ocf:
+    status: draft
+    version: 3.0.0
+    notes: Approved OCF editorial addition; words and internal selection only, not listening/publication
+      approval.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'मैं केवल अपना भौतिक शरीर नहीं हूँ; उससे अधिक हूँ।
+
+      मेरा भौतिक जीवन मेरे व्यापक स्व की पवित्र अभिव्यक्ति है।
+
+
+      मैं कौन हूँ, यह और अधिक खोजने, अनुभव करने, जानने और समझने के लिए मेरा हृदय और मन खुले हैं।
+
+
+      मेरा चेतन मन, अवचेतन मन और उच्चतर स्व मिलकर सामंजस्य में कार्य करते हैं।
+
+
+      मेरा संबंध सभी भलाई के स्रोत और जीवन की व्यापक समग्रता से है।
+
+
+      अधिक जागरूकता, बुद्धिमत्ता, प्रेम और ऊर्जा का मेरे भीतर स्वागत है।
+
+      मेरा इरादा उन्हें अपनी सर्वोच्च भलाई और सभी की भलाई की ओर निर्देशित करना है।
+
+
+      जिनकी बुद्धिमत्ता और प्रेमपूर्ण इरादे मेरे विकास में सहायक हैं, उनके मार्गदर्शन, सहायता और संरक्षण
+      का स्वागत है।
+
+
+      मैं अपनी जागरूकता में स्थिर हूँ और यह चुनाव स्वयं करता या करती हूँ कि अपने अनुभव में किसका स्वागत
+      करना है।
+
+
+      प्राप्त सहायता और समझ के लिए मैं कृतज्ञ हूँ।
+
+      मेरा इरादा उपयोगी बातें याद रखना और इस अनुभव की अंतर्दृष्टि तथा लाभों को अपने दैनिक जीवन में लाना
+      है, अपनी व्यापक भलाई और सभी प्राणियों की भलाई के लिए।'
+  hplus.optional.affirmation.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'इस इरादे को अपने साथ रखें।
+
+      आगे बढ़ते हुए शब्दों को शांति से ठहरने दें।'
+  hplus.optional.resonant-tuning.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब अपनी साँस और उससे बनने वाली ध्वनि पर ध्यान लाएँ।
+
+      सहज साँस भीतर लें।
+
+      साँस बाहर छोड़ते हुए आरामदायक स्वर में हल्की गुनगुनाहट होने दें।
+
+      जहाँ कंपन सबसे स्पष्ट महसूस हो, वहाँ उसे ध्यान से महसूस करें।
+
+      हर ध्वनि को शांत, संतुलित और ग्रहणशील बनने के आपके इरादे की अभिव्यक्ति बनने दें।
+
+      अगली साँस को स्वाभाविक रूप से आने दें।
+
+      अपनी सहज गति से ध्वनि बनाते हुए या बस सुनते हुए जारी रखें।'
+  hplus.optional.resonant-tuning.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'आप जो ध्वनि बना रहे हैं, उसे स्वाभाविक रूप से समाप्त होने दें।
+
+      साँस को शांत ढंग से चलते रहने दें।
+
+      जो शांति स्थापित होने लगी है, उसके साथ कुछ क्षण विश्राम करें।'
+  hplus.optional.energy-ball.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अपने शरीर के आसपास के स्थान पर ध्यान लाएँ।
+
+      अपने चारों ओर ऊर्जा के एक कोमल गोले की कल्पना करें, उसे महसूस करें या बस जान लें कि वह वहाँ है।
+
+      उसे इतना विस्तृत होने दें कि आप उसके भीतर आराम से विश्राम कर सकें।
+
+      उसका आकार और रूप वैसा हो सकता है जो आपके लिए स्वाभाविक लगे।
+
+      इस गोले को केंद्रित, स्थिर और अपने विकास में सहायक बातों के प्रति खुले रहने के इरादे की अभिव्यक्ति
+      बनने दें।
+
+      उसकी मौजूदगी से परिचित होने के लिए कुछ क्षण लें।'
+  hplus.optional.energy-ball.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'केंद्रित और संतुलित ऊर्जा के इस अनुभव को चुपचाप पृष्ठभूमि में रहने दें।
+
+      शांत ध्यान और सहज शरीर के साथ आगे बढ़ें।'
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'अब आप Focus 10 में हैं।
+
+      शरीर गहरे विश्राम में है और मन शांति से जागरूक है।
+
+      साँस को स्वाभाविक रूप से आने-जाने दें।
+
+      इस आरामदायक संतुलन में विश्राम करें।'
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'जब अपना ध्यान समग्र स्व की ओर ले जाएँ, तो Focus 10 की सहजता बनाए रखें।
+
+      अपना प्रवेश चैनल खोलने का चुनाव करें, जो चेतन मन, अवचेतन जागरूकता, भावनाओं, शरीर और उच्चतर स्व के
+      बीच एक जुड़ाव है।
+
+      मन में सोचें या कहें, “{{ state.access.open }}।”
+
+      शरीर को आराम से तनावमुक्त रखते हुए इस खुलने की प्रक्रिया को स्वाभाविक रूप से होने दें।'
+  hplus.shared.focus11.open:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - count
+    text: ग्यारह।
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपका प्रवेश चैनल खुला है।
+
+      शरीर सहज रहता है और जागरूकता स्पष्ट व ग्रहणशील है।
+
+      अपने समग्र स्व के हर भाग को चुने हुए सीखने के अनुभव में भाग लेने दें।
+
+      जब आप सुनते हैं, शब्द अर्थ धारण करते हैं और आपकी समझ तथा इच्छित बदलावों से जुड़ते हैं।
+
+      अब सुनें।'
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'आपने जो सीखा है, उसे अपनी समझ में ठहरने दें।
+
+      जिन अर्थों और संकेतों का अभ्यास किया है, वे आपके लिए उपलब्ध बने रहते हैं।
+
+      इस कार्य-अवधि को समाप्त होने देते हुए सीखी हुई बातों को अपने पास रखें।'
+  hplus.shared.focus11.close:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.close
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+    text: 'अब अपना प्रवेश चैनल बंद करने का चुनाव करें।
+
+      मन में सोचें या कहें, “{{ state.access.close }}।”
+
+      दस।
+
+      दस।
+
+      अपना ध्यान Focus 10 के शांत विश्राम में लौटने दें।
+
+      दस।
+
+      इस कार्य-अवधि की गतिविधि को शांत होने दें, ताकि आप शांत और आराम से तनावमुक्त बने रहें।
+
+      दस।'
+  hplus.shared.focus11.closed:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'आपका प्रवेश चैनल अब बंद है।
+
+      वह तब तक बंद रहेगा जब तक आप उसे जानबूझकर फिर खोलने का चुनाव नहीं करते।'
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'आप Focus 10 में वापस आ गए हैं।
+
+      अपने ध्यान को शरीर के आराम और साँस की सहज लय के साथ ठहरने दें।
+
+      फ़िलहाल कोई काम करने की ज़रूरत नहीं है।
+
+      बस शांत और जागरूक रहकर विश्राम करें।'
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: 'सीखी हुई बातों को अपने भीतर ठहरने दें।
+
+      अब और किसी काम पर ध्यान देने की ज़रूरत नहीं है।
+
+      जब मैं दस से बीस तक गिनूँ, अपने ध्यान को शांत होने दें और अपने आपको शांत, स्वाभाविक नींद में उतरने
+      दें।
+
+      इस अभ्यास के अंत में मेरी आवाज़ आपको फिर जाग्रत जागरूकता में ले आएगी।
+
+
+      दस।
+
+      ग्यारह।
+
+      बारह।
+
+      तेरह।
+
+      चौदह।
+
+      पंद्रह।
+
+      सोलह।
+
+      सत्रह।
+
+      अठारह।
+
+      उन्नीस।
+
+      बीस।
+
+      बीस।'
+  hplus.shared.state-cue.access-open:
+    status: draft
+    version: 1.0.0
+    text: 'सक्रिय करें: ग्यारह का प्रवेश चैनल खोलना'
+  hplus.shared.state-cue.access-close:
+    status: draft
+    version: 1.0.0
+    text: 'सक्रिय करें: ग्यारह का प्रवेश चैनल बंद करना'

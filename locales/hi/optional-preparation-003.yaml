@@ -1,0 +1,72 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.optional.resonant-tuning.v3.begin:
+    status: draft
+    version: 1.0.0
+    text: 'साँस को एक सहज लय में ठहरने दें।
+
+
+      जबड़े को ढीला होने और कंधों को आराम करने दें।
+
+
+      आराम से साँस भीतर लें।
+
+
+      साँस बाहर छोड़ते हुए एक हल्की गुनगुनाहट होने दें।
+
+
+      स्वर की ऐसी ऊँचाई चुनें जो सहज हो, और ध्वनि को साँस के उतने भाग तक बनाए रखें जितने में आपको आराम
+      महसूस हो।
+
+
+      अगली साँस को स्वाभाविक रूप से आने दें।
+
+
+      आप होंठों, गले या छाती के आसपास हल्का कंपन महसूस कर सकते हैं। अपना ध्यान साँस और ध्वनि पर आराम से
+      रखें।
+
+
+      यदि चाहें तो चुपचाप साँस लेते हुए सुनें।
+
+
+      अपनी गति से जारी रखें। समाप्त करने का समय आने पर मेरा संकेत सुनें।
+
+
+      अब शुरू करें।'
+  hplus.optional.resonant-tuning.v3.complete:
+    status: draft
+    version: 1.0.0
+    text: 'गुनगुनाहट को स्वाभाविक रूप से समाप्त होने दें।
+
+
+      शांत, सामान्य साँस लेने की ओर लौटें।
+
+
+      आगे बढ़ने से पहले यहाँ कुछ क्षण विश्राम करें।'
+  hplus.optional.energy-ball.v3.begin:
+    status: draft
+    version: 2.0.0
+    text: अपने ऊर्जा गोले को स्थापित करने या नए सिरे से पुष्ट करने के लिए मन में सोचें या कहें, “{{ cue.id.OCF-CMD-EXP-007-PRIMARY
+      }}।”
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.begin
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-PRIMARY
+      external_commands:
+        OCF-CMD-EXP-007-PRIMARY: OCF-EXP-007
+  hplus.optional.energy-ball.v3.complete:
+    status: draft
+    version: 2.0.0
+    text: 'जब हम आगे बढ़ें, उसे अपने चुने हुए आकार और गुणों के साथ अपने आसपास रहने दें।
+
+
+      जब भी आप पूरे गोले को वापस अपने भीतर समेटना चाहें, मन में सोचें या कहें, “{{ cue.id.OCF-CMD-EXP-007-DEFLATE
+      }}।”'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.complete
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+      external_commands:
+        OCF-CMD-EXP-007-DEFLATE: OCF-EXP-007

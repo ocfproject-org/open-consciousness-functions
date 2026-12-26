@@ -1,0 +1,332 @@
+schema_version: '2.0'
+locale: hi
+domain: function
+function_id: OCF-EXP-006
+title:
+  text: अंतःप्रज्ञा
+  status: draft
+description:
+  text: अपने समग्र स्व, उच्चतर स्व और व्यापक चेतना के माध्यम से अंतःप्रज्ञात्मक मार्गदर्शन पाएँ।
+  status: draft
+metadata_entries:
+  functions.ocf-exp-006.procedure.consider-and-choose-response:
+    text: उसके अर्थ पर विचार करें और सावधानी व विवेक से प्रतिक्रिया चुनें।
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.allow-quiet-moment:
+    text: जो उभरता है उसे पहचानने के लिए एक शांत क्षण दें।
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.think-or-say-in-mind:
+    text: चुने हुए संकेत को मन ही मन सोचें या कहें।
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.select-question-or-situation:
+    text: एक प्रश्न या परिस्थिति को जागरूकता में लाएँ।
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.artwork-description:
+    text: अंतःप्रज्ञात्मक जागरूकता और समझ मज़बूत करें
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-006-PRIMARY
+  display_cue:
+    text: 'सक्रिय करें: अंतःप्रज्ञा'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: अंतःप्रज्ञा'
+    status: draft
+  label:
+    text: जानबूझकर अंतःप्रज्ञा मज़बूत करना
+    status: draft
+  explanation:
+    text: शांत विवेक और रचनात्मक उद्देश्यपूर्ण प्रतिक्रिया; अनुभूतियाँ बाहरी तथ्यों के निर्विवाद प्रमाण
+      नहीं हैं।
+    status: draft
+  usage:
+    text: 'एक प्रश्न या परिस्थिति को जागरूकता में लाएँ; मन ही मन सक्रिय करें: अंतःप्रज्ञा सोचें या कहें;
+      एक शांत क्षण दें; विचार करके प्रतिक्रिया चुनें।'
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-question-or-situation
+        operation: select-question
+        localization_key: functions.ocf-exp-006.procedure.select-question-or-situation
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-006.procedure.think-or-say-in-mind
+      - id: allow-quiet-moment
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.allow-quiet-moment
+      - id: consider-and-choose-response
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.consider-and-choose-response
+  procedure_steps:
+  - id: select-question-or-situation
+    operation: select-question
+    instruction:
+      text: एक प्रश्न या परिस्थिति को जागरूकता में लाएँ।
+      status: draft
+      version: 0.0.1
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: चुने हुए संकेत को मन ही मन सोचें या कहें।
+      status: draft
+      version: 0.0.1
+  - id: allow-quiet-moment
+    operation: other
+    instruction:
+      text: जो उभरता है उसे पहचानने के लिए एक शांत क्षण दें।
+      status: draft
+      version: 0.0.1
+  - id: consider-and-choose-response
+    operation: other
+    instruction:
+      text: उसके अर्थ पर विचार करें और सावधानी व विवेक से प्रतिक्रिया चुनें।
+      status: draft
+      version: 0.0.1
+secondary_commands: []
+tags:
+- text: आंतरिक जागरूकता
+  status: draft
+  semantic_id: inner-awareness
+- text: मनन
+  status: draft
+  semantic_id: reflection
+- text: विवेक
+  status: draft
+  semantic_id: discernment
+common_uses:
+- text: शांत अनुभूतियों के लिए खुले मन से प्रश्न पर विचार करना।
+  status: draft
+- text: तथ्यों की जाँच और निर्णयों की ज़िम्मेदारी बनाए रखते हुए संभावित मार्गदर्शन पर विचार करना।
+  status: draft
+- semantic_id: intuition-journal
+  text: कोई प्रबल सहज अनुमान महसूस होने पर उसे दर्ज करें और बाद में जाँचें कि क्या वह सत्यापित जानकारी
+    के अनुरूप था।
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: sleep-insight-comparison
+  text: जागते हुए अंतःप्रज्ञात्मक अनुभूति की तुलना नींद से अंतर्दृष्टि के अलग प्रश्न से करें और उसके बाद
+    वास्तव में क्या हुआ, दर्ज करें।
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WAKE'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: संरचनात्मक स्थानांतरण; कथन और संकेत अपरिवर्तित।
+entries:
+  hplus.function.ocf-exp-006.opener:
+    status: draft
+    version: 1.0.0
+    text: यह OCF अभ्यास आपकी अंतःप्रज्ञा को मज़बूत करेगा और आपके समग्र स्व, उच्चतर स्व और व्यापक चेतना
+      से उपलब्ध विवेक व मार्गदर्शन के प्रति अधिक जागरूकता खोलेगा।
+    notes: Exact previously proposed opener supplied in the authoring brief; unreviewed.
+  hplus.function.ocf-exp-006.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'इस क्षण से आपकी सहज जागरूकता रोज़मर्रा के जीवन का स्वाभाविक और अधिक सुलभ हिस्सा बन जाती है।
+
+
+      आपका चेतन मन, अवचेतन मन, भौतिक अस्तित्व, उच्चतर स्व और समग्र स्व मिलकर काम करते हैं, जागरूकता और
+      समझ की गहरी राहें खोलते हुए।
+
+
+      इस संबंध के माध्यम से आप अपनी सामान्य सचेत जागरूकता से परे उपलब्ध विवेक, ज्ञान और मार्गदर्शन के
+      प्रति अधिक ग्रहणशील होते हैं।
+
+
+      आपकी अंतःप्रज्ञा आपके अनुभवों, अवचेतन समझ, उच्चतर चेतना और उस व्यापक जागरूकता से लाभ लेती है जिससे
+      आपका समग्र स्व जुड़ा है।
+
+
+      जब भी अंतःप्रज्ञात्मक मार्गदर्शन पाना चाहें, किसी प्रश्न या परिस्थिति को अपनी जागरूकता में लाएँ।
+
+
+      मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      समझ को स्वाभाविक रूप से उभरने दें।
+
+
+      मार्गदर्शन किसी विचार, अनुभूति, भावना, स्मृति, अचानक पहचान या सीधे सहज ज्ञान के रूप में आ सकता है।
+
+
+      आपका समग्र स्व प्रश्न से संबंधित जानकारी और समझ सामने लाता है, ऐसे संबंध बनाते हुए जो आपके चेतन
+      मन के लिए स्पष्ट न रहे हों।
+
+
+      आपका उच्चतर स्व और व्यापक चेतना अपने व्यापक दृष्टिकोण से योगदान देते हैं, जिससे आप संभावनाएँ, अर्थ
+      और दिशाएँ पहचान सकें।
+
+
+      अंतःप्रज्ञात्मक समझ विकसित होने पर आप उसके महत्व को पहचानने और अनुभवों व निर्णयों में उपयोग करने
+      में अधिक सक्षम होते हैं।
+
+
+      आप मिले मार्गदर्शन पर विचार कर सकते हैं और अपनी प्रतिक्रिया स्वयं चुनते हुए उसे अपनी समझ में योगदान
+      देने दे सकते हैं।
+
+
+      समग्र स्व और उच्चतर चेतना से आपका संबंध लगातार सचेत ध्यान की आवश्यकता के बिना स्वाभाविक रूप से विकसित
+      होता रहता है।
+
+
+      यह अंतःप्रज्ञात्मक क्षमता स्थायी रूप से उपलब्ध रहती है और अनुभव से स्पष्ट तथा अधिक सुलभ होती जाती
+      है।
+
+
+      हर बार "{{ cue.primary }}" का उपयोग करने से अंतःप्रज्ञात्मक मार्गदर्शन प्राप्त करना और समझना अधिक
+      आसान और स्वाभाविक होता जाता है।'
+    notes: Newly AI-authored original candidate. Ongoing intuitive development is the intended baseline;
+      deliberate command use reinforces deeper understanding. The proposed procedure has no prescribed
+      breath pattern or eye closure. Consciousness-oriented language describes the practice, not verified
+      access to external facts or another person's private thoughts. Editorial, procedure, rights and
+      listening review remain pending. One body is proposed for four composed passes; shared preparation
+      and return remain separate.
+  hplus.function.ocf-exp-006.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'याद रखें, जब भी अंतःप्रज्ञात्मक मार्गदर्शन पाना चाहें, अपना प्रश्न या परिस्थिति जागरूकता में
+      लाएँ।
+
+
+      मन ही मन कहें,
+
+      "{{ cue.primary }}।"
+
+
+      समझ को उभरने दें और उसके अर्थ पर विचार करें।
+
+
+      यह आपका OCF अंतःप्रज्ञा अभ्यास समाप्त करता है।'
+    notes: Newly AI-authored closer and procedure reminder; unreviewed proposal.
+slug: intuition
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: प्रयोगात्मक
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - लगातार लाभकारी अंतःप्रज्ञात्मक विकास अभिप्रेत सामान्य अवस्था है।
+  - जानबूझकर संकेत देने से अनिवार्य अनुभूतियों के बिना गहरी समझ मज़बूत होती है।
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - निजी विचारों तक पहुँचने या गारंटीशुदा बाहरी ज्ञान का कोई दावा नहीं है।
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-006.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-006.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-006.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Ongoing intuitive development and deliberate deeper understanding.
+    prohibited_claims:
+    - Intuitive impressions are not proof of external facts.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-006.title
+    purpose_key: functions.ocf-exp-006.purpose
+    short_description_key: functions.ocf-exp-006.purpose
+  commands:
+  - id: OCF-CMD-EXP-006-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-006-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-006-primary.label
+      usage_key: commands.ocf-cmd-exp-006-primary.usage
+      explanation_key: commands.ocf-cmd-exp-006-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

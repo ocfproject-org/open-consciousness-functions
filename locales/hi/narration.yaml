@@ -1,0 +1,85 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  session.focus-cycle.opener:
+    text: ओपन कॉन्शसनेस के ध्यान फ़ंक्शन में आपका स्वागत है।
+    version: 1.0.0
+    timing:
+      preferred_duration: 5.0
+    status: draft
+  session.focus-cycle.settle:
+    text: शरीर को सबसे आरामदायक स्थिति पाने दें और कंधों को ढीला छोड़ दें।
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.tenth-state.enter:
+    text: अब गहरे विश्राम की दसवीं अवस्था में जाएँ।
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.tenth-state.hold:
+    text: गिनती शुरू होने तक यहाँ रहें। आपको और कुछ करने की ज़रूरत नहीं है।
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.eleventh-state.enter:
+    text: ध्यान को ग्यारहवीं अवस्था तक उठाएँ।
+    version: 1.0.0
+    timing:
+      preferred_duration: 6.0
+    status: draft
+  session.focus-cycle.instruction:
+    text: इस अवस्था में बने रहें और किसी एक चुनी हुई चीज़ पर ध्यान रखें।
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  session.focus-cycle.return:
+    text: अब दसवीं अवस्था में लौटें, फिर ऊपर उठें।
+    version: 1.0.0
+    timing:
+      preferred_duration: 7.0
+    status: draft
+  session.focus-cycle.close:
+    text: जब तक आप फ़ंक्शन को छोड़ना नहीं चुनते, वह आपके लिए बना रहता है। सत्र समाप्त होता है।
+    version: 1.0.0
+    timing:
+      preferred_duration: 8.0
+    status: draft
+  preparation.settle.body:
+    text: शरीर को ऐसी स्थिति में रखें जहाँ कुछ भी कसे रखने की ज़रूरत न हो।
+    version: 1.0.0
+    status: draft
+  preparation.interruption.check:
+    text: सुनिश्चित करें कि इस समय में कोई बाधा नहीं आएगी।
+    version: 1.0.0
+    status: draft
+  preparation.breathe.slowly:
+    text: साँस को अधिक गहरा बनाने की ज़िद किए बिना धीरे-धीरे और समान रूप से लें।
+    version: 1.0.0
+    status: draft
+  preparation.release.tension:
+    text: जिस तनाव को आप लिए हुए हैं, उसे छोड़ दें।
+    version: 1.0.0
+    status: draft
+  preparation.ready:
+    text: तैयारी पूरी है। चैनल खुला है।
+    version: 1.0.0
+    status: draft
+  focus.eleven.hold:
+    text: जब तक ध्यान एक चीज़ पर रहता है, ग्यारहवीं अवस्था बनी रहती है।
+    version: 1.0.0
+    notes: 'Focus-state hold wording. Deliberately not the Focus 11 function material,
+
+      which remains unmigrated.
+
+      '
+    status: draft
+  focus.eleven.release:
+    text: तैयार होने पर ग्यारहवीं अवस्था छोड़ दें।
+    version: 1.0.0
+    status: draft

@@ -1,0 +1,26 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 1.0.0
+    text: अब मेरे मार्गदर्शन के साथ अपना सक्रिय प्रवेश चैनल खोलेंगे।
+  hplus.shared.focus11.open:
+    status: draft
+    version: 1.0.0
+    text: ग्यारह
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'आपके जाग्रत चेतन मन से लेकर आपके हर जीवंत स्व तक, आपके अस्तित्व के सभी भाग उस निर्देश को समझने
+      और उस पर कार्य करने के लिए खुले हैं जो आपको मिलने वाला है।
+
+      उसे अपने पूरे जीवंत तंत्र का ज्ञान, उसका बोध बनने दें।
+
+
+      आपके पूरे अस्तित्व के लिए निर्देश यह है।'

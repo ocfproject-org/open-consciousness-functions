@@ -1,0 +1,26 @@
+schema_version: '1.0'
+locale: hi
+domain: narration
+entries:
+  hplus.shared.focus10.learn:
+    status: draft
+    version: 1.0.0
+    text: अब मेरे मार्गदर्शन के साथ पूर्ण विश्राम की दसवीं अवस्था में जाएँ।
+  hplus.shared.focus10.count:
+    status: draft
+    version: 1.0.0
+    variables:
+    - count
+    text: '{count}'
+  hplus.shared.focus10.enter:
+    status: draft
+    version: 1.0.0
+    text: दस
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 1.0.0
+    text: दसवीं अवस्था में शांति और सहजता से विश्राम करें।
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 1.0.0
+    text: दसवीं अवस्था में विश्राम करें और शांत व सहज महसूस करें।

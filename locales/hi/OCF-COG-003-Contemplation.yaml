@@ -1,0 +1,933 @@
+schema_version: '2.0'
+locale: hi
+domain: function
+function_id: OCF-COG-003
+title:
+  text: चिंतन
+  status: draft
+  version: 1.0.0
+description:
+  text: गहरे मनन, अंतर्दृष्टि और समझ के लिए समग्र स्व से संवाद खोलें।
+  status: draft
+  version: 1.0.1
+metadata_entries:
+  functions.ocf-cog-003.lifecycle.scopes.capability.description:
+    text: सीखी हुई क्षमता भविष्य में जानबूझकर उपयोग करने के लिए स्थायी रूप से उपलब्ध रहती है।
+    status: draft
+activation:
+  command_id: OCF-CMD-COG-003-PRIMARY
+  display_cue:
+    text: 'सक्रिय करें: चिंतन खोलना'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: चिंतन खोलना'
+    status: draft
+  label:
+    text: मुख्य सक्रिय करने वाला संकेत
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: यह फ़ंक्शन का मुख्य संकेत है।
+    status: draft
+    version: 1.0.0
+  usage:
+    text: दर्ज फ़ंक्शन को सक्रिय करने का चुनाव करने पर ही उपयोग करें।
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-CLOSE-NATURAL
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-cog-003.function-body
+      before_steps: []
+    relationships: {}
+  procedure_steps:
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: आँखें बंद करें।
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: साँस भीतर लें।
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: साँस रोकें।
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: साँस बाहर छोड़ें।
+      status: draft
+      version: 1.0.0
+  - id: breathe-normally
+    operation: breathe-normally
+    instruction:
+      text: सामान्य रूप से साँस लेते रहें।
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-COG-003-CLOSED
+  display_cue:
+    text: 'सक्रिय करें: चिंतन बंद करना'
+    status: draft
+  spoken_cue:
+    text: 'सक्रिय करें: चिंतन बंद करना'
+    status: draft
+  label:
+    text: बंद करने का संकेत
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: यह संकेत वर्तमान फ़ंक्शन की अवस्था बंद करता है।
+    status: draft
+    version: 1.0.0
+  usage:
+    text: वर्तमान फ़ंक्शन की अवस्था बंद करने के लिए उपयोग करें; सत्र से वापसी अलग रहती है।
+    status: draft
+    version: 1.0.0
+  role: close
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-COG-003-CLOSED
+    documentation:
+      visible: true
+      order: 11
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-THINK-COMMAND
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-cog-003.function-body
+      before_steps: []
+    relationships:
+      closes:
+      - OCF-CMD-COG-003-PRIMARY
+  procedure_steps:
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: संकेत मन में सोचें या कहें।
+      status: draft
+      version: 1.0.0
+tags:
+- text: मनन
+  status: draft
+  semantic_id: reflection
+- text: आंतरिक जागरूकता
+  status: draft
+  semantic_id: inner-awareness
+- text: शांति
+  status: draft
+  semantic_id: calm
+common_uses:
+- text: व्यक्तिगत सवाल पर शांत मनन करने के लिए जगह बनाना।
+  status: draft
+- text: छापों को सत्यापित तथ्यों से अलग रखते हुए आंतरिक संवाद को जानना।
+  status: draft
+- semantic_id: grounding-with-reflection
+  text: स्थिरता या केंद्रित होने के अभ्यास के एक हिस्से के रूप में चिंतन को जानें, जैसा 1990 की इच्छा-सूची
+    में सुझाया गया था।
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: outdoor-reflection
+  text: बाहर किसी सुरक्षित विश्राम स्थल पर गतिविधि जारी रखने से पहले चिंताओं को देखने और स्थिर होने के
+    लिए चिंतन का उपयोग करें।
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRAIL'
+- semantic_id: creative-visualization
+  text: असामान्य इंद्रिय अनुभवों की आवश्यकता के बिना किसी मानसिक चित्र या रचनात्मक सवाल को परखने के लिए
+    चिंतन अभ्यास करें।
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: open-close
+  text: स्पष्ट सवाल के साथ शुरू करें, दर्ज खोलने वाला संकेत उपयोग करें, और उचित बंद करने वाले संकेत से
+    पूरा करें।
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-cog003-exp006.description
+    description:
+      text: जानबूझकर खोले और बंद किए गए मनन के स्थान की तुलना लगातार अंतर्बोध और विवेक की जागरूकता से
+        करें।
+      status: draft
+      version: 1.0.0
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: संरचनात्मक स्थानांतरण; कथन और संकेत अपरिवर्तित।
+entries:
+  hplus.function.ocf-cog-003.opener:
+    status: draft
+    version: 1.2.0
+    text: यह OCF अभ्यास गहरी समझ के लिए आपके चेतन मन, अवचेतन मन और उच्चतर स्व को जोड़ते हुए समग्र स्व
+      के साथ संवाद खोलना सिखाएगा।
+  hplus.function.ocf-cog-003.function-body:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-COG-003
+      allowed:
+      - cue.id.OCF-CMD-COG-003-CLOSED
+      - cue.primary
+    text: 'इस पल से आगे जब भी आप चुनें, समग्र स्व से संवाद करने की क्षमता आपके पास है।
+
+
+      चेतन मन, अवचेतन मन, उच्चतर स्व और आपके अस्तित्व के गहरे पहलू एक पूर्ण स्व के रूप में जुड़े हैं।
+
+
+      जब भी यह संवाद खोलना चाहें, आँखें बंद करें।
+
+
+      गहरी साँस भीतर लें और हल्के से रोकें।
+
+
+      साँस रोके हुए मन में अपने आपसे कहें,
+
+      “{{ cue.primary }}।”
+
+
+      फिर धीरे-धीरे मुँह से साँस बाहर छोड़ें और स्वाभाविक साँस लेते रहें।
+
+
+      शरीर विश्राम में जाता है, जबकि मन शांत, जाग्रत और जागरूक रहता है।
+
+
+      समग्र स्व के भीतर संवाद स्वाभाविक रूप से खुलता है, जिससे ज्ञान, समझ और गहरे दृष्टिकोण चेतन जागरूकता
+      में आते हैं।
+
+
+      आप सवाल पूछ सकते हैं, विचारों की खोज कर सकते हैं और समग्र स्व की व्यापक जागरूकता से अंतर्दृष्टियाँ
+      पा सकते हैं।
+
+
+      जानकारी विचारों, यादों, शब्दों, भावनाओं या सीधे अंतर्बोध के रूप में उभर सकती है।
+
+
+      अवचेतन मन और उच्चतर स्व आपकी चेतन जागरूकता के साथ मिलकर चिंतन से संबंधित जानकारी और दृष्टिकोण सामने
+      लाते हैं।
+
+
+      इस संवाद से मिली समझ को पहचान और याद रख सकते हैं।
+
+
+      जब भी आप चुनें, समग्र स्व के साथ संवाद करने की यह क्षमता स्थायी रूप से उपलब्ध रहती है।
+
+
+      जब वर्तमान चिंतन समाप्त करना चाहें, मन में अपने आपसे कहें,
+
+      “{{ cue.id.OCF-CMD-COG-003-CLOSED }}।”
+
+
+      चिंतन की अवस्था समाप्त होती है और जागरूकता स्वाभाविक रूप से अपनी सामान्य स्थिति में लौटती है।
+
+
+      प्राप्त ज्ञान और समझ आपके लिए उपलब्ध रहते हैं।'
+  hplus.function.ocf-cog-003.closer:
+    status: draft
+    version: 1.3.0
+    cue_template:
+      function_id: OCF-COG-003
+      allowed:
+      - cue.id.OCF-CMD-COG-003-CLOSED
+      - cue.primary
+    text: 'याद रखें, जब भी समग्र स्व से संवाद करना चाहें, आँखें बंद करें।
+
+
+      गहरी साँस भीतर लें और हल्के से रोकें।
+
+
+      मन में अपने आपसे कहें,
+
+      “{{ cue.primary }}।”
+
+
+      फिर धीरे-धीरे मुँह से साँस बाहर छोड़ें और स्वाभाविक साँस लेते रहें।
+
+
+      जब चिंतन समाप्त करना चाहें, मन में कहें,
+
+      “{{ cue.id.OCF-CMD-COG-003-CLOSED }}।”
+
+
+      इसके साथ आपका OCF चिंतन अभ्यास पूरा होता है।'
+slug: contemplation
+classification:
+  primary_domain: cognition
+  secondary_domains: []
+category_labels:
+  cognition:
+    text: संज्ञान
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    command_id: OCF-CMD-COG-003-CLOSED
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-cog-003.lifecycle.scopes.capability.description
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-cog-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-cog-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-cog-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-COG-003
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP — TITLE, CUE, AND TEACHING ALREADY CONSISTENT
+    recommended_title: Contemplation
+    recommended_primary_cue: PLUS-OPEN
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Close eyes, inhale/hold/Open/exhale, then natural breathing opens total/greater-self
+      communication. Plus Closed ends current contemplation, not learned access or a shared numbered Focus-state
+      return. Review the reciprocal operation together.
+    pair_reason: Opening and closing total-self communication form an explicitly taught reciprocal operation;
+      semantic reinforcement justifies not copying the full title.
+    title_cue_relationship_or_exception: Opening and closing total-self communication form an explicitly
+      taught reciprocal operation; semantic reinforcement justifies not copying the full title.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Enter a voluntary contemplative communication/recall context described as communion
+      with a greater/total self.
+    alternatives:
+    - title: Contemplation
+      cue: PLUS-CONTEMPLATE
+      secondary: PLUS-CLOSED
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-COG-003-PRIMARY
+    - OCF-CMD-COG-003-CLOSED
+    command_status: unchanged
+    commands:
+    - PLUS-OPEN
+    - PLUS-CLOSED
+    name: CONTEMPLATION
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - Contemplation
+  compatibility:
+    state: unchanged
+  status:
+    evidence: source-described
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-cog-003.title
+    short_description_key: functions.ocf-cog-003.short-description
+    purpose_key: functions.ocf-cog-003.purpose
+  commands:
+  - id: OCF-CMD-COG-003-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-cog-003-primary.label
+      usage_key: commands.ocf-cmd-cog-003-primary.usage
+      purpose_key: functions.ocf-cog-003.purpose
+      explanation_key: commands.ocf-cmd-cog-003-primary.explanation
+  - id: OCF-CMD-COG-003-CLOSED
+    localization:
+      label_key: commands.ocf-cmd-cog-003-closed.label
+      usage_key: commands.ocf-cmd-cog-003-closed.usage
+      purpose_key: functions.ocf-cog-003.purpose
+      explanation_key: commands.ocf-cmd-cog-003-closed.explanation
+  editorial_decisions:
+  - id: REL-COG003-EXP006
+    kind: approved-relationship
+    source_commit: 0e7ca1199969f41f282b8cff5a5fb0ee459fdb46
+    scope: Optional listener-guide relationship only; no narration, cue, lifecycle or DSP change.
+    decision_source: Explicit owner approval to implement the existing relationship-map suggestions, 2026-11-10.
+    status: accepted
+    approval_response: Draft optional suggestions should all be implemented vs being suggestions in the
+      guides/relationship-map.html
+    review_note: 'Original proposal description retained verbatim. Directional optional relationship;
+      no reciprocal approval inferred. Original evidence: [{"field": "description", "function_id": "OCF-COG-003",
+      "sha256": "08c9b123c414deeb14992ee27edad26887bd199e9b85dbe80c576c2761bd6db6"}, {"field": "description",
+      "function_id": "OCF-EXP-006", "sha256": "b10fe904bf3c9d6eb4f9bb5833b6499429bcfe5d8d9ed76340b5832d0ec617c5"}]'
+    relationship_id: REL-COG003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:opener
+      kind: structural-inference
+      line_candidates:
+      - 1
+      - 2
+      - 93
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: main
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:main
+      kind: structural-inference
+      line_candidates:
+      - 30
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: closer
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:closer
+      kind: structural-inference
+      line_candidates:
+      - 58
+      - 93
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: preparation
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 7
+      - 11
+      - 59
+      - 62
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: command_association
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:command_association
+      kind: structural-inference
+      line_candidates:
+      - 32
+      - 40
+      - 44
+      - 52
+      - 57
+      - 91
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: future_use
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:future_use
+      kind: structural-inference
+      line_candidates:
+      - 42
+      - 53
+      - 57
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: return
+      confidence: low
+      id: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d:return
+      kind: structural-inference
+      line_candidates:
+      - 64
+      - 76
+      - 77
+      - 79
+      - 85
+      - 89
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: purpose
+      confidence: medium
+      id: review:OCF-COG-003:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: opener
+      confidence: medium
+      id: review:OCF-COG-003:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 25
+      - 30
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: main
+      confidence: medium
+      id: review:OCF-COG-003:main
+      kind: function-specification-inference
+      line_candidates:
+      - 31
+      - 54
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: association
+      confidence: medium
+      id: review:OCF-COG-003:association
+      kind: function-specification-inference
+      line_candidates:
+      - 31
+      - 41
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: rehearsal
+      confidence: medium
+      id: review:OCF-COG-003:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 31
+      - 54
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: future_use
+      confidence: medium
+      id: review:OCF-COG-003:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 31
+      - 58
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: suspend_cancel_reset
+      confidence: medium
+      id: review:OCF-COG-003:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 39
+      - 41
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: closer
+      confidence: medium
+      id: review:OCF-COG-003:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 55
+      - 62
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-COG-003:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 63
+      - 75
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: handoff
+      confidence: medium
+      id: review:OCF-COG-003:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 76
+      - 93
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-COG-003:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 27
+      - 54
+      scope: document
+      source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+      path: +Transcripts From available tapes/Contemplation/Contemplation.lrc
+      related_sha256:
+      - 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+      - 92c459fe6011833dc9a82c405330201c58edb52d24abf02d060ce97c07bc57c0
+      sha256: 180e3e396b4a9cad876f31fffb6ecac190affe2e41404a68a903b289efb5e983
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Contemplation/Contemplation.ocr.pdf
+      related_sha256: []
+      sha256: 9216c8866fb002b76f55a4f84d68824100b5ab2075640eccc6aba9270dae76de
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+      path: +Transcripts From available tapes/Contemplation/Contemplation.srt
+      related_sha256:
+      - 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+      - 180e3e396b4a9cad876f31fffb6ecac190affe2e41404a68a903b289efb5e983
+      sha256: 92c459fe6011833dc9a82c405330201c58edb52d24abf02d060ce97c07bc57c0
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+      path: +Transcripts From available tapes/Contemplation/Contemplation.txt
+      related_sha256:
+      - 180e3e396b4a9cad876f31fffb6ecac190affe2e41404a68a903b289efb5e983
+      - 92c459fe6011833dc9a82c405330201c58edb52d24abf02d060ce97c07bc57c0
+      sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Contemplation/folder.jpg
+      related_sha256: []
+      sha256: 5cb49051aab363fd73b8e8fb6648222a9822bdb0bf1b2f6c640fa0b13e900c36
+  specifications:
+    analysis_review:
+      claim_categories:
+      - greater-self-communication
+      - guaranteed-memory-availability
+      - physiological-relaxation
+      - automatic-whole-system-learning
+      family: cognitive-open-close
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 41
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: supported
+          summary: Open cue initiates contemplation; closed cue terminates it and is paired with ordinary
+            waking return.
+        closer:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 62
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 55
+          status: supported
+          summary: Future-use reinforcement, learning-channel closure to ten, sleep/consolidation and
+            waking return with open-cue reminder.
+        consolidation:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 75
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 63
+          status: supported
+          summary: Counted sleep-to-twenty shell present; effectiveness/automatic consolidation not established.
+        conversion:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 54
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: inferred
+          summary: Preserve deliberate open/close control; metaphysical and perfect-memory interpretations
+            require explicit review rather than automatic secular equivalence.
+        future_use:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 58
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: supported
+          summary: Activate and communicate/recall as desired; terminate deliberately with the closed
+            cue.
+        handoff:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 93
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 76
+          status: supported
+          summary: Counted waking return, eyes open; final reminder of future contemplation procedure.
+        identity:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 41
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 54
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: supported
+          summary: close-eyes; inhale-and-hold; internally-issue-open-cue; exhale-and-rest-with-mind-awake;
+            attend-to-remembered-experience-or-self-communication
+        opener:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 30
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 25
+          status: supported
+          summary: Prepare receptivity and distinguish learning context from future contemplation activation.
+        preparation:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 24
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 2
+          status: supported
+          summary: Supported uninterrupted relaxation and temporary setting-aside; counted ten-state preparation.
+        provenance:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 93
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are not
+            independent corroboration. Source accuracy/authentication remains unresolved. Transcript is
+            source-designated but not authenticated; breath holding and automatic outcome claims need
+            content review.
+        purpose:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 2
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 1
+          status: supported
+          summary: Enter a voluntary contemplative communication/recall context described as communion
+            with a greater/total self.
+        rehearsal:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 54
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 31
+          status: not-present
+          summary: Two full instruction presentations are present; they are repeated teaching, not proof
+            of two explicit listener performance trials.
+        safety_claims:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 54
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 27
+          status: supported
+          summary: greater-self-communication; guaranteed-memory-availability; physiological-relaxation;
+            automatic-whole-system-learning. Claims are classified as source assertions, not accepted
+            OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 30
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 25
+          status: supported
+          summary: Eleven learning context closes to ten; sleep-to-twenty and waking-to-one shell are
+            present. Future contemplative state is described separately.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+            end_line: 41
+            file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+            source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+            start_line: 39
+          status: supported
+          summary: Internal closed cue explicitly ends the activated context.
+      source_extent:
+        content_group_sha256: 469e6e62661cab6f811cd16e30c479f54f231f95ade9c26ecbca709c074c5c75
+        end_line: 93
+        file: +Transcripts From available tapes/Contemplation/Contemplation.txt
+        source_sha256: 0246ff60f52cd8a9f13b23ea1df19350397b0eb0d07d7ce7e47005e6b3d9ef7d
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-COG-003:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-COG-003:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-COG-003:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-COG-003:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-COG-003:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-COG-003:main
+        operations:
+        - close-eyes
+        - inhale-and-hold
+        - internally-issue-open-cue
+        - exhale-and-rest-with-mind-awake
+        - attend-to-remembered-experience-or-self-communication
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-COG-003:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-COG-003:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-COG-003:rehearsal
+        operations: []
+        status: not-present
+      safety_claims:
+        evidence_refs:
+        - review:OCF-COG-003:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-COG-003:suspend_cancel_reset
+        operations:
+        - documented-suspend-cancel-reset
+        status: inferred
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Transcript is source-designated but not authenticated; breath holding and automatic outcome claims
+      need content review.
+    - Preserve deliberate open/close control; metaphysical and perfect-memory interpretations require
+      explicit review rather than automatic secular equivalence.
+    states:
+      preferred: []
+      required: []
+      status: unknown
