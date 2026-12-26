@@ -1,0 +1,55 @@
+name: Translation correction
+description: Suggest a word, phrase, pronunciation or wording improvement in your language. No coding needed.
+title: "[Translation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Even a single corrected word helps. You can leave technical fields blank.
+        See [Help translate OCF](https://github.com/ocfproject-org/open-consciousness-functions/blob/main/docs/TRANSLATION_CONTRIBUTING.md).
+        Report app menus or behavior in the [OCF App tracker](https://github.com/ocfproject-org/ocf-app/issues);
+        website, public affirmations and recording-specific issues in the [Audio/website tracker](https://github.com/ocfproject-org/open-consciousness-functions-audio/issues).
+        Do not attach private recordings, backups, logs, practice history or third-party transcripts.
+  - type: input
+    id: locale
+    attributes:
+      label: Language and regional variety
+      description: The language you are correcting (locale code optional).
+      placeholder: "Brazilian Portuguese (pt-BR)"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where did you see it?
+      description: Function name, mode, script section, screen, public link or file path.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current wording
+      description: Quote the public word, phrase or sentence, or describe the missing wording.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: Your better word or full phrase. Include several corrections as a list if helpful.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Intended meaning, context or pronunciation
+      description: Why is the correction better? If relevant, where else should it be used or not used? Distinguish command roles or modes.
+    validations:
+      required: false
+  - type: input
+    id: identifiers
+    attributes:
+      label: Public version, command ID, narration key or source revision (optional)
+      description: Leave blank if you do not know these.
+    validations:
+      required: false
