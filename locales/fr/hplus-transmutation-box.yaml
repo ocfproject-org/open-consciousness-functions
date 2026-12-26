@@ -1,0 +1,52 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared opening. Preserves the
+      transmutation box and its heavy lid, with a brief invitation to visualize opening
+      it. No authenticated historical source was supplied.
+    text: 'Tournez-vous maintenant vers votre boîte de transmutation.
+
+      Voyez-la clairement devant vous, solide et sûre.
+
+      Soulevez son lourd couvercle et ouvrez-la complètement.'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared placement passage. Preserves
+      setting aside present worries, anxieties, and concerns while including distractions
+      and unnecessary demands on attention. Items are set aside for the exercise,
+      not erased or permanently discarded. No authenticated historical source was
+      supplied.
+    text: 'Placez à l’intérieur de votre boîte les soucis, les angoisses,
+
+      les préoccupations ou les distractions que vous portez en ce moment.
+
+      Tout ce qui sollicite votre attention peut reposer ici.
+
+      Vous n’avez pas besoin de l’emporter dans cette expérience.
+
+      Laissez chaque préoccupation prendre une forme et placez-la dans la boîte.
+
+      Prenez votre temps. Mettez tout cela de côté pour le moment.'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied closing passage. Preserves
+      tightly closing the heavy lid, turning away, and slow deep breathing. Clarifies
+      that concerns can remain in the box for the duration of the exercise while attention
+      becomes available for learning. No historical source was authenticated.
+    text: 'Refermez maintenant le lourd couvercle de votre boîte de transmutation.
+
+      Fermez-le bien, sachant que tout ce qui se trouve à l’intérieur
+
+      peut y rester tandis que vous poursuivez.
+
+      Détournez-vous de la boîte.
+
+      Respirez lentement et profondément.
+
+      Laissez votre esprit devenir calme, ouvert et prêt.'

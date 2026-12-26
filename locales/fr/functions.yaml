@@ -1,0 +1,175 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  function.learning.attend:
+    text: Écoutez ce qui vous est utile et accordez-vous de l’espace pour en saisir
+      le sens.
+    version: 1.0.0
+    status: draft
+    notes: Replaces guaranteed reception in the OCF-owned historical learn shell;
+      deliberate participation, not unconscious reception.
+  function.learning.rehearse:
+    text: 'Considérez cela comme une compétence à pratiquer : essayez les étapes délibérément
+      et remarquez ce que vous pouvez reconnaître et répéter.'
+    version: 1.0.0
+    status: draft
+    notes: Replaces automatic installation beneath conscious effort. This repairs
+      the old shell, not final Function Installation wording.
+  function.learning.reflect:
+    text: Laissez la pratique reposer pour le moment. Vous pourrez y revenir plus
+      tard, vous rappeler les étapes et décider comment vous voulez les utiliser.
+    version: 1.0.0
+    status: draft
+    notes: Replaces automatic integration beneath awareness with rest, recall and
+      intentional use.
+  function.intro.name:
+    text: Cet exercice concerne la fonction {function_name}.
+    variables:
+    - function_name
+    version: 1.0.0
+    status: draft
+  function.activation.command:
+    text: La commande d’activation est {command}.
+    variables:
+    - command
+    version: 1.0.0
+    pronunciation:
+      PLUS-FOCUS:
+        espeak-ng: '[[p l Q s f Q k]]'
+        notes: Compound command spoken letter by letter; hint only, never visible
+          text.
+    status: draft
+  function.repetition.count:
+    text: Répétez la commande {count, plural, one {# fois de plus} other {# fois de
+      plus}}.
+    variables:
+    - count
+    version: 1.0.0
+    status: draft
+  function.release.command:
+    text: Libérez avec {command} lorsque l’exercice est terminé.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  function.state.eleven.material:
+    text: Dans le onzième état, le contenu de {function_name} est à votre disposition
+      pour le lire.
+    variables:
+    - function_name
+    version: 1.0.0
+    status: draft
+  pilot.relax.purpose:
+    text: Entraînez-vous à relâcher les efforts dont vous n’avez plus besoin. Choisissez
+      une position bien soutenue dans laquelle vous pouvez faire une pause de quelques
+      minutes. Continuez de respirer normalement.
+    version: 1.0.0
+    status: draft
+  pilot.relax.practice:
+    text: Laissez la surface sous vous porter votre poids. Choisissez un endroit que
+      vous pouvez détendre sans le déplacer. Réduisez l’effort à cet endroit pendant
+      deux respirations. Remarquez la différence entre maintenir un effort et vous
+      reposer.
+    version: 1.0.0
+    status: draft
+  pilot.relax.associate:
+    text: Utilisez {command} comme un rappel délibéré pour repérer les efforts inutiles
+      et en relâcher un peu. Ces mots déclenchent une action que vous choisissez.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.relax.rehearse:
+    text: Pensez une fois à {command}. Repérez un petit effort que vous pouvez laisser
+      de côté. Laissez-le s’atténuer et continuez de respirer à votre rythme habituel.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.relax.future:
+    text: Choisissez un moment ordinaire où une brève pause pourrait vous aider. Entraînez-vous
+      à remarquer ce moment, à utiliser votre commande et à relâcher un effort inutile.
+    version: 1.0.0
+    status: draft
+  pilot.hearing.purpose:
+    text: Entraînez-vous à choisir l’attention que vous accordez à un son. Cela modifie
+      votre tâche, et non le volume du son ou votre capacité auditive. Gardez les
+      signaux importants accessibles à votre attention.
+    version: 1.0.0
+    status: draft
+  pilot.hearing.practice:
+    text: Choisissez un son facile à entendre. Prêtez attention à ses variations pendant
+      trois respirations. Puis laissez-le devenir un élément de la pièce tandis que
+      vous remarquez un autre son. Comparez ces deux façons de porter attention.
+    version: 1.0.0
+    status: draft
+  pilot.hearing.associate:
+    text: '{command} est votre rappel pour examiner plus attentivement un son choisi.
+      ACTIVE L’ÉCOUTE RÉDUITE est votre rappel pour réduire sa priorité et élargir
+      de nouveau votre attention. Aucune des deux commandes ne modifie le volume.'
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.hearing.rehearse:
+    text: Pensez à {command} et suivez un son pendant une respiration. Pensez à ACTIVE
+      L’ÉCOUTE RÉDUITE et incluez de nouveau la pièce dans votre attention. Terminez
+      en écoutant normalement, sans choisir un son.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.hearing.future:
+    text: Rappelez-vous une situation où vous souhaitez écouter attentivement, puis
+      une autre où un bruit de fond inoffensif mérite moins d’attention. Entraînez-vous
+      à choisir le rappel approprié. Arrêtez l’exercice chaque fois qu’un son exige
+      une réaction dans le monde réel.
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.purpose:
+    text: Entraînez-vous à faire de la place au repos dans un lieu peu familier. Commencez
+      uniquement là où vous pouvez réellement vous reposer en toute sécurité et où
+      personne ne compte sur votre attention. Cette brève répétition se termine à
+      l’état de veille ; vous pourrez utiliser cette routine plus tard lorsque vous
+      choisirez de dormir.
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.practice:
+    text: 'Pensez à un endroit sûr où vous pourriez vous reposer loin de chez vous.
+      Choisissez un ajustement pratique : soutenir votre tête, modifier l’éclairage
+      ou reporter une tâche au matin. Effectuez cet ajustement dans votre répétition
+      mentale. Laissez votre corps reposer sur son support pendant trois respirations.'
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.associate:
+    text: Associez {command} au fait de vérifier que vous pouvez vous reposer en toute
+      sécurité, d’effectuer un ajustement utile et de mettre de côté l’effort de résoudre
+      maintenant les tâches de demain. C’est un rappel de suivre ces étapes, et non
+      une garantie de sommeil.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.rehearse:
+    text: Pensez à {command}. Vérifiez le cadre imaginé. Effectuez l’ajustement choisi.
+      Accordez-vous trois respirations sans essayer de provoquer le sommeil. Puis
+      ramenez votre attention dans cette pièce.
+    variables:
+    - command
+    version: 1.0.0
+    status: draft
+  pilot.sleep-easy.future:
+    text: Lorsque vous utilisez cette routine pour dormir, répondez d’abord à tout
+      problème pratique qui nécessite votre attention. Une fois que vous pouvez vous
+      reposer en toute sécurité, suivez les étapes pratiquées et laissez le résultat
+      ouvert. Vous pouvez arrêter ou modifier la routine chaque fois que vous en avez
+      besoin.
+    version: 1.0.0
+    status: draft
+  pilot.function.complete:
+    text: La répétition est terminée. Remarquez la pièce et le support sous vous.
+      Bougez vos mains et vos pieds, et regardez autour de vous avant de reprendre
+      votre prochaine activité.
+    version: 1.0.0
+    status: draft

@@ -1,0 +1,15 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 1.0.0
+    text: Pour vous préparer à cet exercice de fonction OCF, bougez maintenant afin
+      d’installer votre corps confortablement, de la manière qui vous convient le
+      mieux. Vous vous êtes assuré de ne pas être interrompu pendant cette période
+      d’apprentissage ; installez maintenant votre corps dans la position où il est
+      le plus détendu. Desserrez tout vêtement trop serré. Étirez vos bras et vos
+      jambes, puis laissez-les retomber, sans tension et détendus. Tournez lentement
+      la tête d’un côté à l’autre. Respirez aisément et profondément. Je vous attends
+      pendant que vous faites cela.

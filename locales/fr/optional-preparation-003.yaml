@@ -1,0 +1,74 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.optional.resonant-tuning.v3.begin:
+    status: draft
+    version: 1.0.0
+    text: 'Laissez votre respiration trouver un rythme aisé.
+
+
+      Laissez votre mâchoire se relâcher et vos épaules se reposer.
+
+
+      Inspirez confortablement.
+
+
+      En expirant, laissez se former un doux son fredonné.
+
+
+      Choisissez une hauteur de son qui vient facilement, et laissez le son durer
+      pendant une partie confortable de l’expiration.
+
+
+      Laissez l’inspiration suivante venir naturellement.
+
+
+      Vous remarquerez peut-être une légère vibration autour de vos lèvres, dans votre
+      gorge ou votre poitrine. Laissez votre attention se poser sur votre respiration
+      et sur le son.
+
+
+      Si vous préférez, respirez calmement et écoutez.
+
+
+      Continuez à votre propre rythme. Je vous dirai quand terminer.
+
+
+      Commencez maintenant.'
+  hplus.optional.resonant-tuning.v3.complete:
+    status: draft
+    version: 1.0.0
+    text: 'Laissez le son fredonné se terminer naturellement.
+
+
+      Revenez à une respiration calme et ordinaire.
+
+
+      Reposez-vous ici un instant avant que nous poursuivions.'
+  hplus.optional.energy-ball.v3.begin:
+    status: draft
+    version: 2.0.0
+    text: 'Pour établir ou renouveler votre Boule d’énergie, pensez ou dites mentalement
+      : « {{ cue.id.OCF-CMD-EXP-007-PRIMARY }}. »'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.begin
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-PRIMARY
+      external_commands:
+        OCF-CMD-EXP-007-PRIMARY: OCF-EXP-007
+  hplus.optional.energy-ball.v3.complete:
+    status: draft
+    version: 2.0.0
+    text: 'Laissez-la rester autour de vous, à la taille et avec les qualités que
+      vous choisissez, tandis que nous poursuivons.
+
+
+      Lorsque vous choisissez de ramener toute la boule en vous, pensez ou dites mentalement
+      : « {{ cue.id.OCF-CMD-EXP-007-DEFLATE }}. »'
+    cue_template:
+      shared_resource: hplus.optional.energy-ball.v3.complete
+      allowed:
+      - cue.id.OCF-CMD-EXP-007-DEFLATE
+      external_commands:
+        OCF-CMD-EXP-007-DEFLATE: OCF-EXP-007

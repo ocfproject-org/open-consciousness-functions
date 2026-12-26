@@ -46,29 +46,30 @@ def test_private_shared_selection_cannot_override_symbolic_ownership(
         shared_text_preview._preview_shared(locale, filename, selected_keys=(key,))
 
 
+@pytest.mark.parametrize("locale", ["pt-BR", "fr"])
 @pytest.mark.parametrize(("filename", "key"), _SHARED)
-def test_portuguese_exact_draft_reports_local_provenance_without_speech(catalog, filename, key):
-    pack = catalog.require("pt-BR")
+def test_exact_draft_reports_local_provenance_without_speech(catalog, filename, key, locale):
+    pack = catalog.require(locale)
     entry = pack.entries[key]
     assert entry.file == filename
     assert entry.status == "draft"
-    text, references = expand(entry, "pt-BR", catalog, draft_review=True)
+    text, references = expand(entry, locale, catalog, draft_review=True)
     assert text and references
     assert all(
         row["provenance"]["production_authorized"] is False
-        and row["provenance"]["source_locale"] == "pt-BR"
+        and row["provenance"]["source_locale"] == locale
         and row["provenance"]["shared_resource"] == key
         for row in references
     )
     with pytest.raises(CueTemplateError, match="reviewed shared narration owner"):
-        catalog.resource(key, "pt-BR", domain="narration", fallback=False)
+        catalog.resource(key, locale, domain="narration", fallback=False)
     for candidate, tag, options in (
-        (entry, "pt-BR", {"external_locale": "en-US"}),
+        (entry, locale, {"external_locale": "en-US"}),
         (entry, "es", {}),
-        (replace(entry, file="unowned.yaml"), "pt-BR", {}),
+        (replace(entry, file="unowned.yaml"), locale, {}),
         (
             replace(entry, cue_template={**entry.cue_template, "shared_resource": "spoofed"}),
-            "pt-BR",
+            locale,
             {},
         ),
     ):

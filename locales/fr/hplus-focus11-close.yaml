@@ -1,0 +1,46 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Vous vous souviendrez de cette fonction de connaissance et agirez en conséquence
+      à tout moment à partir de maintenant.
+
+      Vous agirez ainsi avec tout votre être lorsque votre moi conscient à l’état
+      de veille donnera le
+
+      signal d’action approprié, celui que vous venez d’apprendre. Plus vous utiliserez
+      ce signal et
+
+      cette fonction, plus leur utilisation deviendra fluide et facile.'
+  hplus.shared.focus11.close:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+      - instruction
+      - instruction
+    text: 'Vous allez maintenant fermer votre canal d’accès Active tandis que
+
+      je vous guide. Dix. Dix. Vous revenez à l’état Dix de détente totale tandis
+      que le
+
+      signal d’accès disparaît. Dix. Le signal d’accès s’estompe de plus en plus.
+      Dix. Le signal d’accès,
+
+      le canal d’accès est fermé. Il restera fermé jusqu’à votre prochain exercice
+      d’apprentissage d’une fonction.'

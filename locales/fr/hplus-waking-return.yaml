@@ -1,0 +1,76 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.waking.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial adaptation of the supplied shared waking countdown. Historical
+      source provenance was not supplied, so the wording is not presented as an authenticated
+      transcript. Preserves a full twenty-to-one return, increasing waking awareness,
+      restored physical and mental energy, clear sensory perception, and explicit
+      eye-opening at one. Removes the repeated seven and redundant midway instruction,
+      retaining a single uninterrupted count in the existing shared entry. Intended
+      for session endings that explicitly return the listener to waking awareness.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - phrase
+      - phrase
+      - instruction
+      - instruction
+    text: 'Je vais maintenant compter à rebours de vingt à un.
+
+      À chaque nombre, vous deviendrez plus pleinement éveillé,
+
+      revigoré et conscient de votre corps physique et de votre environnement.
+
+
+      Lorsque j’arriverai à un, vous serez parfaitement éveillé,
+
+      reposé et renouvelé, à la fois physiquement et mentalement.
+
+      Vos sens seront clairs, aiguisés et pleinement à votre disposition.
+
+
+      Vingt. Dix-neuf. Dix-huit. Dix-sept. Seize.
+
+      Quinze. Quatorze. Treize. Douze. Onze.
+
+      Dix. Neuf. Huit. Sept. Six.
+
+      Cinq. Quatre. Trois. Deux.
+
+
+      Un. Réveillez-vous. Réveillez-vous.
+
+      Ouvrez les yeux.
+
+      Vous êtes parfaitement éveillé, l’esprit clair et alerte,
+
+      revigoré et plein d’une énergie nouvelle,
+
+      prêt à poursuivre votre journée.'

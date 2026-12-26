@@ -1,0 +1,421 @@
+schema_version: '2.0'
+locale: fr
+domain: function
+function_id: OCF-EXP-003
+title:
+  text: Dissoudre
+  status: draft
+description:
+  text: Dissolvez les croyances, les attentes, les réactions émotionnelles et les
+    schémas récurrents indésirables.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-003.capability:
+    text: La capacité acquise est destinée à rester disponible pour une utilisation
+      délibérée.
+    status: draft
+  functions.ocf-exp-003.application:
+    text: Chaque activation sélectionne une croyance, une attente, une réaction émotionnelle
+      ou un schéma récurrent indésirable ; les apprentissages utiles demeurent.
+    status: draft
+  functions.ocf-exp-003.artwork-description:
+    text: Libérer les croyances indésirables et les schémas récurrents
+    status: draft
+    version: 1.1.0
+  functions.ocf-exp-003.procedure.select-unwanted-pattern:
+    text: Choisissez la croyance, l’attente, la réaction émotionnelle ou le schéma
+      récurrent indésirable que vous souhaitez dissoudre.
+    status: draft
+    version: 1.0.0
+activation:
+  command_id: OCF-CMD-EXP-003-PRIMARY
+  display_cue:
+    text: ACTIVE LA DISSOLUTION
+    status: draft
+  spoken_cue:
+    text: Active la dissolution
+    status: draft
+  label:
+    text: Principal
+    status: draft
+  explanation:
+    text: Dissoudre consciemment une croyance, une attente, une réaction émotionnelle
+      ou un schéma de vie récurrent indésirable choisi, tout en préservant les apprentissages
+      utiles.
+    status: draft
+  usage:
+    text: Suivez délibérément la procédure dans l’ordre ; instructions d’exercice
+      proposées, et non exécution logicielle.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-pattern
+        operation: select-intention
+      - id: inhale-deeply
+        operation: inhale
+      - id: hold-gently
+        operation: hold-breath
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      - id: exhale-slowly-easily
+        operation: exhale
+      evidence_keys:
+      - hplus.function.ocf-exp-003.function-body
+  procedure_steps:
+  - id: select-pattern
+    operation: select-intention
+    instruction:
+      text: Choisissez la croyance, l’attente, la réaction émotionnelle ou le schéma
+        récurrent indésirable que vous souhaitez dissoudre.
+      status: draft
+      version: 1.0.0
+  - id: inhale-deeply
+    operation: inhale
+    instruction:
+      text: Inspirez.
+      status: draft
+      version: 1.0.0
+  - id: hold-gently
+    operation: hold-breath
+    instruction:
+      text: Retenez votre souffle.
+      status: draft
+      version: 1.0.0
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pensez ou dites la commande.
+      status: draft
+      version: 1.0.0
+  - id: exhale-slowly-easily
+    operation: exhale
+    instruction:
+      text: Expirez.
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: lâcher-prise
+  status: draft
+  semantic_id: letting-go
+- text: équilibre-émotionnel
+  status: draft
+  semantic_id: emotional-balance
+- text: autodirection
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: Réfléchir à une croyance ou une attente indésirable choisie.
+  status: draft
+- text: Explorer la libération d’un schéma récurrent en préservant les apprentissages
+    utiles.
+  status: draft
+- semantic_id: chosen-belief
+  text: Identifiez une croyance limitante précise et réfléchissez à une alternative
+    plus réaliste qui préserve ce que vous avez appris.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-BELIEFS'
+- semantic_id: recurring-reaction
+  text: Après avoir remarqué une réaction répétitive à l’incertitude, explorez la
+    possibilité d’atténuer cette réaction sans prétendre qu’elle éliminera le risque.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRADERS'
+- semantic_id: choose-specific-target
+  text: Utilisez Dissoudre pour une croyance ou une réaction clairement choisie, et
+    choisissez plutôt Décharger lorsque la cible est une interférence mentale récurrente.
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-exp003-exp006.description
+    description:
+      text: Distinguez la libération d’un schéma indésirable choisi de l’exploration
+        de la compréhension intuitive. Chaque exercice peut être choisi indépendamment
+        ; aucun n’est un préalable à l’autre.
+      status: draft
+      version: 0.0.1
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migration structurelle ; narration et phrases d’activation inchangées.
+entries:
+  hplus.function.ocf-exp-003.opener:
+    status: draft
+    version: 1.0.0
+    text: Cet exercice OCF vous apprendra à dissoudre les croyances, les attentes,
+      les réactions émotionnelles et les schémas récurrents indésirables, libérant
+      votre attention et votre énergie pour ce que vous choisissez de créer.
+    notes: New OCF-authored narration proposal informed by the user-supplied Plus
+      Dis-Create excerpt. Introduces conscious dissolution of selected beliefs, emotional
+      responses, and recurring life patterns. No historical transcript identity or
+      prior editorial approval is claimed. Proposed identity OCF-EXP-003 remains subject
+      to registration and review.
+  hplus.function.ocf-exp-003.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'À partir de maintenant, vous avez la capacité de dissoudre les croyances,
+      les attentes, les réactions émotionnelles et les schémas récurrents indésirables
+      chaque fois que vous le souhaitez.
+
+
+      Votre esprit conscient, votre esprit subconscient, votre être physique, votre
+      moi supérieur et votre être tout entier travaillent ensemble pour libérer les
+      schémas qui ne vous servent plus.
+
+
+      Chaque fois que vous souhaitez dissoudre un schéma particulier, identifiez ce
+      que vous voulez libérer.
+
+
+      Il peut s’agir d’une croyance indésirable, d’une attente, d’une réaction émotionnelle
+      ou d’un schéma récurrent dans votre vie.
+
+
+      Reconnaissez le schéma choisi sans avoir à examiner chaque expérience ou circonstance
+      qui l’a créé.
+
+
+      Prenez une profonde inspiration et retenez doucement votre souffle.
+
+
+      Tout en retenant votre souffle, dites-vous silencieusement :
+
+      « {{ cue.primary }}. »
+
+
+      Puis expirez lentement par la bouche.
+
+
+      Votre être tout entier répond à votre intention, amorçant la dissolution du
+      schéma choisi dans toute votre conscience et votre subconscient.
+
+
+      Les croyances, les attentes et les liens émotionnels qui maintiennent le schéma
+      indésirable commencent à perdre leur influence.
+
+
+      Le schéma relâche son emprise sur vos pensées, vos sentiments, vos choix et
+      vos réactions.
+
+
+      Votre moi supérieur et votre conscience plus vaste coopèrent à cette libération,
+      permettant à l’ancien schéma de se dissoudre complètement.
+
+
+      Les souvenirs, les connaissances et la compréhension utiles restent disponibles
+      sans continuer à renforcer le schéma indésirable.
+
+
+      L’énergie émotionnelle et l’attention précédemment occupées par le schéma deviennent
+      disponibles pour de nouvelles expériences, la créativité et une action intentionnelle.
+
+
+      Cette dissolution se poursuit naturellement sans exiger une attention consciente
+      constante ni des commandes répétées.
+
+
+      À mesure que le schéma choisi se dissout, votre être tout entier établit une
+      liberté durable à l’égard de son influence indésirable.
+
+
+      La capacité acquise de dissoudre les schémas indésirables reste disponible de
+      manière permanente chaque fois que vous le souhaitez.
+
+
+      Chaque fois que vous utilisez « {{ cue.primary }} », libérer les schémas indésirables
+      devient plus facile et plus naturel.'
+    notes: New OCF-authored programming passage, not a transcription or synonym-only
+      rewrite of the supplied comparison. Preserves deliberate selection, inhale-hold-command-exhale,
+      total-self cooperation, dissolution rather than temporary concealment, and energy
+      available for constructive use. Adds representation-neutral intention, useful
+      learning retained without repeating an old pattern, self-directed choice, and
+      patient integration without requiring distress or a fixed completion time. The
+      ability is intended to remain available; activation targets a consciously selected
+      pattern rather than every passing thought. No clinical or external outcome is
+      established by these suggestions. The supplied meditation prerequisites and
+      Focus-state sequence are not imported. One passage is intended for four scheduled
+      body repetitions; composition remains separate. The proposed primary command
+      is Plus Dissolve, supplied through cue.primary after registration and review.
+      Manifest remains independent. Editorial, rights/provenance, integration, and
+      audio review are pending.
+  hplus.function.ocf-exp-003.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: 'Souvenez-vous que chaque fois que vous souhaitez dissoudre une croyance,
+      une attente, une réaction émotionnelle ou un schéma récurrent indésirable, vous
+      devez identifier ce que vous voulez libérer.
+
+
+      Prenez une profonde inspiration et retenez doucement votre souffle.
+
+
+      Dites-vous silencieusement :
+
+      « {{ cue.primary }}. »
+
+
+      Puis expirez lentement par la bouche.
+
+
+      Ceci conclut votre exercice OCF Dissoudre.'
+    notes: New OCF-authored closer with one purpose reminder, deliberate pattern selection,
+      the proposed primary cue, and the inhale-hold-command-exhale sequence. No repeated
+      reinforcement, second function command, or session-state transition is included.
+      Cue resolution requires the proposed function and its reviewed locale cue to
+      be registered. Editorial approval and finished-session review remain pending.
+slug: dissolve
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: expérimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - Sélection délibérée d’un schéma indésirable suivie de la procédure de commande.
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-003.capability
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-003.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - Les intentions de l’exercice n’établissent pas de résultats cliniques ou externes.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New OCF draft informed by a user-supplied comparison; no historical
+      lineage or inherited rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Deliberate release of a selected unwanted pattern with useful learning retained.
+    prohibited_claims:
+    - No guaranteed psychological
+    - physiological
+    - medical or external result is claimed.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-003.title
+    purpose_key: functions.ocf-exp-003.purpose
+    short_description_key: functions.ocf-exp-003.purpose
+  commands:
+  - id: OCF-CMD-EXP-003-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-003-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-003-primary.label
+      usage_key: commands.ocf-cmd-exp-003-primary.usage
+      explanation_key: commands.ocf-cmd-exp-003-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+  editorial_decisions:
+  - id: REL-EXP003-EXP006
+    kind: approved-relationship
+    source_commit: 2b26883148ee1c218a917cd7ff4119943d2eb03f
+    scope: Optional approved function relationship; discovery guidance only, never
+      a runtime prerequisite.
+    decision_source: Explicit user-approved guide relationship review.
+    status: accepted
+    review_note: Approved optional relationship remains embedded in the canonical
+      locale resource. Evidence provenance and reciprocal approval are retained as
+      metadata.
+    approval_response: '1'
+    relationship_id: REL-EXP003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

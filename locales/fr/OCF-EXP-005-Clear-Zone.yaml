@@ -1,0 +1,467 @@
+schema_version: '2.0'
+locale: fr
+domain: function
+function_id: OCF-EXP-005
+title:
+  text: Zone dégagée
+  status: draft
+description:
+  text: Maintenez une zone personnelle dégagée qui décourage naturellement les contacts
+    indésirables avec les insectes.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-005.capability:
+    text: La disponibilité acquise visée persiste dans tous les modes.
+    status: draft
+  functions.ocf-exp-005.baseline:
+    text: L’intention automatique non destructive visant à décourager les insectes
+      et la conscience calme constituent l’état de référence visé.
+    status: draft
+  functions.ocf-exp-005.application:
+    text: Les modes temporaires Observation et Suspension, mutuellement exclusifs,
+      remplacent le mode précédent et prennent fin lors de l’endormissement normal,
+      de la perte de conscience ou de l’invocation principale délibérée.
+    status: draft
+  functions.ocf-exp-005.artwork-description:
+    text: Fixer une intention visant à décourager les insectes indésirables
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-005-PRIMARY
+  display_cue:
+    text: ACTIVE LA ZONE DÉGAGÉE
+    status: draft
+  spoken_cue:
+    text: Active la zone dégagée
+    status: draft
+  label:
+    text: Principal
+    status: draft
+  explanation:
+    text: Établir une intention continue visant à décourager les contacts indésirables
+      avec les insectes tout en maintenant une conscience calme.
+    status: draft
+  usage:
+    text: Suivez délibérément la procédure dans l’ordre ; instructions d’exercice
+      proposées, et non exécution logicielle.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pensez ou dites la commande.
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-EXP-005-OBSERVE
+  display_cue:
+    text: ACTIVE LA ZONE DÉGAGÉE, OBSERVATION
+    status: draft
+  spoken_cue:
+    text: Active la zone dégagée, observation
+    status: draft
+  label:
+    text: Observation
+    status: draft
+  explanation:
+    text: Mettre en pause l’intention dirigée vers l’extérieur qui décourage les insectes,
+      tout en conservant une conscience calme.
+    status: draft
+  usage:
+    text: Suivez délibérément la procédure dans l’ordre ; instructions d’exercice
+      proposées, et non exécution logicielle.
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-OBSERVE
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pensez ou dites la commande.
+      status: draft
+      version: 1.0.0
+- command_id: OCF-CMD-EXP-005-SUSPEND
+  display_cue:
+    text: ACTIVE LA ZONE DÉGAGÉE, SUSPENSION
+    status: draft
+  spoken_cue:
+    text: Active la zone dégagée, suspension
+    status: draft
+  label:
+    text: Suspension
+    status: draft
+  explanation:
+    text: Mettre en pause toute l’application tandis que la conscience ordinaire et
+      les réactions corporelles naturelles restent intactes.
+    status: draft
+  usage:
+    text: Suivez délibérément la procédure dans l’ordre ; instructions d’exercice
+      proposées, et non exécution logicielle.
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-SUSPEND
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pensez ou dites la commande.
+      status: draft
+      version: 1.0.0
+tags:
+- text: intention
+  status: draft
+  semantic_id: intention
+- text: calme
+  status: draft
+  semantic_id: calm
+- text: environnement
+  status: draft
+  semantic_id: surroundings
+common_uses:
+- text: Imaginer un espace personnel calme lors de contacts indésirables avec les
+    insectes.
+  status: draft
+- text: Réfléchir à la distinction entre décourager le contact et observer intentionnellement,
+    sans remplacer les mesures pratiques de protection contre les insectes.
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migration structurelle ; narration et phrases d’activation inchangées.
+entries:
+  hplus.function.ocf-exp-005.opener:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+    text: Cet exercice OCF vous apprendra à établir {{ function.title }}, une intention
+      protectrice durable qui maintient un espace calme et confortable autour de votre
+      corps, encourageant les insectes indésirables à garder leurs distances et à
+      aller paisiblement ailleurs.
+    notes: New OCF-authored adaptation of the supplied Clear Zone exercise. Introduces
+      an ongoing, consciously chosen intention to discourage unwanted insect contact
+      while maintaining calm awareness. No independently authenticated source, source
+      checksum, or historical lineage is claimed. Proposed identity remains subject
+      to registry allocation and explicit editorial review.
+  hplus.function.ocf-exp-005.function-body:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: 'À partir de maintenant, {{ function.title }} est établie de manière permanente
+      dans votre être tout entier, maintenant un espace dégagé et confortable autour
+      de tout votre corps.
+
+
+      Votre esprit conscient, votre esprit subconscient, votre être physique et votre
+      moi supérieur travaillent ensemble, décourageant naturellement les contacts
+      indésirables avec les insectes.
+
+
+      Chaque fois que des insectes s’approchent, votre être tout entier maintient
+      une intention claire : rester à distance, s’éloigner et poursuivre paisiblement
+      ailleurs.
+
+
+      Ce schéma fonctionne sans nuire aux autres formes de vie, préservant votre confort
+      et votre conscience naturelle de ce qui vous entoure ; {{ function.title }}
+      continue de fonctionner automatiquement, sans exiger d’attention consciente
+      ni de commandes répétées.
+
+
+      Chaque fois que vous souhaitez renforcer ou rétablir ce schéma, dites-vous simplement
+      :
+
+      « {{ cue.primary }}. »
+
+
+      Votre être tout entier renforce l’intention établie, maintenant un espace personnel
+      dégagé autour de vous.
+
+
+      Vous disposez aussi de deux commandes facultatives.
+
+
+      Lorsque vous souhaitez observer des insectes ou interagir avec eux sans décourager
+      leur approche, dites silencieusement :
+
+      « {{ cue.id.OCF-CMD-EXP-005-OBSERVE }}. »
+
+
+      L’intention dirigée vers l’extérieur qui décourage les insectes est mise en
+      pause, tandis que votre conscience calme reste disponible.
+
+
+      Chaque fois que vous souhaitez mettre en pause toute l’application {{ function.title
+      }}, dites silencieusement :
+
+      « {{ cue.id.OCF-CMD-EXP-005-SUSPEND }}. »
+
+
+      L’application se met au repos, tandis que votre conscience ordinaire et vos
+      réactions naturelles se poursuivent.
+
+
+      Chaque mode sélectionné remplace le précédent.
+
+
+      Observation et Suspension sont temporaires. Ces modes prennent fin automatiquement
+      lorsque vous entrez dans le sommeil normal, perdez conscience ou invoquez de
+      nouveau délibérément « {{ cue.primary }} ».
+
+
+      Votre schéma protecteur initial reprend alors.
+
+
+      Votre capacité acquise reste disponible de manière permanente, quel que soit
+      le mode choisi.
+
+
+      Plus vous utilisez ces commandes, plus il devient facile et naturel d’établir
+      et d’ajuster {{ function.title }}.'
+    notes: New OCF wording based on the maintainer-supplied Clear Zone draft. Preserves
+      permanent automatic operation as the intended baseline, whole-self participation,
+      non-destructive insect discouragement, primary reinforcement and restoration,
+      and distinct Observe and Suspend overrides. Observe pauses the outward-directed
+      intention while Clear Zone's calm awareness remains; Suspend pauses the whole
+      application without removing learning or ordinary bodily responses. Only one
+      mode is selected at a time; a new selection replaces the previous mode. Normal
+      sleep onset, loss of consciousness, or deliberate primary invocation restores
+      automatic mode. Meditation or hearing a command during instruction does not
+      itself select an override. All three commands are breath-independent and require
+      no eye closure. Quantum terminology is replaced with total-self and intention
+      language rather than a claimed physical mechanism. Primary and mode cues require
+      separate stable command records; the two mode references use explicit same-owner
+      command IDs. One reusable body is intended for four scheduled passes. Shared
+      state transitions and practice pauses remain outside this body. Intended effects
+      and automatic operation are exercise suggestions, not verified insect repellency.
+      Editorial and integration review remain pending.
+  hplus.function.ocf-exp-005.closer:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: 'Souvenez-vous que chaque fois que vous souhaitez renforcer ou rétablir
+      votre zone personnelle dégagée, dites silencieusement :
+
+      « {{ cue.primary }}. »
+
+
+      Utilisez « {{ cue.id.OCF-CMD-EXP-005-OBSERVE }} » pour permettre temporairement
+      un contact intentionnel avec les insectes, ou « {{ cue.id.OCF-CMD-EXP-005-SUSPEND
+      }} » pour mettre en pause toute l’application.
+
+
+      Votre schéma normal {{ function.title }} reprend lorsque vous invoquez sa commande
+      principale ou lorsqu’un mode temporaire prend fin.
+
+
+      Ceci conclut votre exercice OCF {{ function.title }}.'
+    notes: New OCF-authored reminder, not historical transcript wording. Includes
+      the primary reinforcement/restoration cue and both distinct overrides. The body
+      teaches automatic reset conditions; the closer does not repeat reinforcement
+      or install a new control command. All three commands are breath-independent.
+      Requires registered function and reviewed locale cues. Editorial approval and
+      finished-session review remain pending.
+slug: clear-zone
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: expérimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - Le mode automatique constitue l’état de référence visé ; l’invocation principale
+    délibérée le renforce ou le rétablit.
+  - Observation met en pause l’intention dirigée vers l’extérieur qui décourage les
+    insectes, tandis que la conscience calme reste présente.
+  - Suspension met en pause toute l’application Zone dégagée, préservant la conscience
+    ordinaire et les réactions corporelles naturelles.
+  - Les modes sont mutuellement exclusifs ; chaque sélection délibérée remplace le
+    mode précédent.
+  - L’un ou l’autre des modes temporaires prend fin lors de l’endormissement normal,
+    de la perte de conscience ou de l’invocation principale délibérée.
+  - La relaxation, les noms des états Focus et le fait d’entendre une phrase d’activation
+    pendant la narration ne déclenchent ni réinitialisation ni sélection.
+  - Il s’agit d’instructions d’exercice, et non d’une détection exécutable ou d’un
+    contrôle physiologique.
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-005.capability
+    baseline:
+      persistence: permanent
+      activation: automatic
+      description_key: functions.ocf-exp-005.baseline
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-005.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - L’effet répulsif physique ou la protection contre les morsures, les piqûres ou
+    les maladies transmises par les insectes ne sont pas établis.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-005.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-005.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-005.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New adaptation of the supplied draft; no authenticated historical
+      lineage or inherited rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Calm awareness and non-destructive intention to discourage unwanted insect contact.
+    prohibited_claims:
+    - No verified physical repellency or protection against insect-borne disease.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-005.title
+    purpose_key: functions.ocf-exp-005.purpose
+    short_description_key: functions.ocf-exp-005.purpose
+  commands:
+  - id: OCF-CMD-EXP-005-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-primary.label
+      usage_key: commands.ocf-cmd-exp-005-primary.usage
+      explanation_key: commands.ocf-cmd-exp-005-primary.explanation
+  - id: OCF-CMD-EXP-005-OBSERVE
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-observe.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-observe.label
+      usage_key: commands.ocf-cmd-exp-005-observe.usage
+      explanation_key: commands.ocf-cmd-exp-005-observe.explanation
+  - id: OCF-CMD-EXP-005-SUSPEND
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-suspend.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-suspend.label
+      usage_key: commands.ocf-cmd-exp-005-suspend.usage
+      explanation_key: commands.ocf-cmd-exp-005-suspend.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

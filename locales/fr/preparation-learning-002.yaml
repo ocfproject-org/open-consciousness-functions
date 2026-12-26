@@ -1,0 +1,217 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  preparation.learning.v3.orientation:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Dans cette préparation, vous allez vous familiariser avec Focus Dix et
+      Focus Onze.
+
+      En Focus Dix, votre corps physique repose profondément tandis que votre conscience
+      reste claire.
+
+      En Focus Onze, votre Canal d’accès, votre conscience s’ouvre
+
+      à l’apprentissage et à la communication dans tout votre être.
+
+      Vous allez pratiquer l’ouverture et la fermeture de cette période de travail,
+
+      puis revenir pleinement à votre conscience de veille habituelle en Focus Un.'
+  preparation.learning.v3.intro:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Nous allons passer plusieurs fois de Focus Dix à Focus Onze et inversement.
+
+      Chaque fois, familiarisez-vous avec l’état dont vous faites l’expérience.
+
+      Il n’y a rien à forcer ni aucune sensation particulière à rechercher.
+
+      Laissez votre propre expérience devenir reconnaissable.'
+  preparation.learning.v3.open-1:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Conservez l’aisance de Focus Dix tandis que vous vous tournez vers votre
+      être tout entier.
+
+      Choisissez d’ouvrir votre Canal d’accès,
+
+      une connexion entre votre esprit conscient, votre conscience subconsciente,
+
+      vos émotions, votre être physique et votre moi supérieur.
+
+      Pensez ou dites mentalement : « {{ state.access.open }}. »
+
+      Laissez cette ouverture se déployer tandis que votre corps demeure confortablement
+      détendu.'
+  preparation.learning.v3.ready-1:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Votre Canal d’accès est maintenant ouvert.
+
+      Familiarisez-vous avec cette ouverture dans tout votre être.
+
+      Laissez la gratitude relier votre esprit, vos émotions, votre être physique
+      et votre moi supérieur.
+
+      Restez tranquillement réceptif et remarquez ce que vous ressentez dans cette
+      manière de travailler.'
+  preparation.learning.v3.open-2:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Choisissez maintenant d’ouvrir à nouveau votre Canal d’accès.
+
+      Pensez ou dites mentalement : « {{ state.access.open }}. »
+
+      Laissez la transition familière se déployer tandis que votre corps reste détendu.'
+  preparation.learning.v3.ready-2:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Votre Canal d’accès est ouvert.
+
+      Reconnaissez cette conscience de travail et cette connexion dans tout votre
+      être.
+
+      Remarquez ce qui vous aide à la distinguer du repos en Focus Dix.
+
+      Restez ici et laissez l’expérience devenir plus familière.'
+  preparation.learning.v3.open-3:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Une fois de plus, choisissez d’ouvrir votre Canal d’accès.
+
+      Pensez ou dites mentalement : « {{ state.access.open }}. »
+
+      Laissez-vous revenir à cette conscience de travail familière.'
+  preparation.learning.v3.ready-3:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Votre Canal d’accès est ouvert.
+
+      Reposez-vous dans cette connexion qui traverse tout votre être.
+
+      Laissez l’expérience s’installer sans avoir besoin de suivre d’autres instructions.'
+  preparation.learning.v3.integrate:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Vous avez pratiqué l’ouverture de votre Canal d’accès
+
+      et le retour à la conscience calme de Focus Dix.
+
+      Gardez avec vous la reconnaissance de chaque état.
+
+      C’est vous qui choisissez quand ouvrir et quand fermer.
+
+      L’apprentissage reste à votre disposition tandis que vous vous préparez à revenir
+      pleinement éveillé.'
+  preparation.learning.v3.return:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Nous allons maintenant revenir de Focus Dix à la conscience de veille ordinaire.
+
+      Tandis que je compte à rebours jusqu’à Un, ramenez votre attention vers votre
+      corps
+
+      et l’espace qui vous entoure.
+
+      Conservez l’apprentissage et la compréhension que vous avez acquis.
+
+
+      Dix. Neuf. Huit. Sept. Six.
+
+      Cinq. Quatre. Trois. Deux.
+
+
+      Un.
+
+      Vous êtes pleinement éveillé.
+
+      Ouvrez les yeux, ou laissez votre regard devenir plus attentif.
+
+      Sentez vos mains et vos pieds, et commencez à bouger confortablement.
+
+      Prenez un instant pour vous installer dans une conscience claire et ordinaire
+
+      avant de poursuivre votre journée.'

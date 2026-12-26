@@ -83,15 +83,30 @@ def test_official_stdio_protocol_registration_resources_arguments_and_parity(mon
                     },
                 )
                 job = response.structuredContent or json.loads(response.content[0].text)
-                for _ in range(300):
-                    response = await session.call_tool(
-                        "ocf_get_job_result", {"job_id": job["job_id"]}
-                    )
-                    result = response.structuredContent or json.loads(response.content[0].text)
-                    if "data" in result:
-                        break
-                    await asyncio.sleep(0.1)
-                assert result["state"] == "completed" and result["data"]["errors"] == 0
+                # Match the bounded 90-second persistent-job integration budget.
+                # Windows CI can still be hashing/validating the exact source
+                # snapshot when 300 rapid polls (~30 seconds) are exhausted.
+                # A live heartbeat is not success: require the verified result.
+                result = {}
+                try:
+                    async with asyncio.timeout(90):
+                        while True:
+                            response = await session.call_tool(
+                                "ocf_get_job_result", {"job_id": job["job_id"]}
+                            )
+                            result = response.structuredContent or json.loads(
+                                response.content[0].text
+                            )
+                            if result["state"] in {"completed", "failed", "canceled"}:
+                                break
+                            await asyncio.sleep(0.2)
+                except TimeoutError:
+                    # Do not leave our isolated test worker running on timeout.
+                    async with asyncio.timeout(10):
+                        await session.call_tool("ocf_cancel_job", {"job_id": job["job_id"]})
+                    pytest.fail(f"narration validation exceeded its test deadline: {result}")
+                assert result["state"] == "completed", result
+                assert result["data"]["errors"] == 0
                 invalid = await session.call_tool("ocf_list_functions", {"limit": "not-a-number"})
                 assert invalid.isError
                 prompt = await session.get_prompt("workflow", {"name": "plan-all"})

@@ -282,7 +282,10 @@ def test_strict_spoken_without_any_pack_names_the_override():
 
 def test_ui_may_fall_back_to_canonical():
     catalog = LocaleCatalog()
-    assert catalog.text("locale.list.header", "fr") == catalog.text("locale.list.header", "en-US")
+    # Use an intentionally unregistered private-use language, not a language
+    # that may be added as a real pack.
+    assert "qaa" not in catalog.locales()
+    assert catalog.text("locale.list.header", "qaa") == catalog.text("locale.list.header", "en-US")
 
 
 def test_resolve_document_keeps_keys_and_records_provenance():

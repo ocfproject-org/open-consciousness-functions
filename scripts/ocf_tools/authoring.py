@@ -568,15 +568,17 @@ class AuthoringService:
 
     def refresh(self):
         files = self._files()
-        signature = tuple(
-            (
-                path_key(path),
-                ("buffer", self.overlays[path_key(path)][1])
-                if path_key(path) in self.overlays
-                else (path.stat().st_mtime_ns, path.stat().st_size),
-            )
-            for path in files
-        )
+        entries = []
+        for path in files:
+            key = path_key(path)
+            overlay = self.overlays.get(key)
+            if overlay is not None:
+                stamp = ("buffer", overlay[1])
+            else:
+                stat = path.stat()
+                stamp = (stat.st_mtime_ns, stat.st_size)
+            entries.append((key, stamp))
+        signature = tuple(entries)
         if signature == self._signature:
             return
         start = perf_counter()
@@ -805,6 +807,16 @@ class AuthoringService:
         path = self.path(uri)
         doc = self.document(path)
         diagnostics = list(doc.diagnostics)
+        catalog = None
+
+        def analysis_catalog():
+            # A single synchronous analysis uses one index/catalog snapshot.
+            # A later request still checks all on-disk and unsaved changes.
+            nonlocal catalog
+            if catalog is None:
+                catalog = self.catalog()
+            return catalog
+
         if path.relative_to(self.root).as_posix().startswith("audio/session-plans/"):
             diagnostics.append(
                 Diagnostic(
@@ -889,7 +901,8 @@ class AuthoringService:
                 "localized-function.schema.json",
             }:
                 diagnostics.extend(
-                    Diagnostic("ocf.locale-pack", problem) for problem in self.catalog().problems
+                    Diagnostic("ocf.locale-pack", problem)
+                    for problem in analysis_catalog().problems
                 )
                 if schema == "locale-resource.schema.json":
                     for key, entry in data.get("entries", {}).items():
@@ -897,7 +910,7 @@ class AuthoringService:
                             continue
                         span = doc.span(("entries", key, "text"))
                         try:
-                            self.catalog().resource(
+                            analysis_catalog().resource(
                                 key, data["locale"], domain=data["domain"], fallback=False
                             )
                         except OCFError as exc:
@@ -912,7 +925,7 @@ class AuthoringService:
                             continue
                         span = doc.span(("entries", key, "text"))
                         try:
-                            self.catalog().resource(
+                            analysis_catalog().resource(
                                 key,
                                 data["locale"],
                                 domain="narration",
@@ -926,7 +939,7 @@ class AuthoringService:
                             )
             if schema == "timed-transcript.schema.json":
                 result = validators.validate_timed_transcript(
-                    data, path, self.catalog(), self.records()
+                    data, path, analysis_catalog(), self.records()
                 )
                 for issue in result.issues:
                     if issue.code == "timed-schema":
@@ -959,7 +972,7 @@ class AuthoringService:
                 if kind == "locale":
                     # Requested regional locales can resolve through an installed
                     # same-language parent. Pack identities are checked by load_pack.
-                    self.catalog().spoken_chain(span.value)
+                    analysis_catalog().spoken_chain(span.value)
                     continue
                 matches = [
                     item

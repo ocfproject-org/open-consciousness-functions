@@ -1,0 +1,297 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.relaxation.begin:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied ten-point relaxation opening.
+      The original text is preserved in the supplied review candidate; source provenance
+      was not provided. Establishes a gradual one-to-ten descent without beginning
+      the count in this introductory entry.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Vous allez maintenant commencer le système de détente totale en dix étapes.
+
+      À chaque nombre, votre corps et votre esprit se détendront plus profondément.
+
+      À mesure que vous passez de un à dix, la détente se propagera naturellement
+
+      dans chaque partie de votre corps physique.
+
+      Au nombre dix, vous serez totalement et complètement détendu,
+
+      dans toutes les parties de votre être, de toutes les façons.'
+  hplus.shared.relaxation.face:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied facial and head relaxation passage.
+      Assigns count one explicitly; preserves the gradual progression through jaw,
+      eyelids, lips, forehead, cheeks, scalp, neck, and eyes, followed by relaxation
+      sinking inward toward the brain. Neck is revisited at count two as part of the
+      neck-and-shoulder transition. Repeated transcription fragments condensed for
+      natural speech.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - phrase
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Un.
+
+      Commencez par votre visage et votre tête.
+
+      Laissez votre mâchoire se relâcher. Laissez les muscles de votre mâchoire devenir
+      tout mous.
+
+      Détendez-vous.
+
+      Laissez vos paupières se relâcher, posées avec aisance et naturellement.
+
+      Laissez vos lèvres et les muscles autour de votre bouche se détendre.
+
+      Détendez-vous et lâchez prise.
+
+      Laissez les muscles de votre front devenir lisses et calmes.
+
+      Laissez vos joues se détendre, une joue puis l’autre.
+
+      Sentez la détente se propager sur votre cuir chevelu,
+
+      au sommet et à l’arrière de votre tête.
+
+      Laissez les muscles autour de vos yeux relâcher tout effort inutile.
+
+      Sentez maintenant cette détente pénétrer vers l’intérieur,
+
+      coulant doucement de votre tête jusque dans votre cerveau.
+
+      Votre cerveau ressent et comprend cette détente.
+
+      Laissez-la s’approfondir, aisément et calmement.'
+  hplus.shared.relaxation.shoulders:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-two passage. Keeps the
+      original notion of relaxation flowing from the brain into the body and the repeated
+      release cadence. Introduces the neck and shoulders as the first major body area.
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Laissez maintenant cette détente se propager vers l’extérieur depuis votre
+      cerveau
+
+      et descendre dans chaque partie de votre corps.
+
+      Deux.
+
+      Votre cerveau envoie à votre cou et à vos épaules le signal de se détendre.
+
+      Laissez les muscles de votre cou se relâcher.
+
+      Sentez vos épaules s’abaisser et relâcher leur poids.
+
+      Détendez-vous. Lâchez prise. Dormez.'
+  hplus.shared.relaxation.hands:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied count-three passage. Preserves
+      arms, hands, individual fingers, and the relax-let-go-sleep pattern while removing
+      duplicate broken phrasing.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Trois.
+
+      Votre cerveau dit à vos bras de se détendre.
+
+      Sentez les muscles de vos deux bras se relâcher,
+
+      depuis vos épaules jusque dans vos coudes et vos poignets.
+
+      Vos mains se détendent. Chaque doigt se détend.
+
+      Chaque main et chaque doigt sont complètement à l’aise.
+
+      Détendez-vous. Lâchez prise. Dormez.'
+  hplus.shared.relaxation.torso:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied back, chest, and lower-body passage.
+      Assigns previously missing counts four and five to the upper and lower back,
+      retaining the supplied six for the chest and breathing structures and seven
+      for the abdomen and internal organs. Organ references express relaxation as
+      guided imagery rather than literal voluntary control.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+    text: 'Quatre.
+
+      Votre cerveau dit au haut de votre dos de se détendre.
+
+      Sentez les muscles entre vos épaules se relâcher,
+
+      libérant la tension dans le haut de votre dos.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Cinq.
+
+      Détendez le milieu et le bas de votre dos.
+
+      Chaque muscle et chaque nerf le long de votre dos peuvent se relâcher plus profondément.
+
+      Votre dos tout entier repose confortablement.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Six.
+
+      Votre cerveau envoie cette détente dans votre poitrine,
+
+      autour de votre cœur et de vos poumons, puis dans votre diaphragme.
+
+      Votre respiration reste fluide, aisée et naturelle.
+
+      Le haut de votre corps devient calme et profondément détendu.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Sept.
+
+      Détendez votre abdomen et toute la partie inférieure de votre tronc.
+
+      Sentez ce calme se propager dans votre estomac,
+
+      votre foie, vos reins, vos intestins et les organes du bas de votre corps.
+
+      Chaque partie s’installe dans un équilibre confortable.
+
+      Détendez-vous. Lâchez prise. Dormez.'
+  hplus.shared.relaxation.legs:
+    status: draft
+    version: 1.1.0
+    notes: Editorial adaptation of the user-supplied hips, legs, feet, and toes passage.
+      Completes the missing count sequence with eight for hips, nine for legs, and
+      ten for feet and toes, then explicitly integrates full-body relaxation. Preserves
+      the repeated relaxation cadence.
+    timing:
+      pacing_units:
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - count
+      - instruction
+      - instruction
+      - phrase
+      - phrase
+      - landing
+      - instruction
+      - instruction
+      - instruction
+    text: 'Huit.
+
+      Votre cerveau dit à vos hanches de se détendre.
+
+      Chaque hanche et les muscles qui l’entourent se relâchent et lâchent prise.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Neuf.
+
+      Détendez vos deux jambes, depuis vos hanches et le long de vos cuisses,
+
+      de vos genoux, de vos mollets et de vos chevilles.
+
+      Chaque muscle de chaque jambe devient calme et détendu.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Dix.
+
+      Laissez vos pieds se détendre complètement.
+
+      Sentez les muscles de chaque pied se relâcher,
+
+      et laissez chaque orteil relâcher son dernier effort inutile.
+
+      Détendez-vous. Lâchez prise. Dormez.
+
+
+      Votre corps tout entier est maintenant profondément détendu,
+
+      du sommet de votre tête au bout de vos orteils.
+
+      Chaque partie est calme, confortable et à l’aise.
+
+      Reposez-vous dans cette détente totale.'
