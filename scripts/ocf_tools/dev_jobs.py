@@ -72,16 +72,15 @@ def lock(name: str, *, wait: bool = False, timeout: float = 10.0):
         raise OCFError("lock timeout must be a finite nonnegative number")
     root = work_path("logs", "jobs")
     root.mkdir(parents=True, exist_ok=True)
+    # A lock file is only an identity. Windows msvcrt supports locking past
+    # EOF, so an empty file needs no marker byte. Writing one before acquiring
+    # the lock races another initializer that already holds byte zero.
     with (root / (name + ".lock")).open("a+b") as handle:
-        handle.seek(0, os.SEEK_END)
-        if not handle.tell():
-            handle.write(b"0")
-            handle.flush()
         acquired = False
         deadline = time.monotonic() + timeout
         while not acquired:
+            handle.seek(0)
             try:
-                handle.seek(0)
                 if os.name == "nt":
                     import msvcrt
 
@@ -91,7 +90,19 @@ def lock(name: str, *, wait: bool = False, timeout: float = 10.0):
 
                     fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 acquired = True
-            except OSError:
+            except OSError as error:
+                # Only the platform's lock-conflict result means busy. In
+                # particular, an open/seek permission failure or an explicit
+                # Windows access-denied error is not scheduler contention.
+                if os.name == "nt":
+                    winerror = getattr(error, "winerror", None)
+                    contended = (
+                        winerror == 33 if winerror is not None else error.errno == errno.EACCES
+                    )
+                else:
+                    contended = error.errno in {errno.EACCES, errno.EAGAIN, errno.EWOULDBLOCK}
+                if not contended:
+                    raise
                 if not wait:
                     break
                 if time.monotonic() >= deadline:

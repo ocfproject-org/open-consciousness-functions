@@ -1,4 +1,6 @@
+import errno
 import json
+import os
 import time
 
 import pytest
@@ -150,6 +152,113 @@ def test_queued_cancellation_and_stale_recovery(monkeypatch, tmp_path):
     jobs.save(path, state)
     recovered = jobs.status(first["job_id"])
     assert recovered["state"] == "failed" and "interrupted" in recovered["error"]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("initial", [None, b"", b"0"], ids=["new", "empty", "legacy-marker"])
+def test_lock_reserves_file_without_payload_writes(monkeypatch, tmp_path, initial):
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
+    path = jobs.work_path("logs", "jobs", "scheduler.lock")
+    if initial is not None:
+        path.parent.mkdir(parents=True)
+        path.write_bytes(initial)
+
+    def nonblocking_contender():
+        with jobs.lock("scheduler") as acquired:
+            return acquired
+
+    def waiting_contender():
+        with jobs.lock("scheduler", wait=True, timeout=0):
+            pytest.fail("contender acquired an already-held scheduler lock")
+
+    expected = initial or b""
+    with jobs.lock("scheduler") as acquired:
+        assert acquired
+        # Byte-range locks can cover an empty file. No initializer may race the
+        # holder's lock by trying to write a marker to the protected byte.
+        assert path.stat().st_size == len(expected)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            assert not pool.submit(nonblocking_contender).result(timeout=5)
+            with pytest.raises(OCFError, match="job scheduler is busy"):
+                pool.submit(waiting_contender).result(timeout=5)
+
+    with jobs.lock("scheduler", wait=True, timeout=0) as acquired:
+        assert acquired
+    assert path.read_bytes() == expected
+
+
+@pytest.mark.unit
+@pytest.mark.skipif(os.name != "nt", reason="Windows mandatory byte-range locking semantics")
+def test_windows_empty_lock_denies_unlocked_writes(monkeypatch, tmp_path):
+    monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
+    path = jobs.work_path("logs", "jobs", "scheduler.lock")
+    with jobs.lock("scheduler") as acquired:
+        assert acquired
+        assert path.stat().st_size == 0
+        # A separate file handle cannot write into the held byte range, even
+        # though that range extends past EOF. Use unbuffered I/O so the error
+        # is raised at the attempted write, not deferred to close.
+        with path.open("r+b", buffering=0) as contender:
+            with pytest.raises(PermissionError):
+                contender.write(b"0")
+    assert path.read_bytes() == b""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("wait", [False, True])
+def test_lock_propagates_open_permission_error(monkeypatch, tmp_path, wait):
+    from pathlib import Path
+
+    monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
+    path = jobs.work_path("logs", "jobs", "scheduler.lock")
+    original_open = Path.open
+    denied = PermissionError(errno.EACCES, "lock file access denied")
+    calls = 0
+
+    def open_file(candidate, *args, **kwargs):
+        nonlocal calls
+        if candidate == path:
+            calls += 1
+            raise denied
+        return original_open(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", open_file)
+    with pytest.raises(PermissionError) as caught:
+        with jobs.lock("scheduler", wait=wait, timeout=0):
+            pytest.fail("access denial was treated as an acquired lock")
+    assert caught.value is denied and calls == 1
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("wait", [False, True])
+def test_lock_propagates_noncontention_os_errors(monkeypatch, tmp_path, wait):
+    monkeypatch.setenv("OCF_WORK_DIR", str(tmp_path / "work"))
+    if os.name == "nt":
+        import msvcrt
+
+        module, name = msvcrt, "locking"
+        # An explicit access-denied status is not a CRT locking violation.
+        denied = PermissionError(errno.EACCES, "locking access denied")
+        denied.winerror = 5
+    else:
+        import fcntl
+
+        module, name = fcntl, "flock"
+        denied = OSError(errno.EBADF, "invalid locking descriptor")
+    calls = 0
+
+    def fail(*args):
+        nonlocal calls
+        calls += 1
+        raise denied
+
+    monkeypatch.setattr(module, name, fail)
+    with pytest.raises(OSError) as caught:
+        with jobs.lock("scheduler", wait=wait, timeout=0):
+            pytest.fail("unexpected lock error was treated as contention")
+    assert caught.value is denied and calls == 1
 
 
 def test_running_job_cancellation_and_concurrent_duplicate_prevention(monkeypatch, tmp_path):
