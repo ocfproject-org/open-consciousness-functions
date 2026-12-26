@@ -255,7 +255,7 @@
         "voice doctor"
       ],
       "related_schemas": [],
-      "sha256": "b89fbda345400dcb1db25f8eb5a3c2bc0914b555884bc3832baae8bb2b0445c2",
+      "sha256": "04b61b73cb110f2c4cae18a6fd22fe28d3db6ec62b46c2bc733147c7e5041d9c",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1517,7 +1517,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "f366b1d17ff38dae2112d1448bd81a6b01b3a990e43a0abd7ec5ac83ac0ff327",
+      "sha256": "dd5553f6d17bed2801e0518e8423f3dcfa9523ad8649c87faf3df6426987582d",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2373,7 +2373,7 @@
         "validate"
       ],
       "related_schemas": [],
-      "sha256": "0f7c6e6efde3a7cb5de4d7eb481b4a1e614a0dd8e02dff46e1b8dfbaeec6444c",
+      "sha256": "66e8ef5fbda8809ac196bb59ad7862eb5ad013db4d3e38025e8fef93cf235e5b",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {

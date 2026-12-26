@@ -1,0 +1,347 @@
+schema_version: '2.0'
+locale: fr
+domain: function
+function_id: OCF-EXP-006
+title:
+  text: Intuition
+  status: draft
+description:
+  text: Accédez à l’orientation intuitive à travers votre être tout entier, votre
+    moi supérieur et la conscience plus vaste.
+  status: draft
+metadata_entries:
+  functions.ocf-exp-006.procedure.consider-and-choose-response:
+    text: Examinez sa signification et choisissez une réponse avec soin et discernement.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.allow-quiet-moment:
+    text: Accordez-vous un instant de calme pour remarquer ce qui apparaît.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.think-or-say-in-mind:
+    text: Pensez ou dites mentalement la commande choisie.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.procedure.select-question-or-situation:
+    text: Faites entrer une question ou une situation dans votre conscience.
+    status: draft
+    version: 0.0.1
+  functions.ocf-exp-006.artwork-description:
+    text: Renforcer la conscience intuitive et la compréhension
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-006-PRIMARY
+  display_cue:
+    text: ACTIVE L’INTUITION
+    status: draft
+  spoken_cue:
+    text: Active l’intuition
+    status: draft
+  label:
+    text: Renforcement intuitif délibéré
+    status: draft
+  explanation:
+    text: Discernement calme et réponse constructive et intentionnelle ; les impressions
+      ne constituent pas des preuves indiscutables de faits extérieurs.
+    status: draft
+  usage:
+    text: Faites entrer une question ou une situation dans votre conscience ; pensez
+      ou dites mentalement Active l’intuition ; accordez-vous un instant de calme
+      ; réfléchissez et choisissez une réponse.
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-question-or-situation
+        operation: select-question
+        localization_key: functions.ocf-exp-006.procedure.select-question-or-situation
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+        localization_key: functions.ocf-exp-006.procedure.think-or-say-in-mind
+      - id: allow-quiet-moment
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.allow-quiet-moment
+      - id: consider-and-choose-response
+        operation: other
+        localization_key: functions.ocf-exp-006.procedure.consider-and-choose-response
+  procedure_steps:
+  - id: select-question-or-situation
+    operation: select-question
+    instruction:
+      text: Faites entrer une question ou une situation dans votre conscience.
+      status: draft
+      version: 0.0.1
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: Pensez ou dites mentalement la commande choisie.
+      status: draft
+      version: 0.0.1
+  - id: allow-quiet-moment
+    operation: other
+    instruction:
+      text: Accordez-vous un instant de calme pour remarquer ce qui apparaît.
+      status: draft
+      version: 0.0.1
+  - id: consider-and-choose-response
+    operation: other
+    instruction:
+      text: Examinez sa signification et choisissez une réponse avec soin et discernement.
+      status: draft
+      version: 0.0.1
+secondary_commands: []
+tags:
+- text: conscience-intérieure
+  status: draft
+  semantic_id: inner-awareness
+- text: réflexion
+  status: draft
+  semantic_id: reflection
+- text: discernement
+  status: draft
+  semantic_id: discernment
+common_uses:
+- text: Considérer une question en restant ouvert aux impressions paisibles.
+  status: draft
+- text: Réfléchir à une orientation possible tout en vérifiant les faits et en conservant
+    la responsabilité de ses décisions.
+  status: draft
+- semantic_id: intuition-journal
+  text: Lorsque vous remarquez un pressentiment fort, notez-le, puis vérifiez ultérieurement
+    s’il correspondait à des informations vérifiables.
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+- semantic_id: sleep-insight-comparison
+  text: Comparez une impression intuitive à l’état de veille à une question distincte
+    d’Intuition pendant le sommeil, en notant ce qui s’est réellement passé ensuite.
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WAKE'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: Migration structurelle ; narration et phrases d’activation inchangées.
+entries:
+  hplus.function.ocf-exp-006.opener:
+    status: draft
+    version: 1.0.0
+    text: Cet exercice OCF renforcera votre intuition, en vous ouvrant à une conscience
+      accrue de la sagesse et des orientations accessibles à travers votre être tout
+      entier, votre moi supérieur et une conscience plus vaste.
+    notes: Exact previously proposed opener supplied in the authoring brief; unreviewed.
+  hplus.function.ocf-exp-006.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'À partir de maintenant, votre conscience intuitive devient une partie naturelle
+      et de plus en plus accessible de votre vie quotidienne.
+
+
+      Votre esprit conscient, votre esprit subconscient, votre être physique, votre
+      moi supérieur et votre être tout entier travaillent ensemble, ouvrant des voies
+      plus profondes de conscience et de compréhension.
+
+
+      Grâce à ce lien, vous devenez plus réceptif à la sagesse, aux connaissances
+      et aux orientations accessibles au-delà de votre conscience habituelle.
+
+
+      Votre intuition puise dans vos expériences, votre compréhension subconsciente,
+      votre conscience supérieure et la conscience plus vaste à laquelle votre être
+      tout entier est relié.
+
+
+      Chaque fois que vous souhaitez recevoir une orientation intuitive, faites entrer
+      une question ou une situation dans votre conscience.
+
+
+      Dites-vous silencieusement :
+
+      « {{ cue.primary }}. »
+
+
+      Laissez la compréhension émerger naturellement.
+
+
+      L’orientation peut prendre la forme d’une pensée, d’une impression, d’un sentiment,
+      d’un souvenir, d’une reconnaissance soudaine ou d’un savoir intuitif direct.
+
+
+      Votre être tout entier fait émerger les informations et la compréhension pertinentes
+      pour votre question, établissant des liens qui n’étaient peut-être pas apparents
+      à votre esprit conscient.
+
+
+      Votre moi supérieur et la conscience plus vaste y apportent leurs perspectives
+      plus larges, vous aidant à reconnaître les possibilités, les significations
+      et les directions.
+
+
+      À mesure que votre compréhension intuitive se développe, vous devenez plus capable
+      d’en reconnaître la portée et de l’appliquer à vos expériences et à vos décisions.
+
+
+      Vous pouvez examiner l’orientation que vous recevez, lui permettre d’enrichir
+      votre compréhension tout en choisissant comment y répondre.
+
+
+      Votre lien avec votre être tout entier et votre conscience supérieure continue
+      de se développer naturellement, sans exiger une attention consciente constante.
+
+
+      Cette faculté intuitive reste disponible de manière permanente, devenant plus
+      claire et plus accessible par l’expérience.
+
+
+      Chaque fois que vous utilisez « {{ cue.primary }} », accéder à l’orientation
+      intuitive et la comprendre devient plus facile et plus naturel.'
+    notes: Newly AI-authored original candidate. Ongoing intuitive development is
+      the intended baseline; deliberate command use reinforces deeper understanding.
+      The proposed procedure has no prescribed breath pattern or eye closure. Consciousness-oriented
+      language describes the practice, not verified access to external facts or another
+      person's private thoughts. Editorial, procedure, rights and listening review
+      remain pending. One body is proposed for four composed passes; shared preparation
+      and return remain separate.
+  hplus.function.ocf-exp-006.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-006
+      allowed:
+      - cue.primary
+    text: 'Souvenez-vous que chaque fois que vous souhaitez recevoir une orientation
+      intuitive, vous pouvez faire entrer votre question ou votre situation dans votre
+      conscience.
+
+
+      Dites-vous silencieusement :
+
+      « {{ cue.primary }}. »
+
+
+      Laissez la compréhension émerger et considérez ce qu’elle signifie.
+
+
+      Ceci conclut votre exercice OCF Intuition.'
+    notes: Newly AI-authored closer and procedure reminder; unreviewed proposal.
+slug: intuition
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: expérimental
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - Le développement intuitif bénéfique et continu constitue l’état de référence visé.
+  - L’utilisation délibérée de la commande renforce une compréhension plus profonde
+    sans impressions imposées.
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  notes:
+  - Il n’est pas revendiqué d’accès aux pensées privées ni de connaissance extérieure
+    garantie.
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-006.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-006.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-006.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+  aliases:
+    names: []
+    commands: []
+  compatibility:
+    state: none
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Ongoing intuitive development and deliberate deeper understanding.
+    prohibited_claims:
+    - Intuitive impressions are not proof of external facts.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-006.title
+    purpose_key: functions.ocf-exp-006.purpose
+    short_description_key: functions.ocf-exp-006.purpose
+  commands:
+  - id: OCF-CMD-EXP-006-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-006-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-006-primary.label
+      usage_key: commands.ocf-cmd-exp-006-primary.usage
+      explanation_key: commands.ocf-cmd-exp-006-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates;
+      Intuition registration; no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

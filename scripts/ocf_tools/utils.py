@@ -96,9 +96,10 @@ def yaml_safe_load(data: str) -> Any:
     return yaml.load(data, Loader=loader)
 
 
-# Keep the current three-locale catalog warm on repeated reads (225 distinct
-# YAML inputs in the measured #85 workload) without an unbounded cache.
-@lru_cache(maxsize=256)
+# Four-locale catalogs exceed 256 distinct parsed inputs on repeated reads.
+# Keep the full current working set warm with headroom while retaining a fixed
+# bound, the per-input size limit, content identity, and independent copies.
+@lru_cache(maxsize=512)
 def _parsed_yaml(data: str, loader) -> Any:
     return yaml.load(data, Loader=loader)
 

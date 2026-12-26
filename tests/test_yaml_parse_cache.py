@@ -8,6 +8,7 @@ import pytest
 import yaml
 from ocf_tools import utils
 from ocf_tools.indexes import load_yaml_file
+from ocf_tools.locale import LocaleCatalog
 from ocf_tools.utils import OCFError
 
 pytestmark = pytest.mark.unit
@@ -23,25 +24,36 @@ def isolated_yaml_cache():
 
 
 def test_current_locale_working_set_fits_without_reparsing():
-    # The measured three-locale catalog repeatedly parsed 225 resource inputs
-    # with capacity 128. No wall-clock assertions or repository assets required.
-    documents = [f"resource: {index}\n" for index in range(225)]
-    for index, document in enumerate(documents):
-        assert utils.yaml_safe_load(document) == {"resource": index}
+    # Exercise the actual complete catalog, not a synthetic approximation of
+    # the older three-locale working set. Keep this deterministic (cache keys
+    # and misses, not wall-clock thresholds).
+    first = LocaleCatalog()
+    assert set(first.packs) >= {"en-US", "es", "fr", "pt-BR"}
+    assert not first.problems
     cold = utils._parsed_yaml.cache_info()
-    assert cold.maxsize == 256
-    assert cold.misses == cold.currsize == 225
-    for index, document in enumerate(documents):
-        assert utils.yaml_safe_load(document) == {"resource": index}
+    assert cold.maxsize == 512
+    assert 256 < cold.misses == cold.currsize < cold.maxsize
+    second = LocaleCatalog()
+    assert second.problems == first.problems
+    for tag in first.packs:
+        assert second.packs[tag].manifest == first.packs[tag].manifest
+        assert second.packs[tag].localized_functions == first.packs[tag].localized_functions
+        assert second.packs[tag].entries == first.packs[tag].entries
     warm = utils._parsed_yaml.cache_info()
-    assert warm.hits - cold.hits == len(documents)
+    assert warm.hits > cold.hits
     assert warm.misses == cold.misses
 
-    for index in range(225, 257):
-        utils.yaml_safe_load(f"resource: {index}\n")
-    assert utils._parsed_yaml.cache_info().currsize == 256
+
+def test_four_locale_cache_remains_bounded_and_evicts_least_recent_input():
+    capacity = 512
+    documents = [f"resource: {index}\n" for index in range(capacity + 1)]
+    for index, document in enumerate(documents):
+        assert utils.yaml_safe_load(document) == {"resource": index}
+    full = utils._parsed_yaml.cache_info()
+    assert full.maxsize == full.currsize == capacity
+    assert full.misses == capacity + 1
     assert utils.yaml_safe_load(documents[0]) == {"resource": 0}
-    assert utils._parsed_yaml.cache_info().misses == 258
+    assert utils._parsed_yaml.cache_info().misses == full.misses + 1
 
 
 def test_cached_nested_data_remains_independently_mutable():

@@ -1,0 +1,480 @@
+schema_version: '1.0'
+locale: fr
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Avant de commencer, organisez-vous de façon à pouvoir vous réserver ce
+      temps.
+
+      Choisissez une position dans laquelle votre corps bénéficie d’un bon appui.
+
+      Desserrez les vêtements trop serrés et faites les ajustements qui vous aident
+      à vous reposer.
+
+      Laissez votre respiration trouver un rythme confortable.
+
+      Prenez quelques instants tranquilles pour vous poser.
+
+      Je vous attends pendant que vous faites cela.'
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Tournez-vous maintenant vers votre boîte de transmutation.
+
+      Elle peut être de n’importe quel type que vous choisissez.
+
+      Vous pouvez vous la représenter, sentir sa présence ou simplement savoir qu’elle
+      est là.
+
+      Son apparence importe peu.
+
+      Elle est déjà assez grande et assez solide
+
+      pour contenir tout ce que vous choisissez d’y placer.
+
+      Soulevez le couvercle, ou sachez simplement que votre boîte est ouverte et prête.'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Placez dans votre boîte les soucis, les angoisses, les préoccupations,
+
+      les tensions ou les distractions que vous portez en ce moment.
+
+      Vous pouvez y placer chacun d’eux sous la forme d’une image, d’un mot,
+
+      d’un sentiment, d’un symbole ou simplement d’une intention.
+
+      Il n’est pas nécessaire de le résoudre ni de l’examiner maintenant.
+
+      Mettez de côté tout ce qui peut attendre,
+
+      afin de libérer votre attention pour cette expérience.
+
+      Faites-le maintenant.
+
+      Je vous attends pendant que vous faites cela.'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Refermez maintenant votre boîte de transmutation de façon sûre.
+
+      Sachez que tout ce que vous y avez placé peut y reposer,
+
+      et que tout ce qui est utile reste disponible lorsque vous choisissez d’y revenir.
+
+      Détournez votre attention de la boîte,
+
+      en la laissant tranquillement à l’arrière-plan.
+
+      Toute autre distraction qui peut attendre
+
+      ira automatiquement se déposer dans la boîte,
+
+      sans interrompre votre expérience.
+
+      Respirez lentement et profondément.
+
+      Détendez-vous et poursuivez avec un esprit calme, clair et ouvert.'
+  hplus.optional.affirmation.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Affirmez maintenant votre intention.
+
+      Laissez ces mots exprimer ce que vous choisissez d’apporter à cette expérience.'
+  hplus.optional.affirmation.ocf:
+    status: draft
+    version: 3.0.0
+    notes: Approved OCF editorial addition; words and internal selection only, not
+      listening/publication approval.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Je suis plus que mon corps physique.
+
+      Ma vie physique est une expression sacrée de mon moi supérieur.
+
+
+      J’ouvre mon cœur et mon esprit pour explorer, expérimenter,
+
+      connaître et comprendre davantage qui je suis.
+
+
+      Mon esprit conscient, mon esprit subconscient et mon moi supérieur
+
+      travaillent ensemble en harmonie.
+
+
+      Je suis relié à la source de tout bien
+
+      et à l’ensemble plus vaste de la vie.
+
+
+      J’accueille davantage de conscience, de sagesse, d’amour et d’énergie.
+
+      Je les dirige vers mon plus grand bien et le bien de tous.
+
+
+      J’accueille la guidance, l’assistance et la protection
+
+      de ceux dont la sagesse et les intentions aimantes soutiennent mon développement.
+
+
+      Je reste ancré dans ma propre conscience
+
+      et je choisis ce que j’accueille dans mon expérience.
+
+
+      Je remercie pour l’aide et la compréhension que je reçois.
+
+
+      Je me souviens de ce qui est utile et j’intègre les enseignements
+
+      et les bienfaits de cette expérience à ma vie quotidienne,
+
+      pour mon plus grand bien et le bien de tous les êtres.'
+  hplus.optional.affirmation.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Gardez cette intention avec vous.
+
+      Laissez les mots reposer en vous tandis que vous poursuivez.'
+  hplus.optional.resonant-tuning.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Portez maintenant votre attention sur votre respiration et sur le son que
+      vous pouvez produire avec elle.
+
+      Inspirez aisément.
+
+      En expirant, laissez se former un doux son fredonné à une hauteur confortable.
+
+      Remarquez la vibration là où vous la ressentez le plus clairement.
+
+      Laissez chaque son exprimer votre intention de devenir calme, équilibré et réceptif.
+
+      Laissez l’inspiration suivante venir naturellement.
+
+      Continuez à votre propre rythme, en produisant un son ou en écoutant simplement.'
+  hplus.optional.resonant-tuning.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Laissez tout son que vous produisez se terminer naturellement.
+
+      Laissez votre respiration se poursuivre calmement.
+
+      Reposez-vous un instant dans le calme que vous avez commencé à établir.'
+  hplus.optional.energy-ball.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Portez votre attention sur l’espace autour de votre corps.
+
+      Imaginez, ressentez ou sachez simplement qu’une douce sphère d’énergie vous
+      entoure.
+
+      Laissez-la être suffisamment spacieuse pour que vous puissiez y reposer confortablement.
+
+      Sa forme et son apparence peuvent être celles qui vous viennent naturellement.
+
+      Laissez cette sphère exprimer votre intention de rester centré,
+
+      stable et ouvert à ce qui soutient votre développement.
+
+      Prenez un instant pour vous familiariser avec sa présence.'
+  hplus.optional.energy-ball.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Laissez cette sensation d’énergie centrée et équilibrée demeurer tranquillement
+      à l’arrière-plan.
+
+      Poursuivez avec une attention calme et un corps détendu.'
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Vous êtes maintenant en Focus Dix.
+
+      Votre corps est profondément détendu et votre esprit demeure tranquillement
+      conscient.
+
+      Laissez votre respiration aller et venir naturellement.
+
+      Reposez-vous dans cet équilibre confortable.'
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Conservez l’aisance de Focus Dix tandis que vous vous tournez vers votre
+      être tout entier.
+
+      Choisissez d’ouvrir votre Canal d’accès,
+
+      une connexion entre votre esprit conscient, votre conscience subconsciente,
+
+      vos émotions, votre être physique et votre moi supérieur.
+
+      Pensez ou dites mentalement : « {{ state.access.open }}. »
+
+      Laissez cette ouverture se déployer tandis que votre corps demeure confortablement
+      détendu.'
+  hplus.shared.focus11.open:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - count
+    text: Onze.
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Votre Canal d’accès est ouvert.
+
+      Votre corps reste détendu et votre conscience est claire et réceptive.
+
+      Laissez chaque partie de votre être tout entier participer à l’apprentissage
+      que vous avez choisi.
+
+      Tandis que vous écoutez, les mots prennent un sens,
+
+      se reliant à votre compréhension et aux changements que vous souhaitez apporter.
+
+      Écoutez maintenant.'
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: 'Laissez ce que vous avez appris s’installer dans votre compréhension.
+
+      Le sens et les signaux que vous avez pratiqués demeurent à votre disposition.
+
+      Gardez cet apprentissage tandis que vous laissez cette période de travail se
+      terminer.'
+  hplus.shared.focus11.close:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.close
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+    text: 'Choisissez maintenant de fermer votre Canal d’accès.
+
+      Pensez ou dites mentalement : « {{ state.access.close }}. »
+
+      Dix.
+
+      Dix.
+
+      Laissez votre attention revenir au repos tranquille de Focus Dix.
+
+      Dix.
+
+      Laissez l’activité de cette période de travail s’apaiser,
+
+      vous laissant calme et confortablement détendu.
+
+      Dix.'
+  hplus.shared.focus11.closed:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: 'Votre Canal d’accès est maintenant fermé.
+
+      Il restera fermé jusqu’à ce que vous choisissiez intentionnellement de l’ouvrir
+      à nouveau.'
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: 'Vous êtes de retour en Focus Dix.
+
+      Laissez votre attention se poser sur le confort de votre corps
+
+      et le rythme aisé de votre respiration.
+
+      Il n’y a rien à travailler pour le moment.
+
+      Reposez-vous simplement, calme et conscient.'
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: 'Laissez l’apprentissage reposer en vous.
+
+      Il n’y a rien de plus sur quoi vous devez travailler maintenant.
+
+      Tandis que je compte de Dix à Vingt, laissez votre attention s’apaiser
+
+      et laissez-vous glisser vers un sommeil paisible et naturel.
+
+      Ma voix vous guidera de nouveau vers la conscience de veille à la fin de cet
+      exercice.
+
+
+      Dix.
+
+      Onze.
+
+      Douze.
+
+      Treize.
+
+      Quatorze.
+
+      Quinze.
+
+      Seize.
+
+      Dix-sept.
+
+      Dix-huit.
+
+      Dix-neuf.
+
+      Vingt.
+
+      Vingt.'
+  hplus.shared.state-cue.access-open:
+    status: draft
+    version: 1.0.0
+    text: Active l’accès Onze
+  hplus.shared.state-cue.access-close:
+    status: draft
+    version: 1.0.0
+    text: Active la libération de l’accès Onze

@@ -111,22 +111,27 @@ def test_localized_import_cover_custom_theme_cache_and_release_override(tmp_path
     assert override["artwork_provenance"]["source"] == "explicit-user-cover"
     with pytest.raises(OCFError, match="glyphs"):
         artwork.generate_cover("OCF-SLP-005", theme="ocf-cosmic-dark", title_override="\U0001f680")
-    monkeypatch.setattr(
-        release,
-        "_function_title",
-        lambda *_: (
-            "Énergie et attention",
-            {"resolved_locale": "fr", "requested_locale": "fr", "fallback": False},
-        ),
-    )
+    # French is now a real draft locale: exercise its actual title and provenance.
+    font = unicode_font_fixture(tmp_path / "font.ttf")
     translated = artwork.generate_cover(
         "OCF-SLP-005",
         **(kwargs | {"locale": "fr"}),
-        overrides={"font": unicode_font_fixture(tmp_path / "font.ttf")},
+        overrides={"font": font},
     )
-    assert translated["settings"]["title"] == "Énergie et attention"
+    assert translated["settings"]["title"] == "Sommeil facile"
     assert translated["settings"]["title_locale"] == "fr"
     assert translated["settings"]["title_resolution"]["fallback"] is False
+    assert translated["settings"]["title_resolution"]["status"] == "draft"
+    # Retain the original custom-font Unicode glyph and layout regression.
+    custom_title = artwork.generate_cover(
+        "OCF-SLP-005",
+        **(kwargs | {"locale": "fr"}),
+        overrides={"font": font},
+        title_override="Énergie et attention",
+    )
+    assert custom_title["settings"]["title"] == "Énergie et attention"
+    assert custom_title["settings"]["title_locale"] == "operator-supplied"
+    assert custom_title["settings"]["title_resolution"]["fallback"] is False
 
 
 @pytest.mark.parametrize("finish", ["dark", "light", "minimal"])
