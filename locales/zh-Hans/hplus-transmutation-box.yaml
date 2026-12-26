@@ -1,0 +1,47 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared opening. Preserves the transmutation box
+      and its heavy lid, with a brief invitation to visualize opening it. No authenticated historical
+      source was supplied.
+    text: '现在将注意力转向你的转化箱。
+
+      清楚地想象它就在你面前，坚固而稳妥。
+
+      抬起沉重的箱盖，将它完全打开。'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied shared placement passage. Preserves setting aside
+      present worries, anxieties, and concerns while including distractions and unnecessary demands on
+      attention. Items are set aside for the exercise, not erased or permanently discarded. No authenticated
+      historical source was supplied.
+    text: '把你此刻带着的烦恼、焦虑、担忧或干扰放进箱子里。
+
+      任何占据你注意力的事情都可以暂时安放在这里。
+
+      你不必带着它们进入这段体验。
+
+      让每一件担忧呈现为某种形态，再把它放入箱内。
+
+      不必着急，暂时把这些事情全部放下。'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial revision of the user-supplied closing passage. Preserves tightly closing the
+      heavy lid, turning away, and slow deep breathing. Clarifies that concerns can remain in the box
+      for the duration of the exercise while attention becomes available for learning. No historical source
+      was authenticated.
+    text: '现在合上转化箱沉重的箱盖。
+
+      把它关紧，知道里面的一切都可以留在那里，而你可以继续。
+
+      将注意力从箱子移开。
+
+      缓慢而深地呼吸。
+
+      让心绪变得安静、开放，做好准备。'

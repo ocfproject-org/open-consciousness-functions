@@ -1,0 +1,8 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.focus20.close.ready:
+    status: draft
+    version: 1.0.0
+    text: 在第二十状态中放松，感受平静与安宁。

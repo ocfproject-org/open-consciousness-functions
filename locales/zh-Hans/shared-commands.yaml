@@ -1,0 +1,326 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: ui
+entries:
+  command.guide.canonical-note:
+    text: 规范指令词句完全按照登记内容显示，不作翻译。脚本用语和旧版词句的差异另行显示。
+    status: draft
+    version: 1.0.0
+  command.guide.command-review:
+    text: 指令审查状态
+    status: draft
+    version: 1.0.0
+  command.guide.effects:
+    text: 预期作用（非已证实的结果）
+    status: draft
+    version: 1.0.0
+  command.guide.fallback-note:
+    text: 部分说明文字使用机器可读导出中记录的后备语言。
+    status: draft
+    version: 1.0.0
+  command.guide.function:
+    text: 功能
+    status: draft
+    version: 1.0.0
+  command.guide.function-count:
+    text: 项功能
+    status: draft
+    version: 1.0.0
+  command.guide.command-count:
+    text: 条结构化指令记录
+    status: draft
+    version: 1.0.0
+  command.guide.index-title:
+    text: OCF 功能指令索引
+    status: draft
+    version: 1.0.0
+  command.guide.no-procedure:
+    text: 这条指令没有结构化的操作步骤；请查阅其来源文档和审查状态。
+    status: draft
+    version: 1.0.0
+  command.guide.observed:
+    text: 录音中使用的源词句（并非规范词句）
+    status: draft
+    version: 1.0.0
+  command.guide.other-commands:
+    text: 模式与特殊指令
+    status: draft
+    version: 1.0.0
+  command.guide.phrase:
+    text: 指令词句
+    status: draft
+    version: 1.0.0
+  command.guide.procedure:
+    text: 操作步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.activation:
+    text: 激活步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.mode:
+    text: 模式步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.increase:
+    text: 增强模式步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.decrease:
+    text: 减弱模式步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.retrieval:
+    text: 提取步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.close:
+    text: 关闭步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.cancel:
+    text: 取消步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.release:
+    text: 解除步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.access-close:
+    text: 接入通道关闭步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.legacy-alias:
+    text: 旧版别名步骤
+    status: draft
+    version: 1.0.0
+  command.procedure-heading.auxiliary:
+    text: 辅助指令步骤
+    status: draft
+    version: 1.0.0
+  command.guide.purpose:
+    text: 用途
+    status: draft
+    version: 1.0.0
+  command.guide.quick-title:
+    text: OCF 功能指令——速查表
+    status: draft
+    version: 1.0.0
+  command.guide.relationships:
+    text: 相关指令
+    status: draft
+    version: 1.0.0
+  command.guide.role:
+    text: 角色
+    status: draft
+    version: 1.0.0
+  command.guide.source-status:
+    text: 历史来源可用情况
+    status: draft
+    version: 1.0.0
+  command.guide.source-auth-note:
+    text: 来源可用并不等同于已经确认历史真实性或出处。
+    status: draft
+    version: 1.0.0
+  command.guide.scope:
+    text: 功能持续范围
+    status: draft
+    version: 1.0.0
+  command.scope.temporary:
+    text: 临时
+    status: draft
+    version: 1.0.0
+  command.scope.permanent:
+    text: 永久
+    status: draft
+    version: 1.0.0
+  command.scope.persistent:
+    text: 持续至有意识地更改为止
+    status: draft
+    version: 1.0.0
+  command.scope.access-channel-close:
+    text: 接入通道（与功能持续范围分开）
+    status: draft
+    version: 1.0.0
+  command.guide.summary:
+    text: 简要说明
+    status: draft
+    version: 1.0.0
+  command.guide.usage:
+    text: 用法
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-normally:
+    text: 继续正常呼吸。
+    status: draft
+    version: 1.0.0
+  command.procedure.breathe-slowly-deeply:
+    text: 缓慢而深地呼吸。
+    status: draft
+    version: 1.0.0
+  command.procedure.close-eyes:
+    text: 闭上眼睛。
+    status: draft
+    version: 1.0.0
+  command.procedure.exhale:
+    text: 呼气。
+    status: draft
+    version: 1.0.0
+  command.procedure.focus-target:
+    text: 将注意力集中在选定的目标上。
+    status: draft
+    version: 1.0.0
+  command.procedure.hold-breath:
+    text: 屏住呼吸。
+    status: draft
+    version: 1.0.0
+  command.procedure.inhale:
+    text: 吸气。
+    status: draft
+    version: 1.0.0
+  command.procedure.open-eyes:
+    text: 睁开眼睛。
+    status: draft
+    version: 1.0.0
+  command.procedure.other:
+    text: 遵循本步骤记录的特定功能指引。
+    status: draft
+    version: 1.0.0
+  command.procedure.represent-result:
+    text: 用自己的方式呈现预期结果。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-memory:
+    text: 选择要记住的信息或体验。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-activity:
+    text: 选择一项活动。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-intention:
+    text: 选择一个意图。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-target-area:
+    text: 选择一个目标区域。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-dream-theme:
+    text: 选择一个梦境主题。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-purpose:
+    text: 选择使用此功能的目的。
+    status: draft
+    version: 1.0.0
+  command.procedure.select-question:
+    text: 选择一个要探索的问题。
+    status: draft
+    version: 1.0.0
+  command.procedure.think-command-during-exhale:
+    text: 在呼气时默念指令。
+    status: draft
+    version: 1.0.0
+  command.procedure.think-or-say-command:
+    text: 在心中默念或说出指令。
+    status: draft
+    version: 1.0.0
+  command.relationship.cancels:
+    text: 取消
+    status: draft
+    version: 1.0.0
+  command.relationship.closes:
+    text: 关闭
+    status: draft
+    version: 1.0.0
+  command.relationship.modifies:
+    text: 修改
+    status: draft
+    version: 1.0.0
+  command.relationship.pairs-with:
+    text: 与其配对
+    status: draft
+    version: 1.0.0
+  command.relationship.releases:
+    text: 解除
+    status: draft
+    version: 1.0.0
+  command.relationship.retrieves:
+    text: 从中提取
+    status: draft
+    version: 1.0.0
+  command.review.approved:
+    text: 已批准
+    status: draft
+    version: 1.0.0
+  command.review.needs-review:
+    text: 需要审查
+    status: draft
+    version: 1.0.0
+  command.review.pending:
+    text: 待审查
+    status: draft
+    version: 1.0.0
+  command.review.review-required:
+    text: 必须审查
+    status: draft
+    version: 1.0.0
+  command.review.superseded:
+    text: 已被替代
+    status: draft
+    version: 1.0.0
+  command.source.available:
+    text: 来源材料可用；历史真实性另行记录。
+    status: draft
+    version: 1.0.0
+  command.source.pending-source-review:
+    text: 来源可用情况有待审查。
+    status: draft
+    version: 1.0.0
+  command.source.unavailable:
+    text: 历史来源不可用。
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.explanation:
+    text: 这条已被替代的指令曾是主要激活指令；请改用启动清晰视觉。
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.label:
+    text: 已被替代的主要指令
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-more.usage:
+    text: 这条指令已被替代；请使用启动清晰视觉。
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.explanation:
+    text: 这条已被替代的指令曾是减弱模式；该功能不再使用增强或减弱的方向性模式。
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.label:
+    text: 已被替代的减弱模式
+    status: draft
+    version: 1.0.0
+  commands.ocf-cmd-sen-002-superseded-less.usage:
+    text: 这条指令已被替代；该功能不再使用方向性模式。
+    status: draft
+    version: 1.0.0
+  command.guide.lifecycle-scopes:
+    text: 生命周期范围
+    status: draft
+  command.guide.invocation-scope:
+    text: 指令调用
+    status: draft
+  command.scope-kind.capability:
+    text: 已学能力／就绪状态
+    status: draft
+  command.scope-kind.baseline:
+    text: 持续基线／保留作用
+    status: draft
+  command.scope-kind.application:
+    text: 单次调用／应用
+    status: draft
+  command.scope-kind.episode:
+    text: 有条件的响应阶段
+    status: draft

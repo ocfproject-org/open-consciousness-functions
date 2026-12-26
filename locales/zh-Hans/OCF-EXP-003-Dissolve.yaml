@@ -1,0 +1,380 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-EXP-003
+title:
+  text: 化解
+  status: draft
+description:
+  text: 化解不想要的信念、期望、情绪反应和反复出现的模式。
+  status: draft
+metadata_entries:
+  functions.ocf-exp-003.capability:
+    text: 学会的能力旨在保持可用，以便有意识地使用。
+    status: draft
+  functions.ocf-exp-003.application:
+    text: 每次激活选择一个不想要的信念、期望、情绪反应或反复出现的模式；保留有用的学习成果。
+    status: draft
+  functions.ocf-exp-003.artwork-description:
+    text: 放下不想要的信念与反复出现的模式
+    status: draft
+    version: 1.1.0
+  functions.ocf-exp-003.procedure.select-unwanted-pattern:
+    text: 选择希望化解的不想要的信念、期望、情绪反应或反复出现的模式。
+    status: draft
+    version: 1.0.0
+activation:
+  command_id: OCF-CMD-EXP-003-PRIMARY
+  display_cue:
+    text: 启动化解模式
+    status: draft
+  spoken_cue:
+    text: 启动化解模式
+    status: draft
+  label:
+    text: 主要指令
+    status: draft
+  explanation:
+    text: 有意识地化解选定的不想要的信念、期望、情绪反应或反复出现的生活模式，同时保留有用的学习成果。
+    status: draft
+  usage:
+    text: 有意识地遵循规定顺序；这是拟议的练习指引，而非软件执行。
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: select-pattern
+        operation: select-intention
+      - id: inhale-deeply
+        operation: inhale
+      - id: hold-gently
+        operation: hold-breath
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      - id: exhale-slowly-easily
+        operation: exhale
+      evidence_keys:
+      - hplus.function.ocf-exp-003.function-body
+  procedure_steps:
+  - id: select-pattern
+    operation: select-intention
+    instruction:
+      text: 选择希望化解的不想要的信念、期望、情绪反应或反复出现的模式。
+      status: draft
+      version: 1.0.0
+  - id: inhale-deeply
+    operation: inhale
+    instruction:
+      text: 吸气。
+      status: draft
+      version: 1.0.0
+  - id: hold-gently
+    operation: hold-breath
+    instruction:
+      text: 屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale-slowly-easily
+    operation: exhale
+    instruction:
+      text: 呼气。
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: 放下
+  status: draft
+  semantic_id: letting-go
+- text: 情绪平衡
+  status: draft
+  semantic_id: emotional-balance
+- text: 自主引导
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: 反思选定的不想要的信念或期望。
+  status: draft
+- text: 探索放下反复出现的模式，同时保留有用的学习成果。
+  status: draft
+- semantic_id: chosen-belief
+  text: 辨认一个特定的限制性信念，并反思一种更符合实际、能保留已经学到的内容的替代思路。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-BELIEFS'
+- semantic_id: recurring-reaction
+  text: 留意到对不确定性反复作出的反应后，探索放松该反应，而不宣称它可以消除风险。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-TRADERS'
+- semantic_id: choose-specific-target
+  text: 将化解用于明确选定的信念或反应；当目标是反复出现的心理干扰时，则选择卸下思绪。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+relationships:
+  related_functions:
+  - function_id: OCF-EXP-006
+    description_key: relationships.rel-exp003-exp006.description
+    description:
+      text: 区分释放选定的不想要模式与探索直觉理解。二者可独立选择；彼此都不是前提条件。
+      status: draft
+      version: 0.0.1
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-exp-003.opener:
+    status: draft
+    version: 1.0.0
+    text: 这项 OCF 练习将教你化解不想要的信念、期望、情绪反应和反复出现的模式，将注意力与能量留给自己选择创造的事物。
+    notes: New OCF-authored narration proposal informed by the user-supplied Plus Dis-Create excerpt.
+      Introduces conscious dissolution of selected beliefs, emotional responses, and recurring life patterns.
+      No historical transcript identity or prior editorial approval is claimed. Proposed identity OCF-EXP-003
+      remains subject to registration and review.
+  hplus.function.ocf-exp-003.function-body:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: '从这一刻起，每当你选择时，都拥有化解不想要的信念、期望、情绪反应和反复出现模式的能力。
+
+
+      有意识心智、潜意识心智、身体、更高的自我和整个自我共同协作，放下不再对你有帮助的模式。
+
+
+      每当你希望化解某个特定模式时，辨认自己希望放下的事物。
+
+
+      它可能是一种不想要的信念、期望、情绪反应，或生活中反复出现的模式。
+
+
+      辨认选定的模式，无须审视造成它的每一段体验或每一种状况。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      屏住呼吸时，在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      整个自我回应这一意图，开始在有意识和潜意识觉察中化解选定模式。
+
+
+      维持不想要的模式的信念、期望和情绪联系开始失去影响。
+
+
+      这一模式松开对你的思绪、感受、选择和反应的控制。
+
+
+      更高的自我与更广阔的觉察共同协作，支持这一放下过程，让旧模式完全化解。
+
+
+      有用的记忆、知识和理解仍可使用，而不再继续强化不想要的模式。
+
+
+      原本被这一模式占据的情绪能量和注意力，可以用于新的体验、创造力和有目的的行动。
+
+
+      这种化解过程自然持续，无须持久的有意识关注或反复使用指令。
+
+
+      随着选定模式化解，整个自我建立起持久地摆脱其不想要影响的自由。
+
+
+      每当你选择时，学会的化解不想要模式的能力都将始终可用。
+
+
+      每次使用"{{ cue.primary }}"，放下不想要的模式都会变得更容易、更自然。'
+    notes: New OCF-authored programming passage, not a transcription or synonym-only rewrite of the supplied
+      comparison. Preserves deliberate selection, inhale-hold-command-exhale, total-self cooperation,
+      dissolution rather than temporary concealment, and energy available for constructive use. Adds representation-neutral
+      intention, useful learning retained without repeating an old pattern, self-directed choice, and
+      patient integration without requiring distress or a fixed completion time. The ability is intended
+      to remain available; activation targets a consciously selected pattern rather than every passing
+      thought. No clinical or external outcome is established by these suggestions. The supplied meditation
+      prerequisites and Focus-state sequence are not imported. One passage is intended for four scheduled
+      body repetitions; composition remains separate. The proposed primary command is Plus Dissolve, supplied
+      through cue.primary after registration and review. Manifest remains independent. Editorial, rights/provenance,
+      integration, and audio review are pending.
+  hplus.function.ocf-exp-003.closer:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-003
+      allowed:
+      - cue.primary
+    text: '记住，每当你希望化解不想要的信念、期望、情绪反应或反复出现的模式时，辨认自己希望放下的内容。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      你的 OCF 化解练习到此结束。'
+    notes: New OCF-authored closer with one purpose reminder, deliberate pattern selection, the proposed
+      primary cue, and the inhale-hold-command-exhale sequence. No repeated reinforcement, second function
+      command, or session-state transition is included. Cue resolution requires the proposed function
+      and its reviewed locale cue to be registered. Editorial approval and finished-session review remain
+      pending.
+slug: dissolve
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: 实验性
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: manual
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - 有意识地选择一个不想要的模式，之后进行指令步骤。
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-003.capability
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-003.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - 练习意图并不能确立临床或外部结果。
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New OCF draft informed by a user-supplied comparison; no historical lineage or inherited
+      rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Deliberate release of a selected unwanted pattern with useful learning retained.
+    prohibited_claims:
+    - No guaranteed psychological
+    - physiological
+    - medical or external result is claimed.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-003.title
+    purpose_key: functions.ocf-exp-003.purpose
+    short_description_key: functions.ocf-exp-003.purpose
+  commands:
+  - id: OCF-CMD-EXP-003-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-003-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-003-primary.label
+      usage_key: commands.ocf-cmd-exp-003-primary.usage
+      explanation_key: commands.ocf-cmd-exp-003-primary.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+  editorial_decisions:
+  - id: REL-EXP003-EXP006
+    kind: approved-relationship
+    source_commit: 2b26883148ee1c218a917cd7ff4119943d2eb03f
+    scope: Optional approved function relationship; discovery guidance only, never a runtime prerequisite.
+    decision_source: Explicit user-approved guide relationship review.
+    status: accepted
+    review_note: Approved optional relationship remains embedded in the canonical locale resource. Evidence
+      provenance and reciprocal approval are retained as metadata.
+    approval_response: '1'
+    relationship_id: REL-EXP003-EXP006
+    related_function_id: OCF-EXP-006
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

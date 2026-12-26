@@ -1,0 +1,25 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 1.0.0
+    text: 现在跟随我的引导，打开你的启动通道。
+  hplus.shared.focus11.open:
+    status: draft
+    version: 1.0.0
+    text: 十一
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: '从清醒的意识到每一个鲜活的自我，你存在的各个部分都敞开，准备理解并运用接下来将听到的指引，
+
+      让它成为你整个生命系统的知识与认识。
+
+
+      现在，以下指引是给你全部身心的。'

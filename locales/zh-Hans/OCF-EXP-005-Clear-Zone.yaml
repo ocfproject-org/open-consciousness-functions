@@ -1,0 +1,416 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-EXP-005
+title:
+  text: 清净区域
+  status: draft
+description:
+  text: 维持一个清净的个人区域，自然劝阻不想要的昆虫接触。
+  status: draft
+metadata_entries:
+  functions.ocf-exp-005.capability:
+    text: 预期学会的可用性在所有模式下持续存在。
+    status: draft
+  functions.ocf-exp-005.baseline:
+    text: 预期的自动、非破坏性劝阻昆虫接触和保持平静觉察。
+    status: draft
+  functions.ocf-exp-005.application:
+    text: 相互排斥的观察与暂停覆盖取代此前的模式，并在正常入睡、失去意识或有意识调用主要指令时结束。
+    status: draft
+  functions.ocf-exp-005.artwork-description:
+    text: 设定劝阻不想要的昆虫接触的意图
+    status: draft
+    version: 1.1.0
+activation:
+  command_id: OCF-CMD-EXP-005-PRIMARY
+  display_cue:
+    text: 启动清净区域
+    status: draft
+  spoken_cue:
+    text: 启动清净区域
+    status: draft
+  label:
+    text: 主要指令
+    status: draft
+  explanation:
+    text: 建立持续劝阻不想要的昆虫接触的意图，同时保持平静觉察。
+    status: draft
+  usage:
+    text: 有意识地遵循规定顺序；这是拟议的练习指引，而非软件执行。
+    status: draft
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-EXP-005-OBSERVE
+  display_cue:
+    text: 启动清净区域观察模式
+    status: draft
+  spoken_cue:
+    text: 启动清净区域观察模式
+    status: draft
+  label:
+    text: 观察
+    status: draft
+  explanation:
+    text: 暂停面向外部的劝阻昆虫意图，同时保持平静觉察。
+    status: draft
+  usage:
+    text: 有意识地遵循规定顺序；这是拟议的练习指引，而非软件执行。
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-OBSERVE
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+- command_id: OCF-CMD-EXP-005-SUSPEND
+  display_cue:
+    text: 启动清净区域暂停模式
+    status: draft
+  spoken_cue:
+    text: 启动清净区域暂停模式
+    status: draft
+  label:
+    text: 暂停
+    status: draft
+  explanation:
+    text: 暂停整个应用，同时保留平常的觉察和自然身体反应。
+    status: draft
+  usage:
+    text: 有意识地遵循规定顺序；这是拟议的练习指引，而非软件执行。
+    status: draft
+  role: mode
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-EXP-005-SUSPEND
+    effect_scope_ref: lifecycle.scopes.application.persistence
+    procedure:
+      status: documented
+      override_steps:
+      - id: think-or-say-in-mind
+        operation: think-or-say-command
+      evidence_keys:
+      - hplus.function.ocf-exp-005.function-body
+  procedure_steps:
+  - id: think-or-say-in-mind
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+tags:
+- text: 意图
+  status: draft
+  semantic_id: intention
+- text: 平静
+  status: draft
+  semantic_id: calm
+- text: 周围环境
+  status: draft
+  semantic_id: surroundings
+common_uses:
+- text: 在不想要的昆虫接触时，想象平静的个人空间。
+  status: draft
+- text: 反思劝阻接触和有意观察之间的区别，而不替代实际的防虫措施。
+  status: draft
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-exp-005.opener:
+    status: draft
+    version: 1.0.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+    text: 这项 OCF 练习将教你建立{{ function.title }}：一种持久的保护性意图，在身体周围维持平静、舒适的空间，鼓励自己不想接触的昆虫保持距离，平静地转移到其他地方。
+    notes: New OCF-authored adaptation of the supplied Clear Zone exercise. Introduces an ongoing, consciously
+      chosen intention to discourage unwanted insect contact while maintaining calm awareness. No independently
+      authenticated source, source checksum, or historical lineage is claimed. Proposed identity remains
+      subject to registry allocation and explicit editorial review.
+  hplus.function.ocf-exp-005.function-body:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: '从这一刻起，{{ function.title }}在整个自我中持久地建立起来，在全身周围维持清净、舒适的空间。
+
+
+      有意识心智、潜意识心智、身体和更高的自我共同协作，自然劝阻不想要的昆虫接触。
+
+
+      每当昆虫靠近时，整个自我维持一个清晰的意图：保持距离，离开并平静地在其他地方继续活动。
+
+
+      这一模式不伤害其他生命，保持你的舒适和对周围环境的自然觉察；{{ function.title }}自动持续，无须有意识关注或反复使用指令。
+
+
+      每当你希望加强或恢复这个模式时，只需在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      整个自我加强已经建立的意图，在你周围维持清净的个人空间。
+
+
+      你还有两条可选指令。
+
+
+      当你希望观察或与昆虫互动，而不劝阻它们靠近时，在心中默念：
+
+      "{{ cue.id.OCF-CMD-EXP-005-OBSERVE }}。"
+
+
+      面向外部的劝阻昆虫意图暂时停止，而平静的觉察仍然可用。
+
+
+      每当你希望暂停整个{{ function.title }}应用时，在心中默念：
+
+      "{{ cue.id.OCF-CMD-EXP-005-SUSPEND }}。"
+
+
+      应用进入暂停状态，同时平常的觉察和自然反应继续保持。
+
+
+      每一个选定模式都取代前一个模式。
+
+
+      观察和暂停模式是暂时的。在进入平常睡眠、失去意识或有意再次调用"{{ cue.primary }}"时，它们自动结束。
+
+
+      原来的保护模式随后恢复。
+
+
+      无论你选择什么模式，学会的能力都将始终可用。
+
+
+      越多使用这些指令，建立和调整{{ function.title }}就会越容易、越自然。'
+    notes: New OCF wording based on the maintainer-supplied Clear Zone draft. Preserves permanent automatic
+      operation as the intended baseline, whole-self participation, non-destructive insect discouragement,
+      primary reinforcement and restoration, and distinct Observe and Suspend overrides. Observe pauses
+      the outward-directed intention while Clear Zone's calm awareness remains; Suspend pauses the whole
+      application without removing learning or ordinary bodily responses. Only one mode is selected at
+      a time; a new selection replaces the previous mode. Normal sleep onset, loss of consciousness, or
+      deliberate primary invocation restores automatic mode. Meditation or hearing a command during instruction
+      does not itself select an override. All three commands are breath-independent and require no eye
+      closure. Quantum terminology is replaced with total-self and intention language rather than a claimed
+      physical mechanism. Primary and mode cues require separate stable command records; the two mode
+      references use explicit same-owner command IDs. One reusable body is intended for four scheduled
+      passes. Shared state transitions and practice pauses remain outside this body. Intended effects
+      and automatic operation are exercise suggestions, not verified insect repellency. Editorial and
+      integration review remain pending.
+  hplus.function.ocf-exp-005.closer:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-EXP-005
+      allowed:
+      - function.title
+      - cue.primary
+      - cue.id.OCF-CMD-EXP-005-OBSERVE
+      - cue.id.OCF-CMD-EXP-005-SUSPEND
+    text: '记住，每当你希望加强或恢复清净的个人区域时，在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      使用"{{ cue.id.OCF-CMD-EXP-005-OBSERVE }}"暂时允许有意的昆虫接触，或者使用"{{ cue.id.OCF-CMD-EXP-005-SUSPEND }}"暂停整个应用。
+
+
+      当调用主要指令或者临时覆盖结束时，平常的{{ function.title }}模式恢复。
+
+
+      你的 OCF {{ function.title }}练习到此结束。'
+    notes: New OCF-authored reminder, not historical transcript wording. Includes the primary reinforcement/restoration
+      cue and both distinct overrides. The body teaches automatic reset conditions; the closer does not
+      repeat reinforcement or install a new control command. All three commands are breath-independent.
+      Requires registered function and reviewed locale cues. Editorial approval and finished-session review
+      remain pending.
+slug: clear-zone
+classification:
+  primary_domain: experimental
+  secondary_domains: []
+category_labels:
+  experimental:
+    text: 实验性
+    status: draft
+lifecycle:
+  persistence: permanent
+  activation: automatic
+  release:
+    required: false
+    command: null
+  trigger_conditions:
+  - 预期基线是自动的；有意识调用主要指令会加强或恢复它。
+  - 观察模式暂停面向外部的劝阻昆虫意图，但平静的觉察保持完好。
+  - 暂停模式暂停整个清净区域应用，保留平常的觉察和自然身体反应。
+  - 模式相互排斥；每次有意识选择都会取代此前的模式。
+  - 任何一种覆盖都会在正常入睡、失去意识或有意识调用主要指令时结束。
+  - 放松、Focus 状态标签以及在旁白中听见提示语，都不是触发重置或选择的条件。
+  - 这些是练习指引，不是可执行的检测或生理控制。
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-exp-005.capability
+    baseline:
+      persistence: permanent
+      activation: automatic
+      description_key: functions.ocf-exp-005.baseline
+    application:
+      persistence: conditional
+      activation: manual
+      description_key: functions.ocf-exp-005.application
+audio:
+  script_status: draft
+  implementation_status: not-started
+  background_audio:
+    strategy: optional
+    engine: farfield
+    preset: null
+safety:
+  level: experimental
+  medical_relevance: false
+  notes:
+  - 并未确立实际的驱虫效果，或对叮咬、蜇伤、昆虫传播疾病的防护效果。
+function_version:
+  current: 0.1.0
+  created: '2026-10-19'
+  updated: '2026-10-19'
+narration:
+  sequence:
+  - key: hplus.function.ocf-exp-005.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-exp-005.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-exp-005.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    source_system: null
+    name: ''
+    commands: []
+    command_status: proposed
+    source_availability: pending-source-review
+    source_notes: New adaptation of the supplied draft; no authenticated historical lineage or inherited
+      rights approval.
+  aliases:
+    names: []
+    commands: []
+    command_ids: []
+  compatibility:
+    state: none
+    rationale: Original draft; no historical command is being replaced.
+  status:
+    maturity: community-proposed
+    implementation: script-approved
+    evidence: unverified
+  sources: []
+  claims:
+    intended_effects:
+    - Calm awareness and non-destructive intention to discourage unwanted insect contact.
+    prohibited_claims:
+    - No verified physical repellency or protection against insect-borne disease.
+  attribution:
+    original_authors: []
+    ocf_contributors: []
+  ocf:
+    reimplementation_status: in-progress
+    command_review: approved
+  documentation:
+    title_key: functions.ocf-exp-005.title
+    purpose_key: functions.ocf-exp-005.purpose
+    short_description_key: functions.ocf-exp-005.purpose
+  commands:
+  - id: OCF-CMD-EXP-005-PRIMARY
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-primary.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-primary.label
+      usage_key: commands.ocf-cmd-exp-005-primary.usage
+      explanation_key: commands.ocf-cmd-exp-005-primary.explanation
+  - id: OCF-CMD-EXP-005-OBSERVE
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-observe.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-observe.label
+      usage_key: commands.ocf-cmd-exp-005-observe.usage
+      explanation_key: commands.ocf-cmd-exp-005-observe.explanation
+  - id: OCF-CMD-EXP-005-SUSPEND
+    localization:
+      spoken_cue_key: commands.ocf-cmd-exp-005-suspend.spoken-cue
+      label_key: commands.ocf-cmd-exp-005-suspend.label
+      usage_key: commands.ocf-cmd-exp-005-suspend.usage
+      explanation_key: commands.ocf-cmd-exp-005-suspend.explanation
+  editorial_approval:
+    approval_id: OCF-APPROVED-CANDIDATES-001
+    decision: approve_full_draft
+    user_response: '1'
+    implementation_confirmation: Confirm implementation
+    scope: Exact presented narration, cues and procedures for all four candidates; Intuition registration;
+      no DSP, pacing, listening or release approval.
+    listening_approval: false
+    release_ready: false
+    source_commit: 911dbd0f24618091e34e8a816275ab7eabbf97bb
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts

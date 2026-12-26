@@ -1,0 +1,898 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-SLP-004
+title:
+  text: 睡眠洞察
+  status: draft
+  version: 1.0.0
+description:
+  text: 通过睡眠寻找答案、探索解决方法并获得更深入的理解。
+  status: draft
+  version: 1.0.1
+metadata_entries: {}
+activation:
+  command_id: OCF-CMD-SLP-004-PRIMARY
+  display_cue:
+    text: 启动睡眠洞察
+    status: draft
+  spoken_cue:
+    text: 启动睡眠洞察
+    status: draft
+    version: 1.0.0
+  label:
+    text: 主要激活指令
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是该功能的主要指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 仅在你选择激活所记载的功能时使用。
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      order: 1
+      visible: true
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      before_steps:
+      - id: select-question
+        localization_key: command.procedure.select-question
+        operation: select-question
+      evidence_keys:
+      - hplus.function.ocf-slp-004.function-body
+      ref: OCF-PROC-SLOW-BREATH
+      status: documented
+    relationships: {}
+  procedure_steps:
+  - id: select-question
+    operation: select-question
+    instruction:
+      text: 选择一个要探索的问题。
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 吸气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 呼气。
+      status: draft
+      version: 1.0.0
+  - id: breathe-slowly
+    operation: breathe-slowly-deeply
+    instruction:
+      text: 缓慢而深地呼吸。
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-SLP-004-LEGACY-01
+  display_cue:
+    text: PLUS-SLEEP, HELP
+    status: draft
+  label:
+    text: 旧版兼容词句
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是一个兼容词句，并非新的规范指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 注册表保留的兼容词句；并不意味着已经确认历史真实性。
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      command_id: OCF-CMD-SLP-004-LEGACY-01
+      source: legacy-command
+    availability: historical-lookup
+    documentation:
+      order: 101
+      visible: false
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: 睡眠
+  status: draft
+  semantic_id: sleep
+- text: 反思
+  status: draft
+  semantic_id: reflection
+- text: 洞察
+  status: draft
+  semantic_id: insight
+common_uses:
+- text: 考虑一个自己希望通过睡眠进行反思的问题。
+  status: draft
+- text: 把醒来后的印象作为可能的想法来审视，而不是经过核实的答案或指示。
+  status: draft
+- semantic_id: sleep-question
+  text: 睡前选择一个可以处理的问题，留意醒来时是否出现有用的想法。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-LAB89'
+- semantic_id: creative-problem
+  text: 在创意或技术问题遇到阻碍时，睡前记录问题，并根据实际情况核查清晨出现的想法。
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-WAKE'
+- semantic_id: morning-review
+  text: 在附近放一本笔记本，记录可能出现的洞察，也记录没有出现答案的夜晚。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: choice-reflection
+  text: 如果希望对某个选择作更多反思，可以比较睡眠洞察与沉思。
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+relationships:
+  related_functions: []
+  complementary_functions:
+  - function_id: OCF-COG-005
+    description_key: relationships.rel-slp004-cog005.description
+    description:
+      text: 睡眠导向的反思和清醒时探索替代方案，是考虑一个问题的不同方法，不规定先后顺序。
+      status: draft
+      version: 1.0.0
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-slp-004.opener:
+    status: draft
+    version: 1.2.0
+    text: 这项 OCF 练习将教你在睡眠期间从整个自我寻求答案或解决方法，并带着期望的知识与指引醒来。
+  hplus.function.ocf-slp-004.function-body:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-SLP-004
+      allowed:
+      - cue.primary
+    text: '从这一刻起，每当你希望获得答案、理解或有建设性的解决方法时，就可以在睡眠期间邀请整个自我提供帮助。
+
+
+      清楚地将问题或难题带到心中。
+
+      知道自己希望理解或解决什么。
+
+      简单直接地表达意图，然后让这个问题安静地留在内心。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+      在心中默念或想到："{{ cue.primary }}。"
+
+      然后呼气，缓慢而深地呼吸。
+
+
+      你会平静、轻松地进入正常、自然、安稳的睡眠。
+
+      有意识心智可以休息，而潜意识觉察、更高的自我和整个身心共同处理你的请求。
+
+
+      你将借助自己的经验、记忆、更深层的理解，以及通过整个自我可以获得的更广阔觉察。
+
+      联系和可能性会汇集在一起，呈现最有建设性的答案或方向。
+
+
+      答案可能以清楚的内在知晓、记起的梦境、一幅画面、一句话、确定感或实际的下一步出现。
+
+      无须控制它如何到来。整个自我会以你能辨认和理解的形式，将有用的内容带出来。
+
+
+      当你醒来时，答案或指引会清晰地进入觉察。
+
+      你会记住重要的内容，辨认其含义，并知道如何开始运用。
+
+
+      这种通过睡眠寻求帮助的能力将始终可用。
+
+      每次使用{{ cue.primary }}，接收和记住有用的洞察都会变得更容易、更清晰、更有效。'
+  hplus.function.ocf-slp-004.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-SLP-004
+      allowed:
+      - cue.primary
+    text: '记住，当你希望通过睡眠获得答案或解决方法时，将问题带到心中。
+
+      深吸一口气并屏住呼吸。
+
+      在心中默念或想到："{{ cue.primary }}。"
+
+      然后呼气，缓慢而深地呼吸。
+
+
+      你的 OCF 睡眠洞察练习到此结束。'
+slug: wake-know
+classification:
+  primary_domain: sleep
+  secondary_domains: []
+category_labels:
+  sleep:
+    text: 睡眠
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-slp-004.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-slp-004.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-slp-004.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-SLP-004
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: RENAME TITLE/CUE — UPDATE TEACHING
+    recommended_title: Sleep Insight
+    recommended_primary_cue: PLUS-SLEEP INSIGHT
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Select question/problem and intention, inhale/hold/cue/exhale then slow deep breathing;
+      recognize answer through varied experiential forms on waking. Sleep problem incubation, not wake-time
+      selection.
+    pair_reason: The actual intended operation is question/problem incubation and recalled insight on
+      waking, not knowing when to wake. The proposed phrase is distinctive and purpose-specific without
+      claiming answers are factually correct.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. The actual intended
+      operation is question/problem incubation and recalled insight on waking, not knowing when to wake.
+      The proposed phrase is distinctive and purpose-specific without claiming answers are factually correct.
+    teaching_disposition: New spoken association requires explicit body/reinforcement/closer approval
+    documentary_intent: Select a question/problem before sleep and remember an asserted constructive solution
+      on waking.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-SLP-004-LEGACY-01
+    command_status: proposed
+    commands:
+    - PLUS-SLEEP, HELP
+    name: WAKE/KNOW
+    source_availability: available
+    source_system: Monroe H-PLUS
+  aliases:
+    command_ids: []
+    commands: []
+    names:
+    - Wake/Know
+  compatibility:
+    rationale: Former primary vocabulary is discovery-only under OCF-EDITORIAL-TITLE-CUES-001; secondary
+      operational commands remain unchanged.
+    state: historical-lookup
+  historical_lookup:
+  - decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-title
+    text: Wake/Know
+  - command_id: OCF-CMD-SLP-004-PRIMARY
+    decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-primary
+    text: PLUS-KNOW
+  - command_id: OCF-CMD-SLP-004-PRIMARY
+    decision: OCF-EDITORIAL-TITLE-CUES-001
+    kind: former-teaching
+    text: Plus Sleep Help
+  status:
+    evidence: community-hypothesis
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    purpose_key: functions.ocf-slp-004.purpose
+    short_description_key: functions.ocf-slp-004.short-description
+    title_key: functions.ocf-slp-004.title
+  commands:
+  - id: OCF-CMD-SLP-004-PRIMARY
+    localization:
+      display_cue_key: commands.ocf-cmd-slp-004-primary.display-cue
+      explanation_key: commands.ocf-cmd-slp-004-primary.explanation
+      label_key: commands.ocf-cmd-slp-004-primary.label
+      purpose_key: functions.ocf-slp-004.purpose
+      spoken_cue_key: commands.ocf-cmd-slp-004-primary.spoken-cue
+      usage_key: commands.ocf-cmd-slp-004-primary.usage
+  - id: OCF-CMD-SLP-004-LEGACY-01
+    localization:
+      explanation_key: commands.ocf-cmd-slp-004-legacy-01.explanation
+      label_key: commands.ocf-cmd-slp-004-legacy-01.label
+      purpose_key: functions.ocf-slp-004.purpose
+      usage_key: commands.ocf-cmd-slp-004-legacy-01.usage
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-001
+    kind: approved-title-cue
+    source_commit: 21e63ac6f8bf5a7bce9506f033330df967aa4f97
+    scope: English primary cue, finalized title where supplied, exact teaching substitutions and necessary
+      presentation summaries; procedures/mechanisms/secondary controls unchanged.
+    decision_source: Explicit user approval in the approved English title-cue migration task
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-slp-004.closer
+    - hplus.function.ocf-slp-004.function-body
+    review_note: Request an answer/insight through sleep and recognize it on waking; not choosing a wake-up
+      time.
+  - id: REL-SLP004-COG005
+    kind: approved-relationship
+    source_commit: 0e7ca1199969f41f282b8cff5a5fb0ee459fdb46
+    scope: Optional listener-guide relationship only; no narration, cue, lifecycle or DSP change.
+    decision_source: Explicit owner approval to implement the existing relationship-map suggestions, 2026-11-10.
+    status: accepted
+    approval_response: Draft optional suggestions should all be implemented vs being suggestions in the
+      guides/relationship-map.html
+    review_note: 'Original proposal description retained verbatim. Directional optional relationship;
+      no reciprocal approval inferred. Original evidence: [{"field": "description", "function_id": "OCF-SLP-004",
+      "sha256": "f30ef62a98a7374314d9354bc525b9755da92e31b094edb88da43bfd70844019"}, {"field": "description",
+      "function_id": "OCF-COG-005", "sha256": "574105e00d0317828bef7d3ce5db9df7734faf5e1aa43b68fa433cdf70eb50cd"}]'
+    relationship_id: REL-SLP004-COG005
+    related_function_id: OCF-COG-005
+    relationship_type: complementary
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: opener
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:opener
+      kind: structural-inference
+      line_candidates:
+      - 1
+      - 3
+      - 55
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: main
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:main
+      kind: structural-inference
+      line_candidates:
+      - 31
+      - 32
+      - 40
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: closer
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:closer
+      kind: structural-inference
+      line_candidates:
+      - 52
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: preparation
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:preparation
+      kind: structural-inference
+      line_candidates:
+      - 3
+      - 11
+      - 16
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: command_association
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:command_association
+      kind: structural-inference
+      line_candidates:
+      - 34
+      - 42
+      - 50
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: future_use
+      confidence: low
+      id: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745:future_use
+      kind: structural-inference
+      line_candidates:
+      - 32
+      - 38
+      - 40
+      - 46
+      - 50
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: purpose
+      confidence: medium
+      id: review:OCF-SLP-004:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 2
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: opener
+      confidence: medium
+      id: review:OCF-SLP-004:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 27
+      - 31
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: main
+      confidence: medium
+      id: review:OCF-SLP-004:main
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 47
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: association
+      confidence: medium
+      id: review:OCF-SLP-004:association
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 39
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-SLP-004:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 51
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: future_use
+      confidence: medium
+      id: review:OCF-SLP-004:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 51
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-SLP-004:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 194
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: closer
+      confidence: medium
+      id: review:OCF-SLP-004:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 48
+      - 56
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-SLP-004:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 57
+      - 157
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: handoff
+      confidence: unknown
+      id: review:OCF-SLP-004:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 158
+      - 194
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-SLP-004:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 32
+      - 47
+      scope: document
+      source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+      path: +Transcripts From available tapes/Wake Know/Wake Know.lrc
+      related_sha256:
+      - 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+      - c4665cf9a768f19c7ddd88fd509191f819b3496a2f337a4c69860004a4fc79e6
+      sha256: cedd3969fa7c501c35286821ad2a1a53cd3e1cdab2c2f8624b0d666fda54fe52
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+      path: +Transcripts From available tapes/Wake Know/Wake Know.srt
+      related_sha256:
+      - 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+      - cedd3969fa7c501c35286821ad2a1a53cd3e1cdab2c2f8624b0d666fda54fe52
+      sha256: c4665cf9a768f19c7ddd88fd509191f819b3496a2f337a4c69860004a4fc79e6
+    - authentication: operator-designated
+      completeness: pending-source-review; apparent boundaries do not prove completeness
+      evidence_class: source_transcript
+      normalized_content_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+      path: +Transcripts From available tapes/Wake Know/Wake Know.txt
+      related_sha256:
+      - c4665cf9a768f19c7ddd88fd509191f819b3496a2f337a4c69860004a4fc79e6
+      - cedd3969fa7c501c35286821ad2a1a53cd3e1cdab2c2f8624b0d666fda54fe52
+      sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: +Transcripts From available tapes/Wake Know/Wake-Know.ocr.pdf
+      related_sha256: []
+      sha256: 1e3d3d17a8bde2474b4059bd8015b61ac05b38692be3fc0d86864228c9d0a2d6
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: unknown
+      path: +Transcripts From available tapes/Wake Know/folder.jpg
+      related_sha256: []
+      sha256: 12eeee310958848c5925ff21010880e2b29775f55519d6df32e83fb10e8df225
+  specifications:
+    analysis_review:
+      claim_categories:
+      - guaranteed-sleep-entry
+      - automatic-optimal-problem-solution
+      - guaranteed-waking-answer
+      family: sleep-problem-incubation
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 39
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: supported
+          summary: Deliberate legacy cue paired with selected goal and breathing; canonical variants/aliases
+            are separate identity metadata, not silently changed source speech.
+        closer:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 56
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 48
+          status: supported
+          summary: Future-use reinforcement and learning-context closure to ten.
+        consolidation:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 157
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 57
+          status: supported
+          summary: Sleep-to-twenty shell present; repeated ASR numbers do not establish reinforcement
+            or measured timing.
+        conversion:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 47
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: inferred
+          summary: Preserve deliberate agency/selection where useful, but guaranteed outcomes, breath
+            holding and automatic whole-system learning need review. Reframing a physical/metaphysical
+            goal is a material choice, not assumed equivalence.
+        future_use:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 51
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: supported
+          summary: Problem-targeted sleep routine; solution/answer is asserted, not a verified decision
+            method or guaranteed insight.
+        handoff:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 194
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 158
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Final waking
+            ending absent; religious and repeated speech at158-194 is contaminated/unverified and cannot
+            become historical doctrine or OCF requirement.
+        identity:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 39
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 47
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: supported
+          summary: select-question-or-problem; inhale-and-hold; issue-legacy-sleep-help-cue; exhale-and-breathe-slowly;
+            enter-sleep; anticipate-waking-recall
+        opener:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 31
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 27
+          status: supported
+          summary: Orient to the function and establish receptive learning context before the target instruction.
+        preparation:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 26
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 3
+          status: supported
+          summary: Supported uninterrupted relaxation, temporary repository setting-aside and counted
+            ten-state entry where described.
+        provenance:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 194
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 1
+          status: supported
+          summary: Complete available source_transcript text inspected; shared representations are not
+            independent corroboration. Source accuracy/authentication remains unresolved. Final waking
+            ending absent; religious and repeated speech at158-194 is contaminated/unverified and cannot
+            become historical doctrine or OCF requirement.
+        purpose:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 2
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 1
+          status: supported
+          summary: Select a question/problem before sleep and remember an asserted constructive solution
+            on waking.
+        rehearsal:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 51
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Final waking
+            ending absent; religious and repeated speech at158-194 is contaminated/unverified and cannot
+            become historical doctrine or OCF requirement.
+        safety_claims:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 47
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 32
+          status: supported
+          summary: guaranteed-sleep-entry; automatic-optimal-problem-solution; guaranteed-waking-answer.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 31
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 27
+          status: supported
+          summary: Reference learning shell uses ten preparation, eleven opening, ten close and sleep-to-twenty/waking
+            return where preserved; not runtime OCF state requirements.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+            end_line: 194
+            file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+            source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Final waking
+            ending absent; religious and repeated speech at158-194 is contaminated/unverified and cannot
+            become historical doctrine or OCF requirement.
+      source_extent:
+        content_group_sha256: 14e05da1fca5ae48d099157be14325bd02a15f7568d7785ebe0fa18c745e5098
+        end_line: 194
+        file: +Transcripts From available tapes/Wake Know/Wake Know.txt
+        source_sha256: 8ca02bcccb99d600cf4adc0d499f4d4b4159c787d010121f38a981267170d745
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-SLP-004:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-SLP-004:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-SLP-004:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-SLP-004:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-SLP-004:handoff
+        operations: []
+        status: unknown
+      main:
+        evidence_refs:
+        - review:OCF-SLP-004:main
+        operations:
+        - select-question-or-problem
+        - inhale-and-hold
+        - issue-legacy-sleep-help-cue
+        - exhale-and-breathe-slowly
+        - enter-sleep
+        - anticipate-waking-recall
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-SLP-004:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-SLP-004:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-SLP-004:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-SLP-004:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-SLP-004:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Final waking ending absent; religious and repeated speech at158-194 is contaminated/unverified and
+      cannot become historical doctrine or OCF requirement.
+    - Preserve deliberate agency/selection where useful, but guaranteed outcomes, breath holding and automatic
+      whole-system learning need review. Reframing a physical/metaphysical goal is a material choice,
+      not assumed equivalence.
+    states:
+      preferred: []
+      required: []
+      status: unknown

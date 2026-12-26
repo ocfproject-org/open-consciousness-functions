@@ -1,0 +1,422 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.body-comfort:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '在开始之前，请安排好身边的事情，让这段时间留给自己。
+
+      选择一个能让身体得到良好支撑的姿势。
+
+      松开紧绷的衣物，做一些有助于休息的调整。
+
+      让呼吸安顿在舒适的节奏中。
+
+      花几个安静的片刻安顿下来。
+
+      我会等你做完这些。'
+  hplus.shared.transmutation-box.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '现在将注意力转向你的转化箱。
+
+      它可以是你选择的任何一种箱子。
+
+      你可以想象它，感受到它的存在，或者只是知道它在那里。
+
+      它的外观并不重要。
+
+      它已经足够宽敞和坚固，可以容纳你选择放进去的一切。
+
+      抬起箱盖，或者只是知道你的箱子已经打开，做好了准备。'
+  hplus.shared.transmutation-box.place:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '把你此刻带着的烦恼、焦虑、担忧、紧张或干扰放进箱子里。
+
+      你可以把每一件事情作为图像、词语、感受、符号，或者仅仅作为一个意图放进去。
+
+      现在不必解决或审视它。
+
+      把可以等待的事情暂时放下，让注意力留给这段体验。
+
+      现在就这样做。
+
+      我会等你做完。'
+  hplus.shared.transmutation-box.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '现在稳妥地关好你的转化箱。
+
+      知道你放进去的一切都可以在那里休息，任何有用的东西也可以在你选择返回时取用。
+
+      将注意力从箱子移开，让它安静地留在背景中。
+
+      任何可以等待的新干扰都会自然安放到箱子里，而不打断你的体验。
+
+      缓慢而深地呼吸。
+
+      放松，带着平静、清晰且开放的心继续。'
+  hplus.optional.affirmation.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: '现在确认你的意图。
+
+      让这些话表达你选择带入这段体验的东西。'
+  hplus.optional.affirmation.ocf:
+    status: draft
+    version: 3.0.0
+    notes: Approved OCF editorial addition; words and internal selection only, not listening/publication
+      approval.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '我不仅仅是我的身体。
+
+      我的肉身生命是更广阔自我的神圣表达。
+
+
+      我敞开心灵与心智，探索、体验、认识并进一步理解我是谁。
+
+
+      我的有意识心智、潜意识心智和更高的自我和谐协作。
+
+
+      我与一切善的源头相连，也与生命中更广阔的整体相连。
+
+
+      我欢迎更多的觉察、智慧、爱与能量。
+
+      我将它们用于我自身最高的福祉及所有人的福祉。
+
+
+      我欢迎那些以智慧和善意支持我成长的人给予的指引、帮助和保护。
+
+
+      我立足于自身的觉察，并选择允许什么进入我的体验。
+
+
+      我为得到的帮助和理解心怀感激。
+
+      我记住所获得的有用内容，将这段体验的领悟与益处带入日常生活，为了我更大的福祉和所有生命的福祉。'
+  hplus.optional.affirmation.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: '带着这个意图继续。
+
+      让这些话在你心中安静地停留。'
+  hplus.optional.resonant-tuning.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '现在把注意力带到呼吸以及你可以随呼吸发出的声音上。
+
+      轻松地吸一口气。
+
+      呼气时，用舒适的音高自然发出轻柔的哼声。
+
+      留意自己在哪里感觉到最清楚的振动。
+
+      让每一次发声都表达你希望变得平静、平衡而善于接纳的意图。
+
+      让下一次吸气自然到来。
+
+      以轻松的节奏继续，可以发出声音，也可以只是倾听。'
+  hplus.optional.resonant-tuning.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '让你正在发出的任何声音自然结束。
+
+      让呼吸安静地继续。
+
+      在已经开始建立的平静中休息片刻。'
+  hplus.optional.energy-ball.begin:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '将注意力带到身体周围的空间。
+
+      想象、感受，或者只是知道有一个柔和的能量球环绕着你。
+
+      让它足够宽敞，使你可以舒适地在里面休息。
+
+      它的形状和外观可以是对你而言自然的任何样子。
+
+      让这个球表达你的意图：保持内心稳定、平衡，并向有助于自身成长的一切敞开。
+
+      花一点时间熟悉它的存在。'
+  hplus.optional.energy-ball.complete:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: '让这种居中、平衡的能量感安静地留在背景中。
+
+      保持注意力平静、身体舒适，继续练习。'
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你现在处于Focus 10。
+
+      身体已经深度放松，心智保持安静的觉察。
+
+      让呼吸自然进出。
+
+      在这种舒适的平衡中休息。'
+  hplus.shared.focus11.open.prepare:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '当你将注意力转向整个自我时，保持Focus 10的轻松。
+
+      选择打开你的接入通道，它连接有意识的心智、潜意识觉察、情绪、身体和更高的自我。
+
+      在心中默念或想到："{{ state.access.open }}。"
+
+      在身体保持舒适放松的同时，让通道自然开启。'
+  hplus.shared.focus11.open:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - count
+    text: 十一。
+  hplus.shared.focus11.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你的接入通道已经打开。
+
+      身体仍然舒适，觉察保持清晰且开放。
+
+      让整个自我的每个部分都参与到你选择的学习中。
+
+      在倾听时，话语逐渐具有意义，与已有的理解以及你希望实现的改变相联结。
+
+      现在请倾听。'
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '让已经学到的内容沉淀在你的理解中。
+
+      你练习过的含义和提示语仍可随时运用。
+
+      保留这份学习，让这个工作阶段自然结束。'
+  hplus.shared.focus11.close:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.close
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+    text: '现在选择关闭你的接入通道。
+
+      在心中默念或想到："{{ state.access.close }}。"
+
+      十。
+
+      十。
+
+      让注意力回到Focus 10安静的休息中。
+
+      十。
+
+      让这一工作阶段的活动平息下来，保持身心平静和舒适放松。
+
+      十。'
+  hplus.shared.focus11.closed:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+    text: '你的接入通道现在已经关闭。
+
+      它会保持关闭，直到你有意选择再次打开。'
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你已经回到Focus 10。
+
+      让注意力停留在身体的舒适感和轻松的呼吸节奏中。
+
+      此刻没有需要处理的事情。
+
+      只需保持平静和觉察，安静地休息。'
+  hplus.shared.focus20.enter:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - pre_countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+    text: '让学到的内容安静地留在心中。
+
+      现在不需要再做其他练习。
+
+      当我从十数到二十时，让注意力逐渐安静下来，允许自己进入平和、自然的睡眠。
+
+      在这段练习结束时，我的声音会引导你回到清醒觉察状态。
+
+
+      十。
+
+      十一。
+
+      十二。
+
+      十三。
+
+      十四。
+
+      十五。
+
+      十六。
+
+      十七。
+
+      十八。
+
+      十九。
+
+      二十。
+
+      二十。'
+  hplus.shared.state-cue.access-open:
+    status: draft
+    version: 1.0.0
+    text: 启动十一状态接入通道开启
+  hplus.shared.state-cue.access-close:
+    status: draft
+    version: 1.0.0
+    text: 启动十一状态接入通道关闭

@@ -1,0 +1,952 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-AUT-001
+title:
+  text: 动作自动化
+  status: draft
+  version: 1.0.0
+description:
+  text: 自然、自动地完成已学的技能和活动，减少有意识的用力。
+  status: draft
+  version: 1.0.0
+metadata_entries:
+  functions.ocf-aut-001.lifecycle.scopes.capability.description:
+    text: 发展自动化技能的能力仍可使用。
+    status: draft
+  functions.ocf-aut-001.lifecycle.scopes.baseline.description:
+    text: 学会的选定技能模式得到保留；每次实施都可以观察、调整和停止。
+    status: draft
+  functions.ocf-aut-001.lifecycle.scopes.application.description:
+    text: 一次有意识的提示语调用或选择的实施过程；不是持续执行某项动作。
+    status: draft
+activation:
+  command_id: OCF-CMD-AUT-001-PRIMARY
+  display_cue:
+    text: 启动动作自动化
+    status: draft
+  spoken_cue:
+    text: 启动动作自动化
+    status: draft
+    version: 1.0.0
+  label:
+    text: 主要激活指令
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是该功能的主要指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 仅在你选择激活所记载的功能时使用。
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.scopes.baseline.persistence
+    invocation_scope_ref: lifecycle.scopes.application
+    procedure:
+      ref: OCF-PROC-INHALE-HOLD
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-aut-001.function-body
+      before_steps:
+      - id: select-action
+        operation: select-activity
+        localization_key: command.procedure.select-activity
+    relationships: {}
+  procedure_steps:
+  - id: select-action
+    operation: select-activity
+    instruction:
+      text: 选择你想进行的活动。
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 深吸一口气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 轻柔地屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 屏住呼吸时，在心中默念指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 然后慢慢地从嘴呼气。
+      status: draft
+      version: 1.0.0
+secondary_commands: []
+tags:
+- text: 习惯
+  status: draft
+  semantic_id: habits
+- text: 意图
+  status: draft
+  semantic_id: intention
+- text: 自主引导
+  status: draft
+  semantic_id: self-direction
+common_uses:
+- text: 练习在日常生活中有意识选择的一种回应方式。
+  status: draft
+- text: 反思自己期望的行为如何变得更加熟悉、不费力。
+  status: draft
+- semantic_id: planned-response
+  text: 在重复出现的情境之前，选择希望练习得更加自动化的反应，例如回答之前先停顿片刻。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: social-response
+  text: 在反复引起不想要的反应的熟悉社交情境中，预演偏好的回应方式，稍后观察实际发生的事情。
+  status: draft
+  notes: 'Use-case review; historical-reported; refs: A-SEEBE'
+- semantic_id: daily-routine
+  text: 为一项日常活动练习固定的开始流程，让第一步需要更少的考虑。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: substitute-habit
+  text: 辨认不想要的习惯后，选择一个具体的替代行为加以练习，不仅仅关注想要停止的行为。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-WISH90'
+- semantic_id: sport-preparation
+  text: 在熟悉的运动或技能练习之前，预演希望在平常练习条件下变得更加稳定一致的反应。
+  status: draft
+  notes: 'Use-case review; historical-suggested; refs: A-WISH90'
+relationships:
+  related_functions: []
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-aut-001.opener:
+    status: draft
+    version: 1.1.0
+    text: 这项 OCF 练习将教你把已经学会的动作和技能转化为流畅、自然的自动化能力，在自己选择的任何时候运用。
+  hplus.function.ocf-aut-001.function-body:
+    status: draft
+    version: 1.1.0
+    cue_template:
+      function_id: OCF-AUT-001
+      allowed:
+      - cue.primary
+    text: '从这一刻起，你拥有将学会的动作和技能转化为流畅、自然的自动化反应的能力。
+
+
+      心智、神经系统和身体共同协作，形成通过练习变得更轻松、高效的协调模式。
+
+
+      每次重复都加强对选定活动的熟悉程度，使各个步骤自然衔接。
+
+
+      随着技能越来越自动化，不必要的犹豫和用力逐渐减少。
+
+
+      每当你希望为某项具体活动发展这种能力时，首先想一想已经学会如何完成的技能或动作。
+
+
+      辨认其中重要的步骤以及希望达到的结果。
+
+
+      无须想象自己正在进行这项活动。只需知道这项活动是什么，并理解应怎样完成。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      屏住呼吸时，在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      呼气时，让选定技能变得更加自然、协调和自动化。
+
+
+      身心组织已学的模式，使你每当选择进行活动时，各步骤都能越来越轻松、迅速、准确地衔接起来。
+
+
+      你始终完全清醒且自主控制，可以随时选择开始、引导、调整、改进或停止活动。
+
+
+      学会的模式仍可使用，但不会使动作自行发生。
+
+
+      每次运用选定的技能，它的自动化模式都会变得更强、更流畅、更可靠。
+
+
+      发展并保留自动化技能的能力在你内在持久地建立起来。
+
+
+      越多使用"{{ cue.primary }}"，发展这些学会的模式就会越容易、越有效。'
+  hplus.function.ocf-aut-001.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-AUT-001
+      allowed:
+      - cue.primary
+    text: '记住，每当你希望让已经学会的动作或技能更加自动化时，想一想这项活动以及希望达到的结果。
+
+
+      深吸一口气，轻柔地屏住呼吸。
+
+
+      在心中默念：
+
+      "{{ cue.primary }}。"
+
+
+      然后慢慢地从嘴呼气。
+
+
+      学会的动作变得更容易完成，同时仍在你的有意识控制下。
+
+
+      你的 OCF 动作自动化练习到此结束。'
+slug: see-be
+classification:
+  primary_domain: automation
+  secondary_domains: []
+category_labels:
+  automation:
+    text: 自动化
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: permanent
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+  scopes:
+    capability:
+      persistence: permanent
+      description_key: functions.ocf-aut-001.lifecycle.scopes.capability.description
+    baseline:
+      persistence: permanent
+      description_key: functions.ocf-aut-001.lifecycle.scopes.baseline.description
+      activation: automatic
+    application:
+      persistence: temporary
+      description_key: functions.ocf-aut-001.lifecycle.scopes.application.description
+      activation: manual
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-aut-001.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-aut-001.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-aut-001.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-AUT-001
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP CUE — ALIGN TITLE OR NARRATION
+    recommended_title: Automatic Action
+    recommended_primary_cue: PLUS-AUTOMATE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Correctly learn the selected ordered action, rehearse correct completion, then
+      inhale/hold/cue/exhale. Automatic performance remains consciously observable, adjustable and stoppable;
+      not future-condition manifestation.
+    pair_reason: AUTOMATE states the learned-action goal directly; See-Be is much less discoverable. Distinguish
+      learned automatic performance from future-condition programming.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. AUTOMATE states the
+      learned-action goal directly; See-Be is much less discoverable. Distinguish learned automatic performance
+      from future-condition programming.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Brochure describes moving a learned thought/action or mental-motor skill toward
+      automatic conditioned performance.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-AUT-001-PRIMARY
+    command_status: unchanged
+    commands:
+    - PLUS-AUTOMATE
+    name: SEE-BE
+    source_availability: unavailable
+    source_system: Monroe H-PLUS
+  aliases:
+    commands: []
+    command_ids: []
+    names:
+    - See-Be
+  compatibility:
+    state: unchanged
+  historical_lookup:
+  - text: See-Be
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  status:
+    evidence: unverified
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-aut-001.title
+    short_description_key: functions.ocf-aut-001.short-description
+    purpose_key: functions.ocf-aut-001.purpose
+  commands:
+  - id: OCF-CMD-AUT-001-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-aut-001-primary.label
+      usage_key: commands.ocf-cmd-aut-001-primary.usage
+      purpose_key: functions.ocf-aut-001.purpose
+      explanation_key: commands.ocf-cmd-aut-001-primary.explanation
+      display_cue_key: commands.ocf-cmd-aut-001-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-aut-001-primary.spoken-cue
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup. Preserve
+      procedures, controls, semantics, provenance and separately flagged metadata questions. Later user
+      instruction releases the draft-pilot freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-aut-001.closer
+    review_note: Change title from See-Be to Automatic Action and update exercise sign-off. Keep display
+      and spoken cue unchanged. Preserve correctly learned action selection, ordered mental rehearsal
+      through successful completion, inhale/hold/cue/slow mouth exhale, and surrounding suggestions. Preserve
+      conscious ability to observe, adjust, improve or stop the action. Retain See-Be as historical lookup;
+      introduce no mode or release.
+    approval_response: '1'
+    review_position: 18
+    separate_review_needed: true
+  - id: OCF-FUNCTIONAL-METADATA-PERSISTENCE
+    kind: approved-functional-metadata
+    source_commit: 4da47a5740ead0be6bc3127437ee7b36a9c86ddf
+    scope: OCF-AUT-001:persistence
+    decision_source: Please do
+    status: accepted
+    review_note: 'Automatic Action: 1'
+    approval_response: approve
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948:main
+      kind: structural-inference
+      line_candidates:
+      - 30
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: preparation
+      confidence: low
+      id: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948:preparation
+      kind: structural-inference
+      line_candidates:
+      - 25
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: command_association
+      confidence: low
+      id: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948:command_association
+      kind: structural-inference
+      line_candidates:
+      - 61
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: opener
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:opener
+      kind: structural-inference
+      line_candidates:
+      - 42
+      - 239
+      - 346
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: main
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:main
+      kind: structural-inference
+      line_candidates:
+      - 135
+      - 139
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: closer
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:closer
+      kind: structural-inference
+      line_candidates:
+      - 224
+      - 346
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: preparation
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:preparation
+      kind: structural-inference
+      line_candidates:
+      - 20
+      - 21
+      - 43
+      - 60
+      - 74
+      - 84
+      - 120
+      - 228
+      - 241
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: command_association
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:command_association
+      kind: structural-inference
+      line_candidates:
+      - 164
+      - 219
+      - 337
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: future_use
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:future_use
+      kind: structural-inference
+      line_candidates:
+      - 221
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: return
+      confidence: low
+      id: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c:return
+      kind: structural-inference
+      line_candidates:
+      - 247
+      - 306
+      - 329
+      scope: document
+      source_sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - category: purpose
+      confidence: medium
+      id: review:OCF-AUT-001:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 20
+      - 22
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: opener
+      confidence: medium
+      id: review:OCF-AUT-001:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: main
+      confidence: medium
+      id: review:OCF-AUT-001:main
+      kind: function-specification-inference
+      line_candidates:
+      - 29
+      - 105
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: association
+      confidence: medium
+      id: review:OCF-AUT-001:association
+      kind: function-specification-inference
+      line_candidates:
+      - 54
+      - 93
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-AUT-001:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: future_use
+      confidence: medium
+      id: review:OCF-AUT-001:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 95
+      - 124
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-AUT-001:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: closer
+      confidence: medium
+      id: review:OCF-AUT-001:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 126
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-AUT-001:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 126
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: handoff
+      confidence: medium
+      id: review:OCF-AUT-001:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 126
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-AUT-001:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 129
+      scope: document
+      source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: See-Be/See-Be.ocr.pdf
+      related_sha256: []
+      sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: See-Be/See_Be_881044_README.md
+      related_sha256: []
+      sha256: b69ab8fff44baa12ab3ec72e94b88c4bfbfa6d23fdb8e2c57eee764d7ae37ded
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+      path: See-Be/See_Be_881044_reconstructed_annotated.txt
+      related_sha256: []
+      sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: acbda946745d9c0c7c74855c20110f59d7a92a31acd0e793b15b888855ef3bea
+      path: See-Be/See_Be_881044_reconstructed_clean.txt
+      related_sha256: []
+      sha256: 574d8a0921cd4cd91b6a3e5794510dbeecfd06838cb5569123b14e6777e6df5c
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: See-Be/See_Be_881044_reconstruction_notes.md
+      related_sha256: []
+      sha256: 1475f59c3df637ba2a991da5c505afee1734dc7c0b51c945916e3beecced7e32
+  specifications:
+    analysis_review:
+      claim_categories:
+      - conditioned-reflex-automation
+      - autonomic-transfer
+      - improved-skill-efficiency
+      family: learned-action-automation
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 93
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 54
+          status: inferred
+          summary: Known command/purpose metadata is paired in the mockup with a proposed internal cue/breath
+            procedure; the exact historical association wording/method is unknown.
+        closer:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 126
+          status: inferred
+          summary: Historical closer unknown; annotated mockup borrows remember/use, access close and
+            return shell from related transcripts.
+        consolidation:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 126
+          status: inferred
+          summary: Historical target consolidation unknown; proposed sleep/ambient segment is related-function
+            inference, never measured target timing.
+        conversion:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          status: inferred
+          summary: Original OCF design is still required; do not convert mockup expression by synonyms
+            or adopt unsupported mechanisms. Any safer/material reframing needs explicit human review,
+            not historical promotion.
+        future_use:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 124
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 95
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: inferred
+          summary: Brochure names skill efficiency and companions; mockup adds explicit chunk/order/correct-practice
+            safeguards, not recovered installation steps.
+        handoff:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 126
+          status: inferred
+          summary: Historical handoff unknown; mockup's waking return/reminder is inferred, not recovered.
+        identity:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 93
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 54
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 105
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 29
+          status: inferred
+          summary: select-learned-activity; represent-ordered-correct-action; proposed-breath-and-automate-cue;
+            repeat-correct-pattern
+        opener:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          status: inferred
+          summary: Historical opener unknown; mockup supplies purpose orientation and related-function
+            learning shell as structural inference.
+        preparation:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: supported
+          summary: Brochure gives prior Preparation Exercise or prior H-PLUS learning, a quiet supported
+            position, soft stereo/headphone listening and next-day target exercise. Exact lost narration
+            procedure is unknown; mockup shell is related-function inference.
+        provenance:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: inferred
+          summary: Complete available reconstructed_mockup text inspected; shared representations are
+            not independent corroboration. Source accuracy/authentication remains unresolved. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown. Both brochure pages inspected separately; catalogue
+            assertions are documentary evidence, not recovered audio instructions.
+        purpose:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 22
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 20
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: supported
+          summary: Brochure describes moving a learned thought/action or mental-motor skill toward automatic
+            conditioned performance.
+        rehearsal:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown.
+        safety_claims:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          - file: See-Be/See-Be.ocr.pdf
+            page: 1
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          - file: See-Be/See-Be.ocr.pdf
+            page: 2
+            source_sha256: 6386d2651bb9c6b47ea4bfb995d1bb629487f73758d3c8a30d76d0d61c0b6231
+          status: inferred
+          summary: conditioned-reflex-automation; autonomic-transfer; improved-skill-efficiency. Claims
+            are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          status: inferred
+          summary: Historical target recording's exact state sequence remains unknown. Mockup imports
+            ten/eleven/ten/sleep/waking grammar from surviving Hearing/Seeing, not recovered target audio.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+            end_line: 129
+            file: See-Be/See_Be_881044_reconstructed_annotated.txt
+            source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown.
+      source_extent:
+        content_group_sha256: 9ce6ed9da1aa2a9d6eea8b333f8cb52f4c5fd786f8994d4eaaac302f949eaf9b
+        end_line: 129
+        file: See-Be/See_Be_881044_reconstructed_annotated.txt
+        source_sha256: 9efb1a15bcf3fd31e8a3fb5747b1759a124ac9e73c5306618cc10d1156f93948
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-AUT-001:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-AUT-001:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-AUT-001:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-AUT-001:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-AUT-001:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-AUT-001:main
+        operations:
+        - select-learned-activity
+        - represent-ordered-correct-action
+        - proposed-breath-and-automate-cue
+        - repeat-correct-pattern
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-AUT-001:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-AUT-001:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-AUT-001:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-AUT-001:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-AUT-001:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Annotated VERIFIED labels are reconstruction-author assertions, not independent authentication.
+      Catalogue purpose/command/use limits and proposed mockup operations are separate evidence axes.
+      Missing historical operations remain unknown.
+    - Original OCF design is still required; do not convert mockup expression by synonyms or adopt unsupported
+      mechanisms. Any safer/material reframing needs explicit human review, not historical promotion.
+    states:
+      preferred: []
+      required: []
+      status: unknown

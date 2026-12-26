@@ -1,0 +1,71 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.waking.begin:
+    status: draft
+    version: 1.1.0
+    notes: OCF editorial adaptation of the supplied shared waking countdown. Historical source provenance
+      was not supplied, so the wording is not presented as an authenticated transcript. Preserves a full
+      twenty-to-one return, increasing waking awareness, restored physical and mental energy, clear sensory
+      perception, and explicit eye-opening at one. Removes the repeated seven and redundant midway instruction,
+      retaining a single uninterrupted count in the existing shared entry. Intended for session endings
+      that explicitly return the listener to waking awareness.
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - phrase
+      - phrase
+      - instruction
+      - instruction
+    text: '现在我将从二十倒数到一。
+
+      随着每一个数字，你会更加清醒、恢复精神，也更加觉察自己的身体和周围环境。
+
+
+      当我数到一时，你会完全清醒，身心都得到休息、焕发活力。
+
+      你的感官会清晰、敏锐，可以充分运用。
+
+
+      二十。十九。十八。十七。
+
+      十六。十五。十四。十三。十二。十一。
+
+      十。九。八。七。六。
+
+      五。四。三。二。
+
+
+      一。醒来。醒来。
+
+      睁开眼睛。
+
+      你现在完全清醒，头脑清晰，注意力敏锐，
+
+      精神焕发，充满新的活力，
+
+      准备继续今天的生活。'

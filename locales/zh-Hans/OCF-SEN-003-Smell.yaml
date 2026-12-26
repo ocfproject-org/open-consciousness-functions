@@ -1,0 +1,1086 @@
+schema_version: '2.0'
+locale: zh-Hans
+domain: function
+function_id: OCF-SEN-003
+title:
+  text: 嗅觉
+  status: draft
+  version: 1.0.0
+description:
+  text: 增强嗅觉、调整对气味的敏感度，并增强记忆和想象香气的能力。
+  status: draft
+  version: 1.0.1
+metadata_entries: {}
+activation:
+  command_id: OCF-CMD-SEN-003-PRIMARY
+  display_cue:
+    text: 启动增强嗅觉关注
+    status: draft
+  spoken_cue:
+    text: 启动增强嗅觉关注
+    status: draft
+    version: 1.0.0
+  label:
+    text: 主要激活指令
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是该功能的主要指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 仅在你选择激活所记载的功能时使用。
+    status: draft
+    version: 1.0.0
+  role: activation
+  control:
+    designation: primary
+    phrase_ref:
+      source: canonical-primary
+    documentation:
+      visible: true
+      order: 1
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-CLOSE-OPEN
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-sen-003.function-body
+      before_steps: []
+    relationships:
+      pairs_with:
+      - OCF-CMD-SEN-003-SMELL-LESS
+  procedure_steps:
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: 闭上眼睛。
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 吸气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 呼气。
+      status: draft
+      version: 1.0.0
+  - id: open-eyes
+    operation: open-eyes
+    instruction:
+      text: 睁开眼睛。
+      status: draft
+      version: 1.0.0
+secondary_commands:
+- command_id: OCF-CMD-SEN-003-SMELL-LESS
+  display_cue:
+    text: 启动降低嗅觉关注
+    status: draft
+  spoken_cue:
+    text: 启动降低嗅觉关注
+    status: draft
+  label:
+    text: 减弱模式
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 此指令选择减弱模式。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 在你选择减弱选定功能的反应时使用。
+    status: draft
+    version: 1.0.0
+  role: decrease
+  control:
+    designation: secondary
+    phrase_ref:
+      source: canonical-mode
+      command_id: OCF-CMD-SEN-003-SMELL-LESS
+    documentation:
+      visible: true
+      order: 11
+    effect_scope_ref: lifecycle.persistence
+    procedure:
+      ref: OCF-PROC-CLOSE-OPEN
+      status: documented
+      evidence_keys:
+      - hplus.function.ocf-sen-003.function-body
+      before_steps: []
+    relationships:
+      pairs_with:
+      - OCF-CMD-SEN-003-PRIMARY
+      modifies:
+      - OCF-CMD-SEN-003-PRIMARY
+  procedure_steps:
+  - id: close-eyes
+    operation: close-eyes
+    instruction:
+      text: 闭上眼睛。
+      status: draft
+      version: 1.0.0
+  - id: inhale
+    operation: inhale
+    instruction:
+      text: 吸气。
+      status: draft
+      version: 1.0.0
+  - id: hold
+    operation: hold-breath
+    instruction:
+      text: 屏住呼吸。
+      status: draft
+      version: 1.0.0
+  - id: command
+    operation: think-or-say-command
+    instruction:
+      text: 在心中默念或说出指令。
+      status: draft
+      version: 1.0.0
+  - id: exhale
+    operation: exhale
+    instruction:
+      text: 呼气。
+      status: draft
+      version: 1.0.0
+  - id: open-eyes
+    operation: open-eyes
+    instruction:
+      text: 睁开眼睛。
+      status: draft
+      version: 1.0.0
+- command_id: OCF-CMD-SEN-003-LEGACY-01
+  display_cue:
+    text: PLUS-SMELL GREATER
+    status: draft
+  label:
+    text: 旧版兼容词句
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是一个兼容词句，并非新的规范指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 注册表保留的兼容词句；并不意味着已经确认历史真实性。
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      source: legacy-command
+      command_id: OCF-CMD-SEN-003-LEGACY-01
+    documentation:
+      visible: true
+      order: 101
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+- command_id: OCF-CMD-SEN-003-LEGACY-02
+  display_cue:
+    text: PLUS-SMELL LESSER
+    status: draft
+  label:
+    text: 旧版兼容词句
+    status: draft
+    version: 1.0.0
+  explanation:
+    text: 这是一个兼容词句，并非新的规范指令。
+    status: draft
+    version: 1.0.0
+  usage:
+    text: 注册表保留的兼容词句；并不意味着已经确认历史真实性。
+    status: draft
+    version: 1.0.0
+  role: legacy-alias
+  control:
+    designation: secondary
+    phrase_ref:
+      source: legacy-command
+      command_id: OCF-CMD-SEN-003-LEGACY-02
+    documentation:
+      visible: true
+      order: 102
+    effect_scope_ref: lifecycle.persistence
+    relationships: {}
+  procedure_steps: []
+tags:
+- text: 感官觉察
+  status: draft
+  semantic_id: sensory-awareness
+- text: 嗅觉
+  status: draft
+  semantic_id: smell
+- text: 想象
+  status: draft
+  semantic_id: imagination
+common_uses:
+- text: 探索熟悉香气的记忆。
+  status: draft
+- text: 反思对气味的注意，而不利用练习判断空气或某种物质是否安全。
+  status: draft
+- semantic_id: pleasant-aroma
+  text: 闻一种熟悉、安全的气味时，使用嗅觉增强模式留意体验中的细微差别。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: reduce-distraction
+  text: 在有令人不愉快但无害的气味的平常环境中，将嗅觉减弱模式作为转换注意力的意图来探索。
+  status: draft
+  notes: 'Use-case review; ocf-proposed; refs: OCF proposal'
+- semantic_id: taste-comparison
+  text: 将嗅觉与味觉作为独立的感官觉察练习比较，不承诺改善感官功能。
+  status: draft
+  notes: 'Use-case review; historical-informed; refs: A-LAB89'
+relationships:
+  related_functions:
+  - function_id: OCF-SEN-004
+    description_key: relationships.rel-sen003-sen004.description
+    description:
+      text: 把香气记忆和味道记忆当作不同的感官意图比较，不用它们检验物质或食品的安全性。
+      status: draft
+      version: 1.0.0
+  complementary_functions: []
+changelog:
+- version: 1.0.0
+  change: 结构迁移；旁白和提示语保持不变。
+entries:
+  hplus.function.ocf-sen-003.opener:
+    status: draft
+    version: 1.2.0
+    text: 这项 OCF 练习将教你调节嗅觉，并增强在心中记忆、想象和体验香气的能力。
+  hplus.function.ocf-sen-003.function-body:
+    status: draft
+    version: 1.2.0
+    cue_template:
+      function_id: OCF-SEN-003
+      allowed:
+      - cue.id.OCF-CMD-SEN-003-SMELL-LESS
+      - cue.primary
+    text: '从这一刻起，你拥有调节嗅觉并丰富内在香气觉察的能力。
+
+
+      嗅觉会更加灵敏地回应有意识的意图。你可以更加清楚地留意细微的香气，也可以让不想闻到的气味逐渐退到背景中。
+
+
+      要增强对气味的感知，闭上眼睛，深吸一口气，轻柔地屏住呼吸。
+
+      在心中默念或想到："{{ cue.primary }}。"
+
+      然后慢慢地从嘴呼气，睁开眼睛。
+
+
+      淡淡的香气会变得更加清楚、鲜明；你会辨认不同香气间的细微差别，体会它们的特点和丰富层次。
+
+
+      要减弱不想闻到的气味的突出程度，采用同样的睁闭眼和呼吸步骤，在心中默念或想到"{{ cue.id.OCF-CMD-SEN-003-SMELL-LESS }}"。
+
+      这种气味会在觉察中变得不那么突出，而你仍可以自由选择改变调整方式或回到平常的嗅觉感受。
+
+
+      内在嗅觉也会增强。即使没有实际的香气存在，你也会回想熟悉的香气，想象新的香气。
+
+      你可以将记忆中的香气带入觉察，清晰地保持它，辨认其细微特征，并通过想象组合或改变香气；心智会将香气与记忆、地点、体验和图像更加生动地连接起来。
+
+      这种想象和记忆香气的能力将成为整个自我持久的一部分。
+
+
+      每当你选择时，意图和这些指令可以帮助你让内在香气变得更加生动，或者让想象中的香气轻柔地消退。
+
+
+      每次使用这一功能，身体嗅觉的调节和内在香气的想象都会变得更容易、更清晰、更有效。'
+  hplus.function.ocf-sen-003.closer:
+    status: draft
+    version: 1.2.1
+    cue_template:
+      function_id: OCF-SEN-003
+      allowed:
+      - cue.id.OCF-CMD-SEN-003-SMELL-LESS
+      - cue.primary
+    text: '记住，要调节对气味的感知或增强内在嗅觉，闭上眼睛，深吸一口气并屏住呼吸。
+
+      根据你的意图，在心中默念或想到"{{ cue.primary }}"或"{{ cue.id.OCF-CMD-SEN-003-SMELL-LESS }}"。
+
+      然后慢慢地从嘴呼气，睁开眼睛。
+
+
+      你的 OCF 嗅觉练习到此结束。'
+slug: smell
+classification:
+  primary_domain: sensory
+  secondary_domains: []
+category_labels:
+  sensory:
+    text: 感官
+    status: draft
+lifecycle:
+  activation: manual
+  persistence: temporary
+  release:
+    command: null
+    required: false
+  trigger_conditions: []
+audio:
+  background_audio:
+    engine: farfield
+    preset: null
+    strategy: optional
+  implementation_status: not-started
+  script_status: draft
+safety:
+  level: general
+  medical_relevance: false
+  notes: []
+function_version:
+  created: '2026-09-12'
+  current: 0.1.0
+  updated: '2026-09-12'
+narration:
+  sequence:
+  - key: hplus.function.ocf-sen-003.opener
+    repetitions: 1
+    role: opener
+  - key: hplus.function.ocf-sen-003.function-body
+    repetitions: 4
+    role: function-body
+  - key: hplus.function.ocf-sen-003.closer
+    repetitions: 1
+    role: closer
+editorial:
+  command_review: needs-review
+  proposals:
+  - id: OCF-TITLE-CUE-SEN-003
+    status: historical-review
+    source_revision: fb66fbce11dd3d71e57fac4d5784365128d41c82
+    classification: KEEP CUE — ALIGN TITLE OR NARRATION
+    recommended_title: Smell
+    recommended_primary_cue: PLUS-SMELL MORE
+    prior_review_note: Approve paired title/cue, scope clarification and explicit body/reinforcement/closer
+      association plan; approve controls together. No narration replacement text selected.
+    contextual_review: Close eyes, inhale/hold/chosen MORE or LESS cue/exhale/open eyes; external aromas
+      or intended inner scent. GREATER/LESSER aliases are not current teaching; no third normal/reset
+      cue.
+    pair_reason: The paired sensory directions are concise and intelligible; preserve historical GREATER/LESSER
+      records as provenance rather than adding new synonyms.
+    title_cue_relationship_or_exception: Title and cue name the same selected operation; a concise verb,
+      outcome or contextual mode can reinforce an umbrella title without copying it. The paired sensory
+      directions are concise and intelligible; preserve historical GREATER/LESSER records as provenance
+      rather than adding new synonyms.
+    teaching_disposition: Preserve complete taught cue; metadata/title alignment only
+    documentary_intent: Brochure specifies smell identification/sensitivity increase or reduced input;
+      GREATER/LESSER are legacy commands, not an approved physiological mechanism.
+    alternatives: []
+    technical_impact:
+      cache: Any changed text/locale/voice needs matching fresh fingerprints, recordings/TTS and measured
+        timing; do not rewrite old receipts/immutable locks.
+      generated: Regenerate indexes, command guides and plans only after approved active changes; generated
+        references are current metadata, not proof of taught speech.
+      recordings: Private manifests/stems not inspected. Review event/resource/unit mappings and every
+        composed nonspoken marker; preserve originals. No recording relabeling.
+      rendered_transcripts: No new render. Source composition resolved without engines; recorded speech
+        and final rendered transcripts unverified.
+localization:
+  status: needs-review
+record_metadata:
+  legacy:
+    command_ids:
+    - OCF-CMD-SEN-003-LEGACY-01
+    - OCF-CMD-SEN-003-LEGACY-02
+    command_status: normalized
+    commands:
+    - PLUS-SMELL GREATER
+    - PLUS-SMELL LESSER
+    name: 'SENSORY: SMELL'
+    source_availability: unavailable
+    source_system: Monroe H-PLUS
+  aliases:
+    commands:
+    - PLUS-SMELL GREATER
+    - PLUS-SMELL LESSER
+    command_ids:
+    - OCF-CMD-SEN-003-LEGACY-01
+    - OCF-CMD-SEN-003-LEGACY-02
+    names:
+    - 'Sensory: Smell'
+  compatibility:
+    legacy_commands:
+    - PLUS-SMELL GREATER
+    - PLUS-SMELL LESSER
+    rationale: 'Vocabulary normalization: GREATER/LESSER magnitudes standardize on MORE/LESS.'
+    state: alias-listed
+  historical_lookup:
+  - text: 'Sensory: Smell'
+    kind: former-title
+    decision: OCF-EDITORIAL-TITLE-CUES-004
+  status:
+    evidence: community-hypothesis
+    implementation: specification-only
+    maturity: legacy-mapped
+  sources:
+  - locator: null
+    title: OCF Bootstrap Specification — Legacy Function Index
+    type: legacy-reference
+    url: null
+  claims:
+    intended_effects: []
+    prohibited_claims:
+    - No guaranteed psychological, physiological, medical, paranormal, or behavioral result is claimed.
+  attribution:
+    ocf_contributors: []
+    original_authors: []
+  history:
+  - date: '2026-09-12'
+    note: Initial legacy mapping record created by bootstrap generator.
+    version: 0.1.0
+  ocf:
+    command_review: approved
+    reimplementation_status: planned
+  documentation:
+    title_key: functions.ocf-sen-003.title
+    short_description_key: functions.ocf-sen-003.short-description
+    purpose_key: functions.ocf-sen-003.purpose
+  commands:
+  - id: OCF-CMD-SEN-003-PRIMARY
+    localization:
+      label_key: commands.ocf-cmd-sen-003-primary.label
+      usage_key: commands.ocf-cmd-sen-003-primary.usage
+      purpose_key: functions.ocf-sen-003.purpose
+      explanation_key: commands.ocf-cmd-sen-003-primary.explanation
+      display_cue_key: commands.ocf-cmd-sen-003-primary.display-cue
+      spoken_cue_key: commands.ocf-cmd-sen-003-primary.spoken-cue
+  - id: OCF-CMD-SEN-003-SMELL-LESS
+    localization:
+      label_key: commands.ocf-cmd-sen-003-smell-less.label
+      usage_key: commands.ocf-cmd-sen-003-smell-less.usage
+      purpose_key: functions.ocf-sen-003.purpose
+      explanation_key: commands.ocf-cmd-sen-003-smell-less.explanation
+  - id: OCF-CMD-SEN-003-LEGACY-01
+    localization:
+      label_key: commands.ocf-cmd-sen-003-legacy-01.label
+      usage_key: commands.ocf-cmd-sen-003-legacy-01.usage
+      purpose_key: functions.ocf-sen-003.purpose
+      explanation_key: commands.ocf-cmd-sen-003-legacy-01.explanation
+  - id: OCF-CMD-SEN-003-LEGACY-02
+    localization:
+      label_key: commands.ocf-cmd-sen-003-legacy-02.label
+      usage_key: commands.ocf-cmd-sen-003-legacy-02.usage
+      purpose_key: functions.ocf-sen-003.purpose
+      explanation_key: commands.ocf-cmd-sen-003-legacy-02.explanation
+  editorial_decisions:
+  - id: OCF-EDITORIAL-TITLE-CUES-004
+    kind: approved-title-cue
+    source_commit: 85ba92896c2d6a2cea7b5668e49196838dd3ec2b
+    scope: Only approved titles, primary cues, their teaching associations and historical lookup. Preserve
+      procedures, controls, semantics, provenance and separately flagged metadata questions. Later user
+      instruction releases the draft-pilot freeze; pilot bindings follow current approved titles and cues.
+    decision_source: Explicit one-function reviews 3–32, collected before implementation at the user's
+      request. Options and Nutricia kept unchanged; Comfort and Regenerate already published.
+    status: accepted
+    changed_narration_keys:
+    - hplus.function.ocf-sen-003.closer
+    review_note: 'Change title from Sensory: Smell to Smell and update exercise sign-off. Keep BOTH cues
+      unchanged: PLUS-SMELL MORE / Plus Smell More and PLUS-SMELL LESS / Plus Smell Less. Preserve close
+      eyes/inhale/hold/selected cue/slow mouth exhale/open eyes sequence, consciously selected temporary
+      physical adjustments, scent recall and lasting olfactory imagination. Retain Sensory: Smell as historical
+      lookup; introduce no third normal, reset or release cue. Do not replace current MORE/LESS teaching
+      with older GREATER/LESSER wording.'
+    approval_response: '1'
+    review_position: 30
+  - id: REL-SEN003-SEN004
+    kind: approved-relationship
+    source_commit: 0e7ca1199969f41f282b8cff5a5fb0ee459fdb46
+    scope: Optional listener-guide relationship only; no narration, cue, lifecycle or DSP change.
+    decision_source: Explicit owner approval to implement the existing relationship-map suggestions, 2026-11-10.
+    status: accepted
+    approval_response: Draft optional suggestions should all be implemented vs being suggestions in the
+      guides/relationship-map.html
+    review_note: 'Original proposal description retained verbatim. Directional optional relationship;
+      no reciprocal approval inferred. Original evidence: [{"field": "description", "function_id": "OCF-SEN-003",
+      "sha256": "bc8e7fedeb81229219334941a92eba2e62bf55869bcf10c079ad8850e53a1d58"}, {"field": "description",
+      "function_id": "OCF-SEN-004", "sha256": "6a467469931140ade8c5b0819640983b47ca0e0d16ae37e5ba34be01973756a9"}]'
+    relationship_id: REL-SEN003-SEN004
+    related_function_id: OCF-SEN-004
+    relationship_type: related
+    dependency: optional
+    reciprocal_approved: false
+content:
+  bindings:
+    default_session_template: OCF-TPL-SESSION-HPLUS-LOCKED-008
+    duration: null
+    narration_resources: []
+    session_templates:
+    - OCF-TPL-SESSION-HPLUS-LOCKED-008
+    - OCF-TPL-SESSION-HPLUS-LOCKED-004
+    - OCF-TPL-SESSION-HPLUS-LOCKED-005
+    - OCF-TPL-SESSION-HPLUS-LOCKED-006
+    - OCF-TPL-SESSION-HPLUS-LOCKED-007
+    voice_sources:
+    - tts
+  decisions:
+    decisions: []
+  evidence:
+    observations:
+    - category: main
+      confidence: low
+      id: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6:main
+      kind: structural-inference
+      line_candidates:
+      - 22
+      - 25
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: preparation
+      confidence: low
+      id: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6:preparation
+      kind: structural-inference
+      line_candidates:
+      - 16
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: command_association
+      confidence: low
+      id: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6:command_association
+      kind: structural-inference
+      line_candidates:
+      - 27
+      - 49
+      - 54
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: future_use
+      confidence: low
+      id: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6:future_use
+      kind: structural-inference
+      line_candidates:
+      - 43
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: opener
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:opener
+      kind: structural-inference
+      line_candidates:
+      - 39
+      - 170
+      - 258
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: main
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:main
+      kind: structural-inference
+      line_candidates:
+      - 125
+      - 128
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: closer
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:closer
+      kind: structural-inference
+      line_candidates:
+      - 156
+      - 258
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: preparation
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:preparation
+      kind: structural-inference
+      line_candidates:
+      - 19
+      - 20
+      - 39
+      - 55
+      - 67
+      - 77
+      - 113
+      - 160
+      - 172
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: command_association
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:command_association
+      kind: structural-inference
+      line_candidates:
+      - 130
+      - 152
+      - 254
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: future_use
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:future_use
+      kind: structural-inference
+      line_candidates:
+      - 146
+      - 154
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: return
+      confidence: low
+      id: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873:return
+      kind: structural-inference
+      line_candidates:
+      - 178
+      - 234
+      - 250
+      scope: document
+      source_sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - category: purpose
+      confidence: medium
+      id: review:OCF-SEN-003:purpose
+      kind: function-specification-inference
+      line_candidates:
+      - 9
+      - 13
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: opener
+      confidence: medium
+      id: review:OCF-SEN-003:opener
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 60
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: main
+      confidence: medium
+      id: review:OCF-SEN-003:main
+      kind: function-specification-inference
+      line_candidates:
+      - 21
+      - 43
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: association
+      confidence: medium
+      id: review:OCF-SEN-003:association
+      kind: function-specification-inference
+      line_candidates:
+      - 21
+      - 43
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: rehearsal
+      confidence: unknown
+      id: review:OCF-SEN-003:rehearsal
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 60
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: future_use
+      confidence: medium
+      id: review:OCF-SEN-003:future_use
+      kind: function-specification-inference
+      line_candidates:
+      - 39
+      - 46
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: suspend_cancel_reset
+      confidence: unknown
+      id: review:OCF-SEN-003:suspend_cancel_reset
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 60
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: closer
+      confidence: medium
+      id: review:OCF-SEN-003:closer
+      kind: function-specification-inference
+      line_candidates:
+      - 48
+      - 49
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: consolidation
+      confidence: medium
+      id: review:OCF-SEN-003:consolidation
+      kind: function-specification-inference
+      line_candidates:
+      - 48
+      - 49
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: handoff
+      confidence: medium
+      id: review:OCF-SEN-003:handoff
+      kind: function-specification-inference
+      line_candidates:
+      - 51
+      - 60
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - category: safety_claims
+      confidence: medium
+      id: review:OCF-SEN-003:safety_claims
+      kind: function-specification-inference
+      line_candidates:
+      - 1
+      - 60
+      scope: document
+      source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    questions:
+    - Source derivatives are not independently authenticated recordings
+    - Keyword candidate locators require full semantic review; absence of a match does not establish absence
+      of an operation
+    sources:
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: Sensory (Smell)/Sensory-Smell.ocr.pdf
+      related_sha256: []
+      sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: Sensory (Smell)/Sensory_Smell_and_Taste_README.md
+      related_sha256: []
+      sha256: 29736f3270cc07a61c852c50a25d1f67e925998b78f52f4641da48b52f9e708f
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+      path: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+      related_sha256: []
+      sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+    - authentication: unverified
+      completeness: reconstruction; historical completeness not applicable
+      evidence_class: reconstructed_mockup
+      normalized_content_sha256: 9ae38f1025b7002a646e84c562eed5f6335ca5e164f6f2e923a6ddeb91b5556d
+      path: Sensory (Smell)/Sensory_Smell_reconstructed_clean.txt
+      related_sha256: []
+      sha256: 7a1b03b324f5842b5e0c9f4c0a4ae7febaa1a1edfa0c096cf37638c3f3923873
+    - authentication: unverified
+      completeness: pending-source-review
+      evidence_class: secondary_description
+      path: Sensory (Smell)/Sensory_Smell_reconstruction_notes.md
+      related_sha256: []
+      sha256: d07adaba5fddf42a5a347286ac2c236d326a292d3931de85c8b071cf4eeb19b6
+  specifications:
+    analysis_review:
+      claim_categories:
+      - enhanced-odor-detection-and-identification
+      - sensory-input-suppression
+      - inferred-persistence-until-return
+      family: adjustable-sensory-perception
+      method: complete-available-source-content-review
+      scope: documentary extraction; not narration approval, historical authentication or runtime state
+        binding
+      sections:
+        association:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 43
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 21
+          status: inferred
+          summary: Known command/purpose metadata is paired in the mockup with a proposed internal cue/breath
+            procedure; the exact historical association wording/method is unknown.
+        closer:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 49
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 48
+          status: inferred
+          summary: Historical closer unknown; annotated mockup borrows remember/use, access close and
+            return shell from related transcripts.
+        consolidation:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 49
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 48
+          status: inferred
+          summary: Historical target consolidation unknown; proposed sleep/ambient segment is related-function
+            inference, never measured target timing.
+        conversion:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          status: inferred
+          summary: Original OCF design is still required; do not convert mockup expression by synonyms
+            or adopt unsupported mechanisms. Any safer/material reframing needs explicit human review,
+            not historical promotion.
+        future_use:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 46
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 39
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: inferred
+          summary: As-needed mode choice is catalogue-supported; persistence until desire-normal from
+            Hearing is explicitly related-function inference, not target evidence.
+        handoff:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 51
+          status: inferred
+          summary: Historical handoff unknown; mockup's waking return/reminder is inferred, not recovered.
+        identity:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 43
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 21
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: supported
+          summary: Canonical/legacy identity, command variants and compatibility metadata retained; source
+            cue association inspected without inventing a new command.
+        main:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 43
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 21
+          status: inferred
+          summary: select-smell-direction; proposed-internal-mode-cue-and-breathing; proposed-sensitivity-or-salience-adjustment
+        opener:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          status: inferred
+          summary: Historical opener unknown; mockup supplies purpose orientation and related-function
+            learning shell as structural inference.
+        preparation:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: supported
+          summary: Brochure gives prior Preparation Exercise or prior H-PLUS learning, a quiet supported
+            position, soft stereo/headphone listening and next-day target exercise. Exact lost narration
+            procedure is unknown; mockup shell is related-function inference.
+        provenance:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: inferred
+          summary: Complete available reconstructed_mockup text inspected; shared representations are
+            not independent corroboration. Source accuracy/authentication remains unresolved. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown. Both brochure pages inspected separately; catalogue
+            assertions are documentary evidence, not recovered audio instructions.
+        purpose:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 13
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 9
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: supported
+          summary: Brochure specifies smell identification/sensitivity increase or reduced input; GREATER/LESSER
+            are legacy commands, not an approved physiological mechanism.
+        rehearsal:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown.
+        safety_claims:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 1
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          - file: Sensory (Smell)/Sensory-Smell.ocr.pdf
+            page: 2
+            source_sha256: e29281de2c8f742195b53556352b9d141cc679bd0e7d97ea524eeade74e98858
+          status: inferred
+          summary: enhanced-odor-detection-and-identification; sensory-input-suppression; inferred-persistence-until-return.
+            Claims are classified as source assertions, not accepted OCF mechanisms/outcomes.
+        state:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          status: inferred
+          summary: Historical target recording's exact state sequence remains unknown. Mockup imports
+            ten/eleven/ten/sleep/waking grammar from surviving Hearing/Seeing, not recovered target audio.
+        suspend_cancel_reset:
+          locators:
+          - content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+            end_line: 60
+            file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+            source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+            start_line: 1
+          status: unknown
+          summary: Investigated the full available source; this operation is not established. Annotated
+            VERIFIED labels are reconstruction-author assertions, not independent authentication. Catalogue
+            purpose/command/use limits and proposed mockup operations are separate evidence axes. Missing
+            historical operations remain unknown.
+      source_extent:
+        content_group_sha256: 04cfca8132a3bc593f5ed4e6e531c0f29c77c07462e52442a108ac5e471a9c2b
+        end_line: 60
+        file: Sensory (Smell)/Sensory_Smell_reconstructed_annotated.txt
+        source_sha256: 84e872aa377c495b0cabfbbe3837bf6a4f19d5ed526fcc3d8a839b8314b3a9c6
+        start_line: 1
+    blocks:
+      association:
+        evidence_refs:
+        - review:OCF-SEN-003:association
+        operations:
+        - documented-association
+        status: inferred
+      closer:
+        evidence_refs:
+        - review:OCF-SEN-003:closer
+        operations:
+        - documented-closer
+        status: inferred
+      consolidation:
+        evidence_refs:
+        - review:OCF-SEN-003:consolidation
+        operations:
+        - documented-consolidation
+        status: inferred
+      future_use:
+        evidence_refs:
+        - review:OCF-SEN-003:future_use
+        operations:
+        - documented-future-use
+        status: inferred
+      handoff:
+        evidence_refs:
+        - review:OCF-SEN-003:handoff
+        operations:
+        - documented-handoff
+        status: inferred
+      main:
+        evidence_refs:
+        - review:OCF-SEN-003:main
+        operations:
+        - select-smell-direction
+        - proposed-internal-mode-cue-and-breathing
+        - proposed-sensitivity-or-salience-adjustment
+        status: inferred
+      opener:
+        evidence_refs:
+        - review:OCF-SEN-003:opener
+        operations:
+        - documented-opener
+        status: inferred
+      purpose:
+        evidence_refs:
+        - review:OCF-SEN-003:purpose
+        operations:
+        - documented-purpose
+        status: inferred
+      rehearsal:
+        evidence_refs:
+        - review:OCF-SEN-003:rehearsal
+        operations: []
+        status: unknown
+      safety_claims:
+        evidence_refs:
+        - review:OCF-SEN-003:safety_claims
+        operations:
+        - documented-safety-claims
+        status: inferred
+      suspend_cancel_reset:
+        evidence_refs:
+        - review:OCF-SEN-003:suspend_cancel_reset
+        operations: []
+        status: unknown
+    command_ref: canonical.command
+    extraction_status: complete
+    human_review: required
+    maturity: draft
+    metadata_ref: canonical-function-record
+    preparation: []
+    questions:
+    - Annotated VERIFIED labels are reconstruction-author assertions, not independent authentication.
+      Catalogue purpose/command/use limits and proposed mockup operations are separate evidence axes.
+      Missing historical operations remain unknown.
+    - Original OCF design is still required; do not convert mockup expression by synonyms or adopt unsupported
+      mechanisms. Any safer/material reframing needs explicit human review, not historical promotion.
+    states:
+      preferred: []
+      required: []
+      status: unknown

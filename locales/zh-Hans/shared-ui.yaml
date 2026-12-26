@@ -1,0 +1,110 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: ui
+entries:
+  locale.list.header:
+    text: 语言包
+    status: draft
+  locale.validate.header:
+    text: 语言包验证
+    status: draft
+  locale.validate.ok:
+    text: 所有语言包均通过验证。
+    status: draft
+  locale.validate.failed:
+    text: 语言包验证失败。
+    status: draft
+  locale.resolve.header:
+    text: 已解析的旁白
+    status: draft
+  locale.resolve.wrote:
+    text: 已为语言{locale}写入{path}（解析了{keys}个键）。
+    variables:
+    - path
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.coverage.line:
+    text: '{locale}：共{total}个规范键，已覆盖{covered}个（{percent}%）'
+    variables:
+    - locale
+    - covered
+    - total
+    - percent
+    version: 1.0.0
+    status: draft
+  locale.coverage.narration:
+    text: '{locale}旁白：共{total}个规范语音键，已覆盖{covered}个'
+    variables:
+    - locale
+    - covered
+    - total
+    version: 1.0.0
+    status: draft
+  locale.missing.keys:
+    text: '{locale}缺少{count, plural, one {# 个规范键} other {# 个规范键}}：{keys}'
+    variables:
+    - locale
+    - count
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.unknown.keys:
+    text: '{locale}定义了规范语言包中不存在的键：{keys}'
+    variables:
+    - locale
+    - keys
+    version: 1.0.0
+    status: draft
+  locale.stale.translation:
+    text: '{locale}基于{source}@{version}翻译；当前规范版本为{canonical}'
+    variables:
+    - locale
+    - source
+    - version
+    - canonical
+    version: 1.0.0
+    status: draft
+  locale.pseudo.built:
+    text: 已从{source}@{version}生成伪语言包{locale}（{count}个键）。
+    variables:
+    - locale
+    - source
+    - version
+    - count
+    version: 1.0.0
+    status: draft
+  locale.unavailable:
+    text: 没有{locale}的语言包。可用语言：{available}
+    variables:
+    - locale
+    - available
+    version: 1.0.0
+    status: draft
+  voice.locale.mismatch:
+    text: 语音配置{profile}设为{profile_language}；正在生成{locale}旁白。
+    variables:
+    - profile
+    - profile_language
+    - locale
+    version: 1.0.0
+    status: draft
+  voice.locale.phonemes:
+    text: 已将{count, plural, one {# 条发音提示} other {# 条发音提示}}应用于{locale}旁白。
+    variables:
+    - count
+    - locale
+    version: 1.0.0
+    status: draft
+  export.locale.measured:
+    text: 字幕时间来自{backend}生成的语音（{cues}条字幕提示）。
+    variables:
+    - backend
+    - cues
+    version: 1.0.0
+    status: draft
+  export.locale.semantic:
+    text: 字幕时间来自语义时间轴；本地化语音可能更长。
+    version: 1.0.0
+    status: draft

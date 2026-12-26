@@ -1,0 +1,26 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.focus10.learn:
+    status: draft
+    version: 1.0.0
+    text: 现在跟随我的引导，进入完全放松的第十状态。
+  hplus.shared.focus10.count:
+    status: draft
+    version: 1.0.0
+    variables:
+    - count
+    text: '{count}'
+  hplus.shared.focus10.enter:
+    status: draft
+    version: 1.0.0
+    text: 十
+  hplus.shared.focus10.ready:
+    status: draft
+    version: 1.0.0
+    text: 在第十状态中，平静安然地放松。
+  hplus.shared.focus10.return.ready:
+    status: draft
+    version: 1.0.0
+    text: 在第十状态中放松，感受平静与安宁。

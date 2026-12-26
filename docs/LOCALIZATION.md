@@ -57,21 +57,26 @@ existing same-language regional parent fallback remains available. Text is
 preserved as Unicode, with no generic word-count or English-token matching rule.
 
 See the [source-English terminology sheet](releases/OCF_EN_US_TERMINOLOGY.md).
-Spanish (`es`), Brazilian Portuguese (`pt-BR`) and French (`fr`) have
-provisional locale-native cue conventions: `Activa` (ac-TI-va), `Ative`
-(a-TI-ve) and `Active` (/ak.tiv/, ahk-teev, final e silent), respectively.
-Their [Spanish](locale-conventions/es.yaml),
-[Brazilian Portuguese](locale-conventions/pt-BR.yaml) and
-[French](locale-conventions/fr.yaml) decision records govern the full phrases,
+Spanish (`es`), Brazilian Portuguese (`pt-BR`), French (`fr`) and
+Simplified Chinese (`zh-Hans`) have provisional locale-native cue conventions:
+`Activa` (ac-TI-va), `Ative` (a-TI-ve), `Active` (/ak.tiv/, ahk-teev, final e
+silent) and `启动` (Mandarin qǐ dòng), respectively. Their
+[Spanish](locale-conventions/es.yaml),
+[Brazilian Portuguese](locale-conventions/pt-BR.yaml),
+[French](locale-conventions/fr.yaml) and
+[Simplified Chinese](locale-conventions/zh-Hans.yaml) decision records govern
+the full phrases,
 not mechanical prefix substitution. Each future locale must
 decide its own complete title/cue pair and prefix treatment before translating. Title, explicit cue and actual teaching must be reviewed together;
-resource availability is not language/editorial approval.
+resource availability is not language/editorial approval. The
+[Simplified Chinese provisional source review](locale-conventions/zh-Hans-review.md)
+records its exact source pins and role choices.
 
 ## Canonical function locales
 
 The 59 English function resources are complete canonical locale resources under
-`locales/en-US/`. The Spanish, Brazilian Portuguese and French manifests list
-the same 59 function identities with authored guide, cue and function script
+`locales/en-US/`. The Spanish, Brazilian Portuguese, French and Simplified
+Chinese manifests list the same 59 function identities with authored guide, cue and function script
 text marked provisional. Each resource owns its localized presentation, command controls,
 lifecycle, narration, and function-specific editorial/provenance metadata.
 Runtime loading does not consult a separate function registry or predecessor
@@ -328,8 +333,9 @@ Translations follow the same rules as everything else in the repository:
   which fails the strict check and asks for a real translator.
 - Imported transcripts remain citation-only. Localization never rewrites source
   wording; it resolves keys into a target locale at render time.
-- The Spanish, Brazilian Portuguese and French function resources are
-  provisional authoring sources, not native-speaker-reviewed translations. The illustrative
+- The Spanish, Brazilian Portuguese, French and Simplified Chinese function
+  resources are provisional authoring sources, not native-speaker-reviewed
+  translations. The illustrative
   Spanish UI and shared narration fixtures remain separately labeled in the
   manifest. See [bulk session previews](BULK_LOCALE_SESSIONS.md) for the
   distinction between translated drafts and effective spoken coverage.
@@ -361,7 +367,8 @@ ocf transcript export /tmp/focus-cycle.yaml --format srt --locale es
 ## Not yet done
 
 - **Language review and spoken-resource admission.** Authored function drafts
-  cover the complete Spanish, Brazilian Portuguese and French catalog identities;
+  cover the complete Spanish, Brazilian Portuguese, French and Simplified
+  Chinese catalog identities;
   a missing or unadmitted spoken resource still fails strict resolution.
   Review and measured translated audio remain separate from text coverage.
 - **A real ICU runtime.** The subset covers what OCF messages need. Adopting

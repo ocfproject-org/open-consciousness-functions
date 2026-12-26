@@ -1,0 +1,38 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  hplus.shared.focus11.close.prepare:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '从这一刻起，你会在任何时候记住这项知识功能，并据此行动。
+
+      当清醒的自我发出正确的行动信号，也就是刚刚学到的那个信号时，你会以整个身心采取相应的行动。
+
+      你越常使用这个信号和功能，就会越熟练、越轻松。'
+  hplus.shared.focus11.close:
+    status: draft
+    version: 1.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - count
+      - count
+      - instruction
+      - count
+      - instruction
+      - count
+      - instruction
+      - instruction
+    text: '现在跟随我的引导，关闭你的启动通道。
+
+      十。十。随着通道信号逐渐消退，你正在回到完全放松的第十状态。
+
+      十。通道信号越来越微弱。十。通道信号消失，通道已经关闭。
+
+      它会保持关闭，直到你下一次进行功能学习练习。'

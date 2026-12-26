@@ -1,0 +1,196 @@
+schema_version: '1.0'
+locale: zh-Hans
+domain: narration
+entries:
+  preparation.learning.v3.orientation:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '在这次准备练习中，你将逐渐熟悉Focus 10和Focus 11。
+
+      在Focus 10中，身体深度休息，而觉察保持清晰。
+
+      在Focus 11，也就是你的接入通道状态中，觉察向整个自我中的学习和沟通敞开。
+
+      你将练习开启和关闭这一工作阶段，
+
+      然后完全回到Focus 1的正常清醒觉察状态。'
+  preparation.learning.v3.intro:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '我们将在Focus 10和Focus 11之间往返几次。
+
+      每次都熟悉自己正在体验的状态。
+
+      不必强求任何变化，也不需要寻找某种特定感受。
+
+      让自己的体验逐渐变得可以辨认。'
+  preparation.learning.v3.open-1:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '当你将注意力转向整个自我时，保持Focus 10的轻松。
+
+      选择打开你的接入通道，它连接有意识的心智、潜意识觉察、情绪、身体和更高的自我。
+
+      在心中默念或想到："{{ state.access.open }}。"
+
+      在身体保持舒适放松的同时，让通道自然开启。'
+  preparation.learning.v3.ready-1:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你的接入通道已打开。
+
+      熟悉整个自我中的这份开放。
+
+      让感恩之情连接你的心智、情绪、身体和更高的自我。
+
+      安静地保持接纳，留意这种工作方式对你来说是什么感受。'
+  preparation.learning.v3.open-2:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '现在选择再次打开你的接入通道。
+
+      在心中默念或想到："{{ state.access.open }}。"
+
+      让熟悉的转变自然展开，身体保持放松。'
+  preparation.learning.v3.ready-2:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你的接入通道已经打开。
+
+      辨认这一工作觉察状态和整个自我中的连接。
+
+      留意哪些感受有助于将它与在Focus 10中的休息区分开来。
+
+      留在这里，让这种体验变得更加熟悉。'
+  preparation.learning.v3.open-3:
+    status: draft
+    version: 3.0.0
+    cue_template:
+      shared_state: OCF-SHARED-STATE-CUES-001
+      allowed:
+      - state.access.open
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '再一次选择打开你的接入通道。
+
+      在心中默念或想到："{{ state.access.open }}。"
+
+      允许自己回到这一熟悉的工作觉察状态。'
+  preparation.learning.v3.ready-3:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+    text: '你的接入通道已打开。
+
+      在整个自我的这种连接中休息。
+
+      让体验自然沉淀，无须再跟随更多指引。'
+  preparation.learning.v3.integrate:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '你已经练习了打开接入通道，并回到Focus 10平静的觉察状态。
+
+      记住如何辨认每一种状态。
+
+      何时打开、何时关闭，都由你选择。
+
+      当你准备完全清醒地返回时，学到的内容仍可随时运用。'
+  preparation.learning.v3.return:
+    status: draft
+    version: 3.0.0
+    timing:
+      pacing_units:
+      - instruction
+      - instruction
+      - instruction
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - countdown
+      - final_countdown
+      - instruction
+      - instruction
+      - instruction
+      - instruction
+    text: '现在我们将从Focus 10回到平常的清醒觉察状态。
+
+      当我倒数到一时，将注意力带回身体和周围的空间。
+
+      保留已经获得的学习和理解。
+
+
+      十。九。八。七。六。
+
+      五。四。三。二。
+
+
+      一。
+
+      你已经完全清醒。
+
+      睁开眼睛，或让视线变得更加专注。
+
+      感受双手和双脚，开始舒适地活动。
+
+      花一点时间恢复清晰、平常的觉察，然后继续今天的生活。'

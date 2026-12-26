@@ -59,7 +59,8 @@ entries, private practice history or third-party transcripts.
 ## 3. Find the source files (for contributors editing code or text)
 
 The English source is `en-US`. Each language has its own BCP-47 locale directory;
-`es` is neutral Spanish, `pt-BR` is Brazilian Portuguese, and `fr` is French.
+`es` is neutral Spanish, `pt-BR` is Brazilian Portuguese, `fr` is French,
+and `zh-Hans` is Simplified Chinese.
 All three have provisional Core function text; check the actual manifest and
 locale list for their current status. A Core source merge, planned locale or
 draft is not automatically available in a released app or website.
@@ -72,7 +73,7 @@ draft is not automatically available in a released app or website.
 | `locales/<tag>/narration.yaml`, `functions.yaml` | Shared or generic spoken narration keys, not a duplicate function definition. |
 | `locales/<tag>/shared-commands.yaml`, `shared-ui.yaml` and `ui.yaml` where present | Shared command/UI text and Core operator-facing messages. |
 | `locales/<tag>/preparation-learning*.yaml`, `ordered-preparation-*.yaml`, `optional-preparation-*.yaml`, `relaxation-*.yaml`, `hplus-*.yaml`, `shared-session-*.yaml` | Shared preparation, relaxation, Focus-state, waking/return and revision-specific narration. Edit the owning resource, once. |
-| `docs/locale-conventions/` ([Spanish](locale-conventions/es.yaml), [Brazilian Portuguese](locale-conventions/pt-BR.yaml), [French](locale-conventions/fr.yaml)) | Document the native-language cue-prefix and pronunciation convention, complete example phrases and approved exceptions by command ID. |
+| `docs/locale-conventions/` ([Spanish](locale-conventions/es.yaml), [Brazilian Portuguese](locale-conventions/pt-BR.yaml), [French](locale-conventions/fr.yaml), [Simplified Chinese](locale-conventions/zh-Hans.yaml)) | Document the native-language cue-prefix and pronunciation convention, complete example phrases and approved exceptions by command ID. |
 | `locales/<tag>/manifest.yaml` | Resource membership, language tag, status, source provenance and selected revisions; not a substitute for translated content. |
 
 For instance, the English Comfort resource is
@@ -113,8 +114,9 @@ a generated app, site index, export, or second cue dictionary by hand.
 4. For a new locale, **first** document a natural native cue prefix and how to
    pronounce it in `docs/locale-conventions/<tag>.yaml`. Test the whole phrases
    across command roles; Spanish `Activa` (ac-TI-va), Brazilian Portuguese
-   `Ative` (a-TI-ve) and French `Active` (/ak.tiv/, ahk-teev, final e silent)
-   are existing provisional conventions, not universal rules.
+   `Ative` (a-TI-ve), French `Active` (/ak.tiv/, ahk-teev, final e silent)
+   and Simplified Chinese `启动` (Mandarin qǐ dòng) are existing provisional
+   conventions, not universal rules.
    Then author the complete translation batch: all function titles/guides,
    display and spoken cues, all session text, shared preparation and closing
    sections, and the related public affirmation and client copy in their owning
