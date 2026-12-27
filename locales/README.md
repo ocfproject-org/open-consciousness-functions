@@ -145,8 +145,11 @@ Resolution walks the BCP-47 chain: `es-MX` → `es` → `en-US`.
   pre-render error, because the alternative is a translated session with an
   English sentence in the middle of it.
 
-The `es` and `pt-BR` manifests each contain the same 59 canonical function
-identities as `en-US`, with provisional guide, cue and function script text.
+The `es`, `pt-BR`, `fr`, `zh-Hans` and `hi` manifests each contain the same
+59 canonical function identities as `en-US`, with provisional guide, cue and
+function script text. Their locale status is `machine`, not native-speaker-reviewed.
+See the [localization status and cue conventions](../docs/LOCALIZATION.md) and
+[translation contribution guide](../docs/TRANSLATION_CONTRIBUTING.md).
 The Spanish illustrative UI and shared narration fixtures remain separately
 labeled in its manifest. A full authored function inventory does not establish
 shared spoken-resource admission, native-speaker review or translated audio.

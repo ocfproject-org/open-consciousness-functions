@@ -255,7 +255,7 @@
         "voice doctor"
       ],
       "related_schemas": [],
-      "sha256": "04b61b73cb110f2c4cae18a6fd22fe28d3db6ec62b46c2bc733147c7e5041d9c",
+      "sha256": "dbd633b4f33ccfd0039108466de164da5fd4c6284b563b5c1bb63425c8019adc",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -1953,7 +1953,7 @@
       "purpose": "Documentation map",
       "related_commands": [],
       "related_schemas": [],
-      "sha256": "19b23b0a2ec68f01efee77622fb8b3439454140a5debfcc9f4d1a15d3b402f52",
+      "sha256": "2a1f5cfa16cc33b2ed3b0e28ec108623f2c48220c1da56bfce9aa27e3d9eeb4d",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -2454,7 +2454,7 @@
         "voice render"
       ],
       "related_schemas": [],
-      "sha256": "e51136db48c9fbfa5485989ea58885c61b75d690f3989e728b79ca315365847f",
+      "sha256": "f53a08338ef7b07579b3fe33d11e3acb6ede5f66dea72b476110fc0c18196566",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -3742,7 +3742,7 @@
         "locale validate"
       ],
       "related_schemas": [],
-      "sha256": "337d9b401faf2817c4009cf5df250ee685408ca1cc932f0124ee035b8a7a2983",
+      "sha256": "b2270d59d13ea0f72453b320a81b258456288043736884c31e0d31507d579092",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {

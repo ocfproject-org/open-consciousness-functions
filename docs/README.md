@@ -5,6 +5,9 @@ loading the entire documentation tree:
 
 - Listen without installing tools: [OCF listening library](https://ocfproject.org/functions/)
   or [app installation by platform](https://ocfproject.org/native-apps/).
+- See the native app [feature overview](https://github.com/ocfproject-org/ocf-app#readme)
+  and [screenshots](https://github.com/ocfproject-org/ocf-app#screenshots);
+  its Settings → Listening help and per-screen help are included in the app.
 - Create your first session locally: [quickstart](QUICKSTART.md).
 - Make a private reference-based voice: [voice pack walkthrough](VOICE_PACKS.md).
 - Edit a function: [canonical YAML workflow](CANONICAL_EDITING.md), within the

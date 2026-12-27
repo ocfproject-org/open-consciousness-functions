@@ -14,6 +14,11 @@ freely available. Each *function* is a named practice with its own guide, cue
   [published audio releases](https://github.com/ocfproject-org/open-consciousness-functions-audio/releases).
 - **Use the app:** See [OCF app downloads and installation by platform](https://ocfproject.org/native-apps/).
   The page distinguishes available previews, testing channels, and planned platforms.
+  For current app capabilities, verified screenshots and built-in help navigation,
+  see the [app feature overview](https://github.com/ocfproject-org/ocf-app#readme)
+  and [screenshots](https://github.com/ocfproject-org/ocf-app#screenshots).
+  Experimental Android visual practice has a separate
+  [Labs release channel](https://github.com/ocfproject-org/ocf-app-labs/releases).
 - **Make or improve a practice:** This Core repository contains the function
   definitions, cues, translations, and local tools for authoring and rendering.
   [Plan a session](docs/QUICKSTART.md), [use your own voice](docs/VOICE_PACKS.md),
@@ -56,6 +61,8 @@ Follow the [step-by-step quickstart](docs/QUICKSTART.md) for these paths. If you
 already have a listener package, open its `guides/index.html`; a guide can be
 included without a matching recording. A private listening portal lists only
 completed, verified editions.
+
+## Get started
 
 <details>
 <summary>Install from source and try your first plan</summary>
@@ -141,11 +148,15 @@ procedures. A function, its activation phrase, its narration and its audio are
 separate identities. Current title/cue status is derived from canonical locale
 resources; see the [current title/cue view](docs/releases/OCF_TITLE_CUE_CURRENT.md).
 
-Spanish, Brazilian Portuguese and French each have provisional Core guide,
-cue and script text for all 59 function identities. Check the [localization status and authoring
-workflow](docs/LOCALIZATION.md) to distinguish authored text, spoken-resource
-admission, and language review. For actual listening and app availability, see
-the linked website, audio releases and app download page above.
+Spanish, Brazilian Portuguese, French, Simplified Chinese and Hindi each have
+provisional Core guide, cue and script text for all 59 function identities. These
+are authoring sources, not a claim of language review, translated recordings or
+release availability. Check the [localization status and authoring workflow](docs/LOCALIZATION.md)
+for the distinction between authored text and spoken-resource admission. For the
+languages available in the public website or your installed app, use the
+website language selector and the app’s **Settings → App language**. The published
+recordings retain their original language; changing a reading or app language
+does not change the audio.
 
 **Speak another language?** [Help translate OCF](docs/TRANSLATION_CONTRIBUTING.md).
 Send a suggested word or phrase without writing code, find the source files,
