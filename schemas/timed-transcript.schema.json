@@ -550,7 +550,8 @@
     "properties": {
      "state": {"$ref": "#/definitions/stateSpec"},
      "preset": {"type": "string", "minLength": 1},
-     "transition_s": {"type": "number", "minimum": 0}
+     "transition_s": {"type": "number", "minimum": 0},
+     "directional_sweep": {"type": "boolean", "description": "Explicit false opts out of the default measured Focus sweep."}
     },
     "minProperties": 1
   }

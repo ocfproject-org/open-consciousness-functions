@@ -1112,6 +1112,24 @@
       "last_verified_implementation_checkpoint": null,
       "maintenance": "manual",
       "missing_information": [],
+      "path": "docs/DIRECTIONAL_SWEEP.md",
+      "proposed_correction": "use docs/README.md for authoritative navigation",
+      "purpose": "Directional transition texture (Core)",
+      "related_commands": [],
+      "related_schemas": [],
+      "sha256": "4ead0deecd7c5b3e970c9218176f19ccdaae53e693adfd637c623d163728898b",
+      "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
+    },
+    {
+      "audience": "contributors and agents",
+      "broken_references": [],
+      "canonical_source": "schemas and scripts/ocf_tools; CLI capabilities is the live command index",
+      "duplicate_or_contradictory_information": [],
+      "historical": false,
+      "implementation_baseline": "351985e8362879d8a2ddac74c36327641d9a6402",
+      "last_verified_implementation_checkpoint": null,
+      "maintenance": "manual",
+      "missing_information": [],
       "path": "docs/DOCTOR.md",
       "proposed_correction": "use docs/README.md for authoritative navigation",
       "purpose": "Core and selected-workflow diagnostics",
@@ -4602,7 +4620,7 @@
       "related_schemas": [
         "schemas/semantic-dsp-profile.schema.json"
       ],
-      "sha256": "2b02bb6c1e577bd6ccd2cfe4f429fe43408efd0c7717ea3d1e896f4cb4cdfe79",
+      "sha256": "c3234091c87685b22970a34fb0ee70b25f0ff6e6c0eab135e48a193674847596",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -4766,7 +4784,7 @@
       "related_schemas": [
         "schemas/timed-transcript.schema.json"
       ],
-      "sha256": "b14be6e06fc5e8a7fa86719f1fb944eec51a5a9fee1079b17d66bbd4189583b6",
+      "sha256": "605cc0b6ee2c57b4f67b405a05967ceb7ff815a9014519f6ca0dc9a1288ad595",
       "verification": "machine inventory and internal-link check; not a semantic accuracy certification"
     },
     {
@@ -5003,5 +5021,5 @@
   ],
   "generator": "ocf.doc_inventory/1",
   "schema_version": "1.0",
-  "total": 233
+  "total": 234
 }

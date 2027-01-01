@@ -966,6 +966,18 @@ def build(
             if isinstance(selected_profile, dict)
             else load_profile(selected_profile)
         )
+        # Frozen registered editions and explicit background mute preserve the
+        # original master path. New ordinary complete-session manifests have
+        # no historical release identity and select measured B by default.
+        if background_gain == 0 or (
+            registered_audio_id
+            and manifest.get("review_state")
+            in {"accepted", "deprecated", "superseded", "rejected", "withdrawn"}
+        ):
+            profile = {
+                **profile,
+                "transitions": {**profile["transitions"], "directional_sweep": False},
+            }
         if retain_background_stem:
             ensure_dir(out_root)
             bg_path = background_stem_path
@@ -1031,6 +1043,12 @@ def build(
             overwrite=overwrite,
         )
 
+    if state_program and state_program.get("directional_sweeps"):
+        from .semantic_directional import apply_sweeps
+
+        state_program["directional_sweep_render"] = apply_sweeps(
+            base_master, state_program["directional_sweeps"]
+        )
     if waking_c1:
         from .waking_c1 import add_to_master
 

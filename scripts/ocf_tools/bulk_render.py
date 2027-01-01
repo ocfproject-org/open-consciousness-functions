@@ -116,6 +116,9 @@ def _renderer_fingerprint():
             "complete_session.py",
             "audio_build.py",
             "semantic_dsp.py",
+            "semantic_directional.py",
+            "journey_directional_b.py",
+            "directional_texture.py",
             "narration_pacing.py",
             "narration_first.py",
         )

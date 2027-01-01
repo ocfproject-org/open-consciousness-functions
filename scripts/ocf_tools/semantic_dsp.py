@@ -149,7 +149,15 @@ def dependency_identity(reference: str | Path | dict) -> dict:
         "verified": all(value is not None for value in [*engines.values(), *processing.values()]),
         "adapters": {
             name: _sha(Path(__file__).with_name(name))
-            for name in ("semantic_dsp.py", "audio_build.py", "farfield.py", "dsp_cache.py")
+            for name in (
+                "semantic_dsp.py",
+                "audio_build.py",
+                "farfield.py",
+                "dsp_cache.py",
+                "semantic_directional.py",
+                "journey_directional_b.py",
+                "directional_texture.py",
+            )
         },
     }
 
@@ -400,6 +408,11 @@ def plan_program(doc: dict, event_timing: list[dict], duration: float, profile: 
     }
     if approaches:
         program["approaches"] = approaches
+    from .semantic_directional import plan_sweeps
+
+    sweeps = plan_sweeps(doc, events, timing, duration, profile, transitions, selections)
+    if sweeps:
+        program["directional_sweeps"] = sweeps
     return program
 
 

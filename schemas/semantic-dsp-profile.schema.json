@@ -42,7 +42,7 @@
     "transitions": {
       "type": "object", "additionalProperties": false,
       "required": ["curve", "fallback_seconds"],
-      "properties": {"curve": {"enum": ["equal-power", "linear"]}, "fallback_seconds": {"type": "number", "exclusiveMinimum": 0}}
+      "properties": {"curve": {"enum": ["equal-power", "linear"]}, "fallback_seconds": {"type": "number", "exclusiveMinimum": 0}, "directional_sweep": {"type": "boolean", "description": "Explicit false opts out of the default measured Focus sweep."}}
     }
   }
 }
